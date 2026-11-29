@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════════
    songs.js — the recordings catalogue
-   Version 19 · last updated 2026-11-29 09:40 PST — 01-15 What Do I Do With My Hands at track 2 of Minister of Calm
+   Version 20 · last updated 2026-11-29 09:50 PST — new description for 01-15 What Do I Do With My Hands
 
    Album 2 (Roya) was retired on 2026-11-20 and its two songs taken
    down, to be re-recorded onto the other albums. Album number 2 and
@@ -72,7 +72,7 @@ const SONGS = [
     from: 35,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-15.mp3",
     lyric: "songs/01-15.json",
-    note: "From No. 35, The Weight of Her: Daena, a mother now, at the low window cut for her sister. The Claw, the Bentley, Kevin at three a.m., the voice she gave a girl who never spoke, the eleven minutes she stayed away so their mother could leave the room. And the question in the title: what do you do with your hands when the weight is gone?" },
+    note: "Daena sings this to her baby daughter about the aunt she never met: Roya, who never spoke, never sat, never turned her head, and died two days short of eleven. Daena grew up the glass child beside her, giving a silent sister a voice and a filthy sense of humour, and at the end she stayed away from the hospice so her mother could leave the room and let her go. For ten years every hand in that house had a job: lifting, stretching, holding a head that couldn't hold itself. Then their father waded into the sea and opened the jar, the wind took her in four seconds, and nobody knew what to do with their hands." },
 
   { cat: "01-12", album: 1, track: 3, title: "Food for the Gods", dur: 264,
     from: 122,
