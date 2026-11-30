@@ -1,6 +1,6 @@
 /* ============================================================
    CHEW Z — Short Fiction
-   Version 75 · last updated 2026-11-27 09:45 EST — the Songs records' edge mask loosened (it was darkening the sleeve corners); Version 74, 09:25 EST — phone lyric theatre: only the album, title and Inspired-by line stay pinned; the note scrolls with the lyrics, which are larger
+   Version 76 · last updated 2026-11-30 06:05 PST — Persian song titles in the track list set a step larger, to match the English ones
    One dark screen: story list on the left, a "stage" in the
    middle that shows the theme text, the author's notes, or —
    while you hover a story — that story's synopsis.
@@ -11146,6 +11146,10 @@ body.rec-on .to-top { display: none !important; }
 .rec-trk-t, #royaLibrary .rec-trk-t{ font-family: var(--serif-read); font-size: 0.92rem; color: var(--parchment); min-width: 0; }
 .rec-trk.on .rec-trk-t, #royaLibrary .rec-trk.on .rec-trk-t{ color: var(--ember-lit); }
 .rec-trk-t.fa, #royaLibrary .rec-trk-t.fa{ text-align: left; }
+/* Persian letters sit smaller than Latin ones at the same size, so a Persian
+   title is set up a step to read as large as an English one beside it — as
+   the phone list below already does (1.18rem against 1.08rem) */
+.rec-trk-t.fa .rec-trk-name, #royaLibrary .rec-trk-t.fa .rec-trk-name{ font-size: 1.15em; }
 .rec-trk-t small, #royaLibrary .rec-trk-t small{
   display: block; font-family: var(--sans); font-size: 0.56rem;
   letter-spacing: 0.17em; text-transform: uppercase; color: var(--faded); margin-top: 0.12rem;
@@ -11513,7 +11517,8 @@ body.rec-dock-on #royaLibrary.rec-view .mob > #recBody { padding-bottom: calc(9.
   .rec-trk-sh svg, #royaLibrary .rec-trk-sh svg{ width: 18px; height: 18px; }
   /* the list reads at arm's length on a phone */
   .rec-trk-t, #royaLibrary .rec-trk-t{ font-size: 1.08rem; }
-  .rec-trk-t.fa, #royaLibrary .rec-trk-t.fa{ font-size: 1.18rem; }
+  .rec-trk-t.fa, #royaLibrary .rec-trk-t.fa{ font-size: 1.08rem; }
+  .rec-trk-t.fa .rec-trk-name, #royaLibrary .rec-trk-t.fa .rec-trk-name{ font-size: 1.093em; }   /* 1.18rem, as before */
   .rec-trk-n, #royaLibrary .rec-trk-n{ font-size: 0.8rem; }
   .rec-trk-t small, #royaLibrary .rec-trk-t small{ font-size: 0.62rem; margin-top: 0.2rem; }
   .rec-trk-d, #royaLibrary .rec-trk-d{ font-size: 0.82rem; }
