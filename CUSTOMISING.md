@@ -1,4 +1,7 @@
-<!-- Version 2 · last updated 2026-11-11 19:50 PST — PDFs now on Backblaze (roya-audio/pdfs/).
+<!-- Version 3 · last updated 2026-11-30 07:00 PST — brought up to date at 124 books and 16 series: the modules
+     beside the Library, the two Pick-a-mood lists now differing in all three groups, four recommended series in the
+     Library, hand edits to the two generated files, the module stamps, and the old-index.html trap.
+     Before: Version 2 · 2026-11-11 19:50 PST — PDFs now on Backblaze (roya-audio/pdfs/).
      Before: Updated 2026-10-31 20:20 PDT — audited against the code. 119 books, 15 series;
      the Record Room added (songs.js is now stamped alongside the other five);
      the Roya Library's own theme and tokens documented; several files
@@ -16,6 +19,13 @@ one shared number, so raise
 them together. Every picture on the site is stamped with that same
 number too, so **a replaced image also needs it**. Returning readers
 keep seeing the old version otherwise.
+
+The small modules under `assets/` (intro, libbar, lrseries, lrstage,
+overrides, pdfs) each carry **their own** `?v=`, which must equal the
+"Served as …?v=N" line in that file's header; raise only the one you
+changed. And **always upload the newest `index.html`** — an older copy
+from an earlier delivery takes every stamp backwards. See *Cache-busting*
+in [README.md](README.md).
 
 **When this page and the code disagree, the code wins.** The stylesheets
 and `library/roya-library.js` carry their own dated changelogs in
@@ -110,9 +120,10 @@ series and place on its own row ("The Borrowed Sun Cycle · 3 of 7"),
 built automatically from this list. Nothing to write per book.
 
 **`numbered`** — set `numbered: false` and the row shows the series name
-alone, with no position. Six of the fourteen do: The Ghariban, From the
+alone, with no position. Eight of the sixteen do: The Ghariban, From the
 Delgoshā, Thursday Nights, From the Old Book, Come In the Water Is
-Lovely, and From the Unsaid. Use it whenever the books share a world
+Lovely, From the Unsaid, Here Be Delos and The Old Mother Doesn't
+Apologize. Use it whenever the books share a world
 rather than an order, so a reader doesn't take "3 of 7" as an
 instruction to find the other six first.
 
@@ -129,8 +140,8 @@ Banner images want to be **wide** — between 2:1 and 3:1 — around
 `assets/` named for the series. Leave `banner` out and the series shows
 its books' spines instead, which suits a small group.
 
-Two of the fourteen carry one at the moment — Daughters of Anahita and
-The Borrowed Sun Cycle. The other twelve show spines.
+Two of the sixteen carry one at the moment — Daughters of Anahita and
+The Borrowed Sun Cycle. The other fourteen show spines.
 
 Which to choose is not really a picture question. A panorama says the
 books share one world; spines say they share a subject. Les Folies and
@@ -261,7 +272,7 @@ builds `covers/pairs/NN.webp`, falling back to the `.jpg` and then to
 `library/covers/NN.webp`. So the pair render wants **both** files: the
 shelf's lightbox uses the `.jpg`, the Library uses the `.webp`, and a
 book with only the `.jpg` costs a failed request on every Library view.
-Only nine of the 98 have the webp today.
+All 124 have both today.
 
 **Not every book needs one.** `openCover()` takes a fallback: if
 `covers/pairs/NN.jpg` 404s, it swaps the lightbox straight to the plain
@@ -312,6 +323,22 @@ written per book as `Name — description`, split at an em dash.
 ---
 
 ## Pick a Door — the recommended books on the About panel
+
+⚠ **This section describes the older page in `index.html`, which nobody
+sees** (see the top of [README.md](README.md)). The About panel readers
+actually get is the Library's, where the same idea is called **Pick a
+mood** and is set by `PICKS` in `library/roya-library.js` — see *Changing
+what it features* under *The Roya Library* below. The two lists have
+drifted apart in all three groups:
+
+| | live (Library `PICKS`) | old page (`index.html`) |
+|---|---|---|
+| Noir | 6 · 7 · 119 | 6 · 7 · 78 |
+| Transgressive | 8 · 40 · 106 | 8 · 50 · 94 |
+| Plausible | 35 · 78 · 102 | 35 · 52 · 55 |
+
+What follows still holds for the old page's markup, and the picture
+rules (*The picture*, *Where the picture sits*) hold for both.
 
 Nine cards, fixed in three groups of three under a door each — Noir,
 Transgressive, Plausible. Each card is a book number, a short note, and
@@ -515,6 +542,10 @@ synopsis. Whichever one you didn't look at is the one that regresses.
 
 ## The recommended series on the About panel
 
+(Old page again. The live Library features **four** series, set by
+`SERIESFEAT` in `library/roya-library.js`: Come In, the Water Is Lovely;
+From the Delgoshā; From the Unsaid; and The Unheard House.)
+
 Below the nine Pick-a-Door books sit **three** series, each given a
 block of its own. ⚠ This section used to describe one, in a markup
 family that no longer exists — there is no `series-card` anywhere in
@@ -670,10 +701,14 @@ The family is:
 separate token block and is a different colour, `#c7943d`. See that
 section below.)
 
-**The light theme is scoped to `html[data-theme="light"]`,** and there
-are 93 such rules. ⚠ **They are no longer at the end of the file.** They
-run from about line 7675 to 8345, and roughly **900 lines of dark-theme
-rules follow them** — a single-column treatment for the recommended
+⚠ **The light theme is switched off.** Its 93 rules in `style.css` are
+guarded by `html[data-theme="light-off"]`, a value nothing ever sets, so
+the whole block (from about line 7673) is inert; the comment at its head
+says how to restore it — replace `light-off` with `light` throughout and
+follow the steps beside the Theme button in `index.html`. Once restored,
+the rules are scoped to `html[data-theme="light"]`. ⚠ **They are not at
+the end of the file**, and a few thousand lines of dark-theme rules
+follow them — a single-column treatment for the recommended
 series, and the whole Where-To-Start block, which runs to the end. So
 the old rule of thumb, *light comes last*, no longer holds and should
 not be relied on when adding a rule.
@@ -765,10 +800,12 @@ library/roya-library.js
 Both carry a header comment saying they are cut from a source page by
 `build-integration.py` and must not be hand-edited. ⚠ **That build
 script is not in the repository**, and both files have in practice been
-edited in place for some time — their version stamps (css v111,
-js v106) are raised by hand as the work happens. Treat the header as
-history: **edit them directly, raise the version line at the top, and
-raise the `?v=` in `index.html`.**
+edited in place for some time — css Version 162, js Version 146 as of
+2026-11-19. For a small change, **edit them directly, raise the version
+line at the top with "hand edit; carry it over if this file is
+regenerated", and raise the shared `?v=` in `index.html`.** For anything
+larger, prefer a module beside it — see *The modules beside the Library*
+below.
 
 Every rule in the stylesheet is scoped under `#royaLibrary` — with two
 deliberate exceptions, `body.rl-on` and `body.rl-on #toTop`, which are
@@ -806,15 +843,16 @@ Almost everything is a file the repository already has:
 |---|---|
 | the flat cover in the grid | `library/covers/NN.webp` |
 | the 3D pair, in the record and the enlarged view | `covers/pairs/NN.webp`, falling back to `.jpg` |
-| the nine About scene paintings | `assets/start-NN.webp` — eight of them |
-| the three series features | `assets/series-delgosha-cover.webp`, `assets/series-unsaid-wide-5.webp` (with `series-unsaid-tall-3.webp` for narrow), `assets/forough.webp` |
+| the nine About scene paintings | `assets/start-NN.webp`, one per book in `PICKS` — all nine present |
+| the four series features | `assets/series-waters-wide-3.webp` (with `series-waters-tall-4.webp` for narrow), `assets/series-delgosha-cover.webp`, `assets/series-unsaid-wide-5.webp` (with `series-unsaid-tall-3.webp`), `assets/forough.webp` |
+| the Listen stage | `covers/pairs/NN.webp`, the pair render |
 | the imprint, top of the rail and the phone bar | `assets/roya.png`, cropped in CSS — no second copy ships |
 | PDF | `https://f005.backblazeb2.com/file/roya-audio/pdfs/NN.pdf` — hosted off the repo; the address lives in `assets/pdfs/pdfs.js` |
 | Read and Share | `read/NN.json`, `share/NN-slug.html` |
 | the narration, where a book has one | `https://f005.backblazeb2.com/file/roya-audio/NN.mp3` — hosted off the repo; a *Narrated* panel offering Listen here or a download |
 | back to the top | the page's own `#toTop`, raised above the section while it is open |
 
-**The pair render is asked for as `.webp` first.** Every one of the 119
+**The pair render is asked for as `.webp` first.** Every one of the 124
 pairs has one now, so nothing falls back; the ⚠ that used to sit here
 described seventy-seven missing twins and is cleared. Making
 `covers/pairs/NN.webp` is still a hand step — `optimize-art.py` does not
@@ -822,7 +860,7 @@ reach that folder — so a new book needs it made deliberately.
 
 Its own pictures are the ground plates (`library/bg-desk.webp`,
 `library/bg-mob.webp`), the two 9-slice frames (`library/frame.png` for
-each cover, `library/edge.png` for the panel), the **98** flat covers,
+each cover, `library/edge.png` for the panel), the **124** flat covers,
 and **one** scene painting:
 
 - `library/art/start-35.webp` — `assets/start-35.webp` is a later, much
@@ -832,8 +870,10 @@ and **one** scene painting:
 ⚠ An earlier version of this page also listed `library/art/start-94.webp`.
 **It does not exist**, and no longer needs to: book 94 was swapped out
 of the Pick-a-Door trio in favour of book 26, so the Library never asks
-for it. `library/art/` holds `start-35.webp` and `marg.webp`, and the
-latter is referenced by nothing.
+for it. `library/art/` holds `start-35.webp` and four ornaments —
+`marg.webp`, `marg2.webp`, `brush.webp` and `ring.webp` — all drawn by
+`library/roya-library.css` (and two of them by the intro film's
+stylesheet).
 
 Each picture has a fallback — `COVER_FALLBACK` at the foot of
 `library/roya-library.js` catches the error and rewrites the path.
@@ -856,18 +896,51 @@ series are literals near the top of `library/roya-library.js` —
 `PICKS`, `PICKNOTE`, `PICKFA`, `PICKGLOSS`, `PICKABOUT`, `RECOMMENDED`
 and `SERIESFEAT`. Edit them there.
 
-⚠ **They are meant to match the same rows on the About panel in
-`index.html`, and one no longer does.** The Transgressive trio is
-**8 / 50 / 94** on the About panel and **8 / 26 / 50** in the Library —
-book 94 was swapped out for book 26 in the Library at the author's
-request and `index.html` was never brought into line. Change one and
-change the other, or decide deliberately that they differ.
+Today `PICKS` reads Noir **6 / 7 / 119**, Transgressive **8 / 40 /
+106**, Plausible **35 / 78 / 102**. A featured book needs its scene
+painting at `assets/start-NN.webp`. ⚠ The old About panel in
+`index.html` no longer matches in any group (table under *Pick a Door*
+above); it is the hidden fallback, so this matters only if it is ever
+brought back.
 
 The door headings are a case where they differ **on purpose**: the
 About panel's Noir heading reads "How cold it gets." where the dial
 glossary in `stories.js` says "How cold it gets, and whether anyone is
 rescued." The shorter line is the card's; a comment in
 `library/roya-library.js` records that this is intended.
+
+### The modules beside the Library
+
+Changes too large for a hand edit to the generated files live in small
+self-contained modules under `assets/`, each loaded by two lines in
+`index.html` (one for the overrides and one for pdfs). Each rearranges
+what `library/roya-library.js` draws, from outside, with the same
+pattern: an idempotent `apply()`, a debounced `schedule()`, and a
+`MutationObserver` on `#royaLibrary`, because the Library redraws its
+stage on every change. Delete a module's lines and the Library is back
+as it was drawn.
+
+| module | what it does |
+|---|---|
+| `assets/intro/` | the introduction film's link in About, and its full-screen player |
+| `assets/libbar/` | the Library's control bar: count, search, series, sort, grid/list. On a phone the search sits beside Series on one line |
+| `assets/lrseries/` | the series filter on the Listen bar |
+| `assets/lrstage/` | Listen as a stage and a strip: one book large (its pair render), every recording in a strip beneath; Share beside the title hands out the book's listen page |
+| `assets/overrides/library-overrides.css` | CSS overrides for `library/roya-library.css`, loaded last so it wins |
+| `assets/pdfs/pdfs.js` | every PDF link pointed at Backblaze, including the ones the Library builds itself |
+
+Each has its own `?v=` and its own version line; keep the two equal.
+⚠ **Upload a new module's files before the `index.html` that asks for
+them.** A link to a file that is not there yet makes browsers cache the
+404 against that exact address (`library-overrides.css` had to go to
+v2 for this reason).
+
+### Songs
+
+The fifth view, **Songs** (the Record Room), is injected by `script.js`,
+not drawn by the Library. Everything about it — `songs.js`, the art,
+the lyric sheets, the share pages — is in
+[ADDING-A-SONG.md](ADDING-A-SONG.md).
 
 ### The count
 

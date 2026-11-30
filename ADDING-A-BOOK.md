@@ -1,4 +1,7 @@
-<!-- Version 2 · last updated 2026-11-11 06:40 PST — the book PDFs now live on Backblaze
+<!-- Version 3 · last updated 2026-11-30 06:30 PST — brought up to date at 124 books: the cover files spelled out
+     (standing render vs flat front, thumb, pair webp), the narration steps now go through upload-audio.sh and the
+     listen share page, the twenty-one ?v= stamps, the old-index.html trap, and the stale counts corrected.
+     Before: Version 2 · 2026-11-11 06:40 PST — the book PDFs now live on Backblaze
      (roya-audio/pdfs/NN.pdf), not in the repo; see assets/pdfs/pdfs.js.
      Before: Updated 2026-10-31 20:20 PDT — 119 books; the shared cache stamp now covers SIX files,
      songs.js having joined it with the Record Room. See ADDING-A-SONG.md for songs.
@@ -22,20 +25,22 @@ filter, the dials, the newsletter — see [CUSTOMISING.md](CUSTOMISING.md).
 ## The short version
 
 1. Put `NN.pdf` in your working `pdfs/` folder (the build scripts read it there)
-   and upload it to Backblaze as `roya-audio/pdfs/NN.pdf`; add `covers/NN.jpg`
-   and `library/covers/NN.webp`
+   and upload it to Backblaze as `roya-audio/pdfs/NN.pdf`. Make the cover
+   files: `covers/NN.jpg` and `covers/thumb/NN.webp` (the standing render),
+   `library/covers/NN.webp` (the flat front), and `covers/pairs/NN.jpg` +
+   `.webp` (the pair render)
 2. Add the book's block to `stories.js`
 2b. Run `python3 optimize-art.py --write` → writes `covers/NN.webp`
-3. Run `node build-feeds.js` → `feed.xml`, `sitemap.xml`, the counts
-   in `index.html`
+3. Run `node build-feeds.js` → `feed.xml`, `sitemap.xml`
 4. Run `node build-share-pages.js` → updates the `share/` folder
 5. Run `python3 build-reader.py NN` → writes `read/NN.json`
-6. **Run `node check-book.js NN` and fix whatever it reports**
-5b. *If it has a narration:* `python3 build-audio-sync.py NN rec.mp3`,
-   upload the mp3 to the B2 bucket, then add `audio:` to the book's block
-6. Raise the `?v=` number in `index.html` — all six at the foot
-7. Upload: `stories.js`, `index.html`, `feed.xml`, `sitemap.xml`,
-   the `share/` folder, `read/NN.json`, all the covers — the PDF goes to
+5b. *If it has a narration:* follow [ADDING-AUDIO.md](ADDING-AUDIO.md) —
+   `build-audio-sync.py`, `bash upload-audio.sh NN`, then `audio:` and
+   `runtime:` on the book's block, and step 4 again for its listen page
+6. Raise the `?v=` number in `index.html` — the shared six
+7. **Run `node check-book.js NN` and fix whatever it reports** (see §0)
+8. Upload: `stories.js`, `index.html`, `feed.xml`, `sitemap.xml`,
+   the new `share/` page(s), `read/NN.json`, all the covers — the PDF goes to
    Backblaze, never to GitHub
 
 **The count looks after itself.** Nowhere on the site do you type how
@@ -45,7 +50,7 @@ all — they say "Over a hundred", which stays true to 199. Step 3 checks
 that rather than rewriting it. See "The shelf count" in
 [README.md](README.md).
 
-Everything after this is the same steps, explained. There are 119 books
+Everything after this is the same steps, explained. There are 124 books
 as this is written; the two lettered steps are the ones most often
 skipped.
 
@@ -74,8 +79,9 @@ The check knows about every failure that has actually happened here:
 |---|---|
 | `share/<slug>.html` exists, and its `og:image` resolves | the 404 above |
 | `feed.xml` and `sitemap.xml` carry the book | same forgotten script |
-| `index.html` says the right number in words | same forgotten script |
-| every `audio:` is a whole B2 address | a `stories.js` edited from a pre-B2 copy silently restored `assets/audio/NN.mp3` paths and killed all nineteen narrations |
+| `index.html` still says "Over a hundred" and it is still true | the count's phrase must not go stale |
+| every `audio:` is a whole B2 address, and the bucket sends it with `Content-Disposition` | a `stories.js` edited from a pre-B2 copy silently restored `assets/audio/NN.mp3` paths and killed all nineteen narrations of the time |
+| the PDF is on Backblaze and sent as a PDF | the PDFs left GitHub on 2026-11-11 |
 | the displayed reading time matches the book's own text | a card once showed a series' six hours on a two-hour book |
 | `read/NN.json` opens on the title | `build-reader.py` takes the title from `stories.js`, so running it first leaves the reader with no title |
 | door is one of the four, room and key carry their em dash | a typo here shows on the page |
@@ -100,9 +106,22 @@ them on its own — nothing points at them by name.
 ```
 pdfs/41.pdf              the novella itself — kept in your working copy for the
                          build scripts, published on Backblaze (roya-audio/pdfs/41.pdf)
-covers/41.jpg            its cover, as the shelf shows it
-library/covers/41.webp   the flat front, as the Roya Library shows it
+covers/41.jpg            800×1200, the STANDING 3D render on the shelf
+covers/thumb/41.webp     360×540, the same standing render, made by hand
+library/covers/41.webp   560×840, the FLAT front (page 1 of the PDF)
+covers/pairs/41.jpg      1536×1024, the front-and-back pair render
+covers/pairs/41.webp     its twin, made by hand
 ```
+
+(`covers/41.webp` comes in step 2b.)
+
+**The standing render and the flat front are different pictures.**
+Everything under `covers/` except `pairs/` is the book standing upright
+on a shelf with its spine showing; only `library/covers/` is flat. The
+Library draws its own frame round its covers, so it wants the bare art.
+A cover once went up flat where the standing render belonged and looked
+wrong beside every other book — open an existing `covers/NN.jpg` before
+making a new one, rather than guessing from the source image.
 
 **For books 1–9, the padding is not optional — it's `01.jpg`, not
 `1.jpg`.** The site's own lookup builds the path as
@@ -124,28 +143,25 @@ both should exist; but the `.jpg` is the one that must be present, and
 the `.webp` is made from it by `optimize-art.py` (see step 2b). If your
 artwork is a PNG, convert it first.
 
-**800 × 1200, JPEG.** All 98 covers are that size, and they run 175–360
-KB with the median at 260 KB. Anything much heavier is worth re-saving.
+**800 × 1200, JPEG.** All 124 covers are that size, a few hundred KB
+each. Anything much heavier is worth re-saving.
 
-**Keep the PDF under about 1.5 MB** where you can. Covers embedded at
-full size push a novella past 10 MB, which is a slow download on a
-phone. This is guidance rather than a rule and the catalogue does not
-fully obey it — eighteen of the 98 PDFs are over 1.5 MB, the largest at
-2.4 MB — but the 130 MB the folder now occupies is worth keeping an eye
-on. (An earlier version of this page pointed at a `slimpdf.py` for
-re-encoding embedded images. **There is no such script in the
-repository**; if a PDF needs slimming, ask for it and it gets written.)
+**Keep the PDF small** — the house format asks for under 5 MB, and most
+are 1–2 MB. Covers embedded at full size push a novella past 10 MB,
+which is a slow download on a phone. If a PDF arrives heavy, the images
+inside it are usually the cause; ask for it to be slimmed, and check the
+text and pictures come out identical.
 
 **`library/covers/41.webp` — the flat front.** The Roya Library lays
 the covers out as book faces inside a printed board frame, so it wants
-the artwork flat and on its own: 560 × 840, webp, about 70 KB. It is
-the same picture as `covers/41.jpg`, without the shelf render around
-it. If it is missing the section falls back to `covers/41.jpg` rather
+the artwork flat and on its own: 560 × 840, webp, about 70 KB. Take it
+from page 1 of the PDF. It is the same art as `covers/41.jpg`, without
+the shelf render around it. If it is missing the section falls back to `covers/41.jpg` rather
 than showing a hole, so a forgotten file is a book that looks slightly
 out of place rather than a broken page — but the flat art is what the
 frame was drawn for, and it is worth having.
 
-**A third file, optional: `covers/pairs/NN.jpg`,** and its `.webp`
+**The pair render: `covers/pairs/NN.jpg`,** and its `.webp`
 twin. Same zero-padded naming — a wider render pairing the front and
 back cover side by side, shown only when someone opens the magnifying-
 glass zoom. 3:2 landscape; older ones are 2496 × 1664 and newer ones
@@ -155,8 +171,9 @@ glass zoom. 3:2 landscape; older ones are 2496 × 1664 and newer ones
 reach into `covers/pairs/`, and the Roya Library asks for
 `covers/pairs/NN.webp` *first* — so without it, every Library view of
 that book spends a failed request before falling back to the `.jpg`.
-Every one of the 119 pairs has its webp today, so the fallback chain in
-roya-library.js is no longer exercised — keep it that way. A missing one
+Every one of the 124 pairs has its webp today, so the fallback chain in
+roya-library.js is no longer exercised — keep it that way. The pair is
+also what stands on the Listen stage when the book has a narration. A missing one
 costs a request on every Library view; it breaks nothing.
 
 Skipping the pair render altogether isn't a mistake the way skipping the
@@ -246,14 +263,13 @@ scale backwards, which is how Nos. 66 and 67 ended up marked "Not
 possible" on the site — a mistake worth remembering, because it is the
 one dial where a slip inverts the meaning rather than softening it.
 
-Across the catalogue the third dial runs 1 for 29 books, 2 for 24 and 3
-for 45, so none of the three values is unusual and none should be
-reached for by default.
+Across the catalogue the third dial runs 1 for 30 books, 2 for 25 and 3
+for 69. Three is the commonest by far, which is a reason to check it is
+earned rather than to reach for it.
 
 **`synopsis`** — the stage copy. **House practice has drifted and you
-should know in which direction**: the median is four sentences and 84
-words, but the last ten books run from 85 to 248 words and up to
-thirteen sentences. `stories.js`'s own header comment still says "about
+should know in which direction**: the median is about 90 words, but
+recent books run well past that, some over 200 words. `stories.js`'s own header comment still says "about
 sixty words", which now describes only the earliest books. Write what
 the book needs; four sentences is a floor rather than a ceiling, and
 anything past about 150 words should be a deliberate choice. No line
@@ -286,12 +302,10 @@ Everything else you may see in `script.js` — `cover`, `pdf` — is a
 per-book path override that no book currently uses. Ignore them unless
 a book genuinely needs to sit somewhere else.
 
-⚠ **Do not touch `library/stories.js`.** There is a second, older copy
-of this catalogue inside `library/`, along with a `library/index.html`.
-Neither is published and neither is read by anything — `library/` is a
-layout lab, and the live Roya Library section reads the real `STORIES`
-straight from the root `stories.js`. Editing the copy does nothing and
-will waste an afternoon.
+The Roya Library reads `STORIES` straight from the root `stories.js`
+and keeps no copy of it. (An older copy once sat in `library/`; it has
+gone. If a `stories.js` ever turns up anywhere else, it is not the live
+one.)
 
 ### If the book joins a series
 
@@ -314,9 +328,10 @@ position in that list, and the count updates on its own as the series
 grows. Nothing goes in the book's own block.
 
 **Unless the series sets `numbered: false`,** in which case the row
-shows the series name alone and no position. Six of the fourteen do:
+shows the series name alone and no position. Eight of the sixteen do:
 The Ghariban, From the Delgoshā, Thursday Nights, From the Old Book,
-Come In the Water Is Lovely, and From the Unsaid. Use it whenever the
+Come In the Water Is Lovely, From the Unsaid, Here Be Delos and The Old
+Mother Doesn't Apologize. Use it whenever the
 books share a world rather than an order, so that nobody reads "3 of 7"
 as an instruction to find the other six first.
 
@@ -325,7 +340,7 @@ Leave `label` empty for a plain heading; a group of three uses
 labelled a triptych automatically, which is wrong for a longer cycle
 that only has three books so far.
 
-A book that stands alone belongs in no group, and **31 of the 98 are
+A book that stands alone belongs in no group, and **40 of the 124 are
 standalones** — the rail lists them together under *Stand alone*. This
 is the ordinary case, not the exception: don't reach for a series
 because a new book rhymes with an old one.
@@ -343,11 +358,15 @@ suppressed, and that is one line in `style.css` — CUSTOMISING has it.
 
 ### If the book is to be recommended on the About panel
 
-That's a separate edit and not part of adding a book — the panel is
-**Pick a Door**: nine cards fixed in three groups of three (Noir,
-Transgressive, Plausible), so featuring a new one means dropping
-another from the same door. It needs a wide scene image at
-`assets/start-NN.jpg`, which is not the cover but a repainting of it:
+That's a separate edit and not part of adding a book. The live panel is
+the Library's **Pick a mood**: nine books in three groups of three, set
+by `PICKS` in `library/roya-library.js` — today Noir 6 / 7 / 119,
+Transgressive 8 / 40 / 106, Plausible 35 / 78 / 102 — so featuring a new
+one means dropping another from the same group (a hand edit; mark it so
+in that file's version line). The older About panel in `index.html`,
+which nobody sees, carries its own nine and does not follow. A featured
+book needs a wide scene image at `assets/start-NN.webp` (with its
+`.jpg`), which is not the cover but a repainting of it:
 Subject in the right third, left half dark and empty for the words, no
 type anywhere. **Shape: the house has moved to 3:1** — ten of the twelve
 scenes are now 2400 × 800 or 3072 × 1024, and only books 8 and 89 are
@@ -385,8 +404,7 @@ Delete `covers/NN.webp` first, then run it. And **it does not reach
 `covers/pairs/` or `library/covers/`** — those two you make by hand.
 
 Skipping this step isn't fatal; it just quietly costs every visitor a
-404 per picture. Books 93 to 97 are missing their twins right now for
-exactly this reason.
+404 per picture. Every book has its twin today; keep it that way.
 
 ---
 
@@ -438,11 +456,15 @@ holds a dead `01-the-memory-liturgy.html` from exactly that — book 1 is
 now *Quiet Street to the Long Evening*. After any retitle, compare the
 folder against the slugs the script just wrote and delete by hand.
 
-A second thing worth an eye: two loose share pages,
-`65-the-room-is-quiet.html` and `66-the-illuminated-face.html`, are
-sitting in the **repository root** rather than in `share/`. They are
-harmless but they are duplicates, and they are the residue of dragging
-a folder's contents rather than the folder.
+**A narrated book gets a second page**, `share/listen-41-the-title.html`,
+which the Share button on the Listen stage hands out. The same script
+writes it, as soon as the book has `audio:`.
+
+**Only the new pages are required.** The script rewrites every page each
+time it runs, and about eighty older pages come out with a few extra
+image tags the script has gained since they were made. Uploading those
+is harmless and slightly better for link previews, but the new book's
+page (and its listen page, if any) is all that has to go up.
 
 ---
 
@@ -495,29 +517,35 @@ python3 build-audio-sync.py NN /path/to/recording.mp3
 ```
 
 That writes both `assets/audio/NN.mp3` (recompressed for the web) and
-`read/NN.sync.json` (the sentence-by-sentence alignment).
+`read/NN.sync.json` (the sentence-by-sentence alignment). Pass
+`--intro` with the measured length of the opening music and
+`--bitrate 32k` to match the catalogue — ADDING-AUDIO has both.
 
 The mp3 is a **staging copy — do not commit it.** `assets/audio/*.mp3` is
-gitignored. Upload it to the bucket instead, with the content type set
-explicitly:
+gitignored. Upload it with the script, from a Codespace:
 
 ```
-b2 file upload --content-type audio/mpeg \
-  --info b2-content-disposition='attachment; filename="NN.mp3"' \
-  roya-audio assets/audio/NN.mp3 NN.mp3
+bash upload-audio.sh NN
 ```
 
-The sync file *does* belong in the repo. Then add one field to the book's
-block in `stories.js`:
+**Not through the Backblaze website**, which cannot set the
+`Content-Disposition` header; without it the download button plays the
+book in a browser tab instead of saving it. The script sets it and reads
+it back.
+
+The sync file *does* belong in the repo. Then add two fields to the
+book's block in `stories.js`:
 
 ```js
-audio: "https://f005.backblazeb2.com/file/roya-audio/NN.mp3"
+audio:   "https://f005.backblazeb2.com/file/roya-audio/NN.mp3",
+runtime: 246        // whole minutes, floored, from ffprobe
 ```
 
-That single field lights three things at once: an Audio control on the
-shelf row, the play bar with sentence highlighting in the Read view, and
-a *Narrated* panel in the Roya Library offering **Listen here** or a
-download.
+That lights four things at once: an Audio control on the shelf row, the
+play bar with sentence highlighting in the Read view, a *Narrated* panel
+on the book's record, and the book's place on the **Listen** stage and
+strip. Then run step 4 again — it writes `share/listen-NN-slug.html`,
+the page the Share button on the Listen stage hands out.
 
 Run step 5 first — the aligner needs `read/NN.json` to exist.
 **[ADDING-AUDIO.md](ADDING-AUDIO.md)** covers the options, why the
@@ -526,25 +554,25 @@ arithmetic, which is closer to the limit than it looks.
 
 ## 6. Raise the cache-buster
 
-In `index.html`, **eighteen** lines end in `?v=` and a number. Six of
-them are the shared set; the rest are separate and lag deliberately.
-Of the separate ones, five sit near
-the top for the share and preloaded images. The six at the foot are the
-two stylesheets and the four scripts:
+In `index.html`, **twenty-one** places end in `?v=` and a number. Six
+of them are the shared set; the other fifteen are separate and lag
+deliberately — five near the top for the share and preloaded images,
+and ten for the modules under `assets/` (intro, libbar, lrseries,
+lrstage, overrides, pdfs). The shared six, as they stood on 2026-11-30:
 
 ```html
-<meta property="og:image"   content=".../assets/og-roya.png?v=374">
-<meta name="twitter:image"  content=".../assets/og-roya.png?v=374">
-<link rel="preload" as="image" href="assets/bg/bg-path.webp?v=500" ...>
-<link rel="preload" as="image" href="assets/start-06.webp?v=517" ...>
-<link rel="stylesheet" href="style.css?v=517">
-<link rel="stylesheet" href="library/roya-library.css?v=517">
-<script src="stories.js?v=517"></script>
-<script src="script.js?v=517"></script>
-<script src="library/roya-library.js?v=517"></script>
+<link rel="stylesheet" href="style.css?v=733">
+<link rel="stylesheet" href="library/roya-library.css?v=733">
+<script src="stories.js?v=733"></script>
+<script src="songs.js?v=733"></script>
+<script src="script.js?v=733"></script>
+<script src="library/roya-library.js?v=733"></script>
 ```
 
-**The six at the foot move together, on one shared number.** They were
+Raise all six to the next number, and move the Version line at the top
+of `index.html` with them.
+
+**The shared six move together, on one shared number.** They were
 designed as independent counters and technically still are, but every
 change now raises all six at once — it costs nothing, and it removes a
 whole class of mistake. Adding a book always changes `stories.js`, so
@@ -561,10 +589,12 @@ the old cover goes on being served** out of the reader's own cache until
 this number moves. That is the single most common way a cover update
 appears to do nothing.
 
-**The four near the top lag, deliberately.** They only move when the
+**The five near the top lag, deliberately.** They only move when the
 Roya promo image or one of the two preloaded paintings is itself
-replaced, which is rare — `og:image` currently sits a hundred and forty
-behind the rest, and that is correct, not an oversight.
+replaced, which is rare — `og:image` currently sits hundreds behind the
+rest, and that is correct, not an oversight. The module stamps move only
+when their own file changes, and each must equal the "Served as …?v=N"
+line in that file's header.
 
 Raising a number that didn't need it isn't a mistake, just wasted work;
 leaving one alone that did need it is the one that actually bites.
@@ -591,21 +621,30 @@ recording, upload it under a new filename. See
 
 ---
 
-## 7. Upload
+## 8. Upload
 
 To the repository root, replacing what's there:
 
 ```
-stories.js          the new book
-index.html          the raised ?v= number
-feed.xml            rebuilt in step 3
-sitemap.xml         rebuilt in step 3
-share/              the whole folder, rebuilt in step 4
-read/41.json        the reading text, built in step 5
-covers/41.jpg       the new file only
-covers/pairs/41.jpg the new file only, if a pair render exists
-library/covers/41.webp   the flat front, the new file only
+stories.js              the new book
+index.html              the raised ?v= number
+feed.xml                rebuilt in step 3
+sitemap.xml             rebuilt in step 3
+share/41-the-title.html rebuilt in step 4 (and listen-41-….html if narrated)
+read/41.json            the reading text, built in step 5
+read/41.sync.json       only if narrated
+covers/41.jpg + .webp   the standing render and its twin
+covers/thumb/41.webp    the standing render, small
+covers/pairs/41.jpg + .webp   the pair render
+library/covers/41.webp  the flat front
 ```
+
+**⚠ Upload the newest `index.html`, never one from an earlier delivery.**
+Each copy carries the stamp it was made with; an older one uploaded on top
+of a newer one takes the number backwards, and recent changes appear to
+vanish because browsers already hold those old addresses. The same goes
+for `stories.js` and `songs.js`: an older copy silently undoes everything
+after it.
 
 **The PDF does not go to GitHub.** Upload it to Backblaze, bucket
 `roya-audio`, folder `pdfs` → `roya-audio/pdfs/41.pdf`.
@@ -616,7 +655,7 @@ custom domain. If it goes, the site silently reverts to
 
 **Dragging a folder:** to upload `share/`, drag **the folder itself** into
 GitHub's upload area — not the files inside it. Dragging the contents
-scatters 98 loose pages across the repository root. If that happens,
+scatters well over a hundred loose pages across the repository root. If that happens,
 press `.` on the repository page to open the browser editor, delete
 the strays, and drag the folder in there instead.
 
@@ -626,7 +665,7 @@ GitHub Pages republishes within a minute or two of the commit landing.
 
 ## Check it worked
 
-- **In the Roya Library** (the nav item that replaced All Covers): the
+- **In the Roya Library** (the home screen, under Library): the
   book is in the grid with its flat cover, the rail says one more
   story than it did, the heading says "the complete collection / N
   stories", and opening the card shows the record with its synopsis,
@@ -642,8 +681,11 @@ GitHub Pages republishes within a minute or two of the commit landing.
   book's cover*
 - Opening the shared link lands on the book, already open
 - The Door filter still lists four doors, not five
-- If a pair render was uploaded, the zoom button shows it, not the
-  plain cover — check both the shelf and the Roya Library
+- The zoom button shows the pair render, not the plain cover — check
+  both the shelf and the Roya Library
+- If narrated: the book is on the Listen stage, plays, its Download
+  button saves rather than plays (check in Safari), and Share there
+  pastes with the book's cover
 
 ---
 
@@ -658,6 +700,9 @@ wrong. It must be `covers/NN.jpg`, two digits.
 
 **The old list keeps showing.** `stories.js?v=` didn't get raised — that's
 the one that gates the catalogue itself, so it's the one that matters here.
+Or it was raised and then an older `index.html` was uploaded over it:
+open `index.html` in the repository and compare the number with the
+newest delivery.
 
 **The page is blank.** Something put a `?v=` on `index.html` itself.
 Take it off; nothing else will fix it.

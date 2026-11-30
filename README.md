@@ -1,10 +1,12 @@
-<!-- Version 2 · last updated 2026-11-11 19:50 PST — the book PDFs moved to Backblaze B2 (roya-audio/pdfs/), beside the narrations and songs.
+<!-- Version 3 · last updated 2026-11-30 06:20 PST — brought up to date: 124 books, 35 narrations, two albums (23 songs),
+     the Listen stage, the outside modules in assets/, the twenty-one ?v= stamps, and the old-index.html trap.
+     Before: Version 2 · 2026-11-11 19:50 PST — the book PDFs moved to Backblaze B2 (roya-audio/pdfs/), beside the narrations and songs.
      Before: Updated 2026-10-31 20:20 PDT — 119 books; the Record Room (3 albums, 17 songs); the Roya Library is the landing view; narrations and songs on Backblaze B2 -->
 # Chew Z — Short Fiction
 
-**119 dark noir novellas, free to read, under the Roya Publication
-imprint — and, in the Record Room, three albums of songs written
-beside them. Live at <https://www.chewzfiction.com>.**
+**124 dark noir novellas, free to read, under the Roya Publication
+imprint — and, under Songs, two albums of songs written beside
+them. Live at <https://www.chewzfiction.com>.**
 
 Every book works the same way — a door out of the mind, a room on the
 other side, and the key that opened it — and the whole site is built
@@ -12,14 +14,15 @@ around those three words.
 
 ## What a visitor sees
 
-The site opens on the **Roya Library**, which has four views:
+The site opens on the **Roya Library**, which has five views:
 
 | | |
 |---|---|
 | **About** | the imprint's own page: the lede, the Door/Room/Key glossary, **Pick a mood** (nine books under Noir, Transgressive and Plausible), **Start here** (six series as full-bleed rows), and every series listed |
-| **Library** | the shelf — all 110 covers, filterable by series and by door, sortable, searchable |
-| **Listen** | the 19 books that have a narration |
+| **Library** | the shelf — all 124 covers, filterable by series and by door, sortable, searchable |
+| **Listen** | the 35 books that have a narration, as a stage and a strip: one book large, every recording in a strip beneath it |
 | **Notes** | the author's notes behind the stories |
+| **Songs** | the Record Room: *Minister of Calm* (15 songs) and *آروم همین‌جاست* (8), each song with its lyric sheet. See [ADDING-A-SONG.md](ADDING-A-SONG.md) |
 
 Opening a book gives its cover, synopsis, door, room, key and three
 dials, with three ways in: **Read** (the text, in the browser, which
@@ -87,24 +90,24 @@ exactly one, and the About panel defines them in these words:
 | door | meaning | books |
 |---|---|---|
 | **Rite** | they practised something | 36 |
-| **Withholding** | they went without something | 33 |
-| **Dose** | they took something | 21 |
-| **Ordeal** | they endured something | 20 |
+| **Withholding** | they went without something | 36 |
+| **Dose** | they took something | 30 |
+| **Ordeal** | they endured something | 22 |
 
 `room` and `key` belong to one book each — there is no list to reuse
 from, write whatever is true of that story. `door` is the menu.
 
 ### Series
 
-**15 of them**, in the `TRILOGIES` block at the foot of `stories.js`.
+**16 of them**, in the `TRILOGIES` block at the foot of `stories.js`.
 Each names its books by number; a book in one then labels itself on its
-own row — "LES FOLIES · 2 of 3" — with nothing written per book. **36
+own row — "LES FOLIES · 2 of 3" — with nothing written per book. **40
 books are standalone.**
 
-Seven set `numbered: false` and show the name without the position,
+Eight set `numbered: false` and show the name without the position,
 because their books share a world rather than an order. Two carry a
 painted panorama (`banner`) in place of a row of spines; the other
-thirteen show spines, which is right for a thematic group where a single
+fourteen show spines, which is right for a thematic group where a single
 panorama would claim more continuity than there is.
 
 ### Everything else fed in
@@ -113,8 +116,8 @@ panorama would claim more continuity than there is.
   the flat cover are both lifted from. **Published on Backblaze, not in
   the repo:** readers get `roya-audio/pdfs/NN.pdf`, and the copy in your
   working `pdfs/` folder is only what the build scripts read
-- **the cover art** — four flat sizes and one pair render per book (see
-  *What's in the folder*)
+- **the cover art** — the standing render in three sizes, the flat front,
+  and one pair render per book (see *What's in the folder*)
 - **`index.html`** — the page's own prose: the About and Author's Notes
   panels, and the metadata a crawler reads
 
@@ -133,10 +136,10 @@ recording years later.
 
 **[ADDING-A-SONG.md](ADDING-A-SONG.md)** — the Record Room: the
 catalogue number and why it is permanent, encoding at 192 kbps (not the
-narration's 32), the lyric-sheet schema, `songs.js`, and the share
-pages. The house standard for the artwork and the sleeve itself is
-`roya-recordings-format.md`, which lives with the production notes
-rather than here.
+narration's 32), the lyric-sheet schema, `songs.js`, reordering an
+album, the album artwork files, and the share pages. The fuller house
+standard for the sleeve itself is `roya-recordings-format.md`, which
+lives with the production notes rather than here.
 
 **[CUSTOMISING.md](CUSTOMISING.md)** — everything else: backdrops and
 their sizes, series and their banners, bilingual titles, the cover
@@ -162,10 +165,17 @@ page, the feed, the sitemap, every required field, that `door` is one
 of the four, that `room` and `key` carry their em dash, and that the
 numbers still run in order.
 
-A clean new book reports **0 failures, 0 warnings**. The catalogue as a
-whole currently sits at **15 failures / 73 warnings** — a long-standing
-backlog, not a regression. Compare against that figure rather than
-against zero, and make sure your change does not add to it.
+A clean new book reports **0 failures**. The catalogue as a whole
+currently sits at **9 failures** (2026-11-30), all of one kind: nine
+books whose card shows a reading time a minute or so off their own
+text — a known backlog, not a regression. Compare against that figure
+rather than against zero, and make sure your change does not add to it.
+
+**Run it where Backblaze can be reached** (a Codespace). From a machine
+that cannot reach the bucket, every PDF and narration check comes back as
+a WARN rather than a pass — about 160 of them — and a missing working
+copy in `pdfs/` adds one more WARN per book. Those say nothing about the
+site; read past them to the FAILs.
 
 ---
 
@@ -181,32 +191,45 @@ build-feeds.js        rebuilds feed.xml + sitemap.xml from stories.js
 build-share-pages.js  rebuilds the share/ folder from stories.js
 build-reader.py       pulls the reading text out of the PDFs
 build-audio-sync.py   aligns a recording to that text; see ADDING-AUDIO.md
+upload-audio.sh       puts a narration on Backblaze with the right headers
 optimize-art.py       makes the .webp twin of every picture (needs --write)
 
 pdfs/                 NOT IN THE REPO. Your working copy of the novellas
-                      (01.pdf … 119.pdf) for build-reader.py; readers get
+                      (01.pdf … 124.pdf) for build-reader.py; readers get
                       them from Backblaze — see "Where the PDFs live"
 assets/pdfs/pdfs.js   the one place the PDFs' Backblaze address lives
-covers/NN.jpg         800x1200 flat front — large views, and the share image
+covers/NN.jpg         800x1200 STANDING 3D render on the shelf — the shelf
+                      row, large views, and the share image
 covers/NN.webp        its twin, asked for first. Made by optimize-art.py
-covers/thumb/NN.webp  360x540 flat front — the shelf rows and the cover shelf
-library/covers/NN.webp 560x840 flat front — THE BOOK CARD
+covers/thumb/NN.webp  360x540 of the same standing render — the shelf rows
+                      and the cover shelf. Made by hand
+library/covers/NN.webp 560x840 FLAT front (page 1 of the PDF) — THE BOOK CARD
 covers/pairs/NN.{jpg,webp}  1536x1024 front-and-back render — the cover window
-assets/               backdrops, series plates, the Roya mark, icons
+                      and the Listen stage
+assets/               backdrops, series plates, the Roya mark, icons, and
+                      the scene paintings (start-NN.webp)
+assets/intro/         the introduction film's link and player     } each a
+assets/libbar/        the Library's control bar                     } small
+assets/lrseries/      the Listen view's series filter               } module
+assets/lrstage/       the Listen view as a stage and a strip        } with its
+assets/overrides/     overrides for library/roya-library.css        } own ?v=
 assets/audio/         empty and gitignored — the narrations are NOT here
-library/              the Roya Library: two GENERATED files and its pictures
+library/              the Roya Library: its two code files and its pictures
 read/NN.json          the novella as text, for reading on the site
 read/NN.sync.json     beside it when the book has a narration
-share/                one small page per book, album and song, so shared
-                      links show a picture. NN-slug.html is a book;
-                      album-AA-slug.html and song-AA-TT-slug.html are
-                      the recordings
+share/                one small page per book, narration, album and song,
+                      so shared links show a picture. NN-slug.html is a
+                      book; listen-NN-slug.html its narration on the Listen
+                      stage; album-AA-slug.html and song-AA-TT-slug.html
+                      are the recordings
 songs.js              the recordings catalogue — albums, songs, B2 urls
 songs/AA-TT.json      a song's lyric sheet: {t, k, x} per line
-albums/NN.{jpg,webp}  1536x1024 album hero — the shelf and the album page
-albums/flat/NN.webp   560x560 sleeve front — the dock chip and the backdrop
+albums/NN.{jpg,webp}  1536x1024 3D record — the shelf and the album page
+albums/flat/NN.webp   560x560 square from the 2D sleeve — the dock chip
+                      and the backdrop
 albums/flat/NN.jpg    1200x1200 square master
-albums/card/NN.jpg    1200x630 LANDSCAPE — the share card, and only that
+albums/card/NN.jpg    1200x630 LANDSCAPE, the 2D record on black — the
+                      share card, and only that
 build-song-shares.js  rebuilds the album and song share pages
 feed.xml              generated — don't edit by hand
 sitemap.xml           generated — don't edit by hand
@@ -215,10 +238,15 @@ CNAME                 the custom domain. NEVER DELETE THIS FILE
 404.html              shown for an address that doesn't exist
 ```
 
-**All four flat sizes are the same picture** — page 1 of the PDF, which
-is the cover art clean, with no spine and no 3D render. A standing or
-paired render belongs only in `covers/pairs/`. `covers/thumb/` is
-required in practice and is generated by no script: make it by hand.
+**Two different pictures, and they are easy to swap by mistake.**
+`covers/NN.jpg`, its `.webp` and `covers/thumb/NN.webp` are all the
+**standing 3D render** — the book upright on a shelf, spine showing. Only
+`library/covers/NN.webp` is **flat**: page 1 of the PDF, the cover art
+clean, because the Library draws its own frame round it. Open an existing
+file of each kind before making a new one rather than guessing from the
+source image. `covers/thumb/` is required in practice and is generated
+by no script: make it by hand. (Album 2's art is still in `albums/`; the
+album was retired and nothing asks for it.)
 
 Two strays, both harmless and both long-standing: `covers/1.jpg` and
 `covers/1.webp` (unpadded, nothing asks for them), and
@@ -227,24 +255,34 @@ Two strays, both harmless and both long-standing: `covers/1.jpg` and
 
 ---
 
-## ⚠ The two files you must not hand-edit
+## ⚠ The two files that were generated
 
 ```
 library/roya-library.js
 library/roya-library.css
 ```
 
-Both are **generated**, cut from a sandbox by `build-integration.py` —
-**and that script is not in this repository.** So they cannot be rebuilt
-here, and any edit made to them survives only until the next build
-elsewhere, which will overwrite it silently.
+Both were **generated**, cut from a sandbox by `build-integration.py` —
+**and that script is not in this repository.** They cannot be rebuilt
+here, and their headers still say "Do not hand-edit".
 
-Everything the Library needs changing therefore goes in **`script.js`**
-and **`style.css`**, which are hand-edited and safe. The Library redraws
+In practice they have been edited by hand for months (js Version 146,
+css Version 162 as of 2026-11-19) — for small things like swapping a
+book in *Pick a mood*. When you do, raise the version line at the top
+and say **"hand edit; carry it over if this file is regenerated"** in it,
+as every recent change does, so a future rebuild knows what to put back.
+
+Anything bigger goes **outside** them: in **`script.js`** and
+**`style.css`**, or in a small module of its own under `assets/` — the
+way the Listen stage, the Library's control bar, the Listen series
+filter, the intro film and the stylesheet overrides were all done. Each
+module is two lines in `index.html`; delete them and the Library is back
+exactly as it was drawn. The Library redraws
 its whole stage with `innerHTML` on every view change, so work layered
 on top is written as a small idempotent function behind a
 `MutationObserver`, re-applied after each redraw. There are several of
-these already; copy the shape of one.
+these already, in `script.js` and in every module under `assets/`; copy
+the shape of one.
 
 Two things make that practical:
 
@@ -293,15 +331,19 @@ which is what had started deploys timing out.
 None is written by hand:
 
 ```
-node build-feeds.js         → feed.xml, sitemap.xml      (reads stories.js)
-node build-share-pages.js   → share/                     (reads stories.js)
+node build-feeds.js         → feed.xml, sitemap.xml      (reads stories.js, songs.js)
+node build-share-pages.js   → share/ book and listen- pages (reads stories.js)
+node build-song-shares.js   → share/ album- and song- pages (reads songs.js)
 python3 build-reader.py NN  → read/NN.json               (reads your working pdfs/)
 python3 optimize-art.py     → the .webp twin of every picture  (--write)
 python3 build-audio-sync.py → read/NN.sync.json + a staged mp3 to upload
 ```
 
-Run the first three whenever a book is added or changed, and commit what
-they produce. `optimize-art.py` only when a picture was added or
+Run `build-feeds.js`, `build-share-pages.js` and `build-reader.py`
+whenever a book is added or changed, and commit what they produce;
+`build-song-shares.js` whenever `songs.js` or the stamp changes. When
+only songs changed, `build-feeds.js` still rewrites `feed.xml` — upload
+the new `sitemap.xml` and leave `feed.xml` as it was. `optimize-art.py` only when a picture was added or
 replaced; `build-audio-sync.py` only when a recording arrives — and of
 its two outputs, commit the sync file and upload the mp3 rather than
 committing it.
@@ -366,7 +408,9 @@ sentence being spoken.
 the public `roya-audio` bucket, and must be served as `audio/mpeg` —
 GitHub Releases was tried and serves everything as
 `application/octet-stream`, which Safari refuses. See
-[ADDING-AUDIO.md](ADDING-AUDIO.md). 19 books are narrated.
+[ADDING-AUDIO.md](ADDING-AUDIO.md). 35 books are narrated, about 82
+hours, and each has its own share page, `share/listen-NN-slug.html`,
+which opens Listen with that book on the stage.
 `read/01.sync.json` is still published for a book 1 narration that was
 never wired up.
 
@@ -379,7 +423,7 @@ figure follows, in one of two ways:
 
 *Counted as the page runs* — from the length of `STORIES`, so they can
 never disagree with the catalogue: the shelf's "showing N of N", the
-order menu's gloss, and in the Library the rail's `110 STORIES`, the
+order menu's gloss, and in the Library the rail's `124 STORIES`, the
 collection heading, the footer and the About note.
 
 *Not counted at all, on purpose* — the three `description` / `og:` /
@@ -397,11 +441,13 @@ reword them by hand and update `SCALE` in both scripts.
 
 ## Cache-busting
 
-**Eighteen** lines in `index.html` end in `?v=` and a number. Five near
-the top are the share and preloaded images; a few more belong to the
-intro, the series rail and the overrides, and all of those are separate
-and lag deliberately. The six that matter sit at the foot — the two
-stylesheets and the four scripts:
+**Twenty-one** places in `index.html` end in `?v=` and a number. Five
+near the top are the share and preloaded images; ten belong to the
+modules under `assets/` (intro, libbar, lrseries, lrstage, overrides —
+a stylesheet and a script each, the overrides a stylesheet only — and
+`assets/pdfs/pdfs.js`); all fifteen are separate and lag deliberately.
+The six that matter are the two main stylesheets and the four main
+scripts:
 
 ```
 near the top                      (these lag deliberately)
@@ -410,7 +456,7 @@ near the top                      (these lag deliberately)
   twitter:image               assets/og-roya.png?v=
   preload                     assets/bg/bg-path.webp?v=
   preload                     assets/start-06.webp?v=
-at the foot                       (these move together, always)
+the shared six                    (these move together, always)
   style.css?v=
   library/roya-library.css?v=
   stories.js?v=
@@ -433,8 +479,20 @@ goes on being served**, out of the reader's own cache, with nothing to
 tell either of you.
 
 The five near the top only move when those specific images are replaced,
-which is rare — don't be surprised to see `og:image` sitting two hundred
+which is rare — don't be surprised to see `og:image` sitting hundreds
 behind the rest. That is normal.
+
+**Each module keeps its own number**, and it must equal the "Served as
+…?v=N" line in that file's own header. Change `assets/libbar/libbar.css`
+and you raise that one stamp (and its header), not the shared six.
+
+**⚠ Never upload an `index.html` from an older delivery.** Every
+`index.html` carries the stamp it was made with. Upload an older one on
+top of a newer one and the stamp goes backwards — the site then asks for
+files by a number browsers have already cached, and recent changes
+(a new song order, a new description) seem to vanish. That has happened.
+Always take `index.html` from the newest delivery, and if in doubt open
+it and check the number against the one in the repository.
 
 It is always safe to raise a number that didn't need it. The only real
 mistake is forgetting one that did.
@@ -470,12 +528,15 @@ or an unclosed quote, which takes the whole list down. The last record
 in the array has no trailing comma — adding a book means putting one
 back on the one above it. Undo, save, refresh.
 
-The other one time is **caching**, and it wears two faces. Either the
-`?v=` was not raised — or it was raised, uploaded, and the browser is
-still serving its own cached `index.html`, which asks for the old files
+The other one time is **caching**, and it wears three faces. Either the
+`?v=` was not raised; or an older `index.html` was uploaded over a newer
+one and took the number backwards; or it was raised, uploaded, and the
+browser is still serving its own cached `index.html`, which asks for the old files
 by their old numbers. **Before investigating anything, open the site in
 a private window.** If the fault is not there, it was never in the
 files.
 
-And if a change to the Library vanished: check it was not made in
-`library/roya-library.js` or `library/roya-library.css`.
+And if a change seems not to have landed at all: check the file that
+went up was the newest copy. Uploading an older version of `songs.js`,
+`stories.js` or `index.html` from an earlier delivery folder quietly
+undoes everything after it.

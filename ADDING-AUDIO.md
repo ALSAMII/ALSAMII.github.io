@@ -1,5 +1,7 @@
-<!-- Version 2 · last updated 2026-11-03 20:50 PST — uploads go through bash upload-audio.sh; check-book.js now asks the bucket for Content-Disposition.
-     Earlier: audio on Backblaze B2; uploads must set Content-Disposition;
+<!-- Version 4 · last updated 2026-11-30 06:50 PST — 35 narrated books listed; the Listen stage described; the
+     grep guard's expected counts corrected (35 / 37); re-cut recordings as NN-v2.mp3; check-book run from a Codespace.
+     Version 3 · 2026-11-25 07:55 PST — every recording has its own share page (share/listen-NN-slug.html); run build-share-pages.js after adding one.
+     Earlier: uploads go through bash upload-audio.sh; check-book.js asks the bucket for Content-Disposition; audio on Backblaze B2; uploads must set Content-Disposition;
      runtime and the stale-copy hazard documented. SONGS ARE A DIFFERENT THING —
      see ADDING-A-SONG.md. -->
 # Adding a narration
@@ -41,6 +43,12 @@ until 2026-11-03. The script always sets the header and reads it back from
 the bucket before it reports done. A file already in the bucket without it
 is repaired in place, with no re-upload, by `bash upload-audio.sh --fix NN`.
 
+**Then run `node build-share-pages.js`** and upload the new
+`share/listen-NN-slug.html` it writes. That is the page the Share button on
+the Listen stage hands out: the book's own cover in the preview, a title
+that says *read aloud*, and a redirect to `#listen-NN-slug`, which opens
+Listen with that book on the stage. Without it the button shares a 404.
+
 **When you are done, run `node check-book.js NN` in a Codespace.** It
 verifies the address is a whole URL rather than a repo path, and then asks
 the bucket what it actually sends: `audio/mpeg`, and `Content-Disposition:
@@ -50,15 +58,20 @@ rather than a pass; that is not a pass, so run it where the network works.
 
 ## Where it shows up
 
-`audio` is read in three places, and adding the one field lights all
-three at once:
+`audio` is read in four places, and adding the one field lights all
+four at once:
 
 - **The shelf row** — an Audio control beside Read and PDF, linking
   straight at the file.
 - **The Read view** — the play bar, if the sync file is there.
-- **The Roya Library** — a small panel headed *Narrated*, offering
-  **Listen here** (which opens the book and starts playing) or **Download
-  the recording**. Its wording changes on the book's `synced` field: set
+- **The Listen view** — the book joins the stage and strip: its pair
+  render large on the stage, its synopsis, **Listen** with the runtime,
+  *Read instead*, and **Share**, which hands out
+  `share/listen-NN-slug.html`. Every narrated book is in the strip
+  beneath, newest first by default, with a series filter.
+- **The book's record in the Library** — a small panel headed *Narrated*,
+  offering **Listen here** (which opens the book and starts playing) or
+  **Download the recording**. Its wording changes on the book's `synced` field: set
   `synced: false` and it promises only that the recording plays while you
   read at your own pace, rather than that the sentence lights up. Leave
   `synced` off and it assumes the highlighted read-along, which is right
@@ -113,13 +126,14 @@ carried nineteen reverted audio lines with it. A reader found it, not a check.
 Before publishing a `stories.js` you did not just edit in place:
 
 ```
-grep -cE '^[[:space:]]*audio:[[:space:]]*"https://' stories.js   # expect 19
+grep -cE '^[[:space:]]*audio:[[:space:]]*"https://' stories.js   # expect 35 (2026-11-30)
 grep -nE '^[[:space:]]*audio:[[:space:]]*"[^h]'    stories.js    # expect nothing
 ```
 
-Anchored on the field rather than on the address, deliberately: a plain
-`grep -c f005.backblazeb2.com` returns 21, because this file names the
-bucket twice more in its own comments, and a guard that reports a wrong
+The first number grows with every narration: it should equal the count in
+*Which books are narrated* below. Anchored on the field rather than on
+the address, deliberately: a plain `grep -c f005.backblazeb2.com` returns
+37, because this file names the bucket twice more in its own comments, and a guard that reports a wrong
 number is worse than no guard.
 
 `node check-book.js NN` tests the same thing per book, and the whole
@@ -127,9 +141,16 @@ catalogue with no argument.
 
 ## Which books are narrated
 
-**2**, **5**, **6**, **7**, **8**, **9**, **11**, **12**, **13**, **19**,
-**22**, **26**, **31**, **35**, **40**, **52**, **78**, **89** and **102**
-carry `audio` today — nineteen books, **43 h 55 m**.
+As of 2026-11-30, thirty-five books carry `audio`, about **82 h** in all,
+and every one has its sync file:
+
+**2**, **4**, **5**, **6**, **7**, **8**, **9**, **11**, **12**, **13**,
+**19**, **22**, **26**, **31**, **35**, **40**, **48**, **52**, **68**,
+**70**, **75**, **77**, **78**, **79**, **82**, **87**, **89**, **91**,
+**102**, **106**, **107**, **108**, **113**, **117** and **119**.
+
+Nos. 117 and 119 point at `NN-v2.mp3` — re-cuts, uploaded under a new
+name rather than over the old file (see *Audio is NOT cache-busted*).
 
 Book 1 is the odd one out: `read/01.sync.json` is still published, but
 its recording was never wired up — the `audio` field went missing in the
@@ -140,8 +161,8 @@ still wanted, upload it to the bucket and add the one line.
 ### Every recording so far opens with music
 
 Every recording begins with an intro cue of roughly eleven seconds, and
-**it is not the same length in any two books** — across the thirteen
-measured so far the gap between the music ending and the first word runs
+**it is not the same length in any two books** — across the first
+sixteen measured the gap between the music ending and the first word runs
 from 10.4s to 14.8s, and **not one of them is actually 11.0**. Measure it
 per book rather than assuming eleven; the value used for each:
 
@@ -157,7 +178,9 @@ per book rather than assuming eleven; the value used for each:
 | 19 | 11.7 | | 89 | 13.2 |
 |  |  | | 102 | 11.3 |
 
-To measure a new one, find where the music stops and the voice starts:
+The table stops at No. 102; later books were measured the same way, book
+by book, and their values sit in the build notes rather than here. To
+measure a new one, find where the music stops and the voice starts:
 
 ```
 ffmpeg -hide_banner -ss 0 -t 32 -i recording.mp3 \
@@ -178,7 +201,11 @@ download link and the player's `src` to the bare `s.audio` value. So
 **replacing a recording at an address that already shipped will not reach
 anyone who has played it once.** If a narration has to be re-cut, upload
 it under a new filename rather than overwriting, or accept that returning
-listeners keep the old one.
+listeners keep the old one. The house name for a re-cut is `NN-v2.mp3`
+(then `-v3`): point `audio:` at it and keep `runtime` in step.
+`upload-audio.sh` always names the file `NN.mp3`, so a `-v2` goes up with
+the `b2 file upload` command under *Uploading to the bucket*, with the
+target name and the `filename=` in the disposition changed to match.
 
 ## Building the sync file
 
@@ -344,8 +371,8 @@ Safari treats it as the answer and refuses. Half the readers of a book site
 are on Safari and every iPhone is.
 
 The release still exists and is worth keeping — it costs nothing, is not
-part of the published site, and is a second copy of all nineteen
-recordings somewhere other than B2.
+part of the published site, and is a second copy of the first nineteen
+recordings somewhere other than B2. Later recordings are on B2 only.
 
 ### ⚠ The rule this leaves behind
 
