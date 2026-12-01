@@ -1,6 +1,6 @@
 /* ============================================================
    CHEW Z — Short Fiction
-   Version 76 · last updated 2026-11-30 06:05 PST — Persian song titles in the track list set a step larger, to match the English ones
+   Version 77 · last updated 2026-11-30 06:55 PST — the Lyrics button is a small hairline tag beside each song's length (before it on desktop, after it on a phone)
    One dark screen: story list on the left, a "stage" in the
    middle that shows the theme text, the author's notes, or —
    while you hover a story — that story's synopsis.
@@ -11158,20 +11158,28 @@ body.rec-on .to-top { display: none !important; }
   font-family: var(--sans); font-size: 0.71rem; color: var(--faded);
   font-variant-numeric: tabular-nums;
 }
-/* the lyrics button: a small labelled pill right after the title, so it
-   is plainly a thing to press and not a decoration */
-.rec-trk-ly, #royaLibrary .rec-trk-ly{
-  appearance: none; background: none; border: 0; padding: 0; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 0.3rem; vertical-align: middle;
-  margin-left: 0.75rem; position: relative; top: -0.05em;
-  font-family: var(--sans); font-size: 0.54rem; letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--ember); line-height: 1; border-bottom: 1px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
+/* the length, and the LYRICS tag beside it. The tag is a small
+   square-cornered label with a hairline, so it reads plainly as a thing
+   to press while taking no width from the title. On a desktop it stands
+   before the time, so every time keeps the same right edge; on a phone
+   (below) it follows the time: "4:30  LYRICS". */
+.rec-trk-d, #royaLibrary .rec-trk-d{
+  display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.65rem;
 }
-.rec-trk-ly svg, #royaLibrary .rec-trk-ly svg{ width: 11px; height: 11px; }
-.rec-trk-ly:hover, #royaLibrary .rec-trk-ly:hover, .rec-trk.on .rec-trk-ly, #royaLibrary .rec-trk.on .rec-trk-ly{ color: var(--ember-lit); border-bottom-color: var(--ember-soft); }
-/* a Persian title sets larger and taller; the label keeps to its middle */
-.rec-trk-t.fa .rec-trk-ly, #royaLibrary .rec-trk-t.fa .rec-trk-ly{ top: 0.02em; margin-left: 0.85rem; }
+.rec-trk-ly, #royaLibrary .rec-trk-ly{
+  appearance: none; background: none; cursor: pointer; order: -1;
+  position: relative; display: inline-block;
+  font-family: var(--sans); font-size: 0.56rem; font-weight: 500; letter-spacing: 0.2em;
+  text-transform: uppercase; line-height: 1; color: var(--ember);
+  border: 1px solid rgba(216, 166, 95, 0.45); border-radius: 2px;
+  padding: 0.22rem 0.24rem 0.16rem 0.32rem;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+/* a fingertip-sized press area around a small tag */
+.rec-trk-ly::after, #royaLibrary .rec-trk-ly::after{ content: ""; position: absolute; inset: -0.7rem -0.45rem; }
+.rec-trk-ly:hover, #royaLibrary .rec-trk-ly:hover, .rec-trk.on .rec-trk-ly, #royaLibrary .rec-trk.on .rec-trk-ly{
+  color: var(--ember-lit); border-color: var(--ember-soft); background-color: rgba(216, 166, 95, 0.08);
+}
 .rec-trk-sh, .rec-trk-dl, .rec-trk-add, #royaLibrary .rec-trk-sh, #royaLibrary .rec-trk-dl, #royaLibrary .rec-trk-add{
   appearance: none; background: none; border: 0; padding: 0.2rem; cursor: pointer;
   color: var(--faded); display: grid; place-items: center; text-decoration: none;
@@ -11522,8 +11530,8 @@ body.rec-dock-on #royaLibrary.rec-view .mob > #recBody { padding-bottom: calc(9.
   .rec-trk-n, #royaLibrary .rec-trk-n{ font-size: 0.8rem; }
   .rec-trk-t small, #royaLibrary .rec-trk-t small{ font-size: 0.62rem; margin-top: 0.2rem; }
   .rec-trk-d, #royaLibrary .rec-trk-d{ font-size: 0.82rem; }
-  .rec-trk-ly span, #royaLibrary .rec-trk-ly span{ display: none; }
-  .rec-trk-ly, #royaLibrary .rec-trk-ly{ margin-left: 0.55rem; }
+  .rec-trk-d, #royaLibrary .rec-trk-d{ justify-content: flex-start; gap: 0.6rem; }
+  .rec-trk-ly, #royaLibrary .rec-trk-ly{ order: 0; font-size: 0.56rem; }
   .rec-nub.prev, #royaLibrary .rec-nub.prev{ left: 0.4rem; }
   .rec-nub.next, #royaLibrary .rec-nub.next{ right: 0.4rem; }
   .rec-nub, #royaLibrary .rec-nub{ width: 2.2rem; height: 2.2rem; }

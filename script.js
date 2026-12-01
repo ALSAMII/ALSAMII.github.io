@@ -1,5 +1,5 @@
 /* ============================================================
-   Version 63 · last updated 2026-11-27 09:25 EST — the song note is also written inside the lyric sheet (#recThNoteIn) for the phone layout
+   Version 64 · last updated 2026-11-30 06:55 PST — the Lyrics button is a small tag beside each song's length, no longer three lines after the title
       (v32 was the first stamp on this file)
    This file builds the story list from stories.js and runs
    the page's behaviour. You should never need to edit it —
@@ -4884,7 +4884,6 @@
 
   var I_PLAY  = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
   var I_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5.5" width="4" height="13" rx=".75"/><rect x="14" y="5.5" width="4" height="13" rx=".75"/></svg>';
-  var I_LY    = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h10M5 17h7"/></svg>';
   var I_DL    = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>';
   var I_SH    = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg>';
   var I_BACK  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20.3 3.8v4.4h-4.4"/></svg>';
@@ -5151,19 +5150,6 @@
     var t = el("span", "rec-trk-t" + (s.fa ? " fa" : ""));
     t.append(el("span", "rec-trk-name", s.title));
 
-    /* LYRICS, on the title line itself, so it is plainly something to
-       press. It loads the song (without starting it, if it is not the
-       one playing) and opens the theatre. */
-    var ly = el("button", "rec-trk-ly");
-    ly.type = "button";
-    ly.setAttribute("aria-label", "Lyrics for " + s.title);
-    ly.innerHTML = I_LY + "<span>Lyrics</span>";
-    ly.addEventListener("click", function (e) {
-      e.stopPropagation();
-      if (!cur || cur.cat !== s.cat) load(s.cat, false);
-      openTheatre();
-    });
-    t.append(ly);
 
     var sub = s.book ? ("No. " + s.book) : (s.en || "");
     if (sub) {
@@ -5173,7 +5159,24 @@
     }
     li.append(t);
 
-    li.append(el("span", "rec-trk-d", mmss(s.dur)));
+    /* The length, and beside it LYRICS: a small square-cornered tag that
+       takes no width from the title, so a long title never wraps because
+       of it. On a phone it follows the time ("4:30 · LYRICS"); on a
+       desktop it sits before it, so the times keep one right edge.
+       Pressing it loads the song (without starting it, if it is not the
+       one playing) and opens the theatre. */
+    var dcell = el("span", "rec-trk-d");
+    dcell.append(el("span", "rec-trk-len", mmss(s.dur)));
+    var ly = el("button", "rec-trk-ly", "Lyrics");
+    ly.type = "button";
+    ly.setAttribute("aria-label", "Lyrics for " + s.title);
+    ly.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (!cur || cur.cat !== s.cat) load(s.cat, false);
+      openTheatre();
+    });
+    dcell.append(ly);
+    li.append(dcell);
 
     /* + lines the song up in Up next; pressed again, takes it out */
     var ab = el("button", "rec-trk-add");
