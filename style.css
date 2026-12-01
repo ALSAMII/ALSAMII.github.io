@@ -1,6 +1,6 @@
 /* ============================================================
    CHEW Z — Short Fiction
-   Version 77 · last updated 2026-11-30 06:55 PST — the Lyrics button is a small hairline tag beside each song's length (before it on desktop, after it on a phone)
+   Version 78 · last updated 2026-11-30 21:05 PST — more space between a Persian song title and the English line under it
    One dark screen: story list on the left, a "stage" in the
    middle that shows the theme text, the author's notes, or —
    while you hover a story — that story's synopsis.
@@ -11154,6 +11154,8 @@ body.rec-on .to-top { display: none !important; }
   display: block; font-family: var(--sans); font-size: 0.56rem;
   letter-spacing: 0.17em; text-transform: uppercase; color: var(--faded); margin-top: 0.12rem;
 }
+/* a Persian title sits taller on its line, so its English line needs more air under it */
+.rec-trk-t.fa small, #royaLibrary .rec-trk-t.fa small{ margin-top: 0.35rem; }
 .rec-trk-d, #royaLibrary .rec-trk-d{
   font-family: var(--sans); font-size: 0.71rem; color: var(--faded);
   font-variant-numeric: tabular-nums;
@@ -11529,6 +11531,7 @@ body.rec-dock-on #royaLibrary.rec-view .mob > #recBody { padding-bottom: calc(9.
   .rec-trk-t.fa .rec-trk-name, #royaLibrary .rec-trk-t.fa .rec-trk-name{ font-size: 1.093em; }   /* 1.18rem, as before */
   .rec-trk-n, #royaLibrary .rec-trk-n{ font-size: 0.8rem; }
   .rec-trk-t small, #royaLibrary .rec-trk-t small{ font-size: 0.62rem; margin-top: 0.2rem; }
+  .rec-trk-t.fa small, #royaLibrary .rec-trk-t.fa small{ margin-top: 0.5rem; }
   .rec-trk-d, #royaLibrary .rec-trk-d{ font-size: 0.82rem; }
   .rec-trk-d, #royaLibrary .rec-trk-d{ justify-content: flex-start; gap: 0.6rem; }
   .rec-trk-ly, #royaLibrary .rec-trk-ly{ order: 0; font-size: 0.56rem; }
