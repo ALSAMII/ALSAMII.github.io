@@ -1,8 +1,10 @@
 /* ══════════════════ THE LIBRARY'S CONTROL BAR ══════════════════
-   Version 9 · last updated 2026-11-27 10:00 EST — phone: the search sits
-   beside Series, shorter, so the bar is one line less and more of the
-   covers show under it
-   Served as assets/libbar/libbar.css?v=9 — keep the two numbers equal.
+   Version 10 · last updated 2026-12-02 03:46 PST — phone: two lines, not
+   three — the search sits beside the count, and Series and Sort share
+   the line under it in slightly smaller type, so more of the covers show
+   Served as assets/libbar/libbar.css?v=10 — keep the two numbers equal.
+   Before: Version 9 · 2026-11-27 10:00 EST — phone: the search beside
+   Series, Sort on a line of its own
 
    The Library's bar in Listen's dress. The count, the SORT and SERIES
    labels and the sort pills ARE Listen's classes (.lr-count, .lr-sortlab,
@@ -141,6 +143,40 @@
   #royaLibrary .lb-series .lrs-btn > span {
     min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #royaLibrary .lb-series .pick-list { left: 0; right: auto; }
+}
+
+/* ── the phone, from Version 10: two lines ──
+     124 Stories      [ Search…      🔍 ]      ▦ ☰
+     SERIES [All ▾]     SORT (Newest)(Number)(Shortest)
+   The bar becomes a wrapping row; an invisible full-width piece (::after,
+   ordered between the two lines) breaks it after the grid/list pair. The
+   pills step down a little in size and tracking so both groups fit one
+   line on a phone; the labels keep their words. */
+@media (max-width: 46rem) {
+  #royaLibrary .lb-bar { display: flex; flex-wrap: wrap; align-items: center;
+    gap: .75rem .6rem; }
+  #royaLibrary .lb-bar::after { content: ""; order: 4; flex: 0 0 100%; height: 0; }
+  #royaLibrary .lb-count  { order: 1; flex: none; white-space: nowrap; }
+  #royaLibrary .lb-search { order: 2; flex: 1 1 0; width: auto; max-width: none; min-width: 0;
+    margin-left: .3rem; }
+  #royaLibrary .lb-view   { order: 3; flex: none; }
+  /* Series takes what Sort leaves, so a long series name shortens with
+     "…" instead of pushing Sort onto a third line */
+  #royaLibrary .lb-series { order: 5; flex: 1 1 0; min-width: 0; }
+  #royaLibrary .lb-sorts  { order: 6; flex: none; margin-left: auto; gap: .35rem; }
+  #royaLibrary .lb-bar .lr-sortlab { min-width: 0; margin-right: .15rem; letter-spacing: .14em; font-size: .62rem; }
+  #royaLibrary .lb-series { gap: .4rem; }
+  #royaLibrary .lb-bar .lr-sort,
+  #royaLibrary .lb-bar .lb-series .lrs-btn {
+    font-size: .63rem; letter-spacing: .1em; padding: .74em .76em .52em; }
+  #royaLibrary .lb-series { display: flex; align-items: center; }
+  #royaLibrary .lb-series .lr-sortlab { flex: none; }
+  #royaLibrary .lb-series .lrs-box { flex: 0 1 auto; min-width: 0; max-width: 100%; display: flex; }
+  #royaLibrary .lb-series .lrs-btn { max-width: 100%; }
+}
+/* a narrow phone (an SE): the two labels step aside so the line still fits */
+@media (max-width: 26rem) {
+  #royaLibrary .lb-bar .lr-sortlab { display: none; }
 }
 
 /* the light page, if it is ever switched back on */
