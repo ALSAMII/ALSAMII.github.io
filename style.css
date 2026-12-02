@@ -1,6 +1,7 @@
 /* ============================================================
    CHEW Z — Short Fiction
-   Version 79 · last updated 2026-12-01 21:35 PST — desktop: the LYRICS tag sits right after the song's name
+   Version 80 · last updated 2026-12-01 21:52 PST — Play album and Share as soft pills; Persian song titles a step larger on a phone
+   Before: Version 79 · 2026-12-01 21:35 PST — desktop: the LYRICS tag sits right after the song's name
    Before: Version 78 · 2026-11-30 21:05 PST — more space between a Persian song title and the English line under it
    One dark screen: story list on the left, a "stage" in the
    middle that shows the theme text, the author's notes, or —
@@ -11529,7 +11530,7 @@ body.rec-dock-on #royaLibrary.rec-view .mob > #recBody { padding-bottom: calc(9.
   /* the list reads at arm's length on a phone */
   .rec-trk-t, #royaLibrary .rec-trk-t{ font-size: 1.08rem; }
   .rec-trk-t.fa, #royaLibrary .rec-trk-t.fa{ font-size: 1.08rem; }
-  .rec-trk-t.fa .rec-trk-name, #royaLibrary .rec-trk-t.fa .rec-trk-name{ font-size: 1.093em; }   /* 1.18rem, as before */
+  .rec-trk-t.fa .rec-trk-name, #royaLibrary .rec-trk-t.fa .rec-trk-name{ font-size: 1.2em; }   /* 1.3rem — a step up from 1.18rem so Persian titles read as large as English ones on a phone */
   .rec-trk-n, #royaLibrary .rec-trk-n{ font-size: 0.8rem; }
   .rec-trk-t small, #royaLibrary .rec-trk-t small{ font-size: 0.62rem; margin-top: 0.2rem; }
   .rec-trk-t.fa small, #royaLibrary .rec-trk-t.fa small{ margin-top: 0.5rem; }
@@ -11776,4 +11777,24 @@ html #royaLibrary .mob-sec .ab-notes-flow .ab-note--long:first-child{
 @media (max-width: 46rem){
   .rec-trk-ly.at-t, #royaLibrary .rec-trk-ly.at-t{ display: none; }
   .rec-trk-ly.at-d, #royaLibrary .rec-trk-ly.at-d{ display: inline-block; }
+}
+
+/* Play album and Share: two soft pills of one height — Play tinted honey,
+   Share see-through — in DM Sans, sentence case, as on the book cards.
+   On a phone they share the width half and half. */
+.rec-pane-acts, #royaLibrary .rec-pane-acts{ gap: 0.6rem; align-items: center; }
+.rec-btn, #royaLibrary .rec-btn{
+  height: 2.6rem; padding: 0 1.15rem; gap: 0.5rem; justify-content: center;
+  border-radius: 999px; font-family: "DM Sans", var(--sans); font-weight: 500;
+  font-size: 0.84rem; letter-spacing: 0; text-transform: none;
+  background: rgba(216, 166, 95, 0.16); border: 1px solid rgba(216, 166, 95, 0.5); color: var(--ember-lit);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.rec-btn:hover, #royaLibrary .rec-btn:hover{ background: rgba(216, 166, 95, 0.26); border-color: var(--ember-soft); color: var(--ember-lit); }
+.rec-btn.ghost, #royaLibrary .rec-btn.ghost{ background: rgba(255, 255, 255, 0.04); border-color: rgba(239, 230, 214, 0.16); color: var(--parchment); }
+.rec-btn.ghost:hover, #royaLibrary .rec-btn.ghost:hover{ background: rgba(255, 255, 255, 0.07); border-color: var(--ember-soft); color: var(--ember-lit); }
+.rec-btn svg, #royaLibrary .rec-btn svg{ width: 15px; height: 15px; }
+@media (max-width: 46rem){
+  .rec-pane-acts, #royaLibrary .rec-pane-acts{ flex-wrap: nowrap; width: 100%; }
+  .rec-btn, #royaLibrary .rec-btn{ flex: 1 1 0; min-width: 0; }
 }

@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 65 · last updated 2026-12-01 21:35 PST — on a desktop the LYRICS tag sits right after the song's name; on a phone it stays beside the length
+   Version 66 · last updated 2026-12-01 21:52 PST — Play album carries a play mark (the soft-pill album buttons)
+   Before: Version 65 · 2026-12-01 21:35 PST — on a desktop the LYRICS tag sits right after the song's name; on a phone it stays beside the length
    Before: Version 64 · 2026-11-30 06:55 PST — the Lyrics button is a small tag beside each song's length, no longer three lines after the title
       (v32 was the first stamp on this file)
    This file builds the story list from stories.js and runs
@@ -5087,8 +5088,9 @@
     head.append(left);
 
     var acts = el("div", "rec-pane-acts");
-    var play = el("button", "rec-btn", "Play album");
+    var play = el("button", "rec-btn");
     play.type = "button";
+    play.innerHTML = I_PLAY + " Play album";
     play.addEventListener("click", function () {
       if (cur && cur.album === a.num) togglePlay();
       else load(a._songs[0].cat, true);
