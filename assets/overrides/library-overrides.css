@@ -1,6 +1,7 @@
 /* ══════════════ OVERRIDES FOR THE GENERATED LIBRARY STYLESHEET ══════════════
-   Version 2 · last updated 2026-10-19 20:50 PDT
-   Served as assets/overrides/library-overrides.css?v=2 — keep the two equal.
+   Version 3 · last updated 2026-12-01 17:55 PST — the cover wall (Library cards view)
+   Served as assets/overrides/library-overrides.css?v=3 — keep the two equal.
+   Before: Version 2 · 2026-10-19 20:50 PDT
 
    ⚠ v1 and v2 are the SAME CSS. The stamp moved for one reason: index.html
    shipped asking for ?v=1 before this file existed, so every browser that
@@ -144,3 +145,75 @@
   #royaLibrary .rdr-x,
   #royaLibrary .lsn-x { transition: none; }
 }
+
+
+/* ══════════════ THE COVER WALL — Library, cards view ══════════════
+   Added 2026-12-01 (v3). The cards view shows covers only: three across on a
+   phone, as many as fit on a desktop (six at 1440px), each with its number
+   under it in italic between two gold rules. A card is still the whole
+   button, so a tap or click opens the book's record exactly as before, and
+   the record carries the title, hook, reading time, Read story, PDF and
+   Share. The Rows view (.is-list on desktop, .is-rows on a phone) is not
+   touched and still lists every book with its hook.
+
+   Everything is scoped to the cards view, so deleting this block puts the
+   old cards back with nothing else to undo. */
+
+/* desktop: the grid, as many columns as fit at about 150px a cover */
+#royaLibrary .grid:not(.is-list){
+  grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr));
+  gap: 1.6rem 1.15rem;
+}
+#royaLibrary .grid:not(.is-list) .bcard{
+  display: block; padding: 0; border: 0; background: none; box-shadow: none;
+}
+#royaLibrary .grid:not(.is-list) .bcard-cov{ display: block; }
+#royaLibrary .grid:not(.is-list) .bcard-acts{ display: none; }
+#royaLibrary .grid:not(.is-list) .bcard-body{ display: block; height: auto; }
+#royaLibrary .grid:not(.is-list) .bcard-body > :not(.bcard-no){ display: none; }
+#royaLibrary .grid:not(.is-list) .bcard-plate{ transition: box-shadow .16s, transform .16s; }
+#royaLibrary .grid:not(.is-list) .bcard:hover .bcard-plate,
+#royaLibrary .grid:not(.is-list) .bcard:focus-visible .bcard-plate{
+  transform: translateY(-2px);
+  box-shadow: 0 0 34px rgba(198,150,70,.3), 0 12px 22px rgba(0,0,0,.65);
+}
+#royaLibrary .grid:not(.is-list) .bcard[aria-current="true"]{ box-shadow: none; }
+#royaLibrary .grid:not(.is-list) .bcard[aria-current="true"] .bcard-plate{
+  box-shadow: 0 0 0 1px var(--bone), 0 0 34px rgba(198,150,70,.3);
+}
+
+/* phone: three across, covers only */
+#royaLibrary .mob-grid:not(.is-rows){
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem .5rem;
+}
+#royaLibrary .mob-grid:not(.is-rows) .mcard{
+  display: block; padding: 0; border: 0; background: none;
+}
+#royaLibrary .mob-grid:not(.is-rows) .mcard-plate{ border-width: 5px; }
+#royaLibrary .mob-grid:not(.is-rows) .mcard-body > :not(.mcard-no){ display: none; }
+#royaLibrary .mob-grid:not(.is-rows) .mcard[aria-current="true"] .mcard-plate{
+  box-shadow: 0 0 0 1px var(--gold-lt), 0 0 22px rgba(198,150,70,.25);
+}
+/* at a third of the screen the enlarge button would sit on the art; the
+   record a tap opens has its own */
+#royaLibrary .mob-grid:not(.is-rows) .bcard-zoom{ display: none; }
+
+/* the number: "No. 124" in italic serif, centred between two hairlines */
+#royaLibrary .grid:not(.is-list) .bcard-no,
+#royaLibrary .mob-grid:not(.is-rows) .mcard-no{
+  display: flex; align-items: center; gap: .55rem; margin-top: .6rem;
+  font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500;
+  font-size: 1.0625rem; line-height: 1; letter-spacing: 0; text-transform: none;
+  color: var(--t-num);
+}
+#royaLibrary .grid:not(.is-list) .bcard-no b{
+  font: inherit; letter-spacing: 0; color: inherit;
+}
+#royaLibrary .grid:not(.is-list) .bcard-no::before,
+#royaLibrary .grid:not(.is-list) .bcard-no::after,
+#royaLibrary .mob-grid:not(.is-rows) .mcard-no::before,
+#royaLibrary .mob-grid:not(.is-rows) .mcard-no::after{
+  content: ""; flex: 1; height: 1px; background: rgba(216,166,95,.4);
+}
+#royaLibrary .mob-grid:not(.is-rows) .mcard-no{ font-size: .9375rem; gap: .35rem; margin-top: .45rem; }

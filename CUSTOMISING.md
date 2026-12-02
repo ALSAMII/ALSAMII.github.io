@@ -1,4 +1,5 @@
-<!-- Version 3 · last updated 2026-11-30 07:00 PST — brought up to date at 124 books and 16 series: the modules
+<!-- Version 4 · last updated 2026-12-01 18:00 PST — the cover wall noted under the modules.
+     Version 3 · 2026-11-30 07:00 PST — brought up to date at 124 books and 16 series: the modules
      beside the Library, the two Pick-a-mood lists now differing in all three groups, four recommended series in the
      Library, hand edits to the two generated files, the module stamps, and the old-index.html trap.
      Before: Version 2 · 2026-11-11 19:50 PST — PDFs now on Backblaze (roya-audio/pdfs/).
@@ -926,7 +927,7 @@ as it was drawn.
 | `assets/libbar/` | the Library's control bar: count, search, series, sort, grid/list. On a phone the search sits beside Series on one line |
 | `assets/lrseries/` | the series filter on the Listen bar |
 | `assets/lrstage/` | Listen as a stage and a strip: one book large (its pair render), every recording in a strip beneath; Share beside the title hands out the book's listen page |
-| `assets/overrides/library-overrides.css` | CSS overrides for `library/roya-library.css`, loaded last so it wins |
+| `assets/overrides/library-overrides.css` | CSS overrides for `library/roya-library.css`, loaded last so it wins. Since v3 (2026-12-01) it also makes the Library's cards view a **cover wall**: covers only, three across on a phone and as many as fit on a desktop (six at 1440px), with *No. 124* in italic between two gold rules under each. A tap opens the record as before; the Rows view is untouched. Delete that one block to bring the old cards back |
 | `assets/pdfs/pdfs.js` | every PDF link pointed at Backblaze, including the ones the Library builds itself |
 
 Each has its own `?v=` and its own version line; keep the two equal.
