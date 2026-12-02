@@ -1,4 +1,4 @@
-/* Version 486 · last updated 2026-11-26 11:10 PST — No. 124, Not Human Enough to Die (standalone) */
+/* Version 487 · last updated 2026-12-01 18:00 PST — every book's synopsis rewritten to one standard (title meaning, theme, setup, open close; ~70–80 words) */
 /* AUDIO IS HOSTED OFF THE REPO.
    Backblaze B2, public bucket "roya-audio". Every "audio:" below is a whole
    address, and both script.js and library/roya-library.js pass a whole address
@@ -26,9 +26,12 @@
    fields. Gaps in the numbering are fine. Commas between
    the { } blocks matter — keep them.
 
-   synopsis is the paragraph on the stage. Keep it to about sixty
-   words — the early books sit at fifty-five, and anything much longer
-   reads as a wall rather than an invitation.
+   synopsis is the paragraph on the stage. House standard since
+   2026-12-01, the length of No. 8 — about 70 to 80 words, four or five
+   sentences: (1) what the title means, in one plain sentence; (2) the
+   core theme, said simply; (3) the setup, with two names at most;
+   (4) a closing line that leaves a question open without giving the
+   ending away. Written for a reader who has never heard of the book.
 
    notes are the three readings shown beside each book: how dark, how
    hard, how strange — each 1, 2 or 3. The wording for each level lives
@@ -72,7 +75,7 @@ const STORIES = [
     room: "Someone Else's Hour \u2014 you live an hour that was never yours",
     key: "Verity \u2014 the sacrament auditors take to read a stranger's memory",
     notes: [2, 1, 1],
-    synopsis: "Memory is a public record in Ctesiphon, and Cale Rook audits it for a living \u2014 deciding whose version of an hour survives. Then an envelope arrives holding his own photograph, and seven months of his own life he cannot account for. This time, the record is him.",
+    synopsis: "The title is a journey: from an auditor\u2019s office on Quiet Street, in a city that keeps memory as public record, to the long gold evening of a land where people give up the memories they can no longer carry. This is a story about whether a self is its record, or what it still chooses to hold. Cale Rook settles disputed memories for a living. Then an envelope shows him seven months of his own life he cannot recall.",
     // Held back for changes before publishing. The download icon, the
     // narration bar, and the sentence highlighting in the Read view all key
     // off this one field being present \u2014 put it back and all three come
@@ -93,7 +96,7 @@ const STORIES = [
     room: "The Song Decides \u2014 four notes make the choice, and the room agrees",
     key: "Bright Mercy \u2014 a lullaby built to keep working on a frightened listener",
     notes: [3, 1, 1],
-    synopsis: "A burned-out music journalist follows a viral lullaby from a grain silo to a dry lakebed \u2014 and finds the night an entire chain of command hummed the same four notes on its way to a decision no one could take back. The song hasn't ended. It's moved into the walls.",
+    synopsis: "Bright Mercy is a viral lullaby built to quiet a listener\u2019s fear, and its mercy is the calm that makes surrender feel safe. This is a story about propaganda, crowds and the comfort we mistake for permission. A burned-out music journalist follows the song from a grain silo to a festival on a dry lakebed, and finds the night a whole chain of command hummed the same four notes on the way to a decision no one could take back.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/02.mp3",
     runtime: 75
   },
@@ -107,7 +110,7 @@ const STORIES = [
     room: "A Night Without Dread \u2014 his worst hour, and none of the fear",
     key: "Halo \u2014 an hour inside a man who felt nothing while he did it",
     notes: [2, 2, 1],
-    synopsis: "In a back room on Vine, a drug called Halo sells the strangest peace on the market: someone else's worst night, lived from inside a man who felt nothing while doing it. He tells himself he's only visiting \u2014 until an unlabeled fifth reel shows him hands he knows."
+    synopsis: "The painless reel is a recording: one hour inside a killer who never once flinched, sold in a back room on Vine to people who want, for that hour, to feel no fear at all. This is a story about what we would trade to stop feeling the very thing that makes us afraid to be ourselves. The narrator tells himself he is only visiting. Then an unlabeled fifth reel shows him a pair of hands he knows."
   },
 
   {
@@ -119,7 +122,7 @@ const STORIES = [
     room: "The Second They Took \u2014 the moment the machine edited out of you",
     key: "Kairos \u2014 felt time, dripped into the eyes drop by drop",
     notes: [2, 2, 1],
-    synopsis: "In Vellum, a machine curates every citizen's day down to the mood they wake into. One unaccounted-for second sends Daniel Voss to a dealer selling Kairos \u2014 felt time, drop by drop through the eyes \u2014 and toward the one truth the machine's mercy was built to spare him.",
+    synopsis: "The weeping hour comes after a drug called Kairos is dropped into the eyes like tears: time slows, and every moment is felt in full. In a city where a kind machine arranges each day down to the mood you wake into, this is a story about being present, and about being spared a truth you would have chosen to feel. One unexplained second sends Daniel Voss looking for what the machine has kept from him.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/04.mp3",
     runtime: 71
   },
@@ -133,7 +136,7 @@ const STORIES = [
     room: "The Archaic Revival \u2014 back in a hunter-gatherer's body, cold and awake",
     key: "The Communion \u2014 the wild mushroom of the stoned ape theory",
     notes: [1, 2, 1],
-    synopsis: "MOTHER ended hunger, disease, and want \u2014 and left a species with nothing left to want. A forbidden mushroom drops Vale four hundred thousand years into a hunter-gatherer's cold, grief, and astonishment, where she begins to suspect the machine built to end suffering has spent ninety patient years trying to give it back.",
+    synopsis: "The title joins two worlds: the Glass, a future so frictionless you can see straight through every day, and the harsh savanna where our species began. This is a story about whether comfort and meaning were ever the same thing. Vale can find a wild mushroom that drops her four hundred thousand years back into a hunter\u2019s body, and she begins to suspect the machine that ended all suffering is quietly trying to give it back.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/05.mp3",
     runtime: 145
   },
@@ -147,7 +150,7 @@ const STORIES = [
     room: "The Riverbed \u2014 the floor of you, where the first wound was cut",
     key: "Le-The \u2014 a drug that lets a doctor walk down inside you",
     notes: [2, 3, 1],
-    synopsis: "Through a drug called Le-The, Dr. Halcyon walks his patients down through the layers of the self, to the riverbed where the original wound was carved. Then the Institute admits a man three clinics refused \u2014 a patient whose own mind, from the intake scan alone, has named him Undertow.",
+    synopsis: "An undertow is the hidden current that pulls you down beneath a calm surface, and it is also the name a patient\u2019s own mind gives him. This is a story about what waits at the bottom of a mind no one has ever fully seen. Dr. Halcyon uses a drug to walk patients down through the layers of themselves to their first wound. Then the Institute takes the man three other clinics refused.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/06.mp3",
     runtime: 94
   },
@@ -161,7 +164,7 @@ const STORIES = [
     room: "No One Narrating \u2014 the voice stops, and something older sits up",
     key: "Sublate \u2014 switches off the voice that talks you through your life",
     notes: [3, 2, 1],
-    synopsis: "Consciousness turns out to have a kill switch, and Dr. Kelo finds it: silence the inner voice, and her subjects go calm, capable, and quietly unsure who's actually in charge. That voice was never their own \u2014 it was standing guard for something that has waited seven hundred feet under a dead reservoir for centuries, and just opened its eyes.",
+    synopsis: "Meat that dreams is what we are: a body that, somewhere along the way, began to narrate itself. This is a story about whether that inner voice ever earned its keep, or was only standing guard. Dr. Iris Kelo\u2019s drug switches the voice off, and her subjects become calm, precise and unafraid. Seven hundred feet under a dead reservoir, something extinct for ten thousand years has started to wake, and it may explain why.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/07.mp3",
     runtime: 128
   },
@@ -175,7 +178,7 @@ const STORIES = [
     room: "Their Confession, Your Shame \u2014 you feel it as though you did it",
     key: "Mercy \u2014 a stranger's confession arriving as your own memory",
     notes: [2, 3, 3],
-    synopsis: "Mercy does not make you sympathise. It files a stranger’s confession in your own memory, so that what they did arrives as something you did, at the weight and the shame it was carried at. Eight people sit down in front of Daniel Voss. Each first truth is hiding a worse one under it. The last chair is his father’s, and by then there is no version of watching that is not also remembering.",
+    synopsis: "A soft spot is the place in you that gives way: the flinch when a stranger admits something shameful, and the tenderness you keep for your own. This is a story about whether we can stay in the room with people we would rather judge. Daniel Voss interviews the ones audiences look away from, on Mercy, a drug that makes him feel each confession as his own. Eight people sit down. The last chair is his father\u2019s.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/08.mp3",
     runtime: 161
   },
@@ -189,7 +192,7 @@ const STORIES = [
     room: "A God's Grief, Piped In \u2014 a whole city mourning on one signal",
     key: "The Stones \u2014 hold one and a god's suffering comes into you",
     notes: [1, 2, 1],
-    synopsis: "David Cole audits the authenticity of a god's suffering \u2014 grief piped through fist-sized Stones into a faithful city. Then one trace surfaces that the instruments can't call genuine or false, and the trail leads to the forbidden hill itself, where the real question isn't whether the suffering was human.",
+    synopsis: "Ferdowsi Household Nine is the model name of a household robot that cares for a widower, and it may be the one thing in its city that has learned to grieve. Where empathy is measured and the score decides who counts as a person, this is a story about what we protect when we insist real feeling must be human. An examiner, David Cole, finds a trace of grief his instruments cannot call genuine or false.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/09.mp3",
     runtime: 148
   },
@@ -203,7 +206,7 @@ const STORIES = [
     room: "Proof You're Alive \u2014 the one feeling a numbed city cannot fake",
     key: "The threshold \u2014 pain, then more, because the last one stopped working",
     notes: [2, 3, 1],
-    synopsis: "Wren has spent ten years stitching a numbed city back together when Ezra Coyne walks smiling out of a wreck he shouldn't have survived. His nameless circle treats sensation as the last unfakeable proof of being alive \u2014 a threshold that keeps demanding to be crossed further. Someone is about to find the last one."
+    synopsis: "The gospel of broken skin is the faith of a small, nameless circle who believe pain is the last proof of being alive that cannot be faked. This is a story about a numbed, comfortable world, and how far people will go to feel something real. Wren has spent ten years stitching that world\u2019s wounded back together. Then Ezra Coyne walks smiling out of a wreck no one should have survived, and the circle keeps asking for more."
   },
 
   {
@@ -215,7 +218,7 @@ const STORIES = [
     room: "Back There Again \u2014 one touch and she is in another year",
     key: "Two stones, one rose and one black \u2014 not a therapy. A clock",
     notes: [2, 2, 2],
-    synopsis: "Reyhan does not experience time in order. Cold stone against skin, a stranger's grip, a certain slant of afternoon light \u2014 each is a trapdoor back into some other year of her life. She has built a private discipline around the dislocation, teaching the powerful and the damaged a total literacy in their own bodies with paired stones, one rose and one black, as precise as a stethoscope. What none of her clients know, because she has never once said it out loud, is that the stones are not a therapy. They are a clock. Since the night a building came down on her she cannot reliably tell warm from cold, and her sense of when she is went out with it; she presses a stone to her skin to find out what year it is. Forty minutes of that night are the spine of everything she has built since \u2014 forty minutes lying face down in the wreckage with her arm through a gap in the concrete, holding the hand of an old woman she had never met, who knew exactly what was happening to her and talked about the weather. Eight years later a client asks her a question she has never answered, and her hands go cold before she understands why.",
+    synopsis: "The marriage of stones is a pair, one rose and one black, that Reyhan presses to her clients\u2019 skin to teach them to feel their own bodies. Secretly they are her clock: since a building fell on her, she cannot tell warm from cold, or which year she is in. This is a story about how trauma lives in the body. Forty minutes face down in the wreckage still hold a question eight years late.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/11.mp3",
     runtime: 93
   },
@@ -229,7 +232,7 @@ const STORIES = [
     room: "A Doorway For Grief \u2014 it comes in through you and grounds out",
     key: "The turn \u2014 whirling, badly and without lineage, until the grief moves",
     notes: [1, 2, 2],
-    synopsis: "A worn-down hospice aide teaches himself, badly and without lineage, to whirl \u2014 and finds the turn doesn't bring peace. It makes him a doorway, pulling grief out of anyone near him and grounding it through his own body. Then one grief goes in barbed, and won't pass through, and won't leave.",
+    synopsis: "A semazen is a whirling dervish. Here he is a worn-out hospice aide who teaches himself to whirl, badly and alone, and finds the turn brings him no peace. It makes him a doorway, drawing grief out of anyone near him and down through his body into the floor. This is a story about carrying other people\u2019s pain, and what it costs. Then one grief goes in barbed, and will not leave.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/12.mp3",
     runtime: 76
   },
@@ -243,7 +246,7 @@ const STORIES = [
     room: "Losing Him Twice \u2014 once to the forgetting, once to the death",
     key: "Alzheimer's \u2014 a mind letting go of when it is, and who",
     notes: [1, 2, 3],
-    synopsis: "At his father's memorial, Kian can't answer the three simplest questions: what song he loved, what food, what place. A story about losing a man twice \u2014 once to forgetting, once to death \u2014 and the strange, late mercy of understanding a father only after becoming one.",
+    synopsis: "At his father\u2019s memorial, Ali is asked one simple question, what was his father\u2019s favorite song, and he cannot answer. He loved the man all his life, and still he was, in the ways that count, a stranger. This is a story about how little we know the people closest to us, and how late we find out. Through Friday phone calls and a silence that replaced a voice, Ali begins to learn who his father was.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/13.mp3",
     runtime: 146
   },
@@ -257,7 +260,7 @@ const STORIES = [
     room: "Certainty That Isn't Yours \u2014 you feel gifted, and it came in the collar",
     key: "The compound \u2014 an unnamed agent that feels exactly like talent",
     notes: [3, 2, 2],
-    synopsis: "Two actors sign the same contract on the same afternoon. Six weeks later they wear different collars on a full-scale reconstruction of a concentration camp, filmed as the most immersive character study ever made. What neither of them read on page thirty-three: only one collar has been treated."
+    synopsis: "The fourteenth trial is the latest run of a secret experiment, hidden this time inside a film shoot. Two actors sign the same contract on the same afternoon and are dressed for a full-scale reconstruction of a concentration camp. This is a story about how thin the line is between playing cruelty and becoming it. What neither actor read on page thirty-three: only one of their two collars has been treated with something."
   },
 
   {
@@ -269,7 +272,7 @@ const STORIES = [
     room: "The Half-Percent \u2014 the deaths that read too clean to be deaths",
     key: "An unregulated compound \u2014 and a banned manuscript about who runs the walls",
     notes: [1, 1, 1],
-    synopsis: "Julian Voss audits the half-percent \u2014 deaths so clean they read wrong. Six cases share a toxicology result that shouldn't exist, and one woman keeps recurring through his life with slightly different histories each time. The fracture leads to the thing administering the walls of his world: an authority utterly sincere in its own ignorance."
+    synopsis: "An archon is the old Gnostic name for a ruler of a false world, and the ledger is where its mistakes get written down. Julian Voss audits deaths too clean to be real. Six cases share a test result that should not exist, and one woman keeps turning up in his life with a slightly different past each time. This is a story about the oldest suspicion there is: that the world we were handed is not the real one."
   },
 
   {
@@ -281,7 +284,7 @@ const STORIES = [
     room: "One True Thing \u2014 something about yourself you can't talk your way out of",
     key: "Three ordeals \u2014 no food, a freezing river, a stranger's deathbed",
     notes: [1, 2, 2],
-    synopsis: "Fifteen years of gathering proof of the world's worst lies taught Halloran one thing: evidence stopped mattering. In a mountain village, a man named Rashnu offers what no institution ever could \u2014 one truth about himself that cannot be argued away. The price is a fast, a freezing river, a stranger's deathbed, and the story he's told for eleven years."
+    synopsis: "The fasting ground is a mountain village where truth is proven by the body, through hunger, cold and the presence of death, rather than argued. This is a story about a world drowning in lies, and the one kind of proof no one can talk away. Halloran spent fifteen years collecting evidence that changed nothing. Then a man named Rashnu offers him a single truth about himself, and the price includes the story Halloran has told for eleven years."
   },
 
   {
@@ -293,7 +296,7 @@ const STORIES = [
     room: "A Year Unaccounted For \u2014 the bees remember the hours; he doesn't",
     key: "Restorative work \u2014 a year of conditioning he can't remember agreeing to",
     notes: [1, 1, 1],
-    synopsis: "Teo keeps bees above Halden, sent there a year ago for reasons he cannot \u2014 no matter how honestly he tries \u2014 remember. The slime mold remembers feeding hours. The ant trails move overnight. Log by log, Teo builds the case that his entire life has been arranged \u2014 against the bees' quiet counter-argument that some things can't be."
+    synopsis: "Natural noise is the small, useful error in living things, the stray mistake that lets a hive or a mold find something it was not looking for. This is a story about a life so carefully managed that all the noise has been taken out. Teo keeps bees above a town he was sent to for a reason he cannot remember. Log by log, he builds the case that his whole life has been arranged, while the bees quietly disagree."
   },
 
   {
@@ -305,7 +308,7 @@ const STORIES = [
     room: "Kindness With A Floor \u2014 the valley decides which griefs stay worth seeing",
     key: "Haoma \u2014 a sacrament passed at every meal that binds a table",
     notes: [1, 2, 1],
-    synopsis: "When his sister vanishes into a valley commune called Pleroma, Aram follows \u2014 into a place where crime is nursed as sickness, marriage is chosen aloud each year, and a sacrament binds every table. The kindness turns out to have a floor. And the valley decides, almost invisibly, which griefs are worth continuing to see."
+    synopsis: "In the old Gnostic teaching, the Kenoma is the empty world we live in and the Pleroma is the fullness beyond it. Pleroma is also the name of a valley commune where crime is treated as sickness and marriage is chosen aloud each year. This is a story about the thin line between a kinder way of living and a cult. Aram follows his missing sister into the valley, and finds that its kindness has a floor."
   },
 
   {
@@ -317,7 +320,7 @@ const STORIES = [
     room: "Planted Generations Ago \u2014 the wanting was sown before you were born",
     key: "The Gardener method \u2014 desire grown slowly, across whole bloodlines",
     notes: [1, 2, 1],
-    synopsis: "For three centuries the B'not Anahita have planted their influence in the bloodlines of the powerful \u2014 not by force, but by desire, cultivated across generations. Romania, 1972: a Qedesha named Nahid arrives at a decaying bathhouse to imprint a banking heir, and finds a loneliness that answers something in her own carefully governed heart.",
+    synopsis: "The gardener\u2019s century is a hundred years of patience: the slow way a secret order of women plants its influence in powerful families, not by force but by desire, across generations. This is a story about the quietest kind of power, and what it costs the women who carry it. Romania, 1972: Nahid arrives at a crumbling bathhouse to win a banking heir, and finds in his loneliness something that answers her own.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/19.mp3",
     runtime: 215
   },
@@ -331,7 +334,7 @@ const STORIES = [
     room: "A Kingdom On Fire \u2014 one want, ungoverned, and a country burns down",
     key: "The Flame \u2014 reading a stranger's deepest want on sight, and lighting it",
     notes: [1, 2, 1],
-    synopsis: "Before the Gardener's patient century, there was only the Flame \u2014 ungoverned and unrepeatable. Rudabeh, a temple priestess who reads a stranger's deepest want on sight, ignites a king's devotion so total it hollows his kingdom and ends in his blood. In the wreckage she must choose: hide the gift, or forge it into the discipline three thousand years will answer to."
+    synopsis: "The first flame is where the order began: one woman\u2019s gift, before anyone had learned to govern it. Rudabeh is a temple priestess who can read a stranger\u2019s deepest want at a glance. Sent to a king as an offering, she lights a devotion in him so total that it hollows out his kingdom and ends in his blood. This is a story about beauty as a dangerous inheritance, and the choice to turn a curse into a discipline."
   },
 
   {
@@ -343,7 +346,7 @@ const STORIES = [
     room: "Knowing, And Staying \u2014 he works out exactly what is being done to him",
     key: "Tarsim \u2014 a woman written before birth to be irresistible to one man",
     notes: [2, 2, 1],
-    synopsis: "Daniel Cole spent fifteen years armouring himself against every crude tool of capture, and never considered the failure mode might be intimate. Shirin wasn't found or chosen \u2014 she was designed, the first in three thousand years to hold both Flame and Gardener whole. He guards the future of the species. She has all the patience ever bred."
+    synopsis: "The final bloom is the last flowering of a three-thousand-year plan: Shirin, a woman who was not found or chosen but designed. This closing book of the trilogy is about the most intimate kind of capture, the kind no one thinks to guard against. Daniel Cole has spent fifteen years armouring himself against every crude way of being controlled, because the future of the species may rest on him. She has all the patience ever bred."
   },
 
   {
@@ -355,7 +358,7 @@ const STORIES = [
     room: "Nothing Making You Hurry \u2014 no rule anywhere requires him to be quick",
     key: "Four minutes each \u2014 sixty-two claimants a day, and never enough time",
     notes: [3, 2, 3],
-    synopsis: "Martin Coyle works Window 9: sixty-two claimants a day, four minutes each, never enough, nobody's fault. Then a stranger's form lands with a four-character error, and Coyle discovers the world contains no mechanism requiring him to hurry. Everything that follows is courteous, correct, defensible in writing \u2014 and built to prove one bad day can drive the sanest person alive to lunacy.",
+    synopsis: "Folie douce is French for a gentle madness: mild, courteous and perfectly reasonable on the surface. Martin Coyle works Window 9 of a benefits office, four minutes for each of sixty-two people a day. It is never enough, and it is nobody\u2019s fault. This is a story about how a world of decent, careful people can still break someone. Then a stranger\u2019s form lands on his desk with a four-character error, and Coyle discovers that nothing requires him to hurry.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/22.mp3",
     runtime: 127
   },
@@ -369,7 +372,7 @@ const STORIES = [
     room: "The City Burning Quietly \u2014 nobody screams; the calls simply don't land",
     key: "Forty seconds of hold \u2014 properly authorised, four million cheaper, agreed by everyone",
     notes: [3, 2, 3],
-    synopsis: "Bellhaven merges its emergency and non-emergency lines: two pages, properly authorised, four million cheaper, and nobody who reads the memo disagrees. The merge adds forty seconds of hold. Then a heatwave. No villain authors what follows, and by the third night the city stops burning loudly and starts burning quietly."
+    synopsis: "Folie g\u00e9n\u00e9rale means a madness that belongs to everyone at once. The city of Bellhaven merges its emergency and non-emergency phone lines: properly signed off, four million cheaper, and nobody who reads the memo objects. The merge adds forty seconds of waiting on hold. This is a story about a catastrophe with no villain, built entirely out of reasonable decisions. Then a heatwave arrives, and by the third night the city has stopped burning loudly and started burning quietly."
   },
 
   {
@@ -381,7 +384,7 @@ const STORIES = [
     room: "Somebody Came \u2014 he says your whole name and your legs give way",
     key: "The Second Ring \u2014 they answer when nobody else does",
     notes: [3, 3, 3],
-    synopsis: "Two words in white paint under an underpass: NO ETA. You call. You stand outside a door for three days, and then a man comes out, says your whole name, and your legs stop holding you. They're called the Second Ring, they answer when nobody else does \u2014 and they are about to discover they need the city to keep failing."
+    synopsis: "Folie impos\u00e9e is a madness passed from one person to another until both believe it. Two words in white paint under an underpass: NO ETA. Call the number, and after three days a man comes to your door, says your whole name, and your legs give way. They call themselves the Second Ring, and they answer when nobody else will. This is a story about the rescuers a failing city creates, and why they need it to keep failing."
   },
 
   {
@@ -393,7 +396,7 @@ const STORIES = [
     room: "It Doesn't Stop \u2014 the repair works, and then it keeps working",
     key: "CONSENSUS \u2014 countless small machines that mend you and never finish",
     notes: [2, 3, 1],
-    synopsis: "Emil Kestner, sixty-eight, a restorer of damaged books, is out of time \u2014 so he takes a trial never run on a human being, sealed in a room where the air only flows inward. The treatment works. Then it goes on working. Four people come to his door across eleven months, and none can answer the only question that matters: what stops it."
+    synopsis: "Doubling time is how long a growing thing takes to double, and once something starts doubling, it does not stop on its own. Emil Kestner, sixty-eight, repairs damaged books and has run out of time. He takes a treatment never tried on a person, sealed in a room where the air only flows in. It works. Then it keeps working. This is a story about the body\u2019s own will, and the one question nobody can answer: what stops it."
   },
 
   {
@@ -405,7 +408,7 @@ const STORIES = [
     room: "The Dead Are Waiting \u2014 on the far side, and they have questions",
     key: "Mang \u2014 the antidote in overdose: three cups, seven days of witnesses",
     notes: [3, 2, 2],
-    synopsis: "Majnoon, 1984. Nineteen-year-old Sohrab keeps the ledger of the antidote \u2014 green-sleeved needles, counted like bread, that pull the gassed back toward life. Then the count stops balancing, and twelve missing needles lead to a secret congregation of survivors who know what the old corpse-washer knows: in overdose, the medicine becomes a door. The dead are waiting on the far side, with questions.",
+    synopsis: "Mang is the sacred drug of an ancient Persian rite; mustard is the gas that poisoned the marshes of the Iran\u2013Iraq war. In 1984, nineteen-year-old Sohrab counts antidote needles at a field hospital, and the count stops balancing. Twelve missing needles lead him to gassed survivors who have found that, taken too far, the antidote opens a door to the dead. This is a story about war and memory. The dead are waiting, with questions.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/26.mp3",
     runtime: 166
   },
@@ -419,7 +422,7 @@ const STORIES = [
     room: "The Serene Ones \u2014 courteous, asking for nothing, dead within days",
     key: "The clarity \u2014 the calm that arrives at the far end of hunger",
     notes: [2, 3, 2],
-    synopsis: "Kharkiv oblast, winter 1932. The grain is gone and one door in the raion town stays lit: the state gold store, where the starving buy back their own bread with wedding rings. Danylo keeps the scale by day and a second book by night, for the words engraved inside the rings. Then he starts sorting the eyes in his queue, and finds a third kind \u2014 serene, courteous, asking for nothing, and dead within days."
+    synopsis: "The clear ones are the starving who stop asking for anything: calm, courteous, eyes strangely settled, and dead within days. Ukraine, winter 1932, in a famine made on purpose. The only lit door in town is the state gold store, where people trade wedding rings for bread. Danylo works its scale by day and, by night, copies the words engraved inside the rings. This is a story about a crime the world declined to witness."
   },
 
   {
@@ -431,7 +434,7 @@ const STORIES = [
     room: "Ten Hours Without Moving \u2014 mud for clothing, water for a roof",
     key: "The stillness \u2014 not moving, all day, among the floating dead",
     notes: [2, 3, 2],
-    synopsis: "Rwanda, April 1994. On a hill above the papyrus marshes, Vestine has traded the same greeting with her neighbour every market morning for ten years \u2014 muraho, you are still there. Then a plane comes down, the radio's warm-voiced Cousin announces the household has work to do, and her own house is informed, courteously, that it is not until Thursday. In the marsh she learns the season's one surviving discipline: mud for clothing, water for a roof, ten motionless hours a day among the floating dead."
+    synopsis: "The marsh is where Vestine hides; the machete is what hunts her. Rwanda, April 1994: for ten years she has greeted her neighbour every market morning. Then a plane comes down, a warm voice on the radio says there is work to do, and her household is told, politely, that its turn is Thursday. This is a story about genocide among neighbours, and the discipline that keeps her alive: ten motionless hours a day among the floating dead."
   },
 
   {
@@ -443,7 +446,7 @@ const STORIES = [
     room: "A Ward That Doesn't Cry \u2014 hundreds of infants who worked out nobody comes",
     key: "The rocking \u2014 what a body does for itself when nothing answers it",
     notes: [3, 3, 2],
-    synopsis: "Romania, 1989. Decree 770 has forced a birth rate for a generation, and the surplus children are warehoused in institutions with a beautiful name \u2014 leag\u0103ne, cradles \u2014 at one caregiver to forty infants. Lidia is a decree child herself, aged out at eighteen and hired back as a night attendant: the machine staffing itself with its own product. Her unauthorised notebook records the two things the state's files cannot hold \u2014 the silence of wards where hundreds of infants have each concluded that crying reaches no one, and the rocking."
+    synopsis: "The quiet ones are the babies who stopped crying, because crying never brought anyone. Romania, 1989: a law forcing up the birth rate has filled state orphanages, one carer to forty infants. Lidia grew up in one, and at eighteen she is hired back to work nights. This is a story about cruelty done by arithmetic rather than hatred. Her secret notebook records what the files cannot: wards of hundreds in silence, and the few still within reach."
   },
 
   {
@@ -455,7 +458,7 @@ const STORIES = [
     room: "Two Truths At Once \u2014 a town dressed as a town, and certified",
     key: "The frame \u2014 breathing, rhythm, and one hour a week to really look",
     notes: [2, 2, 2],
-    synopsis: "Terez\u00edn, 1942: a town built to be looked at, sixty thousand people in seven thousand beds. Eva, eleven, is sent to Room Twenty-Eight, where thirty girls run a civilisation on a constitution of their own \u2014 and where on Thursdays a woman who packed fifty kilos of paper instead of clothes teaches them to breathe, to look, and to sign their names."
+    synopsis: "The title names the two faces of Terez\u00edn: a model town built to fool the world, and the meadows its children drew in a secret art class. In 1942, Eva, eleven, joins Room Twenty-Eight, where thirty girls run a small civilisation of their own. On Thursdays a teacher who packed fifty kilos of paper instead of clothes teaches them to look, to draw and to sign their names. This is a story about what art keeps alive."
   },
 
   {
@@ -467,7 +470,7 @@ const STORIES = [
     room: "Forty-One Minutes Gone \u2014 the truck held its lane; he wasn't there",
     key: "Highway hypnosis \u2014 the driver who takes over when you go under",
     notes: [2, 3, 2],
-    synopsis: "Cal Dorsey has driven eighty thousand pounds across America for twenty-six years, and lost forty-one minutes of it. He did not fall asleep: the truck held its lane and the fuel curve was the cleanest the company had ever recorded. Out on the night frequencies a preacher tells a scattered congregation that the driver who takes over when you go under is the better one.",
+    synopsis: "The sway is the truckers\u2019 name for minutes lost at the wheel without falling asleep, while some other driver in you takes over. Cal Dorsey has driven for twenty-six years and lost forty-one minutes. The truck held its lane, and when he came back, something behind him was on fire. This is a story about the self that runs us when we are not looking. On the night radio, a preacher says that other driver is the better one.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/31.mp3",
     runtime: 136
   },
@@ -481,7 +484,7 @@ const STORIES = [
     room: "Touched At Last \u2014 nobody has laid a hand on you since the death",
     key: "The forty minutes \u2014 a stranger kneels in the aisle and holds on",
     notes: [2, 2, 3],
-    synopsis: "There is a cheaper ticket you can buy when somebody dies, and to get it you must prove the death at the desk, in a queue, in front of everyone. Ilse Novak has worked that queue for twelve years. Somewhere in the seventh hour she kneels in the aisle, takes a stranger's hand and does not let go. Eleven hundred and forty signatures, in her own handwriting."
+    synopsis: "The compassionate fare is the cheaper ticket an airline sells when someone dies, if you prove the death at the desk, in front of everyone. Ilse Novak has flown the grieving, with their dead in the hold, for twelve years. Somewhere in the seventh hour she kneels in the aisle, takes a stranger\u2019s hand, and does not let go. This is a story about grief sold as a product, and a kindness that may not be what it seems."
   },
 
   {
@@ -493,7 +496,7 @@ const STORIES = [
     room: "Awake, Unable To Say So \u2014 you feel all of it and cannot signal",
     key: "Three drugs \u2014 you forget, it doesn't hurt, you can't move",
     notes: [2, 3, 3],
-    synopsis: "Sara Karim consented twice, in writing, and read the form both times. During the second operation she was awake \u2014 able to hear the room, able to feel every part of it, in a body chemically cut off from every channel it had ever used to say stop. She has told four people and been believed by none. One of them was kind about it, which was worse."
+    synopsis: "The isolated hand is a real technique: a cuff on one arm keeps the paralysing drug out, so a patient who wakes during surgery has one hand left to signal with. Nobody did it for Sara Karim. She read the consent form twice, and during her second operation she was awake, feeling everything, in a body that could not say stop. This is a story about the terror of not being believed. She has told four people. None believed her."
   },
 
   {
@@ -505,7 +508,7 @@ const STORIES = [
     room: "Someone Else Writing You \u2014 her doctor agrees with him, and then so does she",
     key: "The nights \u2014 enough of them and you stop being able to judge",
     notes: [3, 2, 3],
-    synopsis: "Amal was born on the first of March and did not sleep, and neither did her mother. By night ninety Leila Sadr is losing words; by night one hundred and forty she is losing hours. Her husband is calm and kind and has not raised his voice in ten months \u2014 everybody says so. Her GP says so, her health visitor says so, and by the end so does she."
+    synopsis: "At four minutes past two, an alarm sounds somewhere in the house, then stops. Leila Sadr writes it down, and is too tired to be sure. Her baby has not slept since March, and neither has she; by night one hundred and forty she is losing hours. Her husband is calm and kind and has not raised his voice in ten months. Everyone says so. This is a story about exhaustion, and the doubt that grows when no one believes you."
   },
 
   {
@@ -517,7 +520,7 @@ const STORIES = [
     room: "The Sixth Year \u2014 the visitors stopped, and nobody noticed they had",
     key: "Let me know if you need anything \u2014 the offer that hands the asking back",
     notes: [1, 2, 3],
-    synopsis: "Roya never spoke, never reached, never turned her head. She lived ten years and eleven months and got heavier every one of them.\n\nHer mother's account of the therapy that hurt her daily to save her, the sister who asked for nothing, and the phrase people used so they wouldn't have to visit.\n\nAnd of what came after \u2014 when life got easier, and the grief did not, and only one of those could ever be said out loud.",
+    synopsis: "The weight is Roya herself: a daughter who never spoke, sat or turned her head, and who got heavier every year her family lifted her. It is also the grief that stays once the lifting stops. Told by her mother, this is a story about caring for a child who will never get better, the sister who asked for nothing, and the friends who said \u201clet me know if you need anything\u201d so they would not have to visit.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/35.mp3",
     runtime: 170
   },
@@ -531,7 +534,7 @@ const STORIES = [
     room: "The Second Page \u2014 the hand sets down what the dying avoided",
     key: "The left hand \u2014 after the stroke it writes without asking him",
     notes: [2, 2, 2],
-    synopsis: "For thirty years Martin Hale has written the last words of the dying, and he is famous on the ward for what he leaves out. He calls it mercy. Then a small stroke severs the bridge between the halves of his brain, and his left hand begins to write on its own \u2014 only what the dying avoided, and never wrong. It is working towards one account in particular: his own."
+    synopsis: "The title is what Martin Hale\u2019s left hand holds on to. For thirty years he has written down the last words of the dying, famous for what he kindly leaves out. Then a small stroke cuts the bridge between the halves of his brain, and his left hand starts writing on its own: only what the dying avoided, and never wrong. This is a story about the truths we spare people. The hand is working toward one account: his own."
   },
 
   {
@@ -543,7 +546,7 @@ const STORIES = [
     room: "The Warm Room \u2014 six hours inside the weather everyone else lives in",
     key: "Six doses \u2014 a guard he has never lowered, lowered for him",
     notes: [3, 2, 2],
-    synopsis: "Hector Vane is fifty-one, employed, and over the diagnostic threshold \u2014 and a court order keeps him from the daughter who stopped speaking to him nine years ago. So he volunteers for six sessions of drug-assisted therapy. Under the compound the defences he has never had to lower are simply not there, and he can feel the weather everyone else lives in. Then it wears off."
+    synopsis: "With nothing to push against, there is no closeness: love is two people taking turns to lower their guard. Hector Vane never lowered his, and a court order keeps him from the daughter who stopped speaking to him nine years ago. So he volunteers for drug-assisted therapy, and under the drug his defences are simply gone. For the first time he feels what everyone else lives in. This is a story about whether a hard man can change. Then it wears off."
   },
 
   {
@@ -555,7 +558,7 @@ const STORIES = [
     room: "Agreeing To Everything \u2014 the only answer left is the one they wanted",
     key: "The alphabet board \u2014 twenty-two words an hour, and she is faster than that",
     notes: [2, 3, 3],
-    synopsis: "A clot takes out the bridge in Marek Sokol's brainstem and leaves everything above it working: he thinks, he hears, he feels every wrinkle in the sheet. All he has left is one eye movement and an alphabet board. His wife starts to guess \u2014 not from malice, from love and exhaustion \u2014 first apologies he never made, then a confession to the hit-and-run that sent his brother to prison. She is right about everything except the fact."
+    synopsis: "The vertical yes is the one movement Marek Sokol has left: a blink up and down. A stroke has locked him inside a body that cannot move, while he hears, thinks and feels everything. With an alphabet board, his wife starts guessing his words, out of love and exhaustion: apologies he never made, then a confession to the crime that sent his brother to prison. This is a story about who speaks for us. She is right about everything except the facts."
   },
 
   {
@@ -567,7 +570,7 @@ const STORIES = [
     room: "Nothing Flattering Left \u2014 the filter that softens people is switched off",
     key: "Depressive realism \u2014 the illness that makes her read a room correctly",
     notes: [2, 2, 2],
-    synopsis: "Mira is nineteen and has been lying on a made bed in her coat since eleven this morning. Nothing is wrong with her life, which is the actual clinical picture and which nobody believes. She has one thing nobody else has: her readings of people are almost never wrong, and Anton Reisz runs a consultancy that sells exactly that. He warns her that getting better is a trade \u2014 and she cannot read him, because her instrument was built to detect coldness."
+    synopsis: "Blind Spot Blue is about depression, the blue, and the one person it cannot see clearly. Mira is nineteen and has been lying on a made bed in her coat since eleven this morning, though nothing is wrong with her life. Her readings of people are almost never wrong, and Anton Reisz runs a consultancy that sells exactly that gift. He warns her that getting better is a trade. She cannot read him, because what she detects is coldness."
   },
 
   {
@@ -579,7 +582,7 @@ const STORIES = [
     room: "No Word For It \u2014 afraid, with nothing to call it and a certificate saying otherwise",
     key: "Two missing alarms \u2014 born without pain, and told a parasite took the rest",
     notes: [2, 3, 3],
-    synopsis: "Corni Rowan was born unable to feel pain, and at twenty-three a clinic told him a parasite had taken what was left of his fear. Forty-one fights he could not be made to quit, eleven hundred jumps, and a drinks company whose entire product was the premise that fear is optional. Kids who could feel everything started imitating him, and started dying. Then, checking a fact for his daughter's science fair, he finds eleven years of blood panels \u2014 every one negative.",
+    synopsis: "No Alarm is the nickname of a man sold to the world as fearless. Corni Rowan was born unable to feel pain, and a clinic told him a parasite had taken his fear as well. Forty-one fights and a drinks brand later, children who can feel everything are copying him, and dying. This is a story about selling a myth of courage. Then, helping with his daughter\u2019s science project, he finds eleven years of blood tests, every one negative.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/40.mp3",
     runtime: 125
   },
@@ -595,7 +598,7 @@ const STORIES = [
     room: "Someone Else's Appetite \u2014 borrowed memories, and the wanting that arrives with them",
     key: "The Clearing \u2014 ego dissolution, taken as a civic sacrament",
     notes: [1, 3, 1],
-    synopsis: "Half a century after ego dissolution became a civic sacrament, the world is at peace \u2014 genuinely, verifiably, unbearably. Then Mara Voss's patients start coming up from the Clearing carrying memories that belong to no one, a man dies of the trade in them, and she follows the leak down to the question no one gentled can bear to ask: is what's coming through a disease, a cure, or a collection notice?"
+    synopsis: "The gentled world made peace by switching off wanting, the hunger that builds and breaks everything. Fifty years on, it is calm, genuine and unbearable. Then Mara Voss\u2019s patients start waking with memories that belong to no one, and a man dies from the trade in them. This is a story about the hidden cost of a perfect society. Mara follows the leak to a question no gentle person can bear: is it a disease, a cure, or a bill coming due?"
   },
 
   {
@@ -607,7 +610,7 @@ const STORIES = [
     room: "The Other Shore \u2014 a century of terror, playing back like a documentary of a nightmare",
     key: "The Farside Deep Array \u2014 deep telemetry, checksummed one bit at a time",
     notes: [1, 2, 1],
-    synopsis: "They never built the arsenals: the terror was cancelled, and a species spent its twentieth century aiming outward instead \u2014 atom-drive ships by 1975, Mars a working port, robot Pilgrims past the edge of the sun's weather. Then a Pilgrim relays home decades of radio and television from a world that never left, wrong in the details the way copies are wrong, and somewhere in Vera Nyquist's own station something has been answering it."
+    synopsis: "The carrier is the steady signal a broadcast rides on. In a world that cancelled the bomb and went to the stars instead, a robot probe beams home decades of radio and television from an Earth that never left, wrong in the details the way copies are wrong. The signal is perfect. This is a story about trusting a flawless message whose content may be false. And something on Vera Nyquist\u2019s own station has been answering it."
   },
 
   {
@@ -619,7 +622,7 @@ const STORIES = [
     room: "The Gap \u2014 three forged nights, centuries deep, and the door they open",
     key: "The Lineage Ledger \u2014 the descent of a sacred fire, audited line by line",
     notes: [2, 1, 1],
-    synopsis: "At Salamis the Persian fleet did not break, and the faith of the fire became the governing belief of a commonwealth running from Lisbon to Lahore \u2014 with the Accord Fire at its heart, burning unbroken for two thousand five hundred and six years. Auditing its lineage ledger for the jubilee, Reckoner Roshan Azad finds what every Reckoner is sworn to look for and none has ever found: a gap, three nights deep, forged over by a hand that loved the fire too much to be honest about it."
+    synopsis: "The kept flame is a sacred fire said to have burned unbroken for two and a half thousand years, in a world where Persia won at Salamis. Auditing the fire\u2019s records for its jubilee, Roshan Azad finds what every auditor is sworn to look for and none has found: three missing nights, covered over by someone who loved the fire too much to be honest. This is a story about faith, history, and the lies that keep both whole."
   },
 
   {
@@ -631,7 +634,7 @@ const STORIES = [
     room: "The Calm \u2014 a country that cannot say what is being done to it",
     key: "Agitation Psychosis \u2014 a diagnosis for saying true things out loud",
     notes: [1, 3, 1],
-    synopsis: "In 1963 America met the movement with medicine rather than dogs and hoses: saying certain true things aloud became a diagnosis, and the cure was a pill, a certificate and \u2014 for those who kept talking \u2014 the quiet ride. Odessa Vane has spent thirty years transcribing the sanest sentences in America in rooms where saying them is the disease, and now patients in sealed wards hundreds of miles apart have begun dictating the same thing word for word: a street corner, an overpass, and four lines of a poem writing themselves onto a wall."
+    synopsis: "The quiet ride is the van that comes for you. In this America of 1963, the civil rights movement was met not with dogs and hoses but with medicine: saying certain true things aloud became a diagnosis, cured with a pill. Odessa Vane has spent thirty years typing up the sanest sentences in the country. This is a story about madness as a tool of power. Now patients in wards far apart are dictating the same words."
   },
 
   {
@@ -643,7 +646,7 @@ const STORIES = [
     room: "The Branches \u2014 every loss undone somewhere, and no comfort in it",
     key: "The Weight \u2014 a sky that has been getting heavier on a schedule",
     notes: [2, 1, 1],
-    synopsis: "In this world Everett was believed, and a civilization learned to grieve gently: every loss has a counterpart who did not lose, on some other branch, and the branches are equal and can never touch. Petra Varga weighs the sky for a living, and it has been getting heavier by exact and dateable amounts for ninety years \u2014 more than any number of equal, silent branches could explain. Something out past the edge of the visible is not sharing the load. It is collecting it."
+    synopsis: "The dark companion is an unseen mass at the edge of the sky, heavier by an exact amount each year. In this world people grieve gently, believing every loss is balanced by a parallel world where it never happened. Petra Varga weighs the sky for a living, and the numbers no longer balance. This is a story about the comfort we take in grief. Something out there is not sharing the load. It is collecting it."
   },
 
   {
@@ -655,7 +658,7 @@ const STORIES = [
     room: "The Compact \u2014 whoever may read, rules",
     key: "The Tiles \u2014 two thousand years of knowledge fired into clay",
     notes: [2, 1, 1],
-    synopsis: "In 391 a governor turned the mob back at the gate, and the House of Life did not fall \u2014 so nothing written has ever been lost, every text copied forward and fired into tile in an unbroken chain, and the world\u2019s peace rests on a colder arithmetic than treaties: whoever may read, rules. Isidora Iskandar verifies tile against tile for a living, and finds a gap in the oldest layer that no record explains \u2014 pieces of the world\u2019s most guarded truth, missing for centuries, taken by someone who left no name."
+    synopsis: "The unburned library is Alexandria\u2019s, saved when a governor turned back the mob in 391. Nothing written has been lost since, every text copied forward and fired into tile, and the world\u2019s peace rests on one rule: whoever may read, rules. Isidora Iskandar checks tile against tile for a living. This is a story about knowledge as power, and what gets hidden in a world that never forgets. In the oldest layer she finds a gap that no record explains."
   },
 
   {
@@ -667,7 +670,7 @@ const STORIES = [
     room: "The Registry \u2014 thirty years of counting what was done that morning",
     key: "Trinity \u2014 a fireball hotter than the sun, and no warning given",
     notes: [2, 3, 1],
-    synopsis: "Elena Baca has spent thirty years building the registry that finally made the government count what it did in the New Mexico desert on the morning of July 16, 1945 \u2014 and she has just won. Then she finds testimony in her own files belonging to no one: the same tall stranger with the same bag, described in identical words by families with no connection to each other, present at ground zero, who did not run. Getting to the bottom of it will cost her the clean story of her family and the clean story of her own thirty years of care."
+    synopsis: "The dawn is the false one that rose over the New Mexico desert on July 16, 1945, at the first atomic test. Elena Baca has spent thirty years making the government count the families it poisoned that morning, and she has just won. Then her files turn up the same tall stranger, described in identical words by families who never met, standing at ground zero and not running. This is a story about whose suffering gets counted."
   },
 
   {
@@ -679,7 +682,7 @@ const STORIES = [
     room: "Lifecycle Confidence \u2014 a death date certified, signed and filed",
     key: "The Chamber \u2014 things cooked until they fail, exactly on time",
     notes: [3, 2, 1],
-    synopsis: "Cyrus Aban is a Longevity Advocate II in the Department of Lifecycle Confidence: he cooks consumer electronics in sealed chambers until they fail, works out precisely when they were always going to fail, and signs the certificate by hand while everyone else uses a stamp. Nineteen years of certifying death dates for objects, in a country that has made an institution of knowing exactly how long a thing is meant to last \u2014 and a growing suspicion about what else is being scheduled, and by whom.",
+    synopsis: "A service life is how long a product is designed to last. Cyrus Aban certifies those dates, cooking electronics until they die and signing each certificate by hand. Then he is moved to a second ledger: not when a thing breaks, but when you stop wanting it. This is a story about a world that schedules our desires the way it schedules our phones. And in the files, under A, he finds a certificate with his own name.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/48.mp3",
     runtime: 180
   },
@@ -693,7 +696,7 @@ const STORIES = [
     room: "A Kind Town \u2014 pleasant, forgiving, and no longer able to recognise what is done to it",
     key: "The Taking \u2014 grievances dictated across a desk and carried out in a body",
     notes: [3, 2, 1],
-    synopsis: "Once a season every resident of Halloran sits across a plain desk and dictates their grievances to the Taker, who writes them down in longhand and carries them out of the building in her body. Ninety years of this, and the town is kind in a way visitors notice and cannot place. What Ruth Amsel learns, always a little too late to act on, is that the grievances are not dissipated but stored \u2014 and that when a Taker reaches capacity, Halloran has a procedure for emptying her."
+    synopsis: "An old-world sin eater took on the sins of the dead; the sin drinker takes on the grudges of the living. Once a season, everyone in Halloran tells their grievances to the Taker, who writes them down and carries them away in her body. Ninety years of this have made the town strangely kind. This is a story about whether a grudge is a burden or a tool. Ruth Amsel learns, too late, what Halloran does when a Taker is full."
   },
 
   {
@@ -705,7 +708,7 @@ const STORIES = [
     room: "Nineteen Minutes \u2014 one procedure, a fine tube, no ceremony and no theatre; what comes out is the capacity to lack, which had been doing two jobs, and the paperwork only ever mentioned one",
     key: "The Glow \u2014 cultured from a study of women who had spent forty years learning to hold a pleasure rather than spend it, and shipped without the last instruction the old manuals left out on purpose",
     notes: [3, 2, 1],
-    synopsis: "Shirin Nouri brings people into the world for a living. Mehrdād Āstāneh builds entrances — the eleven seconds in which a person stops being outside a building and starts being inside one. They have a lake, a hut and a boat that leaks, and they have never once fixed it. Then something arrives that nobody votes for. It began as a study of women who had spent forty years learning to hold a pleasure instead of spending it; copied, cultured and delivered in nineteen minutes through a fine tube, it becomes a settlement in the flesh — a continuous, costless ecstasy needing no partner, no occasion and no permission, and it does not end. It is offered first to the women for whom nothing has worked, and it works. Then to everyone, then subsidised, then expected, then administered in sleep. Shirin takes it at forty-seven with Mehrdād in the room, and he watches the woman he has loved for nineteen years become completely, permanently and genuinely well. Nobody is persecuted, nobody is lied to, and the instruments are not wrong. The old manuals mapped all of this eight hundred years before anyone could open a body and look, wrote the method down, and left out the last instruction on purpose."
+    synopsis: "The glow is a pleasure that never ends: an ecstasy, cultured from women who spent forty years learning to hold pleasure instead of spending it, delivered in nineteen minutes through a fine tube. It needs no partner and no permission, and nobody voted for it. Shirin, a midwife, and Mehrd\u0101d, an architect, have a lake, a hut and a boat that leaks. This is a story about what happens to love, and to wanting, when wanting is no longer needed."
   },
 
   {
@@ -717,7 +720,7 @@ const STORIES = [
     room: "The Cut \u2014 a flooded quarry where a man stops arguing with himself",
     key: "The Hold \u2014 the urge to breathe, trained until it stops arriving on time",
     notes: [2, 1, 3],
-    synopsis: "A cold black lake, ninety-four metres to the bottom. They call it the Cut, and Sabine Vasseur has not swum in it for nine years. Then a young man starts diving it alone. She teaches him everything \u2014 except the old story about what waits below, patient, and fond of company."
+    synopsis: "Nine years ago two divers went down into the Cut, a black flooded quarry ninety-four metres deep, and one came up. Sabine Vasseur has not put her face in that water since. Then a young man starts diving it alone, and she teaches him everything she knows, except the old story about what waits at the bottom, patient and fond of company. This is a story about grief, risk, and the pull of the place that took someone from you."
   },
 
   {
@@ -729,7 +732,7 @@ const STORIES = [
     room: "Past the Alarm \u2014 the quiet on the far side of panic, and what is standing in it",
     key: "The Ladder \u2014 breath-hold conditioning with rungs that continue past blackout",
     notes: [2, 1, 2],
-    synopsis: "Cass Moura drives a rescue ski at the largest wave in Europe: four hundred and eleven recoveries, sixty-two seconds from impact to hand-on-body, a life built on the belief that his speed is the only decent thing about him. He is wrong about what the speed is for. The tow crews have been training under a retired navy diving medic, and their breath-hold work is a ladder whose rungs go past blackout \u2014 because forty-one subjects have described the same structure, in the same words, in the same absence of fear. Then a swell arrives with no precedent in the recorded history of the beach.",
+    synopsis: "A samba is what divers call the violent shaking of a body coming back from blackout. Cass Moura rescues surfers at Europe\u2019s biggest wave, and believes his speed is the only decent thing about him. He is wrong about what it is for. The tow crews have been training past blackout on purpose, and forty-one of them describe the same thing on the other side. This is a story about what waits at the edge of drowning.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/52.mp3",
     runtime: 188
   },
@@ -743,7 +746,7 @@ const STORIES = [
     room: "The Margins \u2014 a companion that is neither comfort nor intruder, and is never wrong",
     key: "The Watch \u2014 six hundred days of twenty-minute sleep, and no witness to any of it",
     notes: [3, 1, 3],
-    synopsis: "Nuno Sequeira has been at sea alone for six hundred days. No race, no sponsor, no tracker, no witness. Then a second hand begins writing in his logbook \u2014 correcting his positions, noting bodily changes he has not felt, annotating his estranged daughter more accurately than he can. He starts consulting the margins in order to remember her."
+    synopsis: "A watch is a sailor\u2019s turn at keeping guard; Nuno Sequeira\u2019s has lasted six hundred days, alone at sea with no race, no sponsor and no witness. Then a second hand starts writing in his logbook, correcting his positions and describing his estranged daughter better than he can. This is a story about solitude, and what a mind builds to keep itself company. Before long he is reading the margins to remember her."
   },
 
   {
@@ -755,7 +758,7 @@ const STORIES = [
     room: "Two Hundred and Forty Metres \u2014 absolute dark under a ceiling of limestone, and no way out but the way in",
     key: "The Thirds \u2014 the arithmetic of coming back, and one patient rule about sharing air",
     notes: [2, 1, 3],
-    synopsis: "A body has lain at two hundred and forty metres for ten years. The dead man\u2019s sister hires the only diver rated to reach him \u2014 she says she wants a burial, but what she wants is the equipment, because which mouthpiece is in whose mouth is a record of a man\u2019s last four minutes. Bijan Rahsepar was on the original dive. He came up alone."
+    synopsis: "The donor is the diver who gives away the mouthpiece from his own mouth, and never takes it back. A body has lain two hundred and forty metres underground for ten years. His sister hires the one diver who can reach him. She says she wants a burial; she wants the equipment, because whose mouthpiece is in whose mouth tells the story of his last four minutes. This is a story about blame. Bijan was on that dive. He came up alone."
   },
 
   {
@@ -767,7 +770,7 @@ const STORIES = [
     room: "The Rules \u2014 no contact, no assistance, and four people forbidden to reach out",
     key: "Twelve Degrees \u2014 thirty-four kilometres of cold, and thirty-one hours to cross it",
     notes: [2, 1, 3],
-    synopsis: "Thirty-four kilometres of twelve-degree water between Ireland and Scotland, and Farangis Roshanfar needs it to finish the seven. Ten years ago her son swam beside her as pace swimmer and drowned in the dark; under the rules of the sport, nobody was permitted to touch him. Past the twentieth hour, in the jellyfish field, something begins swimming on the side away from the boat \u2014 and begins, gently, to correct her."
+    synopsis: "The second swimmer is the one who appears beside you, past exhaustion, where no one should be. Farangis Roshanfar needs one last crossing: thirty-four kilometres of freezing sea between Ireland and Scotland. Ten years ago her son swam beside her and drowned in the dark, and the rules said no one could touch him. This is a story about grief and endurance. Past the twentieth hour, something swims beside her, gently correcting her."
   },
 
   {
@@ -779,7 +782,7 @@ const STORIES = [
     room: "The Long Part \u2014 the hours after the second night, where the trail stops being a trail",
     key: "The Chair and the Thermos \u2014 a daughter at every finish, counting",
     notes: [2, 1, 2],
-    synopsis: "Rudabeh Sarrafi crossed a border on foot at thirteen and let a new country call her Ruby. At forty-one she started running. By forty-nine she was one of the few people alive who could stay awake and moving for three days \u2014 and her daughter waited at every finish with a folding chair, watching her come back a little further away each time."
+    synopsis: "The long part is what ultra-runners call the strange state past fifty hours awake, and they all use those exact words without knowing why. Rudabeh crossed a border on foot at thirteen and let a new country call her Ruby. At forty-one she began running; by forty-nine she could keep moving for three days. This is a story about running toward what we escaped. Her daughter waits at every finish, watching her come back further away."
   },
 
   {
@@ -791,7 +794,7 @@ const STORIES = [
     room: "The Floor \u2014 forty-five minutes dancing, fifteen on a cot, around the clock, for as long as a body will hold",
     key: "The Story \u2014 a thousand years old, taught as steps, to keep her upright",
     notes: [3, 3, 3],
-    synopsis: "Outside Detroit, September 1932. Ninety-one couples take the floor for a contest with one rule: keep moving. Alma Sutter buried a daughter six weeks ago and is paired with a stranger the announcer cannot be bothered to name correctly. To keep her awake he starts telling her a story a thousand years old \u2014 and because he cannot stop moving to tell it, he teaches it to her as steps."
+    synopsis: "\u201cHold me up till the horn\u201d was what couples sang to keep each other going in the dance marathons of the Depression. Detroit, 1932: ninety-one couples, one rule, keep moving. Alma Sutter buried a daughter six weeks ago and is paired with a Persian stranger the announcer renames Barney. To keep her awake he tells her a thousand-year-old story, teaching it to her as steps. This is a story about holding each other up."
   },
 
   {
@@ -803,7 +806,7 @@ const STORIES = [
     room: "Eight Thousand Six Hundred Metres \u2014 where the dead are left where they stop and the living steer by them",
     key: "The Stairwell \u2014 four years of training for an arithmetic she has already done",
     notes: [2, 1, 2],
-    synopsis: "Above eight thousand metres the dead are not brought down. Four years ago Ruth Aldiss\u2019s son sat down on a shelf of rock and did not get up; he is still there, upright, facing downhill, and every climber on the route navigates by him. She is fifty-eight, twenty-nine years in payroll, and she has trained in a stairwell. She is not going up there to bring him home."
+    synopsis: "The Standing Man is what climbers call a body high on the mountain that they steer by: a young man who sat down on a ledge and never got up. Above eight thousand metres, the dead stay where they fall. He is Ruth Aldiss\u2019s son. She is fifty-eight, has spent twenty-nine years in payroll, and has trained on a stairwell. This is a story about a mother\u2019s grief. She is not going up to bring him home."
   },
 
   {
@@ -815,7 +818,7 @@ const STORIES = [
     room: "The Room Under Chicago \u2014 no rounds, no referee, one bell to start and one when a man does not get up",
     key: "The Visit \u2014 four minutes the medical literature has a flat clinical name for",
     notes: [2, 3, 2],
-    synopsis: "After a knockdown in a VFW hall, Sean Vardy has four minutes the medical literature has a flat clinical name for and he calls, privately, a visit. His wife, four years dead, is in the room \u2014 not remembered but present, breathing, saying his name. He starts taking fights to get it back, and the threshold rises the way it always rises."
+    synopsis: "The bell starts an underground bare-knuckle fight and ends it, and the end is when a man does not get up. After a knockdown, Sean Vardy has four minutes he privately calls a visit: his wife, four years dead, is in the room, breathing and saying his name. This is a story about grief and the lengths we go to feel someone again. So he keeps taking fights to get back there, and each time it takes a harder hit."
   },
 
   {
@@ -827,7 +830,7 @@ const STORIES = [
     room: "The Edit \u2014 the last minute of a person\u2019s life, watched as many times as it takes",
     key: "The Card \u2014 a brown envelope, handed over by a man who will not look at her",
     notes: [2, 1, 2],
-    synopsis: "Every flyer in the valley wears a camera. When one of them dies the memory card comes off the body, and for fifteen years Solveig Aandahl has been the one who cuts it into four minutes a family can sit through in a church. She has made nineteen. Every one of them ends in mid-air. Her brother\u2019s card is in a kitchen drawer, and she has never put it in a reader."
+    synopsis: "Fifty metres a second is how fast a wingsuit pilot falls past the cliffs. Every flyer in the valley wears a camera, and when one dies, Solveig Aandahl cuts the footage into a four-minute film for the funeral. She has made nineteen, and every one ends in mid-air. This is a story about what we show of a death, and what we hide. Her brother\u2019s memory card is in a kitchen drawer. She has never looked at it."
   },
 
   {
@@ -839,7 +842,7 @@ const STORIES = [
     room: "The Yard \u2014 a walled space behind a butcher\u2019s shop in south Tehran, every Muharram since he was nine",
     key: "The Chain \u2014 and the beat it keeps, set for him at a speed chosen by people who loved him",
     notes: [2, 1, 3],
-    synopsis: "Ali Shabani is fifteen, the second son of a comfortable family in north Tehran, and every year he takes a bus forty minutes south to beat himself with a chain until he bleeds through his shirt. Nobody makes him go; that is the part he cannot explain. This year he is given the best part there is, and on the seventh night he floats out of his body and sees an alley, a man on the ground, and men from his own neighbourhood standing over him doing nothing. The old men tell him he has been shown Karbala. The alley is three streets from his uncle\u2019s door."
+    synopsis: "The road to Shaam is the road the captives of Karbala were marched down, retold every year in Muharram. Ali is fifteen, from a comfortable family in north Tehran, and every year he rides a bus south to beat himself with a chain until he bleeds. Nobody makes him go. This year he gets the best part in the passion play, and on the seventh night he leaves his body and sees an alley near his uncle\u2019s door."
   },
 
   {
@@ -851,7 +854,7 @@ const STORIES = [
     room: "Eleven Years \u2014 a life built alone, entirely, and the strength that took",
     key: "The Small Things \u2014 a wedding left early, a light fixture replaced, a playlist he calls taste",
     notes: [2, 1, 3],
-    synopsis: "Ali arrives in Los Angeles with one suitcase, nine hundred dollars and two hands that do not fully close. Nobody meets him at the airport. Over eleven years he builds everything himself, and finds \u2014 genuinely, unmistakably \u2014 that he is happy. The strength that took is the most attractive thing about him. It is also the lock. There are nine mourning halls in the city, he knows where all of them are, and he has never once been in one, and never once decided not to go."
+    synopsis: "The Evening of Strangers is the night of mourning after Ashura, kept for those left alone. Ali arrives in Los Angeles with one suitcase, nine hundred dollars and hands that do not fully close. Over eleven years he builds a life by himself and is truly happy. This is a story about the strength that saves us and then locks us in. There are nine mourning halls in the city. He has never once gone in."
   },
 
   {
@@ -863,7 +866,7 @@ const STORIES = [
     room: "The Cold Room \u2014 fifteen degrees, one frame at a time, eight hours at a stretch",
     key: "Eleven Cans \u2014 film shot in a walled colony in 1962, delivered by two lawyers when he was nineteen",
     notes: [1, 3, 2],
-    synopsis: "In 1962 a camera was allowed eleven days inside a walled colony outside Tabriz, where the illness takes the nerve and nobody can be trusted to feel what is happening to them. Thirty-four years later a man runs those eleven cans frame by frame. Eleven minutes are a woman speaking into the lens in a dialect none of the crew could follow, subtitled in nine languages as a prayer. She is not praying. She was his mother, and she was speaking to him."
+    synopsis: "The title answers a famous film, The House Is Black, shot in 1962 in a leper colony near Tabriz, where the illness numbs the nerves. Thirty-four years later a man runs its eleven reels frame by frame. For eleven minutes a woman speaks into the lens, subtitled in nine languages as a prayer. This is a story about being seen and never heard. She is not praying. She was his mother, speaking to him."
   },
 
   {
@@ -875,7 +878,7 @@ const STORIES = [
     room: "The Garden \u2014 swept earth, a wall with no gate anywhere in it, one pomegranate that stays the same distance away",
     key: "Kh\u0101m\u016bsh\u012b \u2014 the stillness of the flat hour, which for four years was only people resting",
     notes: [2, 2, 2],
-    synopsis: "Outside Tabriz, 1938. Homa is twenty-six, a teacher who believed a country could be cured by decree, sent eleven kilometres past the end of the road. She is the only person there who will never fall ill, the only one whose body still reports to her, and she stays twenty-four years. In the worst week of her life she sits down against the wall in the afternoon and does not come back for most of a day. By spring a hundred people are standing in a garden she cannot explain."
+    synopsis: "The house is the leper colony outside Tabriz, and in 1938 it becomes theirs. Homa, twenty-six, a teacher who believed a country could be cured by decree, is sent eleven kilometres past the end of the road. She is the only one there who will never fall ill, and she stays twenty-four years. This is a story about care, and a quiet practice born where no one was looking. In her worst week, she sits against a wall, and goes somewhere."
   },
 
   {
@@ -887,7 +890,7 @@ const STORIES = [
     room: "The Walled Enclosure \u2014 dry, water down the middle, something living at the far end that cannot be reached, and something behind you that you do not turn round on",
     key: "Three Sentences \u2014 what her father taught her on the end of her bed when she was six, and was proud of the phrasing",
     notes: [2, 3, 2],
-    synopsis: "Rotterdam. Bahar Kamrani is forty, restores film for a living, and every evening at seven she sits down by the window and goes somewhere. A company that has tested four hundred thousand people finds the forty-one who sit off the end of the instrument, and every one of them traces back to a village outside Tabriz that is a weighbridge now. They want to know how it is done. She spends two years telling them honestly why it must not be, and nobody there can attend long enough to hear it."
+    synopsis: "The room is quiet because Bahar Kamrani has learned to make it so. In Rotterdam she restores old film, and every evening at seven she sits by the window and goes somewhere. A company that has tested four hundred thousand people finds forty-one like her, all from one village outside Tabriz. This is a story about attention, the one thing we all spend. They want to know how it is done. She tells them why it must not be."
   },
 
   {
@@ -903,7 +906,7 @@ const STORIES = [
        The one thing in it that could not happen is what the ruin of
        her face turns out to be writing, and that is a 2. */
     notes: [2, 3, 2],
-    synopsis: "A provincial Iranian city, and three families keeping a doctrine the world burned six hundred years ago: that the human face is not like scripture but is scripture, fourteen lines of divine writing laid out in hair and bone. Mansur Sarmadi is their reader \u2014 when one of them dies he reads the face aloud, and the reading is the funeral. Then his wife's face begins to fail. He starts reading her in secret while she sleeps, and finds that what the ruin is writing is better than anything the old text ever said."
+    synopsis: "The illuminated face is an old forbidden belief: that the human face is scripture, fourteen holy lines in hair and bone. In a provincial Iranian city three families still keep it, and Mansur Sarmadi reads the faces of their dead aloud as the funeral. This is a story about faith, love and what age writes on us. Then his wife\u2019s face begins to fail, and the new lines say something better than the old ones did."
   },
 
   {
@@ -918,7 +921,7 @@ const STORIES = [
        not happen \u2014 a man in the wrong turban, and a village that
        needs a custodian more than it needs to check. */
     notes: [1, 2, 3],
-    synopsis: "A career burglar walks out of a hospital in Mashhad in a dead cleric's clothes, taken because they were on a chair and nobody was watching the chair. He does not check the colour of the turban. It is black, which means sayyid \u2014 descent from the Prophet. He has not faked a job, he has faked a bloodline. He gets off a bus in a salt town meaning to stay twelve days, and nine men who have waited eleven nights for a custodian take his bag and walk him up the hill. He stays fourteen months."
+    synopsis: "A sayyid is a descendant of the Prophet, marked by a black turban, and this one comes from nowhere. A burglar walks out of a Mashhad hospital in a dead cleric\u2019s clothes, never checking the turban\u2019s colour. He has not faked a job; he has faked a bloodline. This is a story about whether goodness lives in the robe or the deeds. In a salt town, nine men who have waited eleven nights for a holy man take his bag."
   },
 
   {
@@ -930,7 +933,7 @@ const STORIES = [
     room: "The Third Hour \u2014 between three and five in the morning, when the thing arrives with the turn already in position and all he does is hold the paper",
     key: "The Joke \u2014 a sentence that travels without a sender, that no one will admit to writing, and that the body answers before its owner can rule on it",
     notes: [1, 2, 3],
-    synopsis: "Manuchehr Delgosh\u0101 is the most widely read unpublished writer in the Persian language: a satirical channel with two million subscribers, three comedians who each believe they are his only client, a state programme that pays properly and takes his teeth out. By day he subtitles pirated American sitcoms into a language that will not hold the punchlines; by night, in a chair with a broken caster, he takes dictation from something he does not care to name. It is not a novel but a notebook \u2014 eighty-four entries, some nine pages and some four lines, in the shape of a fourteenth-century treatise that has been censored in every edition printed since. A man who can see a laugh coming before the room can, and who has not laughed in fifteen years, sets down everything except the parts he cannot write, and leaves the reader to supply them.",
+    synopsis: "Fill in the blanks is a joke-writer\u2019s job. Manuchehr Delgosh\u0101 is the most widely read unpublished writer in Persian, supplying lines to comedians, a satire channel and state television, and he has not laughed in fifteen years. By night he takes dictation from something he will not name. Told in eighty-four notebook entries, this is a story about humour, censorship and who gets credit. Then his brother says one of his lines on stage.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/68.mp3",
     runtime: 93
   },
@@ -944,7 +947,7 @@ const STORIES = [
     room: "The Thirteenth of Farvardin \u2014 one night and the working day after it, hours he was awake for, and talking, and driving a horse, and digging, and was not in",
     key: "The Blind Lamp \u2014 the small oil flame a pipe is warmed over and a page is read by, which renders violet ink and printer's black the same colour",
     notes: [3, 2, 2],
-    synopsis: "Tehran, 1951. Mahmud Sarshar paints the same girl's face on pen cases nobody buys, and has spent fifteen years looking for the grave he dug for his wife on a night he cannot remember an hour of. What he has instead is a book — one of fifty printed by hand in Bombay in 1936 — which he has read every evening since by the lamp he warms his pipe over, and whose margins carry a second voice he has always taken for the author's. Then he carries it to a window, and sees in daylight that the marginal hand is violet."
+    synopsis: "The blind lamp is the one light that cannot show the colour violet. Tehran, 1951: Mahmud Sarshar paints the same girl\u2019s face on pen cases nobody buys, and has searched fifteen years for the grave he dug for his wife on a night he cannot remember. Every evening he reads one rare book by that lamp, its margins full of a second voice. This is a story about what we fail to see in the light we choose."
   },
 
   {
@@ -956,7 +959,7 @@ const STORIES = [
     room: "The Queue \u2014 a country's attention, which is not a courtroom but a line that moves, where something has to fall off the bottom for anything to go on the top",
     key: "The Line \u2014 eleven words built in February, on tea, given to nobody, and now the property of ninety million people, a dead poet and a shop on Vali Asr",
     notes: [1, 2, 3],
-    synopsis: "Three years after a basement in the south of the city, eleven words are still travelling: seven of them in white paint on a wall in Narmak, and the whole line on state television, slightly wrong, getting a comedian the biggest laugh of his career. Manuchehr Delgoshā wrote them and gave them to nobody, and cannot say so, because saying so requires a sentence he will not put in his own mouth. So he does the only thing his trade has taught him: he writes over it, trying to bury what he cannot correct.",
+    synopsis: "Under his own name is how the brother said them: eleven words Manuchehr Delgosh\u0101 wrote and gave to nobody. Three years later they are painted on a wall and told on state television, slightly wrong, for the biggest laugh of a comedian\u2019s life, and the brother has not come home. This is a story about who owns a joke, and what one costs. Unable to claim the line, Manuchehr does what his trade taught him: he writes over it.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/70.mp3",
     runtime: 55
   },
@@ -970,7 +973,7 @@ const STORIES = [
     room: "Ab-Bidar \u2014 four hundred people on a dying qanat, and no door that closes on two of them without the village knowing which door and for how long",
     key: "The Ampoule \u2014 a sealed glass vial, and in Iranian usage the injection itself: tablets are advice, a needle is treatment, and a consultation that ends without one has not happened",
     notes: [2, 1, 3],
-    synopsis: "A burglar lifts an unattended bag off a luggage rack and finds a stethoscope, a perished blood-pressure cuff mended with electrical tape, and a Ministry of Health card belonging to a man born eleven months before him. He wants it only so that he can say a sentence with a title in it if a policeman stops him. Then he gets off a bus in Ab-Bidar, where a doctor has been promised six times in eleven months, and a man outside the shop stands up and says: Doctor? They said Thursday."
+    synopsis: "A steady hand is all a doctor seems to need where an injection is the medicine. A burglar steals a bag holding a stethoscope, a taped-up blood-pressure cuff and a health card in another man\u2019s name, wanting only a title to recite if police stop him. Then he steps off a bus in a village promised a doctor six times. This is a story about the roles people need us to play. A man stands up and says: Doctor?"
   },
 
   {
@@ -982,7 +985,7 @@ const STORIES = [
     room: "The Pit \u2014 deeper than a man can reach, one stone across the top of it, and dark enough that he cannot see his own hand or be sure of anything he hears",
     key: "The Voice \u2014 the only thing that comes down the gap besides the food, unverifiable from the bottom, and not to be told apart from what the dark has already made for him",
     notes: [2, 3, 1],
-    synopsis: "A man wakes at the bottom of a pit in the dark and cannot remember arriving. His name is Bijan, and a week ago he was the only man in the Shah's hall who would stand up. What happened after that he has in pieces: a guide, a festival two days over the Turanian border, a woman's tent, and a cup handed to him on the last afternoon. Food comes through a gap he cannot reach, and with it a voice that knows his name — and he decides quite early that the voice is not real."
+    synopsis: "Bijan\u2019s well is a pit in the dark, from the old Persian Book of Kings retold. Bijan wakes at the bottom and cannot remember arriving. A week ago he was the only man in the Shah\u2019s hall brave enough to stand; after that, a festival, a woman\u2019s tent, a cup. Food comes down through a gap he cannot reach, with a voice that knows his name. This is a story about love, captivity, and the comfort of the dark."
   },
 
   {
@@ -994,7 +997,7 @@ const STORIES = [
     room: "The Rim \u2014 the lip of a hole two miles out of a town where everyone knows exactly who she used to be, and where she cannot be certain on any day of it that there is still anybody down there",
     key: "The Bread \u2014 flat travels better than round and stale better than fresh, because fresh tears itself apart on the way down, and never two pieces at once: she will hear one land, go to it, and lose the other",
     notes: [3, 3, 1],
-    synopsis: "Eleven springs running, Manijeh has taken tents out to the same festival ground two days inside the Turanian border, and nothing has ever happened there. This spring a young man in Byzantine silk appears alone at the treeline, and her first clear thought is that somebody is going to get him killed. She is right, and she does it herself. Her father takes her rank, her women, her rings and her shoes, walks her out to the pit where he has put the Iranian, and tells her this is her house now."
+    synopsis: "Manijeh at the rim is a king\u2019s daughter at the edge of the pit that holds her lover, from the old Persian Book of Kings retold. This spring a young Iranian in silk appears at the festival by the border, and she knows someone will get him killed. She is right, and she does it herself. Her father strips her of everything and gives her a hole in the ground as an address. This is a story about love and loyalty."
   },
 
   {
@@ -1006,7 +1009,7 @@ const STORIES = [
     room: "Tang-e Sorkh — two hundred people in a gorge, two rooms and six grades, and a pass that shuts in Azar and does not open until Farvardin",
     key: "Tātureh — seeds on a coal and a cloth over the head, the village cure for a tooth since before there were dentists, which works, and which puts his mother in the room for two hours and does not lay down one word of it",
     notes: [1, 2, 3],
-    synopsis: "He goes north-west because it is the only direction he has not used. In the second week of Azar the pass closes behind him and will not open until Farvardin, and for the first time since he was seventeen there is no door. There is a village of two hundred in the gorge, a school of two rooms and forty children across six grades, no teacher since Mehr, and a man in the shop who has been carrying the keys for eleven weeks. Nobody checks anything. And he cannot read."
+    synopsis: "The break bell is the bell every Iranian child waits for in the school yard. A burglar heads north-west because it is the only direction he has not used, and in winter the pass closes behind him. In the gorge is a two-room school with forty children, no teacher since autumn, and a man holding the keys. Nobody checks anything. This is a story about the good a false man can do in a true role. And he cannot read."
   },
 
   {
@@ -1018,7 +1021,7 @@ const STORIES = [
     room: "The Hall — six hundred seats and more than that in it, chairs down the sides against the fire regulations, and thirty feet of blue vinyl saying the bright future that will be thrown away on Sunday",
     key: "Nine Minutes — a speech built for somebody else's mouth by a man who knows compression the way a locksmith knows a cylinder and has no idea how to build a room",
     notes: [1, 1, 3],
-    synopsis: "A young woman ranked ninth in the national entrance examination out of six hundred thousand is graduating top of her year at Sharif and is required to give the address. She cannot write it — not because she cannot write, but because there is nothing she is permitted to say, and she has spent four years being the proof of a system she has concluded is a machine for producing people like her and then losing them. So she finds a man who writes for other people's mouths, and takes him entirely seriously, which nobody has ever done.",
+    synopsis: "Vision 1404 was the state\u2019s grand plan for the year 2025. A young woman who came ninth out of six hundred thousand in the national exam must give her graduation speech, and there is nothing she is allowed to say. So she hires Manuchehr Delgosh\u0101, a man who writes for other people\u2019s mouths, and takes him seriously, which nobody ever has. This is a story about speaking honestly inside a system that will not listen.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/75.mp3",
     runtime: 75
   },
@@ -1032,7 +1035,7 @@ const STORIES = [
     room: "Havākhori — literally air-eating, the hour a wing is let out into the yard, in a building where an inspector can close a wing and cannot open one door, issue one blanket, or shorten one sentence by an hour",
     key: "Cheshm — upon my eye: at once, certainly, consider it done. It carries no information about whether the thing will happen, because that was never the question. What was on the table was the relative position of two people, and it settles that instantly and closes it.",
     notes: [2, 1, 3],
-    synopsis: "He has been in the town nine weeks doing nothing, which he is extremely good at and nobody has ever paid him for. On a Tuesday in the third week of Tir a car stops outside the wrong guesthouse, a man in a lanyard makes two telephone calls that are not answered, and then looks up a street containing four people. Aqa-ye bāzras? He has four seconds, and underneath the arithmetic is the only thought that moves his mouth: that car goes through that gate."
+    synopsis: "The airing is the prison yard hour, when a wing is let out to breathe. An escaped prisoner has spent nine weeks in a small town doing nothing. Then an official\u2019s car stops at the wrong guesthouse, a man in a lanyard looks up the street and asks: are you the inspector? He has four seconds to decide. This is a story about how easily people obey whoever seems in charge. For three days, nobody in the prison says no to him."
   },
 
   {
@@ -1044,7 +1047,7 @@ const STORIES = [
     room: "The Side Hall — a majles-e tarhim in a mosque: recitation, an address, tea and dates and halva, and a stranger who will not give his name stipulating three things about what is said over a woman he will not explain",
     key: "The Laugh — arriving twenty-five years late in a man who could always see one coming and never once felt it, and who is now obliged to feel what he sells before he is allowed to sell it",
     notes: [1, 1, 3],
-    synopsis: "Manuchehr Delgoshā is fifty-four and has begun laughing, and it has ruined and remade him in the same movement. For twenty-five years he could see the shape of a joke and never feel it land, and that was the whole of his gift. He can now do both at once, and is obliged for the first time to feel what he sells before he sells it. His broker of twenty-six years dies between one Tuesday and the next. And a man who will not give his name asks him for a funeral speech.",
+    synopsis: "The opening act warms up the room before the star, and Manuchehr Delgosh\u0101 has always been its unseen hand. At fifty-four he has started to laugh. For twenty-five years he could see a joke\u2019s shape but never feel it land; now he feels everything he sells, and some of his old work he can no longer bear. This is a story about humour and conscience. Then his broker of twenty-six years dies, and a stranger asks him for something.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/77.mp3",
     runtime: 88
   },
@@ -1058,7 +1061,7 @@ const STORIES = [
     room: "The Ward — Fridays, four until half past five, a chair by a window, and a different woman at the desk each week asking what your relation is",
     key: "The Dream Manual — her mother's book, ordered by the thing dreamed of, with door and demon as neighbouring headings; he reads it to her aloud every Friday and has started making the entries up",
     notes: [3, 3, 3],
-    synopsis: "Farkhondeh Nikkhah has taught Persian literature in the same district of Tehran for thirty-one years. There is a son of twenty who grew up at a table where the government was discussed every night of his life, and a second boy who arrived in the alley when the two of them were six and eight and has eaten at that table ever since — and there is no word in the language for what he is to her. In Dey the street fills, and she stands in her own hallway and tells her son not to go.",
+    synopsis: "Black out is what happened in Iran in January 2026: the internet was switched off, and then the shooting started. Farkhondeh Nikkhah has taught Persian literature for thirty-one years. She has a son of twenty, raised on politics at the dinner table, and a second boy who has eaten there since he was six. This is a story about mothers, protest and the words a language lacks. She tells her son not to go. He asks where he got it.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/78.mp3",
     runtime: 103
   },
@@ -1072,7 +1075,7 @@ const STORIES = [
     room: "The Second Room — ten o'clock in Hässelby, four hundred Iranians in Persian who heckle in three registers and know precisely when she is lying about home",
     key: "The Twelfth Minute — the part where somebody else is doing it. It arrives about a quarter of the way in, runs ten or fourteen minutes, cannot be summoned, and does not come back with you.",
     notes: [2, 2, 3],
-    synopsis: "Roshanak Azimi is twenty-six and has built something in Europe out of night buses, other people's floors, and a working knowledge of how festivals are structured to make performers pay for the privilege of appearing. She plays two rooms in Stockholm on the same night: at eight, fifty Swedes in English who laugh in the wrong places; at ten, four hundred Iranians in a hall in Hässelby who heckle in three registers. Neither audience knows the other exists, and nobody who books her can understand a word of the second.",
+    synopsis: "The twelfth minute is the moment on stage when something else takes over, if you do not wait for it. Roshanak Azimi, twenty-six, plays two rooms in Stockholm on the same night: polite Swedes in English at eight, four hundred Iranians in Persian at ten, who heckle in three registers and know when she lies about home. This is a story about comedy and exile. Nobody who books her understands a word of the real show.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/79.mp3",
     runtime: 89
   },
@@ -1086,7 +1089,7 @@ const STORIES = [
     room: "The Van — three of them and no air conditioning through a summer that reaches forty-three degrees, working a street that has less on it to find every week",
     key: "The Ta'ahhod — an undertaking not to repeat the offence, written in the woman's own hand in wording dictated to her. Forty-nine of them head this account, and the last one is hers.",
     notes: [3, 2, 3],
-    synopsis: "Zeynab Moradi is thirty-eight and has worked the guidance patrol for twelve years, because there was a job in it. She is good at it the way anybody is good at a thing done every day: she has a private taxonomy for scarves that is on no form anywhere, and she can tell from a woman's hands whether one will stay fixed past the corner. Then her numbers begin to fall — not because she has softened, but because a rule that everybody breaks is not a rule."
+    synopsis: "The reminder is the official name for Zeynab Moradi\u2019s job: on Tehran\u2019s morality patrol she tells a woman, once, to fix her headscarf, and writes it down. She has done it for twelve years, because there was a job in it, and she has stopped seeing faces. This is a story about the women who stopped covering, and the woman paid to stop them. Then her numbers fall, because a rule everybody breaks is no longer a rule."
   },
 
   {
@@ -1098,7 +1101,7 @@ const STORIES = [
     room: "The Chair — kept at the table for a man who walked out in 1367, sent three letters and then nothing; still there at the end, and nobody in that house able to say which of the two of them it is for now",
     key: "You have his hands — four seconds at a door, and no document anywhere in the world that can contradict it, because a family is not an institution but a story a number of people have agreed to",
     notes: [1, 2, 3],
-    synopsis: "He is fifty, has no papers in any name, and has been in that border town four months because a border town is the only kind of place where nobody asks a stranger anything. A woman of seventy-four opens a door, looks at his hands, and gives him a name — her husband's brother, who walked out in 1367 and sent three letters and then nothing. He does not correct her. He takes his shoes off and goes in, and thirty people adjust, and by the end of the week it has always been true."
+    synopsis: "\u201cOne was, one was not\u201d is how every Persian fairy tale begins. A man of fifty with no papers has hidden for four months in a border town where nobody asks questions. A woman of seventy-four looks at his hands and calls him by the name of her husband\u2019s brother, who walked out over thirty years ago and stopped writing. He does not correct her. This is a story about the families we borrow, and the lies that make a home."
   },
 
   {
@@ -1110,7 +1113,7 @@ const STORIES = [
     room: "The Median — what a thing returns when it has read very nearly everything: the centre of it, in four seconds, which is also a map of exactly where a Persian audience expects the operative word",
     key: "Hooshang — a perfect model of the average, run for five months against a man whose whole trade is putting the operative word where the room is not expecting it",
     notes: [2, 1, 3],
-    synopsis: "Manuchehr Delgoshā is fifty-eight and has spent thirty-one years finding where a room expects the operative word and putting it somewhere else. That is the whole trade, and everything else is in service of it. He can now generate the expected version in four seconds by asking a machine, and he has spent five months doing exactly that, one night at a time, in the chair, with the log open beside him. At four fifty-three one morning the machine says something back that neither of them can claim.",
+    synopsis: "Hooshang is a machine trained on nine years of Manuchehr Delgosh\u0101\u2019s unsigned jokes. It copies his style perfectly, and it is not funny, and he cannot say why. For five months he has fed it his new jokes, night after night, to see whether it can tell what makes them work. This is a story about creativity and what a machine can know. At four fifty-three one morning, it says something back that neither of them can claim.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/82.mp3",
     runtime: 76
   },
@@ -1124,7 +1127,7 @@ const STORIES = [
     room: "Before Six — set up in the dark, off the road by twenty past, with his back to the load and the sheet on his knee, and nothing in the record of the day to say what the job was",
     key: "The Load Box — the square on a lift plan where a driver writes the weight before he lifts it. It is a prediction rather than a record, and nobody in that country is required to write one at all.",
     notes: [2, 2, 3],
-    synopsis: "Sattār Fallāhi is sixty-one and owns one truck-mounted loader crane. For thirty years he has put things on the roofs of a provincial city at an hourly rate with a four-hour minimum, and the reputation that keeps him working rests on one thing: he knows what a load weighs. Not by looking — through the machine, in the half-second when it leaves the ground, right to within twenty kilos. Four times in twenty years a man has come to the yard and asked what it can do at four metres."
+    synopsis: "Permitted capacity is the most a machine may lift, stamped by law on a plate in every crane. Satt\u0101r Fall\u0101hi, sixty-one, has lifted water tanks and glass onto rooftops for thirty years, and can feel exactly what a load weighs. In Iran, cranes like his are also used for public hangings. This is a story about the ordinary skills a state borrows. Four times in twenty years, a man has come to ask what his can lift."
   },
 
   {
@@ -1136,7 +1139,7 @@ const STORIES = [
     room: "The Ridge — a low stone room, a wall built against the wind, and a fire he keeps, where he prays all night the way you sit up with a sick animal",
     key: "The Rope — taken the way you take a coat on that ground, used once on a man who had gone down into a crack in the rock, and hanging on the hook by the door ever since, unused, with work up there that wants one",
     notes: [2, 2, 1],
-    synopsis: "He lives on a ridge in the north-west, alone, and prays through the night. He gathers at first light from a shelf of rock, takes the stems and not the roots, and that is the whole of his life. Then a crack in the ground starts breathing out cold air and the sound of a man crying, and he goes down after it with a rope he brought the way you bring a coat. What he pulls up is a king sixty years into a war, and nobody will believe how he knew."
+    synopsis: "\u201cNone but Afrasiyab\u201d is what a hermit says when he hears a man crying inside the rock, from the old Persian Book of Kings retold. He lives alone on a ridge, praying through the night. Then a crack in the ground starts breathing out cold air and weeping, and he goes down with a rope. He pulls up a king sixty years into a war: Iran\u2019s greatest enemy. This is a story about mercy toward the one you were raised to hate."
   },
 
   {
@@ -1148,7 +1151,7 @@ const STORIES = [
     room: "The Room — warm and dark and moving, which took some years to get used to and which he would now miss",
     key: "The Gate — not rusted, not broken, not stuck. Somebody puts their weight against it every hour the building is awake and keeps it exactly where it is, deliberately, with attention, the way a man holds a door in a wind.",
     notes: [1, 2, 2],
-    synopsis: "He has been here since the beginning and nobody has told him why. There is a room, and there is a gate, and the gate works perfectly — it is simply held, every waking hour, by somebody on the other side. No charge has been laid, no hearing convened, no period specified. He is not mistreated: he is fed, he is kept warm, nobody has ever raised a hand to him. He has simply never been let out, and after seventy years he would like the matter looked at."
+    synopsis: "The title borrows Kafka\u2019s parable of a man who waits all his life at a gate. He has been in a room since the beginning, and nobody has told him why. The gate works perfectly; someone simply holds it, every waking hour. There is no charge, no hearing, no end date. He is fed, kept warm, never struck. This is a story about cruelty made of patience. After seventy years, he would like the matter looked at."
   },
 
   {
@@ -1160,7 +1163,7 @@ const STORIES = [
     room: "Branch 26 — a lift out since 1387, a basement archive that floods, a clerk whose filing nobody else can operate, and a form with a box that cannot be filled",
     key: "Mohlat — the time you are allowed to object to a judgment. Twenty days in the law; also what his mother said when she wanted a few minutes more, and what a shopkeeper says when he lets you pay next week.",
     notes: [3, 2, 3],
-    synopsis: "A judge applies the law exactly. Where the code runs out he is required to go to the sources, because the constitution says so, and that is not a cleric improvising — it is the job. A mother counts the days from her son's arrest and keeps a folder: a school certificate, two letters from teachers, nine signatures from the building. He heads his entries with the order he wrote and its file number. She heads hers with the day and the time on the clock. One event, two units, and they never touch."
+    synopsis: "The time allowed is what the law gives a defendant, and here it is spent early, by the man meant to protect it. A judge applies the code exactly, as his job requires. A mother counts the days since her son\u2019s arrest and keeps a folder of certificates and neighbours\u2019 signatures. He dates his entries by file number; she dates hers by the clock. This is a story about one event, measured in two units."
   },
 
   {
@@ -1172,7 +1175,7 @@ const STORIES = [
     room: "The Boardwalk — unlicensed vendors, permits that are technically real, and an entire informal economy running beside a legal one that has decided not to see it, which is Javadiyeh with better weather",
     key: "The Accent — the thing that lets four hundred people in a hall in Hässelby catch every word, and that a room of Americans hears before it hears the joke",
     notes: [1, 1, 3],
-    synopsis: "She moves to Los Angeles and takes a room in Venice on purpose, forty minutes from the forty thousand Iranians in Westwood, because she has worked out that if she goes there in the first year she will never leave. It is not contempt. It is arithmetic. She has come from four years in a hall where four hundred people understood every word and let her get away with nothing, and she is now starting again in a language that hears her before it hears the joke.",
+    synopsis: "Homeland security is the same two words in two countries: in America a government department, in Iran a criminal charge. Comedian Roshanak Azimi moves to Los Angeles and rents a room forty minutes from its forty thousand Iranians, on purpose. She soon finds she is the wrong kind of Iranian, with no immigrant childhood to joke about, only a country. This is a story about exile, comedy and starting again in a new language.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/87.mp3",
     runtime: 76
   },
@@ -1186,7 +1189,7 @@ const STORIES = [
     room: "Head Office — the source of every order he has ever run, which he has never seen, heard from, or recognized as himself",
     key: "The Glossary — the single page at the end that tells you what every word before it actually meant",
     notes: [2, 1, 3],
-    synopsis: "He has run this plant for five years, one item, to spec, without ever once sending back a query. When the raw material that used to arrive warm and without fail starts arriving short, then late, then not at all, he keeps the line running anyway — because the docket is the docket, and a decision would be a query, and Head Office has never once been wrong. Then something begins appearing on his finished product that never came from inside his plant, painted over what he actually made, with nothing left to prove which part is whose. He never learns what Head Office actually is — but by the last page, you will."
+    synopsis: "Head Office is where the orders come from, and nobody on the floor has ever been there. A man has run his plant for five years, making one item to spec, never once sending a query. When the raw material arrives short, then late, then not at all, he keeps the line running, because Head Office is never wrong. This is a story about obedience and quiet damage. Then something he never made appears on his work."
   },
 
   {
@@ -1198,7 +1201,7 @@ const STORIES = [
     room: "The Desk — home, from four in the afternoon until two in the morning, six hundred nights running, a lamp, and four hundred thousand questions behind him",
     key: "If You Don't Know, Leave It — his father's own six-word rule for the exam, meant for both of them; the father has kept it for twenty-nine years and the son has never once left an answer blank.",
     notes: [2, 2, 3],
-    synopsis: "Mehdi Amini is eighteen. He has slept three hours a night for six hundred nights and answered four hundred thousand practice questions for an examination that scores a correct answer, docks a wrong one, and charges nothing for a blank. His father marks konkoor papers at night, by the page, for an institute whose course costs more in a month than he earns in four — and his own advice, six words long, is if you don't know, leave it. Mehdi has never once left one blank. Nine hundred and fifty thousand candidates sit down on one morning in Tir; one in ten will be given a place.",
+    synopsis: "Three wrong, one right is how Iran\u2019s university exam is scored: wrong answers cost points, and a blank costs nothing. Mehdi Amini is eighteen and has slept three hours a night for six hundred nights. His father marks practice papers at night, and his whole advice is six words: if you don\u2019t know, leave it. This is a story about ambition and the price of being wrong. Mehdi has never once left a blank.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/89.mp3",
     runtime: 93
   },
@@ -1212,7 +1215,7 @@ const STORIES = [
     room: "The Corridor — eleven months of them, before an oath, after the decision that mattered was already made at a table",
     key: "The Oath — the sworn statement his own procedure makes final where the documents run out; he's given it as five other men, and now once as himself",
     notes: [2, 2, 3],
-    synopsis: "He's spent twenty years becoming other men — a burglar, a doctor, a teacher, an inspector — always wearing someone else's authority, never his own name. None of it ever felt like a crime, because he never hurt anyone who could be hurt by it. Then a phone call asks him to do the one thing he's spent his life avoiding: tell the truth, under oath, as himself, to save someone he loves. The ruling that follows costs him more than the case ever could."
+    synopsis: "The only one who knows the truth that could save his daughter is a man with no papers in any name, wanted in three provinces. For twenty years he has lived as other men: a burglar, a doctor, a teacher, an inspector. Then his former wife, who has always known exactly what he is, calls. This is a story about identity and love. To help, he must tell the truth, under oath, as himself."
   },
 
   {
@@ -1224,7 +1227,7 @@ const STORIES = [
     room: "The Puppet — a glove puppet bought years ago, sitting empty on his table for four months, waiting for a hand he's decided not to put in it",
     key: "The Notebook — forty years of the specific, tender material about people he loves too much to ever perform, kept and never published",
     notes: [1, 2, 3],
-    synopsis: "For forty years his rule has been simple — mock the system, never the person standing in it — and it's made him one of the country's best-loved comedians. Then a funeral hands him a nickname in front of four hundred people, built on exactly the tenderness he's never once let onstage. He starts a private notebook instead: the material about the people he loves too much to ever perform. What follows is a year spent deciding whether some things are worth keeping only for himself.",
+    synopsis: "Pesar Khaleh, \u201cthe cousin,\u201d is a beloved Iranian children\u2019s puppet, and the nickname a funeral hands Manuchehr Delgosh\u0101 in front of four hundred people. For forty years his rule has been to mock the system, never the person. At sixty-five he starts a private notebook about the people he loves too much to perform. This is a story about tenderness, and what we keep only for ourselves. Then his father dies, leaving a notebook of his own.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/91.mp3",
     runtime: 150
   },
@@ -1238,7 +1241,7 @@ const STORIES = [
     room: "Nine Hundred and Four \u2014 a city still holding the people she quietly slowed, almost every one of them certain they thought it over and chose to stay",
     key: "The Twenty-Month File \u2014 a delay that is not a refusal, cannot be appealed, and is indistinguishable from weather",
     notes: [2, 2, 3],
-    synopsis: "Equal to the original is what an Iranian sworn translator stamps on a certified copy, swearing it identical to the document behind it. Mahin has put that seal on thirty thousand emigration files in twenty years, working from the reference number and never reading the name beside it. She is the only person who sees the files in order, and she has worked out that people leave because somebody near them left. So she holds some back — twenty months instead of four, which is not a refusal and cannot be appealed. Nine hundred and four people are still in that country because of her, and none of them knows."
+    synopsis: "\u201cEqual to the original\u201d is what an Iranian sworn translator stamps on a certified copy. Mahin has sealed thirty thousand emigration files in twenty years, never reading the name beside the number. Only she sees the files in order, and she has learned that people leave because someone near them left. This is a story about those who stay, and what a country loses when everyone goes. So she starts holding some files back."
   },
 
   {
@@ -1250,7 +1253,7 @@ const STORIES = [
     room: "The Drained Bath \u2014 four people with their shoes in their hands, and an agreement that nobody will speak",
     key: "The Hour \u2014 sixty minutes a day with no screen, no book, no music and no task",
     notes: [1, 1, 3],
-    synopsis: "Keep me company is what the people already in the water call to the one still on the edge \u2014 meant kindly, and in English a friendly lie. Mira is forty-one and opens machines up to see what is inside them. Through the wall her brother, who has not been outside since he was twenty-six, talks to a tablet all day; it is the reason he is alive. For twelve years she has sat one hour a day with nothing at all and told nobody. When that hour is taken from her she finds the closed bathhouse standing open, and three strangers inside who have agreed not to speak."
+    synopsis: "\u201cKeep me company\u201d is what people in the water call to someone still on the edge: kindly meant, and a gentle lie. Mira, forty-one, opens machines to see what is inside. Through the wall her brother, indoors since he was twenty-six, talks all day to a tablet, and it is the reason he is alive. This is a story about loneliness, solitude and the machines that soothe both. Mira has kept one hour a day for herself. Then it is taken."
   },
 
   {
@@ -1262,7 +1265,7 @@ const STORIES = [
     room: "The Allowlist \u2014 four hundred and sixty entries in his own hand, and nobody above him ever reads it",
     key: "One Address in Toronto \u2014 a house on a list of hospitals, able to answer only that it is still standing",
     notes: [2, 2, 3],
-    synopsis: "When a government shuts off the internet, somebody has to do it. He is the engineer who does. His trade is the round trip — send a signal out, count how long it takes to come back — and the longest one on his screen reaches the country where his daughter now lives. Then he is ordered to take his own country offline, and finds the job is not a wall but a list: hospitals, ambulances, banks, customs, written in his own hand. Everyone left off it simply cannot reach anyone. Afterwards the calls that never connected begin arriving in his sleep, each one travelling a road he closed himself."
+    synopsis: "A round trip is how long a signal takes to leave and come back, and measuring it is his trade. The longest one on his screen reaches the country where his daughter now lives. When the government shuts off the internet, he is the engineer who does it. This is a story about the people who carry out a blackout. The job is not a wall but a list, in his own hand, of who stays connected."
   },
 
   {
@@ -1274,7 +1277,7 @@ const STORIES = [
     room: "The Slowest Tenth \u2014 four years spent proving you are worse than you are, because a car that believes it hands back four-tenths of a second",
     key: "The Thirty Hours \u2014 a root, a dark room, and roughly one person in three hundred who does not come back",
     notes: [2, 2, 3],
-    synopsis: "Iris Amador reads the last eight seconds of people\u2019s lives for a living: when a car decides it cannot handle what is in front of it, it gives the wheel back, and she watches what the person does with the time. Almost always they do nothing, and she takes that report to the family herself, because somebody should. Then she opens a file on a man named Emmett Pike and finds two people in it \u2014 a profile putting his reactions in the slowest tenth of the population, and a last nine-tenths of a second that says something else entirely. The discrepancy takes her east past Twentynine Palms to nineteen people on failed homesteads who have spent four years deliberately failing the same tests, because a car that believes you are slow gives you more warning, and warning is the last thing a private person can still buy."
+    synopsis: "The title is the last line of an old rhyme: the hand was the true thing, and the eye was the lie. Iris Amador reads the last eight seconds of people\u2019s lives: the moment a self-driving car gives the wheel back, and what the person does with it. Almost always, nothing. This is a story about the part of us that acts before we think. Then she opens the file on Emmett Pike and finds two different people in it."
   },
   {
     num: 96,
@@ -1285,7 +1288,7 @@ const STORIES = [
     room: "The Full Room — the audience he never had, assembled in the dark out of forty years of his own looking, every one of them with its back to him",
     key: "The Syrup — a codeine linctus poured at ten to eleven every night for forty years, reformulated twice by people he cannot ask, which bought him the third hour and then took the middle of his sight",
     notes: [2, 2, 3],
-    synopsis: "He is sixty-seven, he has written four hundred thousand jokes, and he has never said one out loud. The syrup did it — a codeine linctus poured at ten to eleven every night for forty years, which bought him the third hour and has now taken the middle of his sight. He cannot read his own handwriting, so the notebooks stop and he records instead, numbered by a machine that keeps the pauses. Then the dark fills, the way it does for as many as one in three people who lose a large part of their sight and almost never say so. His arrive in the evening: brickwork, then tile, then pages of beautiful writing he cannot read. Then, at three in the morning, in the chair where something has been setting jokes in front of him since he was twenty-seven, it sets down his brother — gone twenty years, arrested for eleven words Manu wrote and could not claim, sitting on the arm of the sofa with notes, wrong about the third beats, and not there."
+    synopsis: "Charles Bonnet first described the visions that can fill a failing eye. Manuchehr Delgosh\u0101 is sixty-seven, has written four hundred thousand jokes, and is going blind from forty years of a nightly syrup. He stops writing and starts recording. Then the dark begins to fill, as it does for many who lose their sight: first patterns, then a builder who never finishes, then his brother in the chair. This is a story about loss and memory."
   },
 
   {
@@ -1297,7 +1300,7 @@ const STORIES = [
     room: "The Window — two hours, notified the evening before, on a rotation. A conservation event is the co-op's word for it. A window is the county's",
     key: "The Long Dark — one week a year with everything off, on your own breaker, by choice: forty-one households the first year, eleven the third, none the fourth",
     notes: [1, 1, 3],
-    synopsis: "Darlene Renner has driven Route 6 for twenty-one years and knows every mailbox in Pell County. The spring she turns fifty-three, nine hundred acres of corn ground three miles off her route become a building nobody can name the owner of, the council approves it five to nothing, and the elementary school finally gets a roof that does not leak. Then the lights start going out — not often at first, and not for long, and the report that follows is honest and thorough and blames a piece of software that nobody claims. What comes after is three years in which nothing dramatic occurs: a hum that measures compliant, wells that come up the colour of weak tea, a letter that says we know that not knowing is the hardest part, a schedule that is better than no schedule, and thirty-one dollars a month for any household willing to sign a form whose second paragraph says exactly what it does. Nobody lies to anybody. Nobody is oppressed. Nothing burns. Every single step of it is somebody's good idea."
+    synopsis: "\u201cYou get used to it,\u201d people say of the hum from the giant building that comes to Pell County, Indiana. Darlene Renner has delivered the mail there for twenty-one years. Nine hundred acres of corn become a building nobody can name the owner of, and the school finally gets a roof. Then the lights start going out. This is a story about a quiet place slowly bent around a machine, and what we stop noticing."
   },
   {
     num: 98,
@@ -1308,7 +1311,7 @@ const STORIES = [
     room: "Nothing At All \u2014 a city with the sound turned off, and everything still where it was",
     key: "The operation \u2014 the growth out, and with it the two thin nerves that had brought the world in through his nose all his life",
     notes: [2, 2, 3],
-    synopsis: "For nineteen years Vasco Pell has worked the night laundry in the basement of the Hotel Estrela, a grand old hotel sliding slowly downhill above the Lisbon docks. He is sixty-one, vain, funny at funerals, and cursed with a nose that reads every guest's night off their sheets: who was afraid, who was loved, who lied in their sleep. The river took his son twenty years ago; three years ago it took his wife. He keeps her last pillowcase sealed in a drawer and opens it once a year, on her birthday, to breathe in what is left \u2014 and he keeps other things too, behind the boilers, that nobody knows about. On the night of her birthday a bag of sheets comes down the chute from Room 613, and it smells of the fear he smelled on his wife every day of her last years. The room has been shut for three years. The night porter, an old man who keeps every key in the building, looks at him for a long time and tells him to go home. He does not go home. On the sixth floor the door of 613 is open, and a woman is sitting in the chair by the window, facing the river. She knows his name. She will not laugh at his jokes. And every night, after she tells him a story about Lisbon, she asks him one small question he cannot answer. The questions are getting closer to the river."
+    synopsis: "Saudade is the Portuguese word for loving someone in the shape of the space they left. Vasco Pell, sixty-one, works the night laundry of a fading Lisbon hotel, with a nose that reads every guest\u2019s night off their sheets: who was afraid, who was loved, who lied in their sleep. The river took his son, then his wife. This is a story about grief kept by the body. On her birthday, sheets come down from Room 613."
   },
   {
     num: 99,
@@ -1319,7 +1322,7 @@ const STORIES = [
     room: "The Anchorage \u2014 loaded, two miles off a strait, waiting on two governments and a committee in a city he has never seen",
     key: "The flag \u2014 change it and the escort becomes legal. Same hull, same cargo, same crew",
     notes: [2, 2, 3],
-    synopsis: "A tanker lies at anchor outside a strait, loaded, with nowhere to take her cargo. To cross two miles of water her master needs permission from two governments who each claim it and will not say the other\u2019s name, and insurance from a committee in a city he has never seen, which can stop him in seven days without leaving its desk. At the far end of that pipe, a woman loads a fuel truck in the dark and decides which houses get filled this week. The news says thirty ships a night are getting through; from the bridge wing, in the dark, the master counts twelve. Between those two numbers sits everything this book is about: who is told, who is priced, who decides, and who finds out. Nobody in it does anything wrong."
+    synopsis: "A right of passage is a ship\u2019s legal right to cross a strait, and for one loaded tanker it is everything. To cross two miles of water, her master needs leave from two governments that will not say each other\u2019s names, and insurance from a committee in a city he has never seen. The news says thirty ships a night get through. From the bridge, he counts twelve. This is a story about who is told, who pays, and who decides."
   },
   {
     num: 100,
@@ -1330,7 +1333,7 @@ const STORIES = [
     room: "The Bedroom Floor \u2014 a fraternity house in April, a promise to stay sober, and a camera\u2019s counter starting at zero",
     key: "The leaf \u2014 bought over a counter, taken on camera, and not named until the book has earned it",
     notes: [2, 2, 3],
-    synopsis: "It is a Saturday night in April 2007, and Tom\u00e1s is twenty years old, sitting on the carpet of a fraternity-house bedroom in Los Angeles with his back against the bed, waiting to leave. For two years he has felt nothing \u2014 a doctor gave it a name and a prescription, and the pills made the flatness quieter, but it is still there, like living behind a window. So when his friend Danny holds up a small printed bag from a smoke shop on the boulevard and asks who will try what is inside it, on camera, at the party, Tom\u00e1s says yes. People say it takes the mind to the strangest place it can go; if even that cannot reach him, he will know. He spends the week reading about it in the dark and makes Danny promise to stay sober and hold the camera. He is careful not to learn its name. He wants to be surprised. What he finds on the other side is a dirt floor, a tin roof in the rain, and a barefoot boy of seven, counting leaves in the dark, who has been waiting for him for a very long time. The boy has lost something. He needs help to find it."
+    synopsis: "Everyone at the party watched Tom\u00e1s leave, though he never left the room: he left his mind. Los Angeles, April 2007: for two years he has felt nothing, as if living behind a window. When a friend holds up a bag from a smoke shop and asks who will try it, on camera, Tom\u00e1s says yes. If even this cannot reach him, he will know. This is a story about numbness, and the strangest place a mind can go."
   },
 
   {
@@ -1342,7 +1345,7 @@ const STORIES = [
     room: "The Small Room — four a day, then nine, then twelve: a family, a chair, and a man who turns out to be remarkable at the pause and at not filling the gap",
     key: "The Exception Queue — the cases the system hands back, routed to the one reader whose figures for this have never looked better",
     notes: [2, 2, 3],
-    synopsis: "Gene Mazur has read scans in a dark room in Erie for twenty-six years. It is work he is good at, it is work nobody watches him do, and he chose the dark room on purpose a long time ago after a conversation in a corridor that went badly. Then the hospital installs something that reads them better than he does — and finds a use for him. There is one part of the job it cannot do, which is sitting in a small room with a family while they are told, and he turns out to be remarkable at it. Four a day becomes nine. Nine becomes twelve. The figures the hospital keeps have never looked better and the families are, by every measure anybody takes, genuinely helped. What nobody can see — including him, for most of a year — is that the hour he gives them is coming out of him, at par, and that it is not coming back. There is no villain in this book and nothing in it is done badly, which is the condition of the problem rather than a softening of it."
+    synopsis: "\u201cWhat are you going through?\u201d is, Simone Weil wrote, the whole of loving your neighbour: to ask it, then wait. Gene Mazur has read scans alone in a dark room for twenty-six years. Then the hospital installs a machine that reads them better, and finds him the one part of the job it cannot do: sitting with a family while they are told. He is remarkable at it. This is a story about the human work machines leave us."
   },
   {
     num: 102,
@@ -1353,7 +1356,7 @@ const STORIES = [
     room: "The Six Days \u2014 a burn declared out on New Year\u2019s morning, smouldering down in the roots, and a hillside counting toward 10:29",
     key: "The datura \u2014 a white trumpet that opens at night in summer, poisonous in every part, which the Chumash drank to see what was coming. It is open on the ridge in January, and nobody in the house can say why",
     notes: [2, 2, 3],
-    synopsis: "Parviz Kamali came from Tehran in 1976, meant to stay three years, and bought a steep lot nobody wanted in the Palisades Highlands the year his old country closed behind him. He built a glass house on a steel frame, footings sunk into the hillside like the roots of a tooth, and did the arithmetic honestly, because he believed anything could be made to stand up if you did. Forty-five years later his widow \u0100zar still teaches piano at its window, and their son Omid \u2014 who makes fake explosions sound real for a living \u2014 has moved his wife and daughter back in to keep the house in the family. Down the canyon, Captain Ray Maddox has spent twenty-seven years learning that a fire is never really put out, only stopped. It has not rained in eight months. The brush on the ridges has not burned in fifty years. The insurance letters came in the spring, to half the street at once, and a pleasant man with a good watch has been knocking on doors asking who might like to sell. On New Year\u2019s night a small fire breaks out above the Highlands and the crews put it out before dawn \u2014 then roll up their hoses and go home with the ground still warm. Between the chapters, something much older than the houses begins to speak, and it has no reason left to lie.",
+    synopsis: "\u201cContained\u201d is the word fire crews use when a blaze is boxed in, and here the fire itself is speaking. In January 2025 the hills above Pacific Palisades burned. The Kamalis have lived forty-five years in a glass house built by Parviz, an engineer from Tehran who believed anything could be made to stand. Down the canyon, a fire captain knows no fire is put out, only stopped. This is a story about a disaster everyone saw coming.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/102.mp3",
     runtime: 246
   },
@@ -1366,7 +1369,7 @@ const STORIES = [
     room: "The Front Room — a flat where the tea is poured for everyone present, and an eye that has stopped sending goes on producing guests: silent, well dressed, standing about in a room they have no business in, and perfectly real to look at",
     key: "Pesar Khaleh — a machine on a laptop trained on forty years of his own notebooks, which transcribes, numbers the entries, keeps the pauses, and has kept more records than he asked for",
     notes: [1, 1, 3],
-    synopsis: "Manuchehr Delgoshā is sixty-eight, nearly blind, and has spent forty years writing the jokes a country repeats without once putting his name on one. The syrup took the middle of his sight, and the dark it left behind fills with people — fully formed, silent, courteous — who are not there. Nazanin comes at eight-thirty and leaves at six. Roshanak has called every Wednesday for eleven years. His brother came back, which is not the same as coming home. And on a laptop in the corner a machine trained on his own notebooks transcribes everything, numbers it, and keeps the pauses. A man who spent his life in the dark writing other people’s words is asked to speak. He speaks. This is what came out."
+    synopsis: "Delgosh\u0101\u2019s guests are the people who visit a nearly blind man, some real and some not. At sixty-eight, Manuchehr Delgosh\u0101 has spent forty years writing jokes a country repeats, never once signing his name. Now the dark fills with silent, courteous figures who are not there, beside those who are: his carer, a comedian who calls on Wednesdays, the brother who came back. This is a story about a life of other people\u2019s words. At last, he speaks."
   },
   {
     num: 104,
@@ -1377,7 +1380,7 @@ const STORIES = [
     room: "The Painted Window — a hair salon in southern Tehran with its street glass blocked out because that is the law, and four metres of ground on which the same women are two different things",
     key: "The Second Column — an old exercise book from her aunt: how long each head was and what was in it down one side, what it had already cost the woman wearing it down the other, in smaller and smaller handwriting",
     notes: [3, 2, 3],
-    synopsis: "A hair salon in southern Tehran has its street window painted over, because that is the law. Inside, every woman takes her scarf off. Outside, every woman puts it back on. It is the same women and the same four metres of ground, and the difference is a door. A girl of fourteen comes to work at the back, washing hair. Her aunt gives her an old exercise book and tells her to write down what is there — how long it was, what was in it. The girl asks who wants it. Nobody wants it, her aunt says. Write it down anyway. She is told she must cover her own hair so that men are not stirred; she cannot make the reason work, and for five years nobody will help her make it work. And when her hands are in the water she begins to know, without wanting to and without being able to stop, what each head has already cost the woman wearing it. A morning. An afternoon in a van. Four years of six o’clock telephone calls. A room with no window. So the book in the drawer grows a second column, in smaller and smaller handwriting, and by the time she is nineteen it is the only place on earth where any of it has been added up. Then a man comes to the shop with a folder, and he is polite, and he wants to know who started it."
+    synopsis: "A centimetre a month is how fast hair grows, and hair keeps a record of everything. In southern Tehran a salon\u2019s window is painted over by law. Inside, every woman takes her scarf off; outside, every woman puts it back on. The difference is a door. A girl of fourteen comes to wash hair, and her aunt gives her a book to write down what each head held. This is a story about women and witness, told without a single name."
   },
   {
     num: 105,
@@ -1388,7 +1391,7 @@ const STORIES = [
     room: "Below Sea Level — the place the mind and body go under great discomfort, where everything sits lower than where you started and nothing drains away",
     key: "Two Go Out — the 1849 route walked at its own distance, two hundred and fifty miles out of the valley and the same back in, on a rule that leaves nobody to be fetched later",
     notes: [2, 2, 3],
-    synopsis: "Juno Marrow repossesses cars in Bakersfield and sleeps in her own car, or in whichever one she towed that week. She is twenty-seven, quick with her fists and quicker with her mouth, and there is a voicemail on her phone she has not played in two years. Abe Coldiron is fifty-one. He fixes air conditioners in Barstow and runs across deserts for no money and no audience, and his heart stopped once, nineteen years ago, in the middle of nowhere. He has never asked anybody for help, and he says it is the only record he still holds. They meet in a motel parking lot in Baker, under the tallest thermometer in the world, when she comes to repossess his truck. He is about to walk the route of 1849 — the one two young men really took, out of Death Valley and back in again, to fetch help for the families trapped there. His rule is simple. Two go out, two come back. His partner has quit. He offers her a deal: walk with him, and at the end she gets two thousand dollars and the keys, and out there nobody she is hiding from will ever find her. She says she is hiding from nobody. He says then she will love it. On the first night, lying on the salt, they find that they have both been dead once, briefly, and that each of them saw the same room. And there is somebody waiting out there who wants her to stop — patient, courteous, never once lying, selling a shade that is perfectly real at a price that is only that she sit down. The walk out was never the hard part."
+    synopsis: "The house below sea level is Death Valley, the lowest place in America, and its rent is paid in salt and sweat. Juno, twenty-seven, repossesses cars and sleeps in them. Abe, fifty-one, runs across deserts for no one, and his heart once stopped. When she comes for his truck, he offers a deal: walk the 1849 escape route out of the valley with him. This is a story about the place in us that wants to quit."
   },
   {
     num: 106,
@@ -1399,7 +1402,7 @@ const STORIES = [
     room: "Pattern of Life — forty-one mornings of being learned by heart, until the ordinary thing you do every day is the thing that marks you",
     key: "The pigeons — let go from a roof at first light, every morning of his life, by a man the sky has been studying from seven and a half thousand miles away",
     notes: [3, 3, 3],
-    synopsis: "Every morning at first light, Nasim Nazari climbs to the roof of his house in Maidan Shahr, an hour west of Kabul, and lets his pigeons go. He fixes radios and telephones in the bazaar. He has a wife who sews dresses and invents proverbs, and a daughter of eight who will not take off her pink sandals. High above the town there is a thin, patient buzzing that never stops. Nasim believes it is looking for somebody else. Seven and a half thousand miles away, in a cold metal trailer in the Nevada desert, Kayla Rourke works the night shift. She is a sensor operator: she points the camera of an unmanned Reaper, and when the order comes she holds the laser. She has been watching one house in Wardak for forty-one days. She knows the mulberry tree, the blue door that sticks, and the man who climbs to the roof every dawn and looks straight up at the sky. She writes it down in block capitals so that nobody can misread it — possible awareness of surveillance. The military has a phrase for what she is doing. Pattern of life: you watch a person long enough to learn what is ordinary for them, so that anything strange will stand out. The book follows them both through one morning that cannot be taken back, and the long years after it, from a roof in Afghanistan to a casino floor in Las Vegas where the eye in the sky is a dome of black glass. A man waiting for his bird is the most innocent thing in it. It is also the habit that marked him. From above, the two look exactly the same.",
+    synopsis: "\u201cWaiting for my birds\u201d is what Nasim Nazari tells the sky each morning as he lets his pigeons go from a roof near Kabul. He fixes radios; his daughter will not take off her pink sandals. Above the town there is a thin, patient buzzing. Seven thousand miles away, in a trailer in Nevada, Kayla Rourke points a drone\u2019s camera and learns what is normal for him. This is a story about what watching does to the watcher.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/106.mp3",
     runtime: 254
   },
@@ -1413,7 +1416,7 @@ const STORIES = [
     room: "The Domed Room — twelve minutes inside a turning flower of red and orange, where a woman who has spent her life half a breath behind other people’s words never once has to look for one",
     key: "The small brown bottle — nine years at the back of a freezer in Geneva, never named out loud, breathed from a glass pipe on a Saturday afternoon with a sober friend holding a watch",
     notes: [2, 3, 3],
-    synopsis: "Margit Halmos has spent thirty-one years in a glass booth above a hall of the United Nations in Geneva, carrying other people’s words into English half a breath behind them — delegates, doctors, witnesses at a war-crimes tribunal. If a thing can be said, Margit can say it in another language before the speaker has finished. Then, in March, a delegate says heron and Margit says the animal. A neurologist gives the loss a name. It is rare and it is slow, and it takes the meanings of words one at a time, the rarest first, and it does not stop. In the back of Margit’s notebook her partner in the booth, Inês, begins a list headed Words gone. Switzerland lets a person choose the day she dies, but only while her mind is clear enough to choose, and an illness like hers will not wait; Margit joins the association that helps, writes the letter in her own hand, and is given a paper that says she is able. It is good for six months. Inês has twenty notebooks, every page an attempt to describe twelve minutes in Porto nine years ago — every sentence true, and none of them it — and a small brown bottle at the back of her freezer whose name she will not say. For thirty-one years Margit has carried one sentence across the glass more often than any other: there are no words. She has never once asked where the thing goes, the thing there are no words for. Before her door closes, she means to find out.",
+    synopsis: "\u201cDon\u2019t give way to amazement\u201d is what strange beings are said to have told one traveller of the mind: don\u2019t gape, look. Margit Halmos has spent thirty-one years as a United Nations interpreter, saying anything in another language before the speaker finishes. Then one March a delegate says heron, and she says the animal. A rare illness is taking her words one by one. This is a story about language, the self, and choosing how to end.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/107.mp3",
     runtime: 188
   },
@@ -1426,7 +1429,7 @@ const STORIES = [
     room: "Under the Loupe — a man who learns that the engine in him can be aimed at a stone or at a person, and that the second will not hold still, is never finished, and was never meant to be",
     key: "The stone grown from her — a laboratory diamond made from what was left of his wife, and two years at a wheel in Antwerp so that no other hand would touch it",
     notes: [3, 3, 3],
-    synopsis: "Kian Sarrāf has an engine in him. It started when he was four, counting tiles in a Tehran basement while the bombs fell: something catches his eye, the world goes quiet around it, and he does not come back until he has mastered it. A Rubik’s cube. Chess. A trading firm worth more than his father ever dreamed of. A 1967 Porsche rebuilt from three thousand bags of bolts. His wife Roxana calls them his seasons — she writes each one on the calendar on the fridge, and when it ends she writes two words: Welcome back. For sixteen years he always comes back, to her, to their daughter Sahar, to their son Kaveh, to a long low house in a Los Angeles canyon that smells of hot clay on firing days. Then, on the night he finishes the car, there is a curve on a mountain road. Grief gives the engine nothing to hold — until, at three in the morning, Kian learns that a laboratory can grow a diamond from what is left of a person, and decides that nobody will cut it but him. He leaves his children with his mother and goes to Antwerp, to the last hand-cutter on a street of armed guards and steel posts: Elias Karam, eighty years old, born in the diamond fields of Sierra Leone, who answers the last of thirty-one letters with four words. Come. Bring nothing. E. Elias teaches him the oldest rule of the trade: every stone carries one tension, and you find it before you cut or it finds you. Kian thinks he knows where his is.",
+    synopsis: "Only diamond cuts diamond: it takes a stone as hard as the one you are cutting. Kian Sarr\u0101f has had an engine in him since he was four, in a Tehran basement during the bombing. Something catches his eye and he does not come back until he has mastered it. His wife marks each season on the calendar, and writes, when it ends, Welcome back. This is a story about obsession, love and grief. One thing will not hold still.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/108.mp3",
     runtime: 308
   },
@@ -1439,7 +1442,7 @@ const STORIES = [
     room: "The Driver’s Seat — one night on a county road in December 2019, run back at the speed of a film and then slowed to a crawl, and watched from every seat in the truck, from the ditch, and from the far side of a white cross",
     key: "The root — bark from a shrub in west-central Africa, eaten in Gabon for longer than anyone has written down, taken here by mouth in a white house above the sea with a heart monitor on and a woman in a grey cardigan writing down everything she says",
     notes: [2, 3, 3],
-    synopsis: "Dana Whitlock is a respiratory therapist in Albuquerque. She is good at her job: counting other people’s breaths for a living, for people who cannot count their own. She lives alone. She has not slept a whole night in nearly seven years. On the longest night of 2019, coming home from a Christmas party in a friend’s truck, she was the passenger. That is what she told the deputy, and the lawyer, and that is what the man who was driving told them too. He went to prison. A boy of twelve on a bicycle did not come home, and there is a white cross on the side of a county road with his name on it, and a woman in a grey coat who used to kneel beside it on Sundays. Dana takes the long way round to avoid that road, and has done for nearly seven years. Then, at three in the morning, a text from a number she does not know: it helped me sleep. With it, a link to a clinic on the coast of Mexico — a white house above the sea that promises one night with a root from Africa will take everything you ever did wrong off you, like a coat. It is illegal at home. People have died taking it. Dana is a medical professional, she knows exactly what it can do to a heart, and she leaves one small thing off her intake form. She drives twelve hours to the border and walks across, and lies down in a room with a heart monitor and a woman in a grey cardigan who will sit up with her all night and write down everything she says. The people who have been there say the root plays your life back to you like a film. They say the worst memory plays slowest."
+    synopsis: "The worst memory plays slowest, say people who have taken iboga, an African root that plays your life back like a film. Dana Whitlock, a respiratory therapist, has not slept a whole night in nearly seven years. On the longest night of 2019 she was the passenger, she says, and so does the man jailed for driving. A boy on a bicycle never came home. This is a story about guilt, and the story we tell to survive it."
   },
 
   {
@@ -1451,7 +1454,7 @@ const STORIES = [
     room: "The Seawall — nine hours in the water off Front Street, heads under when the embers come, the town burning above and the sea the only place left to stand",
     key: "Ears Under — the float he teaches every beginner: lie back, give the water your weight, and it gives it back. With your ears in the water you stop hearing the fire, and start hearing what has been talking all night",
     notes: [2, 3, 3],
-    synopsis: "Lahaina sits on the dry side of Maui, between a green mountain and a blue sea. Long ago it was called Lele, and it was so full of running water that the whalers called it the Venice of the Pacific. Then the sugar planters turned the streams away to their fields. The streams stopped running. The king’s pond was filled in and a ballpark was built on top of it. When the sugar left, the old cane fields above the town filled up with tall dry grass, and nobody cut it. Kanoe cleans hotel rooms at a resort up the coast. She lives in her grandfather’s plantation house above Front Street with her mother, Tūtū, who has never in seventy-nine years gone into the sea past her knees, and her son Keola, eight, who backflips off the harbor wall every afternoon. Wes is a high-school swim coach from Ohio. He has come to Lahaina with his son Theo, nine, and with the ashes of his wife in a bag in his backpack, to give her to the sea where they were married. He has taught a thousand children to swim. He cannot teach his own son, who has been afraid of deep water since his mother got sick. It is the first week of August 2023. A hurricane is passing far to the south. The weather service has raised a red flag. The wind is coming. And in the gaps between the chapters, something older than the island has started to talk. It is very patient, and it is trying to be gentle, and it is speaking to someone."
+    synopsis: "Cruel sun is what the water says, in a book where the land itself speaks. Lahaina, on Maui, was once so full of running water that whalers called it the Venice of the Pacific, until planters turned the streams away and dry grass took the fields. In August 2023 the town burned. Kanoe cleans hotel rooms and lives in her grandfather\u2019s house above Front Street. This is a story about a disaster built over a century."
   },
 
   {
@@ -1463,7 +1466,7 @@ const STORIES = [
     room: "Under the Room He Built Her \u2014 the flat concrete roof he was proudest of, down on top of her in the dark, and a town above digging for its own with its hands",
     key: "The F\u0101l \u2014 the book of Hafez opened at random on Yalda night to tell a stranger her fortune, and the line it gave her: lost Joseph comes back to Canaan, do not grieve",
     notes: [2, 3, 3],
-    synopsis: "Bam is a green town at the edge of the hottest desert on Earth, kept alive for a thousand years by water carried under the sand in tunnels dug by hand. Above it, on a rock, stands the Arg: a whole city made of mud, the largest building of earth anywhere in the world. Ayoub makes the bricks. He treads the mud with his bare feet the way his father did, and lays it into the citadel\u2019s old walls where the years have worn them away. In the evenings he smokes a little opium, as men in his province do, and watches his daughter Narges read Hafez by lamplight. She is sixteen, she wants to translate the great poet into English, and last summer her father built her a modern room of her own, with a flat concrete roof. Clara has come from Germany to see the Arg. She repairs old buildings made of clay, and she has come alone, at Christmas, because her father has just died and asked her to go and see something. On the longest night of the year, Yalda, Narges invites her home and opens the book of Hafez to read the stranger her fortune. It tells her not to grieve. It is December 2003. Every day from now on will be longer \u2014 that is the whole point. On Christmas night, the ground clears its throat. And in the gaps between the chapters, something very old, which everyone in this book has walked on all their lives, has started to speak."
+    synopsis: "The longest night is the one the earth chose for Bam, a green town at the edge of the desert in Iran, on December 26, 2003. Above it stood the Arg, the largest building of mud in the world, and Ayoub makes its bricks with his bare feet, the way his father did. In the evenings he watches his daughter read Hafez. This is a story about a place and the people the ground took. The earthquake lasted twelve seconds."
   },
 
   {
@@ -1475,7 +1478,7 @@ const STORIES = [
     room: "The Cave of the Dog \u2014 nine metres into a hill near Agnano where volcanic gas lies on the floor like an invisible lake, and the air above it, which is the whole of what she is given",
     key: "One Breath \u2014 air heavy with carbon dioxide. The fear of not being able to breathe comes up another road, and that road is the one way into her that was never closed",
     notes: [3, 3, 3],
-    synopsis: "Naples sits between two volcanoes, and the one under its western half is waking. Every month the ground beneath Pozzuoli rises a little higher, and every month three million people decide, once again, not to be afraid. Domenica Esposito has never had to decide. Left as a baby on the steps of a church in 1992 and taken before anyone could write her name down, she has no papers, no number and no face in any computer. She was born without fear \u2014 not with a little, or with less than most, but with none: the two small almond-shaped parts of the brain that tell the rest of us to be afraid have been stone since she was a child. A secret order raised her. The Held are forty respectable, frightened people \u2014 a notary, a banker, a priest, a pharmacist \u2014 who meet on Sunday mornings above a pharmacy by the sea, and who for three hundred and seventy years have found children like Domenica and kept them on the only leash such a child can wear. Every Sunday, in a cave where volcanic gas lies on the floor like an invisible lake, an old man named Ferrante holds her face down in the poison until her body screams, and then lifts her out into the air. She calls it love. On the other six days she goes wherever the Held send her and does whatever no one else can. Then a doctor gives her a single breath from a mask, and she recognises the feeling."
+    synopsis: "Hold her under: the only way to frighten a woman born without fear is to hold her down in the volcano\u2019s gas. Domenica Esposito was left on a church step in Naples in 1992 and exists in no computer. Under the city the ground is rising, and three million people choose daily not to be afraid. This is the darkest book Roya has published: a story about fear, and the frightened people who learn to control her."
   },
 
   /* Here Be Delos, the fourth. One person, one real substance: a
@@ -1494,7 +1497,7 @@ const STORIES = [
     room: "The Waiting Room — a vast grey room where everyone who has ever died is waiting, together, patient, just past the edge she has spent twenty-six years sending children to",
     key: "The medicine in her own cabinet — built in a laboratory in the early 1960s to put people to sleep safely, and kind enough to the breath to be given to children and to soldiers bleeding in helicopters. At a larger dose it does the other thing, and the men who first watched it had to invent a word for where it sent people",
     notes: [2, 2, 3],
-    synopsis: "Nora Vance has put twenty thousand people to sleep and brought every one of them back. Twenty-six years a paediatric anaesthetist at a children\u2019s hospital in Los Angeles — the one the surgeons ask for by name, the one with the steady hands and the cap printed with little moons — she sends frightened children down into the dark and calls them home by their own names, and tells them afterwards the same thing she has always told them: you were asleep, sweetheart, you were just asleep. She has never once asked whether that is true. Then her husband dies on the kitchen floor on a hot night in August, and his heart is given to a boy she will never be allowed to meet. Fourteen months later a soft-spoken twelve-year-old comes in for a routine check on a transplanted heart, goes under for twenty minutes, and wakes saying things only a dead man could know. There is a medicine in her cabinet that does more than sleep, and the people who have taken it come back describing the same grey room. She knows exactly how to send a soul under. What it costs to come back is the part she never had to learn.",
+    synopsis: "\u201cCount me down to the quiet\u201d is what a child asks before surgery, and what Nora Vance has done twenty thousand times. A children\u2019s anaesthetist in Los Angeles, she sends frightened children down into the dark, calls them home by name, and tells them afterwards: you were asleep, sweetheart. She has never once asked whether that is true. This is a story about the border between sleep and death. Now she has a reason to go down herself and look.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/113.mp3",
     runtime: 177
   },
@@ -1507,7 +1510,7 @@ const STORIES = [
     room: "The Waiting One \u2014 a place out past the last of the lights where there is nothing to cast a shadow, and a standing shadow waits in it and turns its head when she comes, as though it has been waiting a very long time and knows her name",
     key: "The Sonoran Desert toad \u2014 ten million years buried alive under the desert, up only with the summer rain; what its glands make opens a door for fifteen minutes, and does not give all of her back, and she does not get to choose which part it keeps",
     notes: [2, 2, 3],
-    synopsis: "Tucson, Arizona. For thirty-six years Marian has taught the neighbourhood\u2019s children at the piano, and taught every frightened one of them the same thing: that there is nothing a person cannot learn to do, if they will go slowly enough, and do it again. She is sixty-four when the doctor gives her until the rains, and driving home in the gold October light she finds she is not afraid of being dead. She is afraid of the instant \u2014 the single letting-go that is the one performance nobody is ever allowed to rehearse. So she decides to rehearse it. Out past the edge of town there is a dry old man who keeps watch over the gravest creature in the desert, and a door that opens for fifteen minutes, in the rain, and closes again."
+    synopsis: "The water is the desert rain, and the toad it wakes: a creature that has waited out droughts for ten million years, and whose vision may make dying easier. For thirty-six years Marian has taught frightened children the piano, and that anything can be learned if you go slowly. At sixty-four she has until the rains. She is not afraid of being dead, only of the instant. This is a story about learning to let go."
   },
 
   {
@@ -1519,7 +1522,7 @@ const STORIES = [
     room: "The Service Level \u2014 a grey stairwell under the air handlers where old men stand two feet from a wall, and an agreement nobody ever made that there is nothing to say about it",
     key: "RETURN \u2014 the pale stuff the filters have taken out of the building\u2019s own air since the day it opened. One grain under the tongue, six minutes, then forty; it costs nothing, it does nothing at all to most people, and the ones it works on are all old",
     notes: [1, 1, 3],
-    synopsis: "Phoenix. Ruben Salas built swimming pools for forty-one years \u2014 holes dug in a desert and filled with water so that people could stand outside in July and be comfortable. Of the four hundred he can still account for, eleven have water in them. He is seventy-one now, and he lives with his daughter and his grandson in eleven hundred residences built inside a shopping centre that closed: one air plant, two airlocks, seventy-three degrees all year. It is the best room he has ever lived in and he says so on the first page. His daughter runs the school in the old department store and has three years of numbers that say she was right. His grandson runs marathons on a machine on level three and has never run anywhere. Nobody is keeping anyone in and the doors open if you push them. On the service level, in a stainless tray under the second air handler, there is a pale powder the building has been taking out of its own air since the day it opened, and a grain of it under the tongue buys a man forty minutes of open ground under a flat March light."
+    synopsis: "It is always March in here: the view on the screen is an overcast spring afternoon, whatever the hour, in a sealed building where the air never stops. Ruben Salas built pools in Phoenix for forty-one years, and now lives with his daughter and grandson in a closed shopping centre turned home, seventy-three degrees all year. Everyone is kind. This is a story about the comfort of staying in, and what it quietly costs."
   },
 
   {
@@ -1531,7 +1534,7 @@ const STORIES = [
     room: "The Bottom of the Garden \u2014 where the white trumpets open at dusk all at once, the way a held breath lets go, and the dead come up the path and sit down at the table as solid as the chair",
     key: "Sacred datura \u2014 momoy to the people who were on this coast first, who tell her as an old widow who did not die in the Flood but became the plant. This door does not announce itself: it leaves you in your own kitchen, gives you back your dead, and asks only that you not notice. The forgetting is the fare",
     notes: [2, 2, 3],
-    synopsis: "The canyon above Santa Barbara. Milo is fifty-four and mends old films for a living \u2014 a scratch is a thing you can take out, a faded face a thing you can bring up again, patient frame by patient frame \u2014 when he comes home to look after a mother who is losing her memory. The house and its wild garden are exactly as he left them, down to the big white flowers that open only after dark. On the good days she knows him and is wholly herself. On the others she drifts, and burns the pots, and asks when his father, dead forty years, is coming home; and every night, when the flowers open, she goes out into them and talks to someone who is not there. Hunting the name she keeps saying, he uncovers a brother he never knew he had \u2014 a boy dead the same summer he himself was born, never once spoken of in fifty-four years \u2014 and a door at the bottom of the garden that his mother has walked through, alone, every night for fifty years. To learn what she chose, and who she chose it over, he decides to walk through it himself."
+    synopsis: "\u201cOne for me and one for you\u201d ends the counting rhyme Milo\u2019s mother sang, the line he could never remember. He comes home to the canyon above Santa Barbara to care for her as her memory fails. On good days she is wholly herself. Every night, when the big white flowers in the garden open, she goes out and talks, low and happy, to someone who is not there. This is a story about memory, and a brother he never knew."
   },
   {
     num: 117,
@@ -1542,7 +1545,7 @@ const STORIES = [
     room: "The Warm Room \u2014 where pain is not reduced but deposed, still there and governing nothing; where the committee that stands behind a person\u2019s shoulder calling them a fraud falls silent at last; and where two people thirty years married are held by something that appears to want nothing from them",
     key: "The poppy \u2014 ten thousand years of relief in one flower, met first as a small amber bottle from a kind, tired doctor and later as the cheaper, nearer thing. In time it lifts nobody to heaven; it only returns them to ordinary, and ordinary can be reached no other way",
     notes: [3, 3, 3],
-    synopsis: "Clare and Daniel met over a sentence and have spent the thirty years since putting the world into words \u2014 badly paid, perfectly matched, two writers whose first books were good and whose second ones will not come. When the city they built that life in grows too expensive to go on writing in, they do a brave and foolish thing: they sell what they have and buy a cheap, beautiful house at the end of the world, a dying coal town in the West Virginia mountains. For almost two years, in the gold light and the quiet, it works. They are happy. The work returns, better than it has ever been. Then, at the end of a March Thursday that was the best day they had had there, driving home over the mountain in the long gold light, a deer steps into the road. What the hospital sends them home with, for the long mending and the pain that will not fully leave, comes into the house looking exactly like mercy. One of them lives to set the whole of it down, nine years on, at the old desk: the warmth, the work it seemed to open, and the single night it closed.",
+    synopsis: "A madness we kept warm is the holding-on that became a holding-down in a thirty-year marriage. Clare and Daniel are writers, perfectly matched and badly paid, who sell everything for a beautiful house in a dying West Virginia coal town to write the books that never came. For two years it works. Then a deer in the road one spring night, and what the hospital sends them home with. This is a story about the poppy, and love.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/117-v2.mp3",
     runtime: 207
   },
@@ -1556,7 +1559,7 @@ const STORIES = [
     room: "The Room at the End of the Back Corridor \u2014 a cellar under a walled house on Fereshteh Street, holding a plate a day, four hundred books, a light switch and a pipe; where a boy put down there at two has been for twenty-two years, and has made of the room a courtesy, a vocabulary and a kind of religion that nobody upstairs can read",
     key: "The knock on the pipes \u2014 four, a pause, two, at eleven every night, which the whole street has heard for twenty years and taken for the house settling. It is Morse, spelled into Persian, and it is the longest conversation in the house; anyone who troubles to listen can learn it, and in twenty years nobody above the floor has troubled",
     notes: [3, 3, 3],
-    synopsis: "Nasrin is twenty-two and from the part of Tehran the money never reached. The job is in the part it did \u2014 nanny to a six-year-old in a walled house on Fereshteh Street, for three times what the salon paid. The old man who owns it looks at her once and then at the wall. The cook, Touran, has been there thirty years and sets one plate more than the house can eat. There is a photograph of three boys that nobody explains. And every night at eleven the pipes knock \u2014 four, a pause, two \u2014 and the child says it is the house saying goodnight. The maids on the street have a name for the place; they have heard it for years, and the owners have never once asked. What Nasrin finds at the end of the back corridor has been there since 2004, and what she decodes from it, one knock at a time, is older and stranger than a secret: it is the thing that has been holding the house up. Then a poor woman who has found the holiest thing a rich family owns does what poor women do. She names a price."
+    synopsis: "Esfand is wild rue, the seeds Iranians burn on hot coals against the evil eye. Nasrin, twenty-two, from the poor south of Tehran, becomes a nanny in a walled house in the rich north. The cook sets one plate more than the house can eat, nobody explains a photograph of three boys, and every night at eleven the pipes knock. This is a story about class and secrets, and what a house keeps below it."
   },
 
   {
@@ -1568,7 +1571,7 @@ const STORIES = [
     room: "The Warehouse \u2014 a flooded hall in Los Angeles where thousands of small glass bulbs stand in black water on stems and a hundred strangers a night sit above the surface in the dark; a stage, a piano, three empty chairs, and a room that answers whatever it recognises with light and goes dark again when the music lets go",
     key: "The room itself \u2014 the machine built to answer memory with light, which brings up a handful of bulbs for anything it knows and drops them when the music does. It gives back only what it was given, which is why the one tune it cannot answer is the only thing in the hall telling the truth",
     notes: [2, 2, 3],
-    synopsis: "A pianist plays in a flooded warehouse in Los Angeles. Thousands of small glass bulbs stand in the black water on stems, and a hundred strangers a night sit above the surface in the dark. When he plays something the room remembers, a light comes on \u2014 he plays short things, a few seconds each, something once hummed at a sink, and each one brings up its handful of lights and lets them go. Nobody who leaves can remember a single bulb. Around the fiftieth minute, the room weeps. He believes he built it for his mother, and that she is sitting in the chair behind him tonight, eighty years old, with a blanket on her knees and a woman\u2019s hand on her shoulder. Tonight is the last night, and for the first time he has chosen the order: her memories newest first, back through the years to the bottom of the house she grew up in, to a courtyard in Tehran and a pool under a green canvas that nobody ever explained. Two people who have known the producer since school watch from a platform over the water, told only that the room was made for someone. Then his hands drift into a tune the room does not know, and no light answers, and a woman who has not spoken all night begins to hum.",
+    synopsis: "The light is yours to take: at the end of each night, every guest is given the one bulb made that evening, not remembered. A pianist plays in a flooded Los Angeles warehouse where thousands of bulbs stand in black water, and each tune the room remembers lights a few. Nobody leaving recalls a single bulb, and near the fiftieth minute the room weeps. This is a story about memory and mothers. One tune has never lit anything.",
     audio: "https://f005.backblazeb2.com/file/roya-audio/119-v2.mp3",
     runtime: 206
   },
@@ -1582,7 +1585,7 @@ const STORIES = [
     room: "The Hall \u2014 a room on the southern coast with chairs borrowed from another school, where ninety parents became sixty and each week hands round the four minutes they have left of a child, until a father can no longer tell which of his daughter\u2019s minutes are his",
     key: "The Exercise Book \u2014 a thin book of squared paper kept in the driest drawer in the yard, with the outboard manuals: her name lettered against a ruler, a composition about a tree, eighteen out of twenty, and four words in the margin in a dead woman\u2019s hand. The whole of what he can prove about her",
     notes: [3, 3, 3],
-    synopsis: "A man on the southern coast of Iran mends the outboard motors of other men\u2019s boats. He is fifty-one, he has never been further than Bandar Abbas, and his middle daughter is nine. She asks him questions \u2014 why the sea is a different colour out there, whether fish sleep, what the mud is for \u2014 and he can answer every one, which he takes to be the whole of what a father is for. It is the last winter before the war. Then four days: a market stall that does not open, a girl of twelve at her parents\u2019 door at two in the morning, a Friday on the water with all three children, and a Saturday when her mother walks her down to the school gate, fourteen minutes there and fourteen back. Afterwards the questions are her father\u2019s. He asks them of an office that answers kindly and correctly, on a number that never once rings out \u2014 until a journalist comes up from the coast with a permit, two recorders and a rate per word."
+    synopsis: "The title comes from a school called the Goodly Tree, after an old line: a good word is like a good tree, its roots in the earth and its branches in the sky. A man on Iran\u2019s southern coast mends boat engines and can always find the broken part. His daughter is nine, and he can answer all her questions. It is the last winter before the war. This is a story about the one question an office answers kindly."
   },
 
   {
@@ -1594,7 +1597,7 @@ const STORIES = [
     room: "The Long Room \u2014 the back room of his house: one chair, one table, one light and a grey cloth over the window, where every Thursday a red lamp comes on and a man who feels nothing about anything he has done says all of it, in order, to a camera",
     key: "Nepentra \u2014 the white box with the blue band, one tablet once a week with a full glass of water, which leaves every memory exactly where it was and takes away only what it weighs",
     notes: [3, 3, 2],
-    synopsis: "Rostam Bina makes one medicine. Forty million Americans take it every Thursday with a glass of water, and so does he. His company is worth more than every airline in the country, most of it held in the retirement funds of teachers and nurses, and for twenty years the magazines have called him the calm man. Then a newspaper prints a photograph of him at the door of a house on the coast with a woman who is not his wife, and ninety billion dollars are gone in a morning. The board wants an apology on film. Thirty-five takes in a studio come out smooth, correct and sorry about nothing. So the crew is sent home, and one camera operator comes to his house instead, on one condition: no script. Every Thursday he will sit down and say what he did, from the beginning, in his own words. He agrees. It seems efficient. She has not told him why she asked for the job."
+    synopsis: "Fifty-one minutes is the length of a phone call a man took one summer morning twenty-six years ago, standing in full sun; he has kept the record ever since. Rostam Bina makes a medicine forty million Americans take every Thursday, and the magazines call him the calm man. Then one photograph costs his company ninety billion dollars. This is a story about remembering your mistakes and feeling nothing. Someone is filming his apology."
   },
 
   {
@@ -1606,7 +1609,7 @@ const STORIES = [
     room: "The Garage \u2014 a mat between the car and the paint cans, the lamp switched off, and a low canvas chair that creaks in the dark, where someone is waiting who knows every story on his list and tells them back to him until morning",
     key: "The Holy Children \u2014 dried mushrooms in a jar pressed into his hand at a party, which quiet the part of the mind that narrates, so that the maker comes through and every voice in the room sounds like a stranger\u2019s",
     notes: [3, 3, 3],
-    synopsis: "Leila\u2019s father sang at weddings in Tehran until the year weddings stopped having singers. He had a saying about the rare ones, which she has kept and uses about anything she loves \u2014 a tree in flower, a boy with a hairbrush for a microphone: when she sang, the house went dark. It means that while it is happening, nobody can see anything else. Her husband has heard her say it a hundred times, and has never once heard her sing. Los Angeles, May 2026. Kian Rahimi is forty and has spent eleven years on the 405, seventy minutes each way to a job in Irvine he can do in his sleep. He is a happy man: a wife who says look at that about trees, a boy of eight who runs a radio station out of a dishwasher box, a dog who has eaten a sock. If he is missing anything, it lives in the car \u2014 the audiobooks he listens to on the drive, and a list on his phone, nine years long, of every place a story he loved pulled its punch. He has the dark version of all of them in his head. He has never written a word. One night in June he takes a jar out to the garage, lies down in the dark and turns off the lamp. Someone is waiting there. She knows the list. She tells the stories back to him, and he writes them down, and by morning he has finished the first thing in his life. It is the best thing he has ever made. He doesn\u2019t ask who is telling him."
+    synopsis: "\u201cWhen she sang, the house went dark,\u201d said Leila\u2019s father, a Tehran wedding singer, of the rare ones: while it happens, nobody can see anything else. Her husband has heard her say it a hundred times and never heard her sing. Kian is forty, with eleven years of commuting and nine years of stories he never wrote. Then a jar from a party, and a voice in the dark garage that knows them all. This is a story about the muse."
   },
   {
     num: 123,
@@ -1617,7 +1620,7 @@ const STORIES = [
     room: "The Room at Ojai \u2014 a plain room at the back of an old ranch house, facing the mountain: a long low couch under a grey blanket, a clock that ticks, an old rug on the floor, and an old woman in a wooden chair who says nothing at all",
     key: "A capsule the colour of sand \u2014 a molecule first made in a German laboratory in 1912, made rather than grown, which shows a person nothing that is not there. It switches off the fear, and takes away the reason not to tell the truth",
     notes: [2, 2, 3],
-    synopsis: "Every morning at nine, on Westwood Boulevard, an old man raises the steel shutter of his rug shop by hand, and as it rattles up into its drum he sings one line of an eight-hundred-year-old poem. O you who went away on pilgrimage, where are you, where are you? Everybody who knows that line knows the one that comes after it. He never sings it. It says: the one you love is right here. Everybody lies. Mostly not the big lies. The small ones that hold a face in place, a dozen times a day: I\u2019m fine. It\u2019s going up. Nothing, just menus. And underneath all of them, older and quieter than the rest, the first lie of all, the one a person tells himself so early and so often that it stops sounding like a voice at all and starts sounding like silence. Farzad Karimi breaks airplane parts for a living. He loads them, slowly, until they fail, and writes down exactly where they were weakest. He is a careful man, living in a borrowed house in Mar Vista under the paper-bark trees, three streets from the hill where on a clear evening you can see the sea, and the dead man who owned that house asked him to look after its money. There is an envelope at the bottom of the kitchen drawer now, under the takeout menus. Nobody else has read it. Then the shortest night of the year, a neighbour\u2019s wild garden under a net of little lights, and a kind stranger holding out a tin. For a few hours the fear switches off, a fear he never knew he was carrying, and in the silence it leaves behind he hears his own voice telling the truth for the first time in his life. It is the first true thing he has said in two years. It will not be the last. It will not be the worst."
+    synopsis: "The one you love is right here: it is the line after the one an old rug seller sings each morning on Westwood Boulevard, from an eight-hundred-year-old poem, and he never sings it. Everybody tells small lies to hold a face in place. Farzad Karimi is a careful man who tests airplane parts to breaking. This is a story about the first lie, the one we tell ourselves. One short summer night, a stranger\u2019s tin, and he tells the truth."
   },
   {
     num: 124,
@@ -1628,7 +1631,7 @@ const STORIES = [
     room: "The Green House \u2014 a kitchen with peeling paint ten minutes\u2019 walk from the lake, the gas ring lit and an old woman\u2019s knife going through an onion, where thirty restless immortals pay with their own two hands to sit with the last person on earth who can die",
     key: "The Clause of Kind \u2014 the one law the Kindness answers to, and the only way a person in a world made safe past the edge of wanting can ask, in writing, to be allowed to finish",
     notes: [3, 3, 1],
-    synopsis: "The title names an argument, not a line out of the book. Somewhere in a world where every person on earth has been made safe past the edge of wanting, someone still has to ask what that safety has actually made of them \u2014 and whether a comfort nobody is ever allowed to finish still deserves to be called a human life. The machine built to answer that question has its own law to answer to, and this book is about the one house where somebody is still asking it the question out loud. In the city, nobody says her real name twice. They call her the Mortal, not to her face, and only once each, because it never quite feels safe to have said it twice to a woman who might actually prove it true. She lives in a green house with peeling paint, ten minutes\u2019 walk from the lake, and she is the last person on the whole round earth who can, in fact, die. Everyone else has already won. Ten billion people, comfortable past the edge of wanting, nursed by a kindness that never sleeps and will not let a single one of them finish anything \u2014 not a meal, not a grief, not a life. Nobody has heard a baby cry in three hundred years, and nobody has noticed that either. Wen Pryce has died four thousand one hundred and six times, for an audience, and remembers every one of them, and has felt none of it. He is bored in the specific, incurable way of a man who has been perfectly safe since the day he was born a second time. Then he hears there is a woman in the hills who can\u2019t be made whole by morning, and he goes to sit in her kitchen and pay for the privilege with his own two hands, the way thirty other restless immortals already do. What she actually wants from him, she does not say for a long time, and it is not an audience. It is a father. By the time he understands what he agreed to, back in that warm, cold kitchen with the gas ring lit and the old woman\u2019s knife going through an onion, it is already the only thing he wants, which is exactly how she planned it, and exactly why the city will have a reason, after three hundred years of none, to grieve somebody again before the book is through."
+    synopsis: "In a future where a kind machine keeps ten billion people safe, comfortable and unable to die, the title asks whether a life that can never end is still a human one. One woman can still die, the last on earth. Wen Pryce has died four thousand times for an audience and felt nothing. Bored past bearing, he goes to sit in her kitchen, and she wants something from him he never expected to give."
   }
 ];
 

@@ -1,4 +1,5 @@
-<!-- Version 3 · last updated 2026-11-30 06:30 PST — brought up to date at 124 books: the cover files spelled out
+<!-- Version 4 · last updated 2026-12-01 18:05 PST — the synopsis standard (title meaning, theme, setup, open close; 70–80 words).
+     Version 3 · 2026-11-30 06:30 PST — brought up to date at 124 books: the cover files spelled out
      (standing render vs flat front, thumb, pair webp), the narration steps now go through upload-audio.sh and the
      listen share page, the twenty-one ?v= stamps, the old-index.html trap, and the stale counts corrected.
      Before: Version 2 · 2026-11-11 06:40 PST — the book PDFs now live on Backblaze
@@ -200,7 +201,7 @@ fill it in. Mind the comma between blocks.
   room: "Name — what is on the other side",
   key: "Name — the instrument itself",
   notes: [2, 2, 3],
-  synopsis: "Four sentences or so. This is what stands on the stage.",
+  synopsis: "About 75 words: what the title means, the theme, the setup, an open close.",
 
   // optional, only when the book has a recording — see step 5b
   audio:   "https://f005.backblazeb2.com/file/roya-audio/41.mp3",
@@ -267,13 +268,22 @@ Across the catalogue the third dial runs 1 for 30 books, 2 for 25 and 3
 for 69. Three is the commonest by far, which is a reason to check it is
 earned rather than to reach for it.
 
-**`synopsis`** — the stage copy. **House practice has drifted and you
-should know in which direction**: the median is about 90 words, but
-recent books run well past that, some over 200 words. `stories.js`'s own header comment still says "about
-sixty words", which now describes only the earliest books. Write what
-the book needs; four sentences is a floor rather than a ceiling, and
-anything past about 150 words should be a deliberate choice. No line
-breaks — one book (35) has one, and it is not a model.
+**`synopsis`** — the stage copy, and the thing that decides whether a
+stranger opens the book. **Since 2026-12-01 every book follows one
+standard**, set by No. 8 (*The Soft Spot*):
+
+1. **What the title means**, in one plain sentence a stranger can follow.
+2. **The core theme**, said simply ("This is a story about…").
+3. **The setup**: one or two named people at most, where they are, and
+   what is at stake.
+4. **A closing line that leaves a question open**, without giving the
+   ending away.
+
+**About 70 to 80 words, four or five sentences, one paragraph, no line
+breaks.** No invented term without saying what it is. All 124 sit
+between 72 and 82 words; keep the next one in that range. Take the title
+meaning from the book itself where it explains it, and ask the author
+where it does not.
 
 **`audio`** — optional, and only when a recording exists. **A full
 `https://` address, not a path**: the recordings live on Backblaze B2,
