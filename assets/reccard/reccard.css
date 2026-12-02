@@ -1,0 +1,181 @@
+/* ══════════════════ THE BOOK CARD — "READING ROOM" ══════════════════
+   Version 4 · last updated 2026-12-01 18:58 PST — phone: the number set in the
+   title's own type with a hairline divider; Close and enlarge smaller and
+   more transparent over the cover
+   Served as assets/reccard/reccard.css?v=4 — keep the two numbers equal.
+   Before: Version 3 (number before title, larger cover, enlarge
+   top-left); Version 2 · 18:45; Version 1 · 18:35 PST (all 2026-12-01)
+   Goes with reccard.js, which adds .rc to the record and moves the
+   actions and dials. Every rule is scoped to .rc, so without the script
+   nothing here applies. The header keeps its place and stays pinned; v2
+   restyles only its pieces (the number, Close, the enlarge button and, on
+   a phone, the title).
+
+   Palette: black #000; cards #121110; cream #efe6d6; copy #e7dcc8;
+   muted #b5a892; honey #d9b98a (dial names, dots); sage #9fb48f
+   (Door/Room/Key labels); deep gold #b99555 on ink #160f06 (Read).
+   Type: Lora for reading, DM Sans for labels and buttons. */
+
+#royaLibrary .rc{ --rc-ink:#efe6d6; --rc-copy:#e7dcc8; --rc-mute:#b5a892; --rc-honey:#d9b98a;
+  --rc-sage:#9fb48f; --rc-card:#121110; --rc-gold:#b99555; --rc-gold-ink:#160f06;
+  --rc-line:rgba(239,230,214,.22); }
+
+/* the window and the phone's scrolling body: the site's black */
+#royaLibrary .rec.rc .rec-in{ background:#000; border:1px solid rgba(217,185,138,.22); border-image:none;
+  border-radius:10px; padding:1.7rem 2.1rem 1.9rem; }
+#royaLibrary .sheet.rc .sheet-scroll{ background:#000; padding:1.2rem 1.15rem 1.8rem; }
+
+/* desktop: cover left, synopsis and actions right */
+#royaLibrary .rec.rc .rec-cols{ grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:2.1rem; }
+#royaLibrary .rec.rc .rec-side{ order:-1; }
+#royaLibrary .rec.rc .rec-pair img{ border-radius:6px; box-shadow:0 18px 40px rgba(0,0,0,.55); }
+#royaLibrary .rec.rc .rec-series{ align-self:flex-start; font:500 .75rem/1 "DM Sans",Jost,sans-serif; letter-spacing:.04em;
+  text-transform:none; color:var(--rc-mute); background:var(--rc-card); border-radius:20px; padding:.35rem .75rem; }
+
+/* the synopsis */
+#royaLibrary .rec.rc .rec-syn, #royaLibrary .sheet.rc p.syn{ font-family:Lora,"EB Garamond",Georgia,serif; font-weight:400;
+  font-size:1.03rem; line-height:1.65; color:var(--rc-copy); }
+#royaLibrary .sheet.rc p.syn{ margin:0 0 1.2rem; }
+
+/* the actions: one deep-gold pill, then quiet outlined pills */
+#royaLibrary .rc .bcard-acts, #royaLibrary .rc.sheet .sheet-acts{ display:flex; flex-direction:row; flex-wrap:wrap; gap:.5rem; margin-top:1.15rem; }
+#royaLibrary .rc .bcard-reads, #royaLibrary .rc .bcard-side{ display:contents; }
+#royaLibrary .rc .bcard-read, #royaLibrary .rc .bcard-act, #royaLibrary .rc .bcard-side span{
+  flex:0 0 auto; min-width:0; display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+  height:2.7rem; padding:0 1rem; border:1px solid var(--rc-line); border-radius:999px; background:transparent;
+  font:500 .875rem/1 "DM Sans",Jost,sans-serif; letter-spacing:0; text-transform:none; text-decoration:none;
+  color:var(--rc-ink); cursor:pointer; transition:background-color .18s, border-color .18s, color .18s; }
+#royaLibrary .rc .bcard-read[data-read]{ background:var(--rc-gold); border-color:var(--rc-gold); color:var(--rc-gold-ink);
+  font-weight:600; font-size:.9375rem; padding:0 1.25rem; }
+#royaLibrary .rc .bcard-read[data-read]:hover{ background:#c7a463; border-color:#c7a463; color:var(--rc-gold-ink); }
+#royaLibrary .rc .bcard-read.is-listen:hover, #royaLibrary .rc .bcard-act:hover, #royaLibrary .rc .bcard-side span:hover{
+  border-color:rgba(217,185,138,.6); color:#fff; background:rgba(255,255,255,.04); }
+#royaLibrary .rc .bcard-read svg, #royaLibrary .rc .bcard-act svg, #royaLibrary .rc .bcard-side svg, #royaLibrary .rc .rc-ic{
+  width:1rem; height:1rem; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex:0 0 auto; }
+#royaLibrary .rc a.bcard-act{ text-decoration:none; }
+
+/* the dials: three small cards with dots */
+#royaLibrary .rc .dials{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; margin:1.75rem 0 0; }
+#royaLibrary .rc .dial{ display:flex; flex-direction:column; align-items:flex-start; gap:.4rem; background:var(--rc-card);
+  border-radius:10px; padding:.9rem 1rem; }
+#royaLibrary .rc .dial-n{ flex:none; font:600 .6875rem/1.2 "DM Sans",Jost,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--rc-honey); }
+#royaLibrary .rc .dial-m{ gap:.32rem; }
+#royaLibrary .rc .dial-m i{ width:.56rem; height:.56rem; border-radius:50%; border:0; background:rgba(239,230,214,.18); }
+#royaLibrary .rc .dial-m i.on{ background:var(--rc-honey); border:0; }
+#royaLibrary .rc .dial-l{ padding:0; border:0; font-family:Lora,"EB Garamond",Georgia,serif; font-size:.95rem; color:var(--rc-ink); }
+
+/* Door / Room / Key */
+#royaLibrary .rc .keyed{ margin-top:1.6rem; padding-top:1.35rem; border-top:1px solid rgba(239,230,214,.1); gap:1.6rem; }
+#royaLibrary .rc .keyed-l{ font:600 .6875rem/1.2 "DM Sans",Jost,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--rc-sage); }
+#royaLibrary .rc .keyed-t{ font-family:Lora,"EB Garamond",Georgia,serif; font-size:.9rem; line-height:1.62; color:var(--rc-mute); }
+#royaLibrary .rc .keyed-t b{ font-weight:500; color:var(--rc-ink); }
+
+/* previous / next */
+#royaLibrary .rc .rec-nav, #royaLibrary .rc .sheet-nav{ border-top:0; }
+#royaLibrary .rc .rec-nav button, #royaLibrary .rc .sheet-nav button{ border:0; background:none; padding:.4rem 0;
+  font:500 .8125rem/1.2 "DM Sans",Jost,sans-serif; letter-spacing:0; text-transform:none; color:var(--rc-mute); }
+#royaLibrary .rc .rec-nav button:hover, #royaLibrary .rc .sheet-nav button:hover{ color:var(--rc-ink); }
+
+/* the library's own button rules are more specific than ours in places
+   (split Read/Listen, the phone's .sheet-acts sizes); these settle it */
+#royaLibrary .rc .bcard-acts .bcard-read, #royaLibrary .rc .sheet-acts .bcard-read,
+#royaLibrary .rc .bcard-acts .bcard-act, #royaLibrary .rc .sheet-acts .bcard-act,
+#royaLibrary .rc .bcard-acts .bcard-side span, #royaLibrary .rc .sheet-acts .bcard-side span{
+  font-family:"DM Sans",Jost,sans-serif !important; font-size:.875rem !important; letter-spacing:0 !important;
+  text-transform:none !important; justify-content:center !important; min-width:0 !important; }
+#royaLibrary .rec.rc .bcard-acts .bcard-read, #royaLibrary .rec.rc .bcard-acts .bcard-act,
+#royaLibrary .rec.rc .bcard-acts .bcard-side span{ flex:0 0 auto !important; padding:0 1rem !important; }
+#royaLibrary .rec.rc .bcard-acts .bcard-read[data-read]{ padding:0 1.25rem !important; }
+#royaLibrary .rc .bcard-acts .bcard-read[data-read], #royaLibrary .rc .sheet-acts .bcard-read[data-read]{
+  font-size:.9375rem !important; font-weight:600 !important; }
+#royaLibrary .rc .bcard-acts .bcard-read svg, #royaLibrary .rc .sheet-acts .bcard-read svg,
+#royaLibrary .rc .bcard-acts .bcard-act svg, #royaLibrary .rc .sheet-acts .bcard-act svg,
+#royaLibrary .rc .bcard-acts .bcard-side svg, #royaLibrary .rc .sheet-acts .bcard-side svg{ width:1rem !important; height:1rem !important; }
+
+/* narrower windows */
+@media (max-width:980px){
+  #royaLibrary .rec.rc .rec-cols{ grid-template-columns:minmax(0,1fr); gap:1.4rem; }
+  #royaLibrary .rec.rc .rec-side{ order:-1; flex-direction:column; align-items:flex-start; gap:.7rem; }
+  #royaLibrary .rec.rc .rec-pair{ flex:none; width:100%; }
+}
+@media (max-width:700px){
+  #royaLibrary .rec.rc .dials{ grid-template-columns:minmax(0,1fr); }
+}
+
+/* phone: the actions fill the width — Read on its own line, the three
+   others sharing the next; dials stacked, label left and dots right */
+#royaLibrary .sheet.rc .sheet-acts .bcard-read[data-read]{ flex:1 1 100%; height:3rem; }
+#royaLibrary .sheet.rc .sheet-acts .bcard-read.is-listen,
+#royaLibrary .sheet.rc .sheet-acts .bcard-act,
+#royaLibrary .sheet.rc .sheet-acts .bcard-side span{ flex:1 1 0; padding:0 .5rem; height:2.75rem; }
+#royaLibrary .sheet.rc .dials{ grid-template-columns:minmax(0,1fr); gap:.5rem; margin-top:1.4rem; }
+#royaLibrary .sheet.rc .dial{ display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"n m" "l m";
+  align-items:center; gap:.2rem .8rem; }
+#royaLibrary .sheet.rc .dial-n{ grid-area:n; }
+#royaLibrary .sheet.rc .dial-m{ grid-area:m; }
+#royaLibrary .sheet.rc .dial-l{ grid-area:l; }
+#royaLibrary .sheet.rc .keyed{ grid-template-columns:minmax(0,1fr); gap:1.1rem; }
+
+/* ── v2: the header's pieces ── */
+#royaLibrary .rc .rc-sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* Close: a round button with a fine cross */
+#royaLibrary .rc .rec-x, #royaLibrary .rc .sheet-x{ display:inline-grid; place-items:center; width:2.5rem; height:2.5rem;
+  padding:0; border-radius:50%; border:1px solid rgba(239,230,214,.24); background:rgba(255,255,255,.03);
+  color:var(--rc-ink); font-size:0; letter-spacing:0; cursor:pointer; transition:border-color .18s, background-color .18s; }
+#royaLibrary .rc .rec-x:hover, #royaLibrary .rc .sheet-x:hover{ border-color:rgba(217,185,138,.7); background:rgba(217,185,138,.1); }
+#royaLibrary .rc .rec-x .rc-ic, #royaLibrary .rc .sheet-x .rc-ic{ width:1.05rem; height:1.05rem; stroke-width:1.6; }
+#royaLibrary .rec.rc .rec-x{ top:1rem; right:1.1rem; }
+
+/* the enlarge button on the cover: a soft round glass button */
+#royaLibrary .rc .rec-pair .bcard-zoom, #royaLibrary .rc .sheet-pair .bcard-zoom{ top:.7rem; right:.7rem; width:2.3rem; height:2.3rem;
+  border-radius:50%; border:1px solid rgba(239,230,214,.3); background:rgba(0,0,0,.42);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); color:#f3ead9; opacity:.9; display:grid; place-items:center; }
+#royaLibrary .rc .rec-pair .bcard-zoom:hover, #royaLibrary .rc .sheet-pair .bcard-zoom:hover{ opacity:1; border-color:rgba(217,185,138,.8); color:var(--rc-honey); }
+#royaLibrary .rc .rec-pair .bcard-zoom svg, #royaLibrary .rc .sheet-pair .bcard-zoom svg{ width:1rem; height:1rem; stroke:currentColor;
+  fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+
+/* phone: the number in italic serif, as under the covers on the wall */
+#royaLibrary .sheet.rc .sheet-top{ border-bottom-color:rgba(217,185,138,.22); padding-bottom:.6rem; }
+#royaLibrary .sheet.rc .sheet-top b{ font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-weight:500;
+  font-size:1.55rem; line-height:1; letter-spacing:0; color:var(--rc-honey); }
+
+/* phone: the title a step smaller, with air between it and the cover */
+#royaLibrary .sheet.rc .sheet-pair{ margin-bottom:.9rem; }
+#royaLibrary .sheet.rc h3{ font-size:1.15rem; margin:.15rem 0 .5rem; letter-spacing:0; }
+
+/* ── v3 ── */
+/* the enlarge button sits in the cover's top-LEFT corner */
+#royaLibrary .rc .rec-pair .bcard-zoom, #royaLibrary .rc .sheet-pair .bcard-zoom{ left:.7rem; right:auto; }
+
+/* phone: no top row any more — Close floats over the cover's top-right
+   corner as a round glass button, and the cover takes the room back */
+#royaLibrary .sheet.rc .sheet-fixed{ position:relative; padding:.45rem .3rem .75rem; }
+#royaLibrary .sheet.rc .sheet-top{ position:absolute; top:.95rem; right:1rem; z-index:3; padding:0; border:0; }
+#royaLibrary .sheet.rc .sheet-top b{ display:none; }
+#royaLibrary .sheet.rc .sheet-x{ background:rgba(0,0,0,.42); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  border-color:rgba(239,230,214,.3); width:2.3rem; height:2.3rem; }
+#royaLibrary .sheet.rc .sheet-pair{ margin:0 auto .9rem; width:100%; }
+#royaLibrary .sheet.rc .sheet-pair .bcard-zoom{ top:.5rem; left:.7rem; }
+#royaLibrary .sheet.rc .sheet-x{ margin:0; }
+
+/* phone: the number in front of the title, in the wall's italic gold */
+#royaLibrary .sheet.rc h3 .rc-no{ font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-weight:500;
+  font-size:1.25em; letter-spacing:0; text-transform:none; color:var(--rc-honey); margin-right:.45rem; vertical-align:-.04em; }
+
+/* ── v4 ── */
+/* phone: the number in the title's own type, quieter, behind a hairline —
+   "Nº 119 | THE LIGHT IS YOURS TO TAKE" — so the two read as one line */
+#royaLibrary .sheet.rc h3 .rc-no{ font-family:inherit; font-style:normal; font-weight:400; font-size:.82em;
+  letter-spacing:.06em; text-transform:none; color:rgba(217,185,138,.72); vertical-align:baseline;
+  margin-right:.55rem; padding-right:.6rem; border-right:1px solid rgba(217,185,138,.4); white-space:nowrap; }
+
+/* Close and enlarge over the cover: smaller, more see-through, so they
+   sit in the picture instead of on it */
+#royaLibrary .sheet.rc .sheet-x,
+#royaLibrary .rc .rec-pair .bcard-zoom, #royaLibrary .rc .sheet-pair .bcard-zoom{
+  width:1.95rem; height:1.95rem; background:rgba(0,0,0,.26); border-color:rgba(239,230,214,.2);
+  color:rgba(243,234,217,.85); }
+#royaLibrary .sheet.rc .sheet-x .rc-ic{ width:.85rem; height:.85rem; stroke-width:1.5; }
+#royaLibrary .rc .rec-pair .bcard-zoom svg, #royaLibrary .rc .sheet-pair .bcard-zoom svg{ width:.85rem; height:.85rem; stroke-width:1.6; }
+#royaLibrary .sheet.rc .sheet-x:hover{ background:rgba(0,0,0,.45); border-color:rgba(217,185,138,.6); color:#fff; }
