@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 64 · last updated 2026-11-30 06:55 PST — the Lyrics button is a small tag beside each song's length, no longer three lines after the title
+   Version 65 · last updated 2026-12-01 21:35 PST — on a desktop the LYRICS tag sits right after the song's name; on a phone it stays beside the length
+   Before: Version 64 · 2026-11-30 06:55 PST — the Lyrics button is a small tag beside each song's length, no longer three lines after the title
       (v32 was the first stamp on this file)
    This file builds the story list from stories.js and runs
    the page's behaviour. You should never need to edit it —
@@ -5165,17 +5166,25 @@
        desktop it sits before it, so the times keep one right edge.
        Pressing it loads the song (without starting it, if it is not the
        one playing) and opens the theatre. */
+    /* On a desktop the tag sits right after the song's name instead
+       ("Was It Worth the High?  LYRICS"): a second copy, inside the title,
+       shown only above the phone width, while the one by the time is
+       shown only on a phone (style.css). Both do the same thing. */
+    function lyTag(cls) {
+      var b = el("button", "rec-trk-ly " + cls, "Lyrics");
+      b.type = "button";
+      b.setAttribute("aria-label", "Lyrics for " + s.title);
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (!cur || cur.cat !== s.cat) load(s.cat, false);
+        openTheatre();
+      });
+      return b;
+    }
+    t.insertBefore(lyTag("at-t"), t.querySelector(".rec-trk-name").nextSibling);
     var dcell = el("span", "rec-trk-d");
     dcell.append(el("span", "rec-trk-len", mmss(s.dur)));
-    var ly = el("button", "rec-trk-ly", "Lyrics");
-    ly.type = "button";
-    ly.setAttribute("aria-label", "Lyrics for " + s.title);
-    ly.addEventListener("click", function (e) {
-      e.stopPropagation();
-      if (!cur || cur.cat !== s.cat) load(s.cat, false);
-      openTheatre();
-    });
-    dcell.append(ly);
+    dcell.append(lyTag("at-d"));
     li.append(dcell);
 
     /* + lines the song up in Up next; pressed again, takes it out */
