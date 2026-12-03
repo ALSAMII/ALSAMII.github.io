@@ -1,6 +1,7 @@
 /* ============================================================
    CHEW Z — Short Fiction
-   Version 80 · last updated 2026-12-01 21:52 PST — Play album and Share as soft pills; Persian song titles a step larger on a phone
+   Version 81 · last updated 2026-12-03 06:34 PST — album text larger; on desktop it runs the full width of the album panel
+   Before: Version 80 · 2026-12-01 21:52 PST — Play album and Share as soft pills; Persian song titles a step larger on a phone
    Before: Version 79 · 2026-12-01 21:35 PST — desktop: the LYRICS tag sits right after the song's name
    Before: Version 78 · 2026-11-30 21:05 PST — more space between a Persian song title and the English line under it
    One dark screen: story list on the left, a "stage" in the
@@ -11797,4 +11798,23 @@ html #royaLibrary .mob-sec .ab-notes-flow .ab-note--long:first-child{
 @media (max-width: 46rem){
   .rec-pane-acts, #royaLibrary .rec-pane-acts{ flex-wrap: nowrap; width: 100%; }
   .rec-btn, #royaLibrary .rec-btn{ flex: 1 1 0; min-width: 0; }
+}
+
+/* ── Version 81: the album's description larger. On desktop the header
+   becomes a grid — title and translation at the left, Play album and
+   Share at the right on the title's line — and the description and the
+   credit run underneath across the whole width. On a phone the text is
+   just a step larger. ── */
+.rec-pane-syn, #royaLibrary .rec-pane-syn{ font-size: 1.15rem; line-height: 1.6; }
+@media (min-width: 46.01rem){
+  .rec-pane-head, #royaLibrary .rec-pane-head{ display: grid; grid-template-columns: minmax(0,1fr) auto;
+    column-gap: 2rem; row-gap: 0; align-items: center; }
+  .rec-pane-head > div:first-child, #royaLibrary .rec-pane-head > div:first-child{ display: contents; }
+  .rec-pane-ttl, .rec-pane-translit, #royaLibrary .rec-pane-ttl, #royaLibrary .rec-pane-translit{ grid-column: 1; }
+  .rec-pane-acts, #royaLibrary .rec-pane-acts{ grid-column: 2; grid-row: 1; justify-self: end; }
+  .rec-pane-syn, .rec-pane-credit, #royaLibrary .rec-pane-syn, #royaLibrary .rec-pane-credit{ grid-column: 1 / -1; max-width: none; }
+  .rec-pane-syn, #royaLibrary .rec-pane-syn{ margin-top: 0.9rem; }
+}
+@media (max-width: 46rem){
+  .rec-pane-syn, #royaLibrary .rec-pane-syn{ font-size: 1rem; line-height: 1.6; }
 }

@@ -1,6 +1,7 @@
 /* ════════════════════════════════════════════════════════════════
    songs.js — the recordings catalogue
-   Version 20 · last updated 2026-11-29 09:50 PST — new description for 01-15 What Do I Do With My Hands
+   Version 21 · last updated 2026-12-03 06:34 PST — new album descriptions: each explains its title, then its core theme
+   Before: Version 20 · 2026-11-29 09:50 PST — new description for 01-15 What Do I Do With My Hands
 
    Album 2 (Roya) was retired on 2026-11-20 and its two songs taken
    down, to be re-recorded onto the other albums. Album number 2 and
@@ -42,7 +43,7 @@ const ALBUMS = [
     songs: 15,
     dur: 4489,                       /* 74:49 — the sum of its songs */
     released: "2026-11",
-    syn: "Fifteen songs about letting go of the wheel. Everyone on this record has run somewhere to find peace — another country, another door, the far edge of the map — and every one of them arrives to learn it was never out there. Dark reggae underneath, downtempo house over it, and a title track that asks for an official of quiet because nobody else is handing it out."
+    syn: "The title imagines a public office that doesn't exist: a minister whose only job is to lower the temperature, because nobody else is handing calm out. Every song on the record is someone running toward peace — to another country, through another door, to the far edge of the map — and every one of them arrives to find it was never out there. The quiet they were chasing was the one thing they could only give themselves. Dark reggae underneath, downtempo house over it."
   },
   {
     num: 3,
@@ -54,7 +55,7 @@ const ALBUMS = [
     songs: 8,
     dur: 2407,                       /* 40:07 */
     released: "2026-11",
-    syn: "Eight songs in Persian for the things the English ones couldn't carry. A night asked not to end, a war cursed by the generation it took, a reed cut from its bed, a turn that hands every grief to the earth but one, one second that never stopped, a city drawn wrong, a wall addressed instead of a person, and a school named for a tree."
+    syn: "The title is a promise every alley in the city makes: calm is right here, behind the next door, and none of the doors leads home. The calm turns out to be in the breath you were holding. These eight Persian songs carry what English couldn't: grief handed to the earth, a war cursed by the generation it took, a night begged not to end, and a loss that refuses to stay silent."
   }
 ];
 
