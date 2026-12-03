@@ -1,14 +1,15 @@
 /* ══════════════ THE PLAYER AS A FLOATING PILL (phone) ══════════════
-   Version 1 · last updated 2026-12-03 13:30 PST — new
-   Served as assets/recpill/recpill.css?v=1 — keep the two numbers equal.
+   Version 2 · last updated 2026-12-03 14:07 PST — Next and Up next on the pill; the pill on Songs too
+   Before: Version 1 · 13:30 PST — new
+   Served as assets/recpill/recpill.css?v=2 — keep the two numbers equal.
 
    On a phone, away from Songs, the full player bar (a quarter of the
    screen) folds into a pill floating just above the foot: cover, title,
-   play inside a gold progress ring, and ✕. Tapping the pill opens the full
-   bar again; the ⌄ on the full bar folds it back. On Songs, and whenever a
-   song is chosen or the lyrics are open, the full bar shows as before.
+   play inside a gold progress ring, Next, Up next and ✕. Tapping the pill
+   opens the full bar again; the ⌄ on the full bar folds it back, on Songs
+   too. Choosing a song, or opening the lyrics, shows the full bar.
    recpill.js decides which (body.rp-on = pill, body.rp-full = full bar
-   opened away from Songs). Desktop is unchanged. */
+   with its ⌄). Desktop is unchanged. */
 
 .rpill, .rp-min{ display: none; }
 
@@ -16,11 +17,12 @@
   body.rp-on .rec-dock{ display: none !important; }
 
   body.rp-on .rpill{
+    gap: 0.45rem;
     position: fixed; z-index: 66;
     left: max(12px, env(safe-area-inset-left, 0px));
     right: max(12px, env(safe-area-inset-right, 0px));
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    display: flex; align-items: center; gap: 0.7rem;
+    display: flex; align-items: center;
     height: 3.6rem; padding: 0 0.4rem 0 0.45rem;
     border-radius: 1.8rem; border: 1px solid var(--ember-soft);
     background: var(--veil);
@@ -52,14 +54,28 @@
     background: rgba(216,166,95,0.12); color: var(--ember-lit);
   }
   .rpill-play svg{ width: 15px; height: 15px; }
+  .rpill-b{
+    position: relative; flex: none; width: 2.3rem; height: 2.3rem; border: none; background: none; padding: 0;
+    display: grid; place-items: center; color: var(--parchment); cursor: pointer;
+  }
+  .rpill-b svg{ width: 18px; height: 18px; }
+  .rpill-n{
+    position: absolute; top: 0.05rem; right: 0.05rem; min-width: 1rem; height: 1rem; line-height: 1rem;
+    border-radius: 0.5rem; padding: 0 0.2rem; font: 600 0.6rem/1rem var(--sans);
+    background: var(--ember); color: #120d08; text-align: center;
+  }
+  .rpill-n[hidden]{ display: none; }
   .rpill-x{
-    flex: none; width: 2.4rem; height: 2.4rem; border: none; background: none; padding: 0;
+    flex: none; width: 2.1rem; height: 2.1rem; border: none; background: none; padding: 0;
     display: grid; place-items: center; color: var(--faded); cursor: pointer;
   }
   .rpill-x svg{ width: 17px; height: 17px; }
 
   /* the page keeps room under its last line for the pill */
   body.rp-on #royaLibrary .phone::after{ content: ""; display: block; height: 5rem; }
+  /* on Songs the list's own room for the full bar shrinks to the pill's */
+  body.rp-on.rec-dock-on #royaLibrary.rec-view .mob > #recBody,
+  body.rp-on.rec-dock-on #royaLibrary.rec-view #recBody{ padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
 
   /* the full bar opened away from Songs gets a ⌄ to fold it back */
   body.rp-full .rp-min{

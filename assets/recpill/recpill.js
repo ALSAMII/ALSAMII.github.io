@@ -1,6 +1,7 @@
 /* ══════════════ THE PLAYER AS A FLOATING PILL (phone) ══════════════
-   Version 1 · last updated 2026-12-03 13:30 PST — new
-   Served as assets/recpill/recpill.js?v=1 — keep the two numbers equal.
+   Version 2 · last updated 2026-12-03 14:07 PST — the ⌄ works on Songs too; the pill gains Next and Up next
+   Before: Version 1 · 13:30 PST — new
+   Served as assets/recpill/recpill.js?v=2 — keep the two numbers equal.
 
    Builds the pill (see recpill.css) and decides when it shows. It never
    plays anything itself: its play and ✕ press the real player bar's own
@@ -8,22 +9,25 @@
    the bar's progress (the seek rail's aria-valuenow). Delete this file's
    two lines in index.html and the player is as it was.
 
-   Pill:      phone width, a song in the bar, away from Songs, lyrics shut,
-              and the reader hasn't opened the full bar.
-   Full bar:  on Songs (so choosing a song always shows it), with the
-              lyrics open, after a tap on the pill (folded back with ⌄),
-              and on any wider screen. */
+   Pill:      phone width, a song in the bar, lyrics shut, and the full bar
+              folded: away from Songs it starts folded; on Songs it starts
+              open and folds with its ⌄.
+   Full bar:  arriving on Songs, choosing a song (a row, Play album, a
+              Lyrics tag), a tap on the pill, or Up next pressed on the
+              pill; with the lyrics open; and on any wider screen. */
 (function () {
   "use strict";
   var dock = document.getElementById("recDock");
   var theatre = document.getElementById("recTheatre");
   if (!dock) return;
   var phone = window.matchMedia("(max-width: 46rem)");
-  var expanded = false, wasSongs = null;
+  var full = false, wasSongs = null;
   var R = 2 * Math.PI * 20;
   var I_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
   var I_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
 
+  var I_NEXT = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM6 5.5v13l9-6.5z"/></svg>';
+  var I_Q = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h11M4 12h11M4 17h6M18 14v6M15 17h6"/></svg>';
   var pill = document.createElement("div");
   pill.className = "rpill"; pill.id = "recPill";
   pill.setAttribute("role", "button"); pill.tabIndex = 0;
@@ -36,6 +40,8 @@
       '<circle class="rp-fill" cx="22" cy="22" r="20" fill="none" stroke-width="2.2" stroke-linecap="round"' +
       ' stroke-dasharray="' + R.toFixed(2) + '" stroke-dashoffset="' + R.toFixed(2) + '"/></svg>' +
       '<button class="rpill-play" type="button" aria-label="Play">' + I_PLAY + '</button></span>' +
+    '<button class="rpill-b rpill-next" type="button" aria-label="Next song">' + I_NEXT + '</button>' +
+    '<button class="rpill-b rpill-q" type="button" aria-label="Up next">' + I_Q + '<b class="rpill-n" hidden></b></button>' +
     '<button class="rpill-x" type="button" aria-label="Close the player">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
   document.body.appendChild(pill);
@@ -60,6 +66,8 @@
     var sc = document.getElementById("recScrub");
     var p = sc ? Number(sc.getAttribute("aria-valuenow")) || 0 : 0;
     pill.querySelector(".rp-fill").setAttribute("stroke-dashoffset", (R * (1 - Math.min(100, Math.max(0, p)) / 100)).toFixed(2));
+    var qn = document.getElementById("recQn"), pn = pill.querySelector(".rpill-n");
+    pn.hidden = !qn || qn.hidden; if (qn) pn.textContent = qn.textContent;
     var pb = q(".rec-play"), playing = pb && pb.getAttribute("aria-label") === "Pause";
     var mb = pill.querySelector(".rpill-play");
     if (mb.dataset.on !== String(playing)) {
@@ -71,33 +79,55 @@
 
   function decide() {
     var songs = document.body.classList.contains("rec-on");
-    if (songs !== wasSongs) { expanded = false; wasSongs = songs; }
+    /* a change of section: Songs opens the full bar, anywhere else folds it */
+    if (songs !== wasSongs) { full = songs; wasSongs = songs; }
     var lyr = theatre && !theatre.hidden;
-    var away = phone.matches && !dock.hidden && !songs && !lyr;
-    document.body.classList.toggle("rp-on", away && !expanded);
-    document.body.classList.toggle("rp-full", away && expanded);
-    if (away && !expanded) paint();
+    var can = phone.matches && !dock.hidden && !lyr;
+    document.body.classList.toggle("rp-on", can && !full);
+    document.body.classList.toggle("rp-full", can && full);
+    if (can && !full) paint();
   }
-
   var tick = 0;
   function schedule() { if (tick) return; tick = requestAnimationFrame(function () { tick = 0; decide(); }); }
 
+  function open() { full = true; decide(); }
   pill.addEventListener("click", function (e) {
     if (e.target.closest(".rpill-play")) { var b = q(".rec-play"); if (b) b.click(); return; }
+    if (e.target.closest(".rpill-next")) { var n = q('[data-act="skip"]'); if (n) n.click(); return; }
     if (e.target.closest(".rpill-x")) { var x = q('[data-act="dockclose"]'); if (x) x.click(); return; }
-    expanded = true; decide();
+    if (e.target.closest(".rpill-q")) {
+      /* Up next lives above the full bar: open the bar, then the list */
+      open();
+      var qb = q('[data-act="queue"]');
+      if (qb && qb.getAttribute("aria-expanded") !== "true") qb.click();
+      return;
+    }
+    open();
   });
   pill.addEventListener("keydown", function (e) {
-    if ((e.key === "Enter" || e.key === " ") && e.target === pill) { e.preventDefault(); expanded = true; decide(); }
+    if ((e.key === "Enter" || e.key === " ") && e.target === pill) { e.preventDefault(); open(); }
   });
-  min.addEventListener("click", function (e) { e.stopPropagation(); expanded = false; decide(); });
+  min.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var qb = q('[data-act="queue"]');
+    if (qb && qb.getAttribute("aria-expanded") === "true") qb.click();   /* shut Up next with the bar */
+    full = false; decide();
+  });
+  /* choosing a song always shows the full bar */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest(".rec-trk, .rec-pane-acts .rec-btn, .rec-trk-ly");
+    if (!t) return;
+    if (t.closest(".rec-pane-acts") && /share/i.test(t.textContent)) return;
+    if (e.target.closest(".rec-trk-add, .rec-trk-sh, .rec-trk-dl")) return;
+    full = true; schedule();
+  }, true);
 
   var mo = new MutationObserver(schedule);
   mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
   mo.observe(dock, { attributes: true, attributeFilter: ["hidden"] });
   if (theatre) mo.observe(theatre, { attributes: true, attributeFilter: ["hidden"] });
   var watch = new MutationObserver(function () { if (document.body.classList.contains("rp-on")) paint(); });
-  watch.observe(dock, { subtree: true, attributes: true, attributeFilter: ["aria-valuenow", "aria-label", "src"], childList: true, characterData: true });
+  watch.observe(dock, { subtree: true, attributes: true, attributeFilter: ["aria-valuenow", "aria-label", "src", "hidden"], childList: true, characterData: true });
   if (phone.addEventListener) phone.addEventListener("change", schedule); else if (phone.addListener) phone.addListener(schedule);
   decide();
 })();
