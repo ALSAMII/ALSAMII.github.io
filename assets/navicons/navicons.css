@@ -1,8 +1,8 @@
 /* ══════════════════ THE SECTION MENU — "ICON TILES" ══════════════════
-   Version 5 · last updated 2026-12-02 18:19 PST — the section names
-   another step larger (about 9%)
-   Served as assets/navicons/navicons.css?v=5 — keep the two numbers equal.
-   Before: Version 4 · 07:01 (a step larger); Version 3 · 04:47 (Marcellus, title case, original sizes);
+   Version 6 · last updated 2026-12-03 12:28 PST — desktop: the section
+   names a step larger again (1.25rem -> 1.4rem); phone unchanged
+   Served as assets/navicons/navicons.css?v=6 — keep the two numbers equal.
+   Before: Version 5 · 2026-12-02 18:19 (another step larger); Version 4 · 07:01 (a step larger); Version 3 · 04:47 (Marcellus, title case, original sizes);
    Version 2 · 04:28 (DM Sans, smaller); Version 1 · 04:24 PST
    See navicons.js for what this module is. Everything here applies only
    to a menu the script has given icons (nav.ni-on), so without the
@@ -62,3 +62,6 @@
 #royaLibrary nav.dnav.ni-on b{ font-size:1.25rem; }
 #royaLibrary nav.mob-nav.ni-on button{ font-size:clamp(1.02rem, 4.05vw, 1.25rem); }
 :root[data-mcond="1"] #royaLibrary nav.mob-nav.ni-on button{ font-size:clamp(.88rem, 3.36vw, 1.1rem); }
+
+/* ── v6: desktop names a step larger again; the phone keeps v5's sizes ── */
+#royaLibrary nav.dnav.ni-on b{ font-size:1.4rem; }

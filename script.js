@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 66 · last updated 2026-12-01 21:52 PST — Play album carries a play mark (the soft-pill album buttons)
+   Version 67 · last updated 2026-12-03 06:42 PST — each album cover carries its title as a label (the caption under it is hidden)
+   Before: Version 66 · 2026-12-01 21:52 PST — Play album carries a play mark (the soft-pill album buttons)
    Before: Version 65 · 2026-12-01 21:35 PST — on a desktop the LYRICS tag sits right after the song's name; on a phone it stays beside the length
    Before: Version 64 · 2026-11-30 06:55 PST — the Lyrics button is a small tag beside each song's length, no longer three lines after the title
       (v32 was the first stamp on this file)
@@ -4942,6 +4943,11 @@
       fr.append(img);
       b.append(fr);
 
+      /* The cover art already carries the title, so the caption under it
+         is hidden (style.css) unless the cover fails to load; the title
+         still reaches screen readers through the label. */
+      b.setAttribute("aria-label", a.title + (a.en ? " (" + a.en + ")" : "") + ", " +
+        a._songs.length + " songs");
       var cap = el("span", "rec-item-cap" + (a.fa ? " fa" : ""), a.title);
       b.append(cap);
       b.append(el("span", "rec-item-sub", a._songs.length + " songs · " + hm(a.dur)));
