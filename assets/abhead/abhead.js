@@ -1,13 +1,12 @@
 /* ══════════════ ABOUT — "THE STORIES" PANEL ══════════════
-   Version 3 · last updated 2026-12-02 16:14 PST — "Where to find the stories" and
-   "How the stories work" merged into one panel
-   Served as assets/abhead/abhead.js?v=3 — keep the two numbers equal.
-   Before: Version 2 · 13:59 PST — two labelled parts; Version 1 · 12:38 PST
+   Version 4 · last updated 2026-12-02 16:34 PST — no "The stories" heading; one line:
+   "124 stories, each an escape in three parts:"
+   Served as assets/abhead/abhead.js?v=4 — keep the two numbers equal.
+   Before: Version 3 · 16:14 PST — the panel; Version 2 · 13:59 PST — two labelled parts; Version 1 · 12:38 PST
 
    The About page's "124 stories" note and the Door / Room / Key row,
    redrawn as one section:
 
-     THE STORIES
      ┌──────┬──────────────────────────────────────────────────────┐
      │ 124  │ Most run an hour or two. Each one is an escape in     │
      │stories│ three parts:                                          │
@@ -87,12 +86,11 @@
        ?abs=1 or 3 previews the other two */
     box.dataset.s = "2";
     try { var sp = /[?&]abs=([1-3])\b/.exec(location.search); if (sp) box.dataset.s = sp[1]; } catch (e) {}
-    box.append(el("span", "abp-over", "The stories"));
     var panel = el("div", "abp-panel");
     var side = el("div", "abp-side");
-    side.append(el("b", "abp-num", String(books)), el("small", "abp-unit", "stories"));
+    side.append(el("b", "abp-num", String(books)),
+                el("span", "abp-run", "stories, each an escape in three parts:"));
     var main = el("div", "abp-main");
-    main.append(el("p", "abp-line", "Most run an hour or two. Each one is an escape in three parts:"));
 
     var terms = root.querySelector(".ab-terms");
     if (terms) {
