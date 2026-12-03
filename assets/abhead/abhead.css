@@ -1,113 +1,150 @@
-/* ══════════════ ABOUT — "WHERE TO FIND THE STORIES" / "HOW THEY WORK" ══════════════
-   Version 2 · last updated 2026-12-02 14:25 PST — both parts in one style; 124 a little smaller; more room before Door / Room / Key; captions top-aligned and a step smaller; buttons a step smaller with more room under them
-   Before: Version 1 · 2026-12-02 12:38 PST — first version
-   Served as assets/abhead/abhead.css?v=2 — keep the two numbers equal.
+/* ══════════════ ABOUT — "THE STORIES" PANEL ══════════════
+   Version 4 · last updated 2026-12-02 16:14 PST — one panel for the 124, the line,
+   Door / Room / Key and the three ways in. The site uses treatment 2, Candle glow
+   (chosen 2026-12-02), with its buttons framed as outlined pills, and on
+   desktop spacing S2, centred columns; the other treatments
+   (?abp=1,3,4) and spacings (?abs=1,3) are kept for previewing only
+   Served as assets/abhead/abhead.css?v=4 — keep the two numbers equal.
+   Before: Version 3 · 14:58 PST — two parts, desktop a size larger;
+   Version 2 · 14:25; Version 1 · 12:38 PST
    See abhead.js. Every rule keys on a class the script adds, so without
    the script nothing here applies and the old note shows.
+
+   The gold here is a quiet bronze (--abp-gold) rather than the bright
+   candle gold, so it sits back into the black instead of glaring.
    ──────────────────────────────────────────────────────────────────── */
 #royaLibrary .ab-note.abh-done{ display:none; }
+#royaLibrary .abp{ --abp-gold:#a88350; --abp-gold-soft:rgba(168,131,80,.16); --abp-ink:#e9dcc4;
+  margin:0 0 2.2rem; }
+#royaLibrary .abp-over{ display:block; font-family:var(--cond); font-weight:600; font-size:.8rem;
+  letter-spacing:.24em; text-transform:uppercase; color:var(--ochre); margin:0 0 .9rem; }
+#royaLibrary .abp-panel{ display:grid; grid-template-columns:auto minmax(0,1fr); }
+#royaLibrary .abp-side{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.35rem; }
+#royaLibrary .abp-num{ font-family:"Cormorant Garamond","EB Garamond",Georgia,serif; font-style:italic;
+  font-weight:600; font-size:4.2rem; line-height:.9; color:var(--abp-ink); }
+#royaLibrary .abp-unit{ font-family:var(--cond); font-weight:600; font-size:.7rem; letter-spacing:.24em;
+  text-transform:uppercase; color:var(--abp-gold); }
+#royaLibrary .abp-main{ min-width:0; }
+#royaLibrary .abp-line{ margin:0 0 1.3rem; font-family:var(--book); font-size:1.25rem; line-height:1.4; color:var(--dust, #a39a88); }
 
-#royaLibrary .abh{ margin:0 0 1.3rem; padding-bottom:1.3rem; border-bottom:1px solid rgba(216,208,192,.13); }
-#royaLibrary .abh-find{ display:flex; align-items:center; gap:1.6rem; }
-#royaLibrary .abh-who{ flex:1; min-width:0; }
-#royaLibrary .abh-over{ display:block; font-family:var(--cond); font-weight:600; font-size:.6875rem;
-  letter-spacing:.24em; text-transform:uppercase; color:var(--ochre); margin-bottom:.55rem; }
-#royaLibrary .abh-line{ margin:0; font-family:var(--book); font-size:1.2rem; line-height:1.2; color:var(--t-copy);
-  display:flex; align-items:baseline; gap:.45rem; }
-#royaLibrary .abh-num{ font-family:"Cormorant Garamond","EB Garamond",Georgia,serif; font-style:italic;
-  font-weight:600; font-size:2.5em; line-height:.9; color:var(--bone, #efe6d6); }
+/* Door / Room / Key inside the panel: no dividing lines, icon beside the words */
+html #royaLibrary#royaLibrary .ab-terms.abp-terms{ margin:0 0 1.5rem; }
+#royaLibrary .ab-terms.abp-terms::before, #royaLibrary .ab-terms.abp-terms::after{ display:none; }
+#royaLibrary .ab-terms.abp-terms .ab-term{ display:grid; grid-template-columns:auto minmax(0,1fr);
+  column-gap:.9rem; align-items:center; align-content:start; text-align:left; padding:0; }
+#royaLibrary .ab-terms.abp-terms .ab-ic{ grid-row:1 / 3; margin:0; width:2.2rem; height:2.2rem; color:var(--abp-gold); }
+#royaLibrary .ab-terms.abp-terms .ab-t{ justify-self:start; font-size:.92rem; color:var(--abp-gold);
+  border-bottom-color:rgba(168,131,80,.55); }
+#royaLibrary .ab-terms.abp-terms .ab-d{ margin-top:.4rem; font-size:1.08rem; line-height:1.3; text-wrap:balance; }
 
-/* the three-part button: Library · Listen · Songs */
-#royaLibrary .abh-seg{ display:flex; flex:none; border:1px solid rgba(199,148,61,.45); border-radius:14px; overflow:hidden; }
-#royaLibrary .abh-go{ appearance:none; background:none; border:0; margin:0; cursor:pointer;
-  display:flex; align-items:center; justify-content:flex-start; gap:.6rem; padding:.55rem 1.15rem; text-align:left;
-  color:var(--gold-lt, #e3b56d); font:inherit; transition:background-color .2s ease; }
-#royaLibrary .abh-go + .abh-go{ border-left:1px solid rgba(199,148,61,.45); }
-#royaLibrary .abh-go:hover{ background:rgba(216,166,95,.1); }
-#royaLibrary .abh-go:focus-visible{ outline:1px solid var(--ochre); outline-offset:-3px; }
-#royaLibrary .abh-ic{ width:1.1rem; height:1.1rem; fill:none; stroke:var(--ochre); stroke-width:1.4;
+/* the three ways in */
+#royaLibrary .abp-ways{ display:flex; flex-wrap:wrap; gap:.6rem; }
+#royaLibrary .abp-go{ appearance:none; background:none; border:0; margin:0; font:inherit; cursor:pointer;
+  display:inline-flex; align-items:center; gap:.65rem; padding:.55rem 1.2rem .55rem 1rem; border-radius:999px;
+  color:var(--gold-lt, #e3b56d); text-align:left; transition:background-color .2s ease, border-color .2s ease; }
+#royaLibrary .abp-go:focus-visible{ outline:1px solid var(--abp-gold); outline-offset:2px; }
+#royaLibrary .abp-ic{ width:1.1rem; height:1.1rem; fill:none; stroke:var(--abp-gold); stroke-width:1.4;
   stroke-linecap:round; stroke-linejoin:round; flex:none; }
-#royaLibrary .abh-txt{ display:flex; flex-direction:column; gap:.3rem; min-width:0; }
-#royaLibrary .abh-lab{ font-family:"Marcellus", Georgia, serif; font-size:1.02rem; letter-spacing:.03em; line-height:1.2; }
-#royaLibrary .abh-note{ font-family:var(--book); font-size:.84rem; line-height:1.2; color:var(--dust, #a39a88); white-space:nowrap; }
+#royaLibrary .abp-txt{ display:flex; flex-direction:column; gap:.18rem; }
+#royaLibrary .abp-lab{ font-family:"Marcellus", Georgia, serif; font-size:1.05rem; letter-spacing:.03em; line-height:1.15; }
+#royaLibrary .abp-note{ font-family:var(--book); font-size:.85rem; line-height:1.15; color:var(--dust, #a39a88); white-space:nowrap; }
 
-/* "How the stories work" over Door / Room / Key */
-#royaLibrary .abh-how{ margin:0 0 1rem; text-align:left; }
-#royaLibrary .abh-how .abh-over{ margin:0 0 .3rem; }
-#royaLibrary .abh-expl{ font-family:var(--book); font-size:1rem; color:var(--dust, #a39a88); }
-html #royaLibrary#royaLibrary .ab-terms.abh-terms{ margin-top:0; }
+/* ── 1 · Soft panel: a warm tinted card, the 124 in a deeper tone ── */
+#royaLibrary .abp[data-v="1"] .abp-panel{ background:#14110c; border-radius:18px; overflow:hidden; }
+#royaLibrary .abp[data-v="1"] .abp-side{ background:#1a160f; padding:1.8rem 2.2rem; }
+#royaLibrary .abp[data-v="1"] .abp-main{ padding:1.6rem 2rem; }
+#royaLibrary .abp[data-v="1"] .abp-go{ background:var(--abp-gold-soft); }
+#royaLibrary .abp[data-v="1"] .abp-go:hover{ background:rgba(168,131,80,.26); }
 
-/* desktop: each term with its icon at the left, name and caption beside it */
+/* ── 2 · Candle glow: no box; a soft glow behind the 124; underlined links ── */
+#royaLibrary .abp[data-v="2"] .abp-panel{ gap:2.4rem; align-items:center; }
+#royaLibrary .abp[data-v="2"] .abp-side{ position:relative; width:9.5rem; height:9.5rem; }
+#royaLibrary .abp[data-v="2"] .abp-side::before{ content:""; position:absolute; inset:0; border-radius:50%; z-index:0;
+  background:radial-gradient(circle, rgba(168,131,80,.2), rgba(168,131,80,.05) 45%, transparent 70%); }
+#royaLibrary .abp[data-v="2"] .abp-side > *{ position:relative; }
+/* the three ways in framed as outlined pills (the gold bar's buttons) */
+#royaLibrary .abp[data-v="2"] .abp-go{ border:1px solid rgba(168,131,80,.38); }
+#royaLibrary .abp[data-v="2"] .abp-go:hover{ background:rgba(168,131,80,.1); border-color:rgba(168,131,80,.6); }
+
+/* ── 3 · The gold bar: one bronze rule at the left, like the Introduction block ── */
+#royaLibrary .abp[data-v="3"] .abp-panel{ border-left:2px solid rgba(168,131,80,.75); padding:.3rem 0 .3rem 2rem;
+  gap:0 2.4rem; align-items:start; }
+#royaLibrary .abp[data-v="3"] .abp-side{ align-items:flex-start; justify-content:flex-start; padding-top:.2rem; }
+#royaLibrary .abp[data-v="3"] .abp-go{ border:1px solid rgba(168,131,80,.38); }
+#royaLibrary .abp[data-v="3"] .abp-go:hover{ background:rgba(168,131,80,.1); border-color:rgba(168,131,80,.6); }
+
+/* ── 4 · Bronze tab: the 124 on a dark bronze tab beside a dark panel ── */
+#royaLibrary .abp[data-v="4"] .abp-panel{ background:#0d0b08; border-radius:16px; overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(168,131,80,.2); }
+#royaLibrary .abp[data-v="4"] .abp-side{ background:linear-gradient(160deg,#4a3820,#2c2214); padding:1.7rem 2.1rem; }
+#royaLibrary .abp[data-v="4"] .abp-num{ color:#efe2c8; }
+#royaLibrary .abp[data-v="4"] .abp-unit{ color:#c9a774; }
+#royaLibrary .abp[data-v="4"] .abp-main{ padding:1.5rem 2rem; }
+#royaLibrary .abp[data-v="4"] .abp-go{ background:rgba(168,131,80,.12); border:1px solid rgba(168,131,80,.38); }
+#royaLibrary .abp[data-v="4"] .abp-go:hover{ background:rgba(168,131,80,.22); }
+
+/* ── phone ── */
+@media (max-width: 46rem){
+  #royaLibrary .abp{ margin-bottom:1.6rem; }
+  #royaLibrary .abp-over{ font-size:.625rem; margin-bottom:.6rem; }
+  #royaLibrary .abp-panel{ grid-template-columns:minmax(0,1fr); }
+  #royaLibrary .abp-side{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:.6rem; }
+  #royaLibrary .abp-num{ font-size:2.4rem; }
+  #royaLibrary .abp-unit{ font-size:.6rem; }
+  #royaLibrary .abp-line{ font-size:.92rem; margin-bottom:.9rem; }
+  html #royaLibrary#royaLibrary .ab-terms.abp-terms{ margin:0 0 1rem; }
+  #royaLibrary .ab-terms.abp-terms .ab-term{ grid-template-columns:minmax(0,1fr); justify-items:center; text-align:center; row-gap:.2rem; }
+  #royaLibrary .ab-terms.abp-terms .ab-ic{ grid-row:auto; width:1.35rem; height:1.35rem; }
+  #royaLibrary .ab-terms.abp-terms .ab-t{ justify-self:center; font-size:.66rem; letter-spacing:.18em; }
+  #royaLibrary .ab-terms.abp-terms .ab-d{ font-size:.8rem; margin-top:.15rem; }
+  #royaLibrary .abp-ways{ gap:.35rem; flex-wrap:nowrap; }
+  #royaLibrary .abp-go{ flex:1 1 0; min-width:0; flex-direction:column; justify-content:center; gap:.15rem;
+    padding:.4rem .15rem .45rem; border-radius:14px; text-align:center; }
+  #royaLibrary .abp-txt{ align-items:center; }
+  #royaLibrary .abp-ic{ width:.9rem; height:.9rem; }
+  #royaLibrary .abp-lab{ font-size:.88rem; }
+  #royaLibrary .abp-note{ font-size:.66rem; white-space:normal; }
+
+  #royaLibrary .abp[data-v="1"] .abp-side, #royaLibrary .abp[data-v="4"] .abp-side{ padding:.75rem 1rem; align-items:center; }
+  #royaLibrary .abp[data-v="1"] .abp-main, #royaLibrary .abp[data-v="4"] .abp-main{ padding:1rem .8rem; }
+  #royaLibrary .abp[data-v="2"] .abp-panel{ gap:.3rem; }
+  #royaLibrary .abp[data-v="2"] .abp-side{ width:auto; height:auto; padding:.6rem 0 .6rem .6rem; }
+  #royaLibrary .abp[data-v="2"] .abp-side::before{ width:5.5rem; height:5.5rem; inset:auto; left:-1rem; top:-.6rem; }
+  #royaLibrary .abp[data-v="3"] .abp-panel{ padding-left:1rem; gap:.5rem; }
+}
+
+/* desktop: the three buttons spread out, each one starting under its own
+   column of Door / Room / Key (same three columns, same gap) */
 @media (min-width: 46.01rem){
-  #royaLibrary .ab-terms.abh-terms .ab-term{ display:grid; grid-template-columns:auto auto;
-    justify-content:center; align-items:center; column-gap:.85rem; text-align:left; }
-  #royaLibrary .ab-terms.abh-terms .ab-ic{ grid-row:1 / 3; margin:0; width:2rem; height:2rem; }
-  #royaLibrary .ab-terms.abh-terms .ab-t{ justify-self:start; }
-  #royaLibrary .ab-terms.abh-terms .ab-d{ margin-top:.3rem; }
+  #royaLibrary .abp-ways{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6rem;
+    justify-items:start; }
 }
-
-/* phone: the line over a full-width button; the terms keep their stacked look */
-@media (max-width: 46rem){
-  #royaLibrary .abh{ margin-bottom:.8rem; padding-bottom:0; border-bottom:0; }
-  #royaLibrary .abh-find{ flex-direction:column; align-items:stretch; gap:.6rem; }
-  #royaLibrary .abh-over{ font-size:.625rem; margin-bottom:.35rem; }
-  #royaLibrary .abh-line{ font-size:1rem; }
-  #royaLibrary .abh-num{ font-size:2.2em; }
-  #royaLibrary .abh-seg{ width:100%; }
-  #royaLibrary .abh-go{ flex:1 1 0; display:grid; grid-template-columns:1fr auto auto 1fr; justify-content:stretch;
-    align-items:center; column-gap:.35rem; row-gap:.28rem; text-align:center; padding:.45rem .15rem .5rem; }
-  #royaLibrary .abh-ic{ width:.95rem; height:.95rem; grid-column:2; grid-row:1; }
-  #royaLibrary .abh-lab{ grid-column:3; grid-row:1; }
-  #royaLibrary .abh-txt{ display:contents; }
-  #royaLibrary .abh-note{ grid-column:1 / -1; grid-row:2; }
-  #royaLibrary .abh-lab{ font-size:.95rem; }
-  #royaLibrary .abh-note{ font-size:.72rem; white-space:normal; }
-  #royaLibrary .abh-how{ margin-bottom:.45rem; line-height:1.3; }
-  #royaLibrary .abh-how .abh-over{ margin:0 0 .1rem; }
-  #royaLibrary .abh-expl{ font-size:.875rem; }
-  #royaLibrary .mob-sec .ab-terms.abh-terms{ margin:0 0 .2rem; }
-  #royaLibrary .mob-sec .ab-terms.abh-terms .ab-ic{ width:1.35rem; height:1.35rem; margin-bottom:.25rem; }
-  #royaLibrary .mob-sec .ab-terms.abh-terms .ab-d{ margin-top:.25rem; }
-}
-
-/* ── v2: the two parts set alike — the gold heading, then one quiet line
-   in the same face and size — with 124 a touch smaller, and more room
-   between the How line and Door / Room / Key ── */
-#royaLibrary .abh .abh-line, #royaLibrary .abh-how .abh-line{ margin:0; font-family:var(--book);
-  font-size:1.0625rem; line-height:1.35; color:var(--dust, #a39a88); display:flex; align-items:baseline; gap:.5rem; }
-#royaLibrary .abh-line .abh-expl{ font-size:inherit; color:inherit; }
-#royaLibrary .abh-num{ font-size:2.6rem; line-height:.9; }
-#royaLibrary .abh-how{ margin:0 0 1.7rem; }
-#royaLibrary .abh-how .abh-over{ display:block; margin:0 0 .55rem; }
-@media (max-width: 46rem){
-  #royaLibrary .abh .abh-line, #royaLibrary .abh-how .abh-line{ font-size:.92rem; }
-  #royaLibrary .abh-num{ font-size:2rem; }
-  #royaLibrary .abh-how{ margin:0 0 1rem; }
-  #royaLibrary .abh-how .abh-over{ margin:0 0 .35rem; }
-}
-
+/* desktop spacing treatments — data-s on .abp; the site uses S2 */
 @media (min-width: 46.01rem){
-  #royaLibrary .ab-terms.abh-terms{ align-items:start; }
-  #royaLibrary .ab-terms.abh-terms .ab-term{ align-content:start; }
+/* S1 — airy: more room everywhere; buttons fill their column as equal tiles */
+#royaLibrary .abp[data-s="1"] .abp-panel{ gap:3.6rem; }
+#royaLibrary .abp[data-s="1"] .abp-side{ width:10.5rem; height:10.5rem; }
+#royaLibrary .abp[data-s="1"] .abp-line{ margin-bottom:2rem; }
+html #royaLibrary#royaLibrary .abp[data-s="1"] .ab-terms.abp-terms{ margin-bottom:2.2rem; gap:2.4rem; }
+#royaLibrary .abp[data-s="1"] .abp-ways{ gap:2.4rem; justify-items:stretch; }
+#royaLibrary .abp[data-s="1"] .abp-go{ justify-content:flex-start; padding:.75rem 1.3rem; }
+
+/* S2 — centred columns: each part and its button centred in its column, like a three-column table */
+#royaLibrary .abp[data-s="2"] .abp-panel{ gap:3rem; }
+#royaLibrary .abp[data-s="2"] .abp-line{ text-align:center; margin-bottom:1.9rem; }
+html #royaLibrary#royaLibrary .abp[data-s="2"] .ab-terms.abp-terms{ margin-bottom:1.9rem; gap:2rem; }
+#royaLibrary .abp[data-s="2"] .ab-terms.abp-terms .ab-term{ grid-template-columns:minmax(0,1fr); justify-items:center; text-align:center; row-gap:.35rem; }
+#royaLibrary .abp[data-s="2"] .ab-terms.abp-terms .ab-ic{ grid-row:auto; margin-bottom:.2rem; }
+#royaLibrary .abp[data-s="2"] .ab-terms.abp-terms .ab-t{ justify-self:center; }
+#royaLibrary .abp[data-s="2"] .abp-ways{ gap:2rem; justify-items:center; }
+
+/* S3 — two rows with a breath between: a faint rule, buttons spread edge to edge */
+#royaLibrary .abp[data-s="3"] .abp-panel{ gap:3.2rem; }
+#royaLibrary .abp[data-s="3"] .abp-line{ margin-bottom:1.8rem; }
+html #royaLibrary#royaLibrary .abp[data-s="3"] .ab-terms.abp-terms{ margin-bottom:1.6rem; padding-bottom:1.6rem;
+  border-bottom:1px solid rgba(168,131,80,.18); }
+#royaLibrary .abp[data-s="3"] .abp-ways{ display:flex; justify-content:space-between; gap:1rem; }
 }
-#royaLibrary .ab-terms.abh-terms .ab-d{ text-wrap:balance; }
-/* the Door / Room / Key captions a step smaller */
-#royaLibrary .ab-terms.abh-terms .ab-d{ font-size:.94rem; }
-@media (max-width: 46rem){
-  #royaLibrary .mob-sec .ab-terms.abh-terms .ab-d, #royaLibrary .ab-terms.abh-terms .ab-d{ font-size:.8rem; line-height:1.3; }
-}
-/* more room between the three buttons and How the stories work;
-   the buttons themselves a step smaller */
-#royaLibrary .abh{ margin-bottom:1.8rem; }
-#royaLibrary .abh-go{ padding:.45rem .95rem; gap:.5rem; }
-#royaLibrary .abh-ic{ width:1rem; height:1rem; }
-#royaLibrary .abh-lab{ font-size:.95rem; }
-#royaLibrary .abh-note{ font-size:.78rem; }
-#royaLibrary .abh-txt{ gap:.22rem; }
-@media (max-width: 46rem){
-  #royaLibrary .abh{ margin-bottom:1.35rem; }
-  #royaLibrary .abh-go{ padding:.36rem .15rem .4rem; row-gap:.22rem; }
-  #royaLibrary .abh-ic{ width:.88rem; height:.88rem; }
-  #royaLibrary .abh-lab{ font-size:.88rem; }
-  #royaLibrary .abh-note{ font-size:.68rem; }
+@media (min-width: 46.01rem){
+  #royaLibrary .abp[data-s="2"] .ab-terms.abp-terms .ab-d{ max-width:13.5rem; }
 }

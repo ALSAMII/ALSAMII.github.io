@@ -1,41 +1,56 @@
-/* ══════════════ ABOUT — "WHERE TO FIND THE STORIES" / "HOW THEY WORK" ══════════════
-   Version 2 · last updated 2026-12-02 13:59 PST — the two parts set alike; new line under How the stories work; fuller captions under Door / Room / Key
-   Before: Version 1 · 2026-12-02 12:38 PST — first version
-   Served as assets/abhead/abhead.js?v=2 — keep the two numbers equal.
+/* ══════════════ ABOUT — "THE STORIES" PANEL ══════════════
+   Version 3 · last updated 2026-12-02 16:14 PST — "Where to find the stories" and
+   "How the stories work" merged into one panel
+   Served as assets/abhead/abhead.js?v=3 — keep the two numbers equal.
+   Before: Version 2 · 13:59 PST — two labelled parts; Version 1 · 12:38 PST
 
    The About page's "124 stories" note and the Door / Room / Key row,
-   redrawn as two labelled parts (Option A, chosen 2026-12-02):
+   redrawn as one section:
 
-     WHERE TO FIND THE STORIES
-     124 stories, most run an hour or two.   [ Library    | Listen        | Albums          ]
-                                             [ Read all 124 | 35 read aloud | Songs from the stories ]
-     ─────────────────────────────────────────────────────────────
-     HOW THE STORIES WORK
-     Every story is an escape. Each one has three parts:
-       Door | Room | Key   (hover explanations kept; captions a little fuller:
-                            How they got out of their own head · What waits
-                            for them on the other side · The one thing that opened the door)
+     THE STORIES
+     ┌──────┬──────────────────────────────────────────────────────┐
+     │ 124  │ Most run an hour or two. Each one is an escape in     │
+     │stories│ three parts:                                          │
+     │      │   Door · Room · Key   (with captions and hover notes) │
+     │      │   (Library  Read all 124) (Listen  35 read aloud)     │
+     │      │   (Albums  Songs from the stories)                    │
+     └──────┴──────────────────────────────────────────────────────┘
+
+   The panel's look is one of four treatments, picked by data-v on .abp
+   (see abhead.css). VARIANT below is the one the site uses — 2, Candle glow,
+   chosen 2026-12-02; a page opened with ?abp=1 … ?abp=4 shows another, for
+   previewing only.
 
    WHY THIS IS A SEPARATE FILE
    The note comes from library/roya-library.js (generated) and its links
-   are added by script.js's aboutLinks(). This leaves both alone: it adds
-   a new block before the note, marks the note so the stylesheet hides it,
-   and adds a heading before .ab-terms. Delete this file's two lines in
+   from script.js's aboutLinks(). This leaves both alone: it adds the panel
+   before the note, marks the note so the stylesheet hides it, and MOVES the
+   library's own Door / Room / Key row into the panel (the same element, so
+   its hover explanations keep working). Delete this file's two lines in
    index.html and the page is as it was.
 
-   The numbers are counted, never typed: books from BOOKS (or the
-   library's own count in the note), narrated books from STORIES, albums
-   from ALBUMS — so they stay right as books and records are added.
-   Library and Listen are buttons with data-view, which the Library's own
-   click handler already serves; Songs opens the record room the same way
-   script.js's link does. */
+   The numbers are counted, never typed: books from the note's own count (or
+   STORIES), narrated books from STORIES, albums from ALBUMS. Library and
+   Listen are buttons with data-view, served by the Library's own click
+   handler; Albums opens the record room the way script.js's link does. */
 (function () {
   "use strict";
+  var VARIANT = "2";
+  try {
+    var q = /[?&]abp=([1-4])\b/.exec(location.search);
+    if (q) VARIANT = q[1];
+  } catch (e) {}
+
   var IC = {
     library:   '<path d="M3 5.5c3-1.3 6-1.1 9 .9 3-2 6-2.2 9-.9v13c-3-1.3-6-1.1-9 .9-3-2-6-2.2-9-.9z"/><path d="M12 6.4v13"/>',
     listening: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/>',
     songs:     '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'
   };
+  /* each caption a little fuller, so a new reader can follow without hovering */
+  var CAP = { Door: "How they got out of their own head",
+              Room: "What waits for them on the other side",
+              Key:  "The one thing that opened the door" };
+
   function el(tag, cls, txt) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -43,14 +58,14 @@
     return e;
   }
   function btn(view, label, note) {
-    var b = el("button", "abh-go");
+    var b = el("button", "abp-go");
     b.type = "button";
     b.dataset.view = view;
-    b.innerHTML = '<svg class="abh-ic" viewBox="0 0 24 24" aria-hidden="true">' + IC[view] + "</svg>";
-    var t = el("span", "abh-txt");
-    t.append(el("span", "abh-lab", label), el("span", "abh-note", note));
+    b.innerHTML = '<svg class="abp-ic" viewBox="0 0 24 24" aria-hidden="true">' + IC[view] + "</svg>";
+    var t = el("span", "abp-txt");
+    t.append(el("span", "abp-lab", label), el("span", "abp-note", note));
     b.append(t);
-    b.setAttribute("aria-label", label + " \u2014 " + note);
+    b.setAttribute("aria-label", label + " — " + note);
     return b;
   }
   function apply() {
@@ -66,51 +81,47 @@
       ? STORIES.filter(function (s) { return s.audio; }).length : 0;
     var albums = typeof ALBUMS !== "undefined" ? ALBUMS.length : 0;
 
-    var box = el("div", "abh");
-    var find = el("div", "abh-find");
-    var who = el("div", "abh-who");
-    who.append(el("span", "abh-over", "Where to find the stories"));
-    var line = el("p", "abh-line");
-    line.append(el("b", "abh-num", String(books)), el("span", "abh-expl", "stories, most run an hour or two."));
-    who.append(line);
-    var seg = el("div", "abh-seg");
-    seg.append(btn("library", "Library", "Read all " + books),
-               btn("listening", "Listen", narrated + " read aloud"));
+    var box = el("section", "abp");
+    box.dataset.v = VARIANT;
+    /* desktop spacing: 2, centred columns (chosen 2026-12-02);
+       ?abs=1 or 3 previews the other two */
+    box.dataset.s = "2";
+    try { var sp = /[?&]abs=([1-3])\b/.exec(location.search); if (sp) box.dataset.s = sp[1]; } catch (e) {}
+    box.append(el("span", "abp-over", "The stories"));
+    var panel = el("div", "abp-panel");
+    var side = el("div", "abp-side");
+    side.append(el("b", "abp-num", String(books)), el("small", "abp-unit", "stories"));
+    var main = el("div", "abp-main");
+    main.append(el("p", "abp-line", "Most run an hour or two. Each one is an escape in three parts:"));
+
+    var terms = root.querySelector(".ab-terms");
+    if (terms) {
+      terms.classList.add("abp-terms");
+      var ts = terms.querySelectorAll(".ab-term");
+      for (var i = 0; i < ts.length; i++) {
+        var nm = ts[i].querySelector(".ab-t"), d = ts[i].querySelector(".ab-d");
+        var k = nm && nm.firstChild ? (nm.firstChild.nodeValue || "").trim() : "";
+        if (d && CAP[k]) d.textContent = CAP[k];
+      }
+      main.append(terms);
+    }
+
+    var ways = el("div", "abp-ways");
+    ways.append(btn("library", "Library", "Read all " + books),
+                btn("listening", "Listen", narrated + " read aloud"));
     if (albums) {
       var s = btn("songs", "Albums", "Songs from the stories");
       s.addEventListener("click", function (e) {
         e.preventDefault(); e.stopPropagation();
         if (window.recordRoom) window.recordRoom.open();
       });
-      seg.append(s);
+      ways.append(s);
     }
-    find.append(who, seg);
-    box.append(find);
+    main.append(ways);
+    panel.append(side, main);
+    box.append(panel);
     note.parentNode.insertBefore(box, note);
     note.classList.add("abh-done");
-
-    var terms = root.querySelector(".ab-terms");
-    if (terms && !(terms.previousElementSibling && terms.previousElementSibling.classList.contains("abh-how"))) {
-      var how = el("div", "abh-how");
-      var hl = el("p", "abh-line");
-      hl.append(el("span", "abh-expl", "Every story is an escape. Each one has three parts:"));
-      how.append(el("span", "abh-over", "How the stories work"), hl);
-      terms.parentNode.insertBefore(how, terms);
-      terms.classList.add("abh-terms");
-    }
-    /* each caption a little fuller, so a new reader can follow without
-       hovering: "How they got out" -> "How they got out of their own head" */
-    var CAP = { Door: "How they got out of their own head",
-                Room: "What waits for them on the other side",
-                Key:  "The one thing that opened the door" };
-    if (terms) {
-      var ts = terms.querySelectorAll(".ab-term");
-      for (var i = 0; i < ts.length; i++) {
-        var nm = ts[i].querySelector(".ab-t"), d = ts[i].querySelector(".ab-d");
-        var k = nm && nm.firstChild ? (nm.firstChild.nodeValue || "").trim() : "";
-        if (d && CAP[k] && d.textContent !== CAP[k]) d.textContent = CAP[k];
-      }
-    }
   }
   var tick = 0;
   function schedule() {
