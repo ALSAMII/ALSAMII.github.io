@@ -1,6 +1,7 @@
 /* ============================================================
    CHEW Z — Short Fiction
-   Version 82 · last updated 2026-12-03 06:42 PST — no album title under the cover (only songs · minutes); desktop Play album and Share beside the title; album text more widely spaced
+   Version 83 · last updated 2026-12-03 13:07 PST — desktop: an album's sound line runs under the title and the buttons, so Play album and Share sit right beside the title; that line (and the Persian album's English line) a little lower
+   Before: Version 82 · 2026-12-03 06:42 PST — no album title under the cover (only songs · minutes); desktop Play album and Share beside the title; album text more widely spaced
    Before: Version 81 · 2026-12-03 06:34 PST — album text larger; on desktop it runs the full width of the album panel
    Before: Version 80 · 2026-12-01 21:52 PST — Play album and Share as soft pills; Persian song titles a step larger on a phone
    Before: Version 79 · 2026-12-01 21:35 PST — desktop: the LYRICS tag sits right after the song's name
@@ -11833,4 +11834,15 @@ html #royaLibrary .mob-sec .ab-notes-flow .ab-note--long:first-child{
 }
 @media (max-width: 46rem){
   .rec-pane-syn, #royaLibrary .rec-pane-syn{ line-height: 1.72; }
+}
+
+/* ── Version 83 (desktop): the sound line ("Dark reggae underneath…") is
+   wider than the album title, and in the title's column it pushed Play
+   album and Share away to the right. It now runs across the whole row
+   under them, so the buttons sit right beside the title; and it sits a
+   little lower under the title. ── */
+@media (min-width: 46.01rem){
+  .rec-pane-sound, #royaLibrary .rec-pane-sound{ grid-column: 1 / -1; margin-top: 1.15rem; }
+  /* the Persian album's English line sits at the same distance */
+  .rec-pane-translit, #royaLibrary .rec-pane-translit{ margin-top: 1.15rem; }
 }

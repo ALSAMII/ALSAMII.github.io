@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 67 · last updated 2026-12-03 06:42 PST — each album cover carries its title as a label (the caption under it is hidden)
+   Version 68 · last updated 2026-12-03 12:57 PST — an album's sound (`sound` in songs.js) gets its own line under the album title
+   Before: Version 67 · 2026-12-03 06:42 PST — each album cover carries its title as a label (the caption under it is hidden)
    Before: Version 66 · 2026-12-01 21:52 PST — Play album carries a play mark (the soft-pill album buttons)
    Before: Version 65 · 2026-12-01 21:35 PST — on a desktop the LYRICS tag sits right after the song's name; on a phone it stays beside the length
    Before: Version 64 · 2026-11-30 06:55 PST — the Lyrics button is a small tag beside each song's length, no longer three lines after the title
@@ -5087,6 +5088,8 @@
        still exists on the record (it is the share slug) but it is for
        machines; a reader wants to know what the words mean. */
     if (a.en) left.append(el("p", "rec-pane-translit", a.en + " · Persian"));
+    /* the sound of the record, its own line under the title (Version 68) */
+    if (a.sound) left.append(el("p", "rec-pane-translit rec-pane-sound", a.sound));
     left.append(synopsis(a.syn));
     /* who did what — the words are Chew Z's, the recordings were made
        with Suno. Said plainly on every album, under the synopsis. */

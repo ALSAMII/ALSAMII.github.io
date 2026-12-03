@@ -1,6 +1,10 @@
 /* ════════════════════════════════════════════════════════════════
    songs.js — the recordings catalogue
-   Version 21 · last updated 2026-12-03 06:34 PST — new album descriptions: each explains its title, then its core theme
+   Version 25 · last updated 2026-12-03 13:07 PST — آروم همین‌جاست: new dusk-to-dawn description; The Pure Tree and Still swap places (3 and 4)
+   Before: Version 24 · 2026-12-03 12:57 PST — Minister of Calm: original order with Right Where We Are last; new three-act description; the sound on its own line (`sound`)
+   Before: Version 23 · 2026-12-03 12:52 PST — Minister of Calm: new titles, original track order kept
+   Before: Version 22 · 2026-12-03 12:52 PST — Minister of Calm: songs retitled and reordered
+   Before: Version 21 · 2026-12-03 06:34 PST — new album descriptions: each explains its title, then its core theme
    Before: Version 20 · 2026-11-29 09:50 PST — new description for 01-15 What Do I Do With My Hands
 
    Album 2 (Roya) was retired on 2026-11-20 and its two songs taken
@@ -43,7 +47,9 @@ const ALBUMS = [
     songs: 15,
     dur: 4489,                       /* 74:49 — the sum of its songs */
     released: "2026-11",
-    syn: "The title imagines a public office that doesn't exist: a minister whose only job is to lower the temperature, because nobody else is handing calm out. Every song on the record is someone running toward peace — to another country, through another door, to the far edge of the map — and every one of them arrives to find it was never out there. The quiet they were chasing was the one thing they could only give themselves. Dark reggae underneath, downtempo house over it."
+    syn: "The title imagines a minister whose only job is to hand out calm, an office nobody holds, so every song goes looking for it. Each title is one piece of a puzzle in three acts. The wound: what drives us out of ourselves. The running: the far places we chase quiet to. The staying: the plain, daily moments where it was waiting the whole time. The last piece is the answer: right where we are.",
+    /* the sound, shown on its own line under the album title */
+    sound: "Dark reggae underneath, downtempo house over it"
   },
   {
     num: 3,
@@ -55,7 +61,7 @@ const ALBUMS = [
     songs: 8,
     dur: 2407,                       /* 40:07 */
     released: "2026-11",
-    syn: "The title is a promise every alley in the city makes: calm is right here, behind the next door, and none of the doors leads home. The calm turns out to be in the breath you were holding. These eight Persian songs carry what English couldn't: grief handed to the earth, a war cursed by the generation it took, a night begged not to end, and a loss that refuses to stay silent."
+    syn: "The title means calm is right here, even on the darkest night. The songs move from dusk to dawn in three parts. Dusk: everything the earth is asked to keep, a grief, a war, a schoolgirl's shoe. Midnight: holding on, to a glance, to a lover, to a song made from what was lost. Dawn: speaking up, because whatever is said out loud is remembered."
   }
 ];
 
@@ -63,19 +69,19 @@ const SONGS = [
 
   /* ─── Album 1 · Minister of Calm ─────────────────────────────── */
 
-  { cat: "01-14", album: 1, track: 1, title: "Was It Worth the High?", dur: 280,
+  { cat: "01-14", album: 1, track: 1, title: "Six O'Clock, No Reply", dur: 280,
     from: 8,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-14.mp3",
     lyric: "songs/01-14.json",
     note: "From No. 8, The Soft Spot: Daniel gave Olivia every comfort she never had, but a girl given away at six weeks and raised beside a needle doesn't heal just because life got softer. One Wednesday at six o'clock, no reply. The song asks whether the first wound ever closes, or only scabs over." },
 
-  { cat: "01-15", album: 1, track: 2, title: "What Do I Do With My Hands", dur: 256,
+  { cat: "01-15", album: 1, track: 2, title: "Hold, Hold, Hold", dur: 256,
     from: 35,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-15.mp3",
     lyric: "songs/01-15.json",
     note: "Daena sings this to her baby daughter about the aunt she never met: Roya, who never spoke, never sat, never turned her head, and died two days short of eleven. Daena grew up the glass child beside her, giving a silent sister a voice and a filthy sense of humour, and at the end she stayed away from the hospice so her mother could leave the room and let her go. For ten years every hand in that house had a job: lifting, stretching, holding a head that couldn't hold itself. Then their father waded into the sea and opened the jar, the wind took her in four seconds, and nobody knew what to do with their hands." },
 
-  { cat: "01-12", album: 1, track: 3, title: "Food for the Gods", dur: 264,
+  { cat: "01-12", album: 1, track: 3, title: "Feed the Dark, It Pays in Gold", dur: 264,
     from: 122,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-12.mp3",
     lyric: "songs/01-12.json",
@@ -92,7 +98,7 @@ const SONGS = [
     lyric: "songs/01-01.json",
     note: "A petition, sung as a chant, for a public office that doesn't exist: someone whose actual job is to lower the temperature. It isn't anti-authority so much as exhausted by it — “I don't wanna shoot the man who's flying the plane, but I'm tired of the rules that keep changing the lane.”" },
 
-  { cat: "01-07", album: 1, track: 6, title: "Nobody Here Is Here", dur: 359,
+  { cat: "01-07", album: 1, track: 6, title: "Everybody Here Is Somewhere Else", dur: 359,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-07.mp3",
     lyric: "songs/01-07.json",
     note: "An island child steps off the plane into a bright city where everybody is running from the clock. Full tables and slow evenings traded for a place where everyone has arrived and nobody is present." },
@@ -102,44 +108,44 @@ const SONGS = [
     lyric: "songs/01-03.json",
     note: "Mapmakers drew monsters where the known world stopped. The narrator goes to that edge and finds nothing there to fear — the terror was the clenched fist, not what was past it." },
 
-  { cat: "01-02", album: 1, track: 8, title: "Hands Off, Heart On", dur: 359,
+  { cat: "01-02", album: 1, track: 8, title: "Lean Into the Drift", dur: 359,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-02.mp3",
     lyric: "songs/01-02.json",
     note: "Control fails at altitude and the choice is to fight the drift or move with it. Letting go of the wheel turns out to be the only thing that keeps you going." },
 
-  { cat: "01-06", album: 1, track: 9, title: "Stranger Than We Suppose", dur: 299,
+  { cat: "01-06", album: 1, track: 9, title: "Let It Be Strange", dur: 299,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-06.mp3",
     lyric: "songs/01-06.json",
     note: "He spent half a life trying to hold the whole ocean in one hand and measure the plan. Every lock he picked only showed him how little he knew — so he stops counting and lets it glow." },
 
-  { cat: "01-08", album: 1, track: 10, title: "Just Don’t Be Gone", dur: 269,
+  { cat: "01-08", album: 1, track: 10, title: "Tap Once", dur: 269,
     from: 118,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-08.mp3",
     lyric: "songs/01-08.json",
     note: "Washing someone's hair, waiting for a tap on the pipes, asking to be fought with the way they used to fight. A vigil at a bedside, told entirely in small physical requests rather than grief." },
 
-  { cat: "01-05", album: 1, track: 11, title: "The Long Way to Quiet", dur: 299,
+  { cat: "01-05", album: 1, track: 11, title: "No Shortcut to Quiet", dur: 299,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-05.mp3",
     lyric: "songs/01-05.json",
     note: "Every door calls your name and promises the same quiet; only one of them is telling the truth. He walks through all of them to find the quiet was already there before he started." },
 
-  { cat: "01-09", album: 1, track: 12, title: "Hold Me Under", dur: 257,
+  { cat: "01-09", album: 1, track: 12, title: "Warm Enough to Drown In", dur: 257,
     from: 117,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-09.mp3",
     lyric: "songs/01-09.json",
     note: "The warm room where nothing hurts and a mother laughs from a kitchen that burned down years ago. It's the inside of going under, and the last thing it says is “hold me up”." },
 
-  { cat: "01-04", album: 1, track: 13, title: "Right Where We Are", dur: 329,
+  { cat: "01-04", album: 1, track: 15, title: "Right Where We Are", dur: 329,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-04.mp3",
     lyric: "songs/01-04.json",
     note: "A lifetime of horizons, a hundred rooms with nothing on the walls, and the discovery that the thing being chased is standing next to you. The one straightforwardly tender song on the record." },
 
-  { cat: "01-10", album: 1, track: 14, title: "Two Ghosts", dur: 239,
+  { cat: "01-10", album: 1, track: 13, title: "Teach Me How to Stay", dur: 239,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-10.mp3",
     lyric: "songs/01-10.json",
     note: "Two strangers at a petrol station, each wearing a look the other recognises because they wore it last week. Neither wants to go back and neither wants to run alone." },
 
-  { cat: "01-11", album: 1, track: 15, title: "Whose Is This", dur: 269,
+  { cat: "01-11", album: 1, track: 14, title: "The Little Red Shoe", dur: 269,
     from: 121,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-11.mp3",
     lyric: "songs/01-11.json",
@@ -161,13 +167,13 @@ const SONGS = [
     lyric: "songs/03-08.json",
     note: "Born out of No. 26 and the gassed marshes of 1984, but it's about every war: twenty-year-olds handed to old men who never fight, spent on a crooked line for the comfort of the wealthy, and left as a name on an empty stone. Forty years on, with Iran under bombs again, nothing has changed, and in the last verse the curse turns on the boy who went without asking why." },
 
-  { cat: "03-05", album: 3, track: 3, title: "هنوز", fa: true,
+  { cat: "03-05", album: 3, track: 4, title: "هنوز", fa: true,
     translit: "Hanooz", en: "Still", dur: 284,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/03-05.mp3",
     lyric: "songs/03-05.json",
     note: "A glance, a second longer than it needed to be, a warmer hello, two chairs and a table between. Nothing happened, and it is still happening." },
 
-  { cat: "03-07", album: 3, track: 4, title: "درختِ پاک", fa: true,
+  { cat: "03-07", album: 3, track: 3, title: "درختِ پاک", fa: true,
     translit: "Derakht-e pak", en: "The Pure Tree", dur: 300,
     from: 120,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/03-07.mp3",
