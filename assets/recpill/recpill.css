@@ -1,0 +1,73 @@
+/* ══════════════ THE PLAYER AS A FLOATING PILL (phone) ══════════════
+   Version 1 · last updated 2026-12-03 13:30 PST — new
+   Served as assets/recpill/recpill.css?v=1 — keep the two numbers equal.
+
+   On a phone, away from Songs, the full player bar (a quarter of the
+   screen) folds into a pill floating just above the foot: cover, title,
+   play inside a gold progress ring, and ✕. Tapping the pill opens the full
+   bar again; the ⌄ on the full bar folds it back. On Songs, and whenever a
+   song is chosen or the lyrics are open, the full bar shows as before.
+   recpill.js decides which (body.rp-on = pill, body.rp-full = full bar
+   opened away from Songs). Desktop is unchanged. */
+
+.rpill, .rp-min{ display: none; }
+
+@media (max-width: 46rem){
+  body.rp-on .rec-dock{ display: none !important; }
+
+  body.rp-on .rpill{
+    position: fixed; z-index: 66;
+    left: max(12px, env(safe-area-inset-left, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    display: flex; align-items: center; gap: 0.7rem;
+    height: 3.6rem; padding: 0 0.4rem 0 0.45rem;
+    border-radius: 1.8rem; border: 1px solid var(--ember-soft);
+    background: var(--veil);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    animation: rpIn 0.24s ease;
+  }
+  @keyframes rpIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .rpill-art{ width: 2.6rem; height: 2.6rem; border-radius: 50%; object-fit: cover; flex: none; background: #222; }
+  .rpill-id{ flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+  .rpill-ttl{
+    font-family: var(--display); font-weight: 400; font-size: 1.08rem; color: var(--parchment);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .rpill-ttl.fa{ font-size: 1.12rem; }
+  .rpill-alb{
+    font-family: var(--sans); font-size: 0.66rem; letter-spacing: 0.08em;
+    color: var(--faded); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .rpill-ring{ position: relative; width: 2.85rem; height: 2.85rem; flex: none; }
+  .rpill-ring svg.rp-r{ position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .rpill-ring .rp-track{ stroke: rgba(216,166,95,0.18); }
+  .rpill-ring .rp-fill{ stroke: var(--ember-lit); transition: stroke-dashoffset 0.4s linear; }
+  .rpill-play{
+    position: absolute; inset: 0.3rem; border-radius: 50%; border: none; padding: 0;
+    display: grid; place-items: center; cursor: pointer;
+    background: rgba(216,166,95,0.12); color: var(--ember-lit);
+  }
+  .rpill-play svg{ width: 15px; height: 15px; }
+  .rpill-x{
+    flex: none; width: 2.4rem; height: 2.4rem; border: none; background: none; padding: 0;
+    display: grid; place-items: center; color: var(--faded); cursor: pointer;
+  }
+  .rpill-x svg{ width: 17px; height: 17px; }
+
+  /* the page keeps room under its last line for the pill */
+  body.rp-on #royaLibrary .phone::after{ content: ""; display: block; height: 5rem; }
+
+  /* the full bar opened away from Songs gets a ⌄ to fold it back */
+  body.rp-full .rp-min{
+    display: grid; place-items: center; position: absolute; top: 0.3rem; right: 2.9rem;
+    width: 2.4rem; height: 2.4rem; border: none; background: none; padding: 0;
+    color: var(--faded); cursor: pointer;
+  }
+  body.rp-full .rp-min svg{ width: 20px; height: 20px; }
+  /* the Lyrics button steps aside for it */
+  body.rp-full .rec-dock-id{ padding-right: 2.6rem; }
+}

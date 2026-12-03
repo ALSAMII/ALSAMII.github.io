@@ -1,5 +1,7 @@
 /* ============================================================
-   Version 68 · last updated 2026-12-03 12:57 PST — an album's sound (`sound` in songs.js) gets its own line under the album title
+   Version 70 · last updated 2026-12-03 13:16 PST — Play album (and Lyrics) bring back a closed player bar when the album's song is already cued
+   Before: Version 69 · 2026-12-03 13:12 PST — the Persian album's " · Persian" is its own span (hidden on desktop)
+   Before: Version 68 · 2026-12-03 12:57 PST — an album's sound (`sound` in songs.js) gets its own line under the album title
    Before: Version 67 · 2026-12-03 06:42 PST — each album cover carries its title as a label (the caption under it is hidden)
    Before: Version 66 · 2026-12-01 21:52 PST — Play album carries a play mark (the soft-pill album buttons)
    Before: Version 65 · 2026-12-01 21:35 PST — on a desktop the LYRICS tag sits right after the song's name; on a phone it stays beside the length
@@ -5087,7 +5089,12 @@
     /* The English meaning, not the transliteration. The transliteration
        still exists on the record (it is the share slug) but it is for
        machines; a reader wants to know what the words mean. */
-    if (a.en) left.append(el("p", "rec-pane-translit", a.en + " · Persian"));
+    if (a.en) {
+      /* " · Persian" is its own span so the desktop layout can drop it (Version 69) */
+      var tr = el("p", "rec-pane-translit", a.en);
+      tr.append(el("span", "rec-pane-lang", " · Persian"));
+      left.append(tr);
+    }
     /* the sound of the record, its own line under the title (Version 68) */
     if (a.sound) left.append(el("p", "rec-pane-translit rec-pane-sound", a.sound));
     left.append(synopsis(a.syn));
@@ -5101,7 +5108,13 @@
     play.type = "button";
     play.innerHTML = I_PLAY + " Play album";
     play.addEventListener("click", function () {
-      if (cur && cur.album === a.num) togglePlay();
+      if (cur && cur.album === a.num) {
+        /* this album's song is cued but the player bar was closed: bring
+           the bar back with the sound (Version 70) — before, it played
+           with no bar, and the lyrics kept an empty gap where it belongs */
+        bringDock();
+        togglePlay();
+      }
       else load(a._songs[0].cat, true);
     });
     var sh = el("button", "rec-btn ghost");
@@ -5188,6 +5201,7 @@
       b.addEventListener("click", function (e) {
         e.stopPropagation();
         if (!cur || cur.cat !== s.cat) load(s.cat, false);
+        else bringDock();
         openTheatre();
       });
       return b;
@@ -5242,7 +5256,7 @@
     li.addEventListener("click", function () {
       if (cur && cur.cat === s.cat) {
         /* the cued song chosen again after the dock was closed: bring it back */
-        if (dock.hidden) { dockClosed = false; saveState(true); dockShow(true); paintTransport(); }
+        bringDock();
         togglePlay();
       }
       else load(s.cat, true);
@@ -5801,6 +5815,11 @@
   function dockShow(on) {
     dock.hidden = !on;
     document.body.classList.toggle("rec-dock-on", !!on);
+  }
+  /* a closed player bar back on screen, for a song that is already cued */
+  function bringDock() {
+    if (!cur || !dock.hidden) return;
+    dockClosed = false; saveState(true); dockShow(true); paintTransport();
   }
 
   /* Songs is not one of the Library's own views, so the Library's memory

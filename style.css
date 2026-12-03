@@ -1,6 +1,8 @@
 /* ============================================================
    CHEW Z — Short Fiction
-   Version 83 · last updated 2026-12-03 13:07 PST — desktop: an album's sound line runs under the title and the buttons, so Play album and Share sit right beside the title; that line (and the Persian album's English line) a little lower
+   Version 85 · last updated 2026-12-03 13:16 PST — the lyric sheet runs to the foot of the screen when the player bar isn't showing
+   Before: Version 84 · 2026-12-03 13:12 PST — desktop: the Persian album's English line drops "· Persian", runs under the buttons (so they sit beside the Persian title) and sits a little further down
+   Before: Version 83 · 2026-12-03 13:07 PST — desktop: an album's sound line runs under the title and the buttons, so Play album and Share sit right beside the title; that line (and the Persian album's English line) a little lower
    Before: Version 82 · 2026-12-03 06:42 PST — no album title under the cover (only songs · minutes); desktop Play album and Share beside the title; album text more widely spaced
    Before: Version 81 · 2026-12-03 06:34 PST — album text larger; on desktop it runs the full width of the album panel
    Before: Version 80 · 2026-12-01 21:52 PST — Play album and Share as soft pills; Persian song titles a step larger on a phone
@@ -11845,4 +11847,22 @@ html #royaLibrary .mob-sec .ab-notes-flow .ab-note--long:first-child{
   .rec-pane-sound, #royaLibrary .rec-pane-sound{ grid-column: 1 / -1; margin-top: 1.15rem; }
   /* the Persian album's English line sits at the same distance */
   .rec-pane-translit, #royaLibrary .rec-pane-translit{ margin-top: 1.15rem; }
+}
+
+/* ── Version 84 (desktop): the Persian album's English line ("Calm Is
+   Right Here") without "· Persian"; it runs across the row under the
+   buttons, so Play album and Share sit right beside the Persian title;
+   and it sits a little further below that title. ── */
+@media (min-width: 46.01rem){
+  .rec-pane-lang, #royaLibrary .rec-pane-lang{ display: none; }
+  .rec-pane-translit, #royaLibrary .rec-pane-translit{ grid-column: 1 / -1; margin-top: 1.5rem; }
+}
+
+/* ── Version 85: the lyric theatre keeps a gap at its foot for the player
+   bar (6rem, 12.5rem on a phone). When the bar isn't showing (lyrics
+   opened before anything plays, or after the bar was closed) that gap
+   was left empty and the lines faded out halfway down the screen. Without
+   the bar, the sheet now runs to the foot. ── */
+body:not(.rec-dock-on) .rec-th-body, body:not(.rec-dock-on) #royaLibrary .rec-th-body{
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
 }
