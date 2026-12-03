@@ -1,5 +1,7 @@
 /* ══════════════ ABOUT — "THE STORIES" PANEL ══════════════
-   Version 7 · last updated 2026-12-02 19:40 PST — the top line as one centred sentence
+   Version 8 · last updated 2026-12-02 21:40 PST — desktop: Library / Listen / Albums as one
+   bronze band; phone: more space between the parts, button text a step larger.
+   Before: Version 7 · 19:40 PST — the top line as one centred sentence
    in Cormorant, the 124 in bronze italics, a short rule under it (no glow)
    Before: Version 6 · 18:19 PST — the line at the size of the opening paragraph
    Before: Version 5 · 16:34 PST — no heading; one line across the top,
@@ -8,7 +10,7 @@
    (chosen 2026-12-02), with its buttons framed as outlined pills, and on
    desktop spacing S2, centred columns; the other treatments
    (?abp=1,3,4) and spacings (?abs=1,3) are kept for previewing only
-   Served as assets/abhead/abhead.css?v=7 — keep the two numbers equal.
+   Served as assets/abhead/abhead.css?v=8 — keep the two numbers equal.
    Before: Version 3 · 14:58 PST — two parts, desktop a size larger;
    Version 2 · 14:25; Version 1 · 12:38 PST
    See abhead.js. Every rule keys on a class the script adds, so without
@@ -228,4 +230,57 @@ html #royaLibrary#royaLibrary .abp[data-s="3"] .ab-terms.abp-terms{ margin-botto
     padding:0 .4rem 1.4rem; }
   #royaLibrary .abp[data-v] .abp-side::after{ bottom:.65rem; }
   #royaLibrary .abp .abp-run, #royaLibrary .abp[data-v] .abp-run{ font-size:inherit; line-height:inherit; }
+}
+
+/* ── desktop treatments for Library / Listen / Albums (data-w) ── */
+@media (min-width: 46.01rem){
+  /* W1 — one bronze-tinted band under the three parts, three equal segments */
+  #royaLibrary .abp[data-w="1"] .abp-ways{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:2.6rem;
+    background:rgba(168,131,80,.09); border:1px solid rgba(168,131,80,.35); border-radius:16px; overflow:hidden; }
+  #royaLibrary .abp[data-w="1"] .abp-go{ border:0; border-radius:0; justify-content:center; gap:1rem; padding:1.3rem 1rem; }
+  #royaLibrary .abp[data-w="1"] .abp-go + .abp-go{ border-left:1px solid rgba(168,131,80,.3); }
+  #royaLibrary .abp[data-w="1"] .abp-go:hover{ background:rgba(168,131,80,.16); }
+  #royaLibrary .abp[data-w="1"] .abp-ic{ width:1.6rem; height:1.6rem; stroke:#d9b98a; }
+  #royaLibrary .abp[data-w="1"] .abp-lab{ font-size:1.35rem; }
+  #royaLibrary .abp[data-w="1"] .abp-note{ font-size:.98rem; }
+
+  /* W2 — three cards: a round bronze badge with the icon, name, note and an arrow */
+  #royaLibrary .abp[data-w="2"] .abp-ways{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; margin-top:2.6rem; }
+  #royaLibrary .abp[data-w="2"] .abp-go{ flex-direction:column; justify-content:center; gap:.7rem; padding:1.6rem 1rem 1.4rem;
+    border-radius:18px; border:1px solid rgba(168,131,80,.3); text-align:center;
+    background:linear-gradient(180deg,rgba(168,131,80,.14),rgba(168,131,80,.03)); transition:transform .2s ease, border-color .2s ease; }
+  #royaLibrary .abp[data-w="2"] .abp-go:hover{ transform:translateY(-3px); border-color:rgba(217,185,138,.6); }
+  #royaLibrary .abp[data-w="2"] .abp-ic{ width:3.2rem; height:3.2rem; padding:.8rem; box-sizing:border-box; border-radius:50%;
+    background:rgba(168,131,80,.18); stroke:#e3c393; }
+  #royaLibrary .abp[data-w="2"] .abp-txt{ align-items:center; gap:.3rem; }
+  #royaLibrary .abp[data-w="2"] .abp-lab{ font-size:1.4rem; }
+  #royaLibrary .abp[data-w="2"] .abp-lab::after{ content:" \2192"; color:#a88350; }
+  #royaLibrary .abp[data-w="2"] .abp-note{ font-size:1rem; }
+
+  /* W3 — moved up: straight under the 124 sentence, solid honey pills, before Door / Room / Key */
+  #royaLibrary .abp[data-w="3"] .abp-main{ display:flex; flex-direction:column; }
+  #royaLibrary .abp[data-w="3"] .abp-ways{ order:-1; display:flex; justify-content:center; gap:1rem; margin:0 0 3rem; }
+  #royaLibrary .abp[data-w="3"] .abp-go{ background:#b8925a; border:0; color:#1a1208; padding:.75rem 1.6rem .75rem 1.3rem; gap:.75rem; }
+  #royaLibrary .abp[data-w="3"] .abp-go:hover{ background:#c9a46b; }
+  #royaLibrary .abp[data-w="3"] .abp-ic{ stroke:#1a1208; width:1.25rem; height:1.25rem; }
+  #royaLibrary .abp[data-w="3"] .abp-lab{ color:#1a1208; font-size:1.2rem; }
+  #royaLibrary .abp[data-w="3"] .abp-note{ color:#3a2a14; font-size:.9rem; }
+  html #royaLibrary#royaLibrary .abp[data-w="3"] .ab-terms.abp-terms{ margin-bottom:0; }
+}
+@media (min-width: 46.01rem){
+  #royaLibrary .abp[data-w="1"] .abp-ways, #royaLibrary .abp[data-w="2"] .abp-ways{
+    grid-template-columns:repeat(3,minmax(0,1fr)); justify-items:stretch; }
+  #royaLibrary .abp[data-w="1"] .abp-go, #royaLibrary .abp[data-w="2"] .abp-go{ width:100%; box-sizing:border-box; }
+}
+
+/* ── v8 phone: more room between the sentence, Door / Room / Key and the
+   buttons; the button names and notes a step larger ── */
+@media (max-width: 46rem){
+  #royaLibrary .abp .abp-side, #royaLibrary .abp[data-v] .abp-side{ padding-bottom:2rem; }
+  #royaLibrary .abp[data-v] .abp-side::after{ bottom:1rem; }
+  html #royaLibrary#royaLibrary .ab-terms.abp-terms{ margin:.4rem 0 1.7rem; }
+  #royaLibrary .abp-go{ padding:.55rem .15rem .6rem; gap:.25rem; }
+  #royaLibrary .abp-ic{ width:1rem; height:1rem; }
+  #royaLibrary .abp-lab{ font-size:1.08rem; }
+  #royaLibrary .abp-note{ font-size:.8rem; }
 }

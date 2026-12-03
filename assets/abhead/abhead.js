@@ -1,7 +1,8 @@
 /* ══════════════ ABOUT — "THE STORIES" PANEL ══════════════
-   Version 5 · last updated 2026-12-02 19:40 PST — the top line as one centred sentence:
+   Version 6 · last updated 2026-12-02 21:40 PST — desktop: the three ways in as one bronze band
+   Before: Version 5 · 19:40 PST — the top line as one centred sentence:
    "124 stories, each an escape in three parts" (the last words in italics)
-   Served as assets/abhead/abhead.js?v=5 — keep the two numbers equal.
+   Served as assets/abhead/abhead.js?v=6 — keep the two numbers equal.
    Before: Version 4 · 16:34 PST — no "The stories" heading; one line
    Before: Version 3 · 16:14 PST — the panel; Version 2 · 13:59 PST — two labelled parts; Version 1 · 12:38 PST
 
@@ -86,6 +87,10 @@
     /* desktop spacing: 2, centred columns (chosen 2026-12-02);
        ?abs=1 or 3 previews the other two */
     box.dataset.s = "2";
+    /* desktop buttons: 1, one bronze band (chosen 2026-12-02); ?abw=2 or 3
+       previews the other two */
+    box.dataset.w = "1";
+    try { var bw = /[?&]abw=([1-3])\b/.exec(location.search); if (bw) box.dataset.w = bw[1]; } catch (e) {}
     try { var sp = /[?&]abs=([1-3])\b/.exec(location.search); if (sp) box.dataset.s = sp[1]; } catch (e) {}
     var panel = el("div", "abp-panel");
     var side = el("div", "abp-side");
