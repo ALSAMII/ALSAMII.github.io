@@ -1,7 +1,8 @@
 /* ══════════════ ABOUT — "THE STORIES" PANEL ══════════════
-   Version 4 · last updated 2026-12-02 16:34 PST — no "The stories" heading; one line:
-   "124 stories, each an escape in three parts:"
-   Served as assets/abhead/abhead.js?v=4 — keep the two numbers equal.
+   Version 5 · last updated 2026-12-02 19:40 PST — the top line as one centred sentence:
+   "124 stories, each an escape in three parts" (the last words in italics)
+   Served as assets/abhead/abhead.js?v=5 — keep the two numbers equal.
+   Before: Version 4 · 16:34 PST — no "The stories" heading; one line
    Before: Version 3 · 16:14 PST — the panel; Version 2 · 13:59 PST — two labelled parts; Version 1 · 12:38 PST
 
    The About page's "124 stories" note and the Door / Room / Key row,
@@ -88,8 +89,10 @@
     try { var sp = /[?&]abs=([1-3])\b/.exec(location.search); if (sp) box.dataset.s = sp[1]; } catch (e) {}
     var panel = el("div", "abp-panel");
     var side = el("div", "abp-side");
-    side.append(el("b", "abp-num", String(books)),
-                el("span", "abp-run", "stories, each an escape in three parts:"));
+    /* one centred sentence: "124 stories, each an escape in three parts" */
+    var run = el("span", "abp-run", "stories, ");
+    run.append(el("em", "abp-run-em", "each an escape in three parts"));
+    side.append(el("b", "abp-num", String(books)), run);
     var main = el("div", "abp-main");
 
     var terms = root.querySelector(".ab-terms");
