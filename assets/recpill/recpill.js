@@ -1,7 +1,8 @@
 /* ══════════════ THE PLAYER AS A FLOATING PILL (phone) ══════════════
-   Version 2 · last updated 2026-12-03 14:07 PST — the ⌄ works on Songs too; the pill gains Next and Up next
+   Version 3 · last updated 2026-12-03 15:46 PST — the pill is the player's default everywhere; two rows with Lyrics added and room between buttons
+   Before: Version 2 · 14:07 PST — the ⌄ works on Songs too; the pill gains Next and Up next
    Before: Version 1 · 13:30 PST — new
-   Served as assets/recpill/recpill.js?v=2 — keep the two numbers equal.
+   Served as assets/recpill/recpill.js?v=3 — keep the two numbers equal.
 
    Builds the pill (see recpill.css) and decides when it shows. It never
    plays anything itself: its play and ✕ press the real player bar's own
@@ -9,12 +10,12 @@
    the bar's progress (the seek rail's aria-valuenow). Delete this file's
    two lines in index.html and the player is as it was.
 
-   Pill:      phone width, a song in the bar, lyrics shut, and the full bar
-              folded: away from Songs it starts folded; on Songs it starts
-              open and folds with its ⌄.
-   Full bar:  arriving on Songs, choosing a song (a row, Play album, a
-              Lyrics tag), a tap on the pill, or Up next pressed on the
-              pill; with the lyrics open; and on any wider screen. */
+   Pill:      the default on a phone, on every section, Songs included:
+              cover, title and ✕ on top; Lyrics, play (in a gold progress
+              ring), Next and Up next below, spaced apart.
+   Full bar:  a tap on the pill's cover or title, or Up next pressed on the
+              pill; ⌄ folds it back. Also with the lyrics open, and on any
+              wider screen (the pill is phone only). */
 (function () {
   "use strict";
   var dock = document.getElementById("recDock");
@@ -32,18 +33,24 @@
   pill.className = "rpill"; pill.id = "recPill";
   pill.setAttribute("role", "button"); pill.tabIndex = 0;
   pill.setAttribute("aria-label", "Open the player");
+  var I_LYR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h10M5 17h7"/></svg>';
   pill.innerHTML =
-    '<img class="rpill-art" alt="" width="42" height="42">' +
-    '<span class="rpill-id"><b class="rpill-ttl"></b><span class="rpill-alb"></span></span>' +
-    '<span class="rpill-ring"><svg class="rp-r" viewBox="0 0 44 44" aria-hidden="true">' +
-      '<circle class="rp-track" cx="22" cy="22" r="20" fill="none" stroke-width="2.2"/>' +
-      '<circle class="rp-fill" cx="22" cy="22" r="20" fill="none" stroke-width="2.2" stroke-linecap="round"' +
-      ' stroke-dasharray="' + R.toFixed(2) + '" stroke-dashoffset="' + R.toFixed(2) + '"/></svg>' +
-      '<button class="rpill-play" type="button" aria-label="Play">' + I_PLAY + '</button></span>' +
-    '<button class="rpill-b rpill-next" type="button" aria-label="Next song">' + I_NEXT + '</button>' +
-    '<button class="rpill-b rpill-q" type="button" aria-label="Up next">' + I_Q + '<b class="rpill-n" hidden></b></button>' +
-    '<button class="rpill-x" type="button" aria-label="Close the player">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    '<span class="rpill-top">' +
+      '<img class="rpill-art" alt="" width="42" height="42">' +
+      '<span class="rpill-id"><b class="rpill-ttl"></b><span class="rpill-alb"></span></span>' +
+      '<button class="rpill-x" type="button" aria-label="Close the player">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+    '</span>' +
+    '<span class="rpill-ctl">' +
+      '<button class="rpill-b rpill-lyr" type="button" aria-label="Lyrics">' + I_LYR + '</button>' +
+      '<span class="rpill-ring"><svg class="rp-r" viewBox="0 0 44 44" aria-hidden="true">' +
+        '<circle class="rp-track" cx="22" cy="22" r="20" fill="none" stroke-width="2.2"/>' +
+        '<circle class="rp-fill" cx="22" cy="22" r="20" fill="none" stroke-width="2.2" stroke-linecap="round"' +
+        ' stroke-dasharray="' + R.toFixed(2) + '" stroke-dashoffset="' + R.toFixed(2) + '"/></svg>' +
+        '<button class="rpill-play" type="button" aria-label="Play">' + I_PLAY + '</button></span>' +
+      '<button class="rpill-b rpill-next" type="button" aria-label="Next song">' + I_NEXT + '</button>' +
+      '<button class="rpill-b rpill-q" type="button" aria-label="Up next">' + I_Q + '<b class="rpill-n" hidden></b></button>' +
+    '</span>';
   document.body.appendChild(pill);
 
   var min = document.createElement("button");
@@ -79,8 +86,8 @@
 
   function decide() {
     var songs = document.body.classList.contains("rec-on");
-    /* a change of section: Songs opens the full bar, anywhere else folds it */
-    if (songs !== wasSongs) { full = songs; wasSongs = songs; }
+    /* a change of section folds the bar back into the pill */
+    if (songs !== wasSongs) { full = false; wasSongs = songs; }
     var lyr = theatre && !theatre.hidden;
     var can = phone.matches && !dock.hidden && !lyr;
     document.body.classList.toggle("rp-on", can && !full);
@@ -93,6 +100,7 @@
   function open() { full = true; decide(); }
   pill.addEventListener("click", function (e) {
     if (e.target.closest(".rpill-play")) { var b = q(".rec-play"); if (b) b.click(); return; }
+    if (e.target.closest(".rpill-lyr")) { var l = q('[data-act="lyr"]'); if (l) l.click(); return; }
     if (e.target.closest(".rpill-next")) { var n = q('[data-act="skip"]'); if (n) n.click(); return; }
     if (e.target.closest(".rpill-x")) { var x = q('[data-act="dockclose"]'); if (x) x.click(); return; }
     if (e.target.closest(".rpill-q")) {
@@ -102,7 +110,7 @@
       if (qb && qb.getAttribute("aria-expanded") !== "true") qb.click();
       return;
     }
-    open();
+    if (e.target.closest(".rpill-top")) open();   /* the cover or title: the full bar */
   });
   pill.addEventListener("keydown", function (e) {
     if ((e.key === "Enter" || e.key === " ") && e.target === pill) { e.preventDefault(); open(); }
@@ -113,14 +121,6 @@
     if (qb && qb.getAttribute("aria-expanded") === "true") qb.click();   /* shut Up next with the bar */
     full = false; decide();
   });
-  /* choosing a song always shows the full bar */
-  document.addEventListener("click", function (e) {
-    var t = e.target.closest && e.target.closest(".rec-trk, .rec-pane-acts .rec-btn, .rec-trk-ly");
-    if (!t) return;
-    if (t.closest(".rec-pane-acts") && /share/i.test(t.textContent)) return;
-    if (e.target.closest(".rec-trk-add, .rec-trk-sh, .rec-trk-dl")) return;
-    full = true; schedule();
-  }, true);
 
   var mo = new MutationObserver(schedule);
   mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });

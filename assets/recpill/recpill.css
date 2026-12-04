@@ -1,7 +1,8 @@
 /* ══════════════ THE PLAYER AS A FLOATING PILL (phone) ══════════════
-   Version 2 · last updated 2026-12-03 14:07 PST — Next and Up next on the pill; the pill on Songs too
+   Version 3 · last updated 2026-12-03 15:46 PST — the default player on a phone; two rows, Lyrics added, buttons spaced apart, a little larger
+   Before: Version 2 · 14:07 PST — Next and Up next on the pill; the pill on Songs too
    Before: Version 1 · 13:30 PST — new
-   Served as assets/recpill/recpill.css?v=2 — keep the two numbers equal.
+   Served as assets/recpill/recpill.css?v=3 — keep the two numbers equal.
 
    On a phone, away from Songs, the full player bar (a quarter of the
    screen) folds into a pill floating just above the foot: cover, title,
@@ -86,4 +87,31 @@
   body.rp-full .rp-min svg{ width: 20px; height: 20px; }
   /* the Lyrics button steps aside for it */
   body.rp-full .rec-dock-id{ padding-right: 2.6rem; }
+}
+
+/* ── Version 3: two rows. Top: cover, title and album, ✕. Below: Lyrics,
+   play in its ring, Next, Up next, spread across the pill with room
+   between them so a thumb can't hit the wrong one. ── */
+@media (max-width: 46rem){
+  body.rp-on .rpill{
+    flex-direction: column; align-items: stretch; gap: 0.35rem;
+    height: auto; padding: 0.6rem 0.75rem 0.55rem;
+    border-radius: 1.6rem;
+    background: rgba(10, 8, 6, 0.97);   /* solid enough that the list doesn't show through */
+  }
+  .rpill-top{ display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+  .rpill-art{ width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; }
+  .rpill-ttl{ font-size: 1.15rem; }
+  .rpill-alb{ font-size: 0.7rem; margin-top: 0.1rem; }
+  .rpill-x{ width: 2.6rem; height: 2.6rem; margin-right: -0.35rem; }
+  .rpill-ctl{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 1.1rem;
+  }
+  .rpill-b{ width: 2.9rem; height: 2.9rem; }
+  .rpill-b svg{ width: 21px; height: 21px; }
+  .rpill-ring{ width: 3.4rem; height: 3.4rem; }
+  .rpill-play svg{ width: 18px; height: 18px; }
+  /* room under the page's last line for the taller pill */
+  body.rp-on #royaLibrary .phone::after{ height: 8.5rem; }
 }
