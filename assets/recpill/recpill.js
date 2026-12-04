@@ -1,9 +1,10 @@
 /* ══════════════ THE PLAYER AS A FLOATING PILL (phone) ══════════════
-   Version 4 · last updated 2026-12-03 16:12 PST — back to the one-row pill, with a small Lyrics button; still the default everywhere
+   Version 5 · last updated 2026-12-03 21:56 PST — a solid band behind the pill, so the page doesn't show around it
+   Before: Version 4 · 16:12 PST — back to the one-row pill, with a small Lyrics button; still the default everywhere
    Before: Version 3 · 15:46 PST — two rows (dropped)
    Before: Version 2 · 14:07 PST — the ⌄ works on Songs too; the pill gains Next and Up next
    Before: Version 1 · 13:30 PST — new
-   Served as assets/recpill/recpill.js?v=4 — keep the two numbers equal.
+   Served as assets/recpill/recpill.js?v=5 — keep the two numbers equal.
 
    Builds the pill (see recpill.css) and decides when it shows. It never
    plays anything itself: its play and ✕ press the real player bar's own
@@ -49,6 +50,10 @@
     '<button class="rpill-x" type="button" aria-label="Close the player">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
   document.body.appendChild(pill);
+  /* the solid band the pill sits on (Version 5) */
+  var band = document.createElement("div");
+  band.className = "rpill-band"; band.setAttribute("aria-hidden", "true");
+  document.body.insertBefore(band, pill);
 
   var min = document.createElement("button");
   min.className = "rp-min"; min.type = "button";
