@@ -1,8 +1,9 @@
 /* ══════════════ THE PLAYER AS A FLOATING PILL (phone) ══════════════
-   Version 3 · last updated 2026-12-03 15:46 PST — the pill is the player's default everywhere; two rows with Lyrics added and room between buttons
+   Version 4 · last updated 2026-12-03 16:12 PST — back to the one-row pill, with a small Lyrics button; still the default everywhere
+   Before: Version 3 · 15:46 PST — two rows (dropped)
    Before: Version 2 · 14:07 PST — the ⌄ works on Songs too; the pill gains Next and Up next
    Before: Version 1 · 13:30 PST — new
-   Served as assets/recpill/recpill.js?v=3 — keep the two numbers equal.
+   Served as assets/recpill/recpill.js?v=4 — keep the two numbers equal.
 
    Builds the pill (see recpill.css) and decides when it shows. It never
    plays anything itself: its play and ✕ press the real player bar's own
@@ -11,8 +12,8 @@
    two lines in index.html and the player is as it was.
 
    Pill:      the default on a phone, on every section, Songs included:
-              cover, title and ✕ on top; Lyrics, play (in a gold progress
-              ring), Next and Up next below, spaced apart.
+              one row: cover, title, Lyrics, play (in a gold progress
+              ring), Next, Up next, ✕.
    Full bar:  a tap on the pill's cover or title, or Up next pressed on the
               pill; ⌄ folds it back. Also with the lyrics open, and on any
               wider screen (the pill is phone only). */
@@ -35,22 +36,18 @@
   pill.setAttribute("aria-label", "Open the player");
   var I_LYR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h10M5 17h7"/></svg>';
   pill.innerHTML =
-    '<span class="rpill-top">' +
-      '<img class="rpill-art" alt="" width="42" height="42">' +
-      '<span class="rpill-id"><b class="rpill-ttl"></b><span class="rpill-alb"></span></span>' +
-      '<button class="rpill-x" type="button" aria-label="Close the player">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
-    '</span>' +
-    '<span class="rpill-ctl">' +
-      '<button class="rpill-b rpill-lyr" type="button" aria-label="Lyrics">' + I_LYR + '</button>' +
-      '<span class="rpill-ring"><svg class="rp-r" viewBox="0 0 44 44" aria-hidden="true">' +
-        '<circle class="rp-track" cx="22" cy="22" r="20" fill="none" stroke-width="2.2"/>' +
-        '<circle class="rp-fill" cx="22" cy="22" r="20" fill="none" stroke-width="2.2" stroke-linecap="round"' +
-        ' stroke-dasharray="' + R.toFixed(2) + '" stroke-dashoffset="' + R.toFixed(2) + '"/></svg>' +
-        '<button class="rpill-play" type="button" aria-label="Play">' + I_PLAY + '</button></span>' +
-      '<button class="rpill-b rpill-next" type="button" aria-label="Next song">' + I_NEXT + '</button>' +
-      '<button class="rpill-b rpill-q" type="button" aria-label="Up next">' + I_Q + '<b class="rpill-n" hidden></b></button>' +
-    '</span>';
+    '<img class="rpill-art" alt="" width="42" height="42">' +
+    '<span class="rpill-id"><b class="rpill-ttl"></b><span class="rpill-alb"></span></span>' +
+    '<button class="rpill-b rpill-lyr" type="button" aria-label="Lyrics">' + I_LYR + '</button>' +
+    '<span class="rpill-ring"><svg class="rp-r" viewBox="0 0 44 44" aria-hidden="true">' +
+      '<circle class="rp-track" cx="22" cy="22" r="20" fill="none" stroke-width="2.2"/>' +
+      '<circle class="rp-fill" cx="22" cy="22" r="20" fill="none" stroke-width="2.2" stroke-linecap="round"' +
+      ' stroke-dasharray="' + R.toFixed(2) + '" stroke-dashoffset="' + R.toFixed(2) + '"/></svg>' +
+      '<button class="rpill-play" type="button" aria-label="Play">' + I_PLAY + '</button></span>' +
+    '<button class="rpill-b rpill-next" type="button" aria-label="Next song">' + I_NEXT + '</button>' +
+    '<button class="rpill-b rpill-q" type="button" aria-label="Up next">' + I_Q + '<b class="rpill-n" hidden></b></button>' +
+    '<button class="rpill-x" type="button" aria-label="Close the player">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
   document.body.appendChild(pill);
 
   var min = document.createElement("button");
@@ -110,7 +107,7 @@
       if (qb && qb.getAttribute("aria-expanded") !== "true") qb.click();
       return;
     }
-    if (e.target.closest(".rpill-top")) open();   /* the cover or title: the full bar */
+    open();   /* anywhere else on the pill: the full bar */
   });
   pill.addEventListener("keydown", function (e) {
     if ((e.key === "Enter" || e.key === " ") && e.target === pill) { e.preventDefault(); open(); }
