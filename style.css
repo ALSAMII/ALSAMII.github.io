@@ -1,6 +1,7 @@
 /* ============================================================
    CHEW Z — Short Fiction
-   Version 85 · last updated 2026-12-03 13:16 PST — the lyric sheet runs to the foot of the screen when the player bar isn't showing
+   Version 86 · last updated 2026-12-05 21:41 PST — Recommended series: "Start the series" is a filled button in a quiet bronze, a little narrower
+   Before: Version 85 · 2026-12-03 13:16 PST — the lyric sheet runs to the foot of the screen when the player bar isn't showing
    Before: Version 84 · 2026-12-03 13:12 PST — desktop: the Persian album's English line drops "· Persian", runs under the buttons (so they sit beside the Persian title) and sits a little further down
    Before: Version 83 · 2026-12-03 13:07 PST — desktop: an album's sound line runs under the title and the buttons, so Play album and Share sit right beside the title; that line (and the Persian album's English line) a little lower
    Before: Version 82 · 2026-12-03 06:42 PST — no album title under the cover (only songs · minutes); desktop Play album and Share beside the title; album text more widely spaced
@@ -11865,4 +11866,26 @@ html #royaLibrary .mob-sec .ab-notes-flow .ab-note--long:first-child{
    the bar, the sheet now runs to the foot. ── */
 body:not(.rec-dock-on) .rec-th-body, body:not(.rec-dock-on) #royaLibrary .rec-th-body{
   padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* ── Version 86: "Start the series" as a filled button ──
+   Chosen 2026-12-05 (option 1, Gilded) in a quieter colour: a muted bronze
+   fill with dark lettering, no glow, a touch lighter on hover. Phones keep
+   the full-width rule above. */
+html #royaLibrary .rs-cta{
+  gap:.75em; min-height:2.9rem; padding:0 1.6rem;
+  font-size:.72rem; letter-spacing:.18em;
+  color:#17110a; background:#9c7d52; border:1px solid #9c7d52; border-radius:3px;
+  transition:background-color .2s, border-color .2s;
+}
+html #royaLibrary .rs-cta span{ transition:transform .2s }
+html #royaLibrary .rs-cta:hover,
+html #royaLibrary .rs-cta:focus-visible{ color:#17110a; background:#ad8d60; border-color:#ad8d60 }
+html #royaLibrary .rs-cta:hover span{ transform:translateX(3px) }
+@media (prefers-reduced-motion: reduce){ html #royaLibrary .rs-cta span{ transition:none } }
+/* a little narrower (21:41): less side padding on desktop; on a phone it no
+   longer runs the full width but stops at about two-thirds, left-aligned */
+html #royaLibrary .rs-cta{ padding:0 1.25rem }
+@media (max-width: 46rem){
+  html #royaLibrary .rs-cta{ width:auto; min-width:15rem; justify-content:center; align-self:flex-start }
 }
