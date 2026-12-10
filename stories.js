@@ -1,4 +1,5 @@
-/* Version 487 · last updated 2026-12-01 18:00 PST — every book's synopsis rewritten to one standard (title meaning, theme, setup, open close; ~70–80 words) */
+/* Version 488 · last updated 2026-12-09 21:43 PST — No. 126 The House Had Two Languages, with fa: and adult: (see assets/bookmeta); new series Hungry Ghosts
+   Before: Version 487 · 2026-12-01 18:00 PST — every book's synopsis rewritten to one standard (title meaning, theme, setup, open close; ~70–80 words) */
 /* AUDIO IS HOSTED OFF THE REPO.
    Backblaze B2, public bucket "roya-audio". Every "audio:" below is a whole
    address, and both script.js and library/roya-library.js pass a whole address
@@ -1632,6 +1633,23 @@ const STORIES = [
     key: "The Clause of Kind \u2014 the one law the Kindness answers to, and the only way a person in a world made safe past the edge of wanting can ask, in writing, to be allowed to finish",
     notes: [3, 3, 1],
     synopsis: "In a future where a kind machine keeps ten billion people safe, comfortable and unable to die, the title asks whether a life that can never end is still a human one. One woman can still die, the last on earth. Wen Pryce has died four thousand times for an audience and felt nothing. Bored past bearing, he goes to sit in her kitchen, and she wants something from him he never expected to give."
+  },
+  {
+    num: 126,
+    title: "The House Had Two Languages",
+    /* The Persian title, shown on its own line under the English wherever
+       the book's title appears (assets/bookmeta). */
+    fa: "خانه دو زبان داشت",
+    /* For adult readers: an 18+ mark beside the title, and one question
+       before the book opens (assets/bookmeta). */
+    adult: true,
+    words: "57,500 words",
+    hook: "A Tehran flat, a mother\u2019s two words over everything she loves, and a door across the hall that has no reason to stay open",
+    door: "Rite",
+    room: "The Flat in Tehran \u2014 two o\u2019clock on a summer afternoon, the city\u2019s power shared out and gone, the cooler dead and the rooms gone silent, and across the hall a door standing open that has no reason to stay open",
+    key: "The Afternoon Sleep \u2014 the hour after lunch when a Tehran household lies down and nobody speaks, when nothing is said in the house and everything in it can be heard",
+    notes: [3, 3, 3],
+    synopsis: "The house of the title has two languages: the one its family speaks, and a second that uses the same words, which nobody teaches, everyone understands and no one ever names aloud. Every household carries one. This is a story about the oldest rule a family keeps without saying it. S\u0101m\u0101n is eighteen when he hears his mother speak it in their Tehran flat. One summer afternoon the power goes out, and a door across the hall stays open."
   }
 ];
 
@@ -1942,5 +1960,17 @@ const TRILOGIES = [
     books: [102, 110, 111],
     numbered: false,
     synopsis: "Three disasters, three elements, and the same voice running under all of them. Each book takes something that really happened and stands close enough to watch ordinary people inside it: a fire declared out on New Year\u2019s morning that was still alive in the roots, in the hills above Los Angeles; a town on Maui burning while the people who got out of it stood in the sea for nine hours; an earthquake that took a thousand-year-old city of mud and more than thirty thousand people in about twelve seconds.\n\nAnd in the gaps between the chapters, the thing it happened on speaks. Fire, then water, then the earth itself \u2014 patient, unhurried, and talking to someone.\n\nThe title is the argument. We say the earth is angry, or cruel, or that it is punishing us, because something that kills on that scale ought to have meant it. It did not mean it. It has been doing this since long before there was anyone to be sorry to, and it will go on doing it, and it owes nobody an account of itself. What is left, once the apology is taken away, is the people: what they build, who they go back for, and what they say to each other in the dark."
+  },
+
+  /* Hungry Ghosts. In the old Buddhist telling a hungry ghost has a belly
+     as wide as a valley and a throat as thin as a needle: it wants without
+     end and can swallow nothing. Books for adult readers. numbered:false
+     \u2014 one book so far, and no running order to promise. */
+  {
+    title: "Hungry Ghosts",
+    label: "",
+    books: [126],
+    numbered: false,
+    synopsis: "In the old stories a hungry ghost has a belly as wide as a valley and a throat as thin as a needle: it wants without end and can swallow nothing. These are books about wanting what a family, a faith or a city has ruled out, and living beside that want in silence, in the same rooms, for years. Stories for adult readers."
   }
 ];
