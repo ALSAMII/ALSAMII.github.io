@@ -1,7 +1,8 @@
 /* ══════════════ BOOK MARKS: PERSIAN TITLES AND ADULT BOOKS ══════════════
-   Version 2 · last updated 2026-12-09 22:12 PST — an adult book's reader text is fetched from Backblaze, not GitHub
+   Version 3 · last updated 2026-12-11 09:22 PST — the read-along file comes from Backblaze too; the question is asked before an adult book's narration plays
+   Before: Version 2 · 2026-12-09 22:12 PST — an adult book's reader text is fetched from Backblaze, not GitHub
    Before: Version 1 · 21:43 PST — new, with No. 126
-   Served as assets/bookmeta/bookmeta.js?v=2 — keep the two numbers equal.
+   Served as assets/bookmeta/bookmeta.js?v=3 — keep the two numbers equal.
 
    Two optional fields on a book's block in stories.js, read here and
    nowhere else:
@@ -11,8 +12,9 @@
                                   the English title stands alone on the page.
      adult: true                  a book for adult readers. A small 18+ mark
                                   beside its title everywhere, and one plain
-                                  question before it opens: in the reader, or
-                                  as a PDF. Asked once per visit.
+                                  question before it opens: in the reader, as
+                                  a PDF, or when its narration is played.
+                                  Asked once per visit.
 
    WHY A MODULE. The title is drawn in a dozen places by script.js and by the
    generated library/roya-library.js. Rather than touch each, this finds the
@@ -26,9 +28,10 @@
 
    WHERE AN ADULT BOOK'S TEXT LIVES. The reader's text, read/NN.json, is
    the whole book; for an adult book it is kept off GitHub, beside its PDF
-   on Backblaze:  roya-audio/read/NN.json. script.js asks for
-   "read/NN.json" as for any book; the fetch below sends that one request
-   to Backblaze instead. The bucket already allows chewzfiction.com to
+   on Backblaze:  roya-audio/read/NN.json, and its read-along timing
+   (which holds the text too) beside it: roya-audio/read/NN.sync.json.
+   script.js asks for "read/NN.json" and "read/NN.sync.json" as for any
+   book; the fetch below sends those requests to Backblaze instead. The bucket already allows chewzfiction.com to
    fetch from it (checked 2026-12-09). If the file is missing there, the
    reader says so and offers the PDF, as it does for any book.
    REPLACING IT: upload the new file, then raise READ_V by one below and
@@ -45,7 +48,7 @@
                         .map(function (s) { return String(s.num).padStart(2, "0"); });
 
   var READ_BASE = "https://f005.backblazeb2.com/file/roya-audio/read/";
-  var READ_V = "1";                          /* raise when a text is replaced */
+  var READ_V = "2";                          /* raise when a text is replaced */
 
   function norm(t) { return String(t || "").replace(/\s+/g, " ").trim().toLowerCase(); }
   var SKIP = /^(SCRIPT|STYLE|OPTION|TITLE|TEXTAREA|INPUT|SELECT|NOSCRIPT|META)$/;
@@ -167,12 +170,12 @@
     return STORIES.filter(function (s) { return String(s.num).padStart(2, "0") === p; })[0] || null;
   }
 
-  /* a PDF link or button */
+  /* a PDF link or button, or the narration's download link */
   document.addEventListener("click", function (e) {
     if (ok) return;
     var a = e.target.closest && e.target.closest("a[href]");
     if (!a) return;
-    var s = adultPdf(a.getAttribute("href"));
+    var s = adultPdf(a.getAttribute("href")) || AUDIO[a.href.split("?")[0]];   /* the PDF, or the recording's download */
     if (!s) return;
     e.preventDefault(); e.stopImmediatePropagation();
     var href = a.href, dl = a.hasAttribute("download");
@@ -196,12 +199,35 @@
   var fetch0 = window.fetch;
   if (fetch0) window.fetch = function (input, init) {
     var u = typeof input === "string" ? input : (input && input.url) || "";
-    var m = /(?:^|\/)read\/(\d+)\.json(?:[?#].*)?$/.exec(u);
+    var m = /(?:^|\/)read\/(\d+)(\.sync)?\.json(?:[?#].*)?$/.exec(u);
     if (m && ADULT_NUMS.indexOf(m[1].padStart(2, "0")) >= 0 && u.indexOf(READ_BASE) !== 0) {
-      return fetch0.call(window, READ_BASE + m[1].padStart(2, "0") + ".json?v=" + READ_V, init);
+      return fetch0.call(window, READ_BASE + m[1].padStart(2, "0") + (m[2] || "") + ".json?v=" + READ_V, init);
     }
     return fetch0.apply(window, arguments);
   };
+
+  /* an adult book's narration: the question before it plays, from the
+     Listening Room or anywhere else (the Listen player is an Audio object
+     outside the page, so this sits on play() itself) */
+  var AUDIO = {};
+  BOOKS.forEach(function (s) { if (s.adult && s.audio) AUDIO[s.audio.split("?")[0]] = s; });
+  var MP = window.HTMLMediaElement && HTMLMediaElement.prototype;
+  if (MP && MP.play) {
+    var play0 = MP.play;
+    MP.play = function () {
+      var el = this, s = !ok && AUDIO[String(el.currentSrc || el.src || "").split("?")[0]];
+      if (!s) return play0.apply(el, arguments);
+      return new Promise(function (resolve, reject) {
+        ask(s, function () {
+          var r = play0.call(el);
+          if (r && r.then) r.then(resolve, reject); else resolve();
+        }, function () {
+          var e; try { e = new DOMException("Not now", "AbortError"); } catch (x) { e = new Error("Not now"); }
+          reject(e);
+        });
+      });
+    };
+  }
 
   /* the reader */
   var reader = document.getElementById("reader");
