@@ -1,4 +1,5 @@
-<!-- Version 2 · last updated 2026-11-30 06:40 PST — brought up to date: two albums, 23 songs; `from:` (Inspired by)
+<!-- Version 3 · last updated 2026-12-11 10:11 PST — points at HOSTING.md for moving the songs off Backblaze.
+     Version 2 · 2026-11-30 06:40 PST — brought up to date: two albums, 23 songs; `from:` (Inspired by)
      documented; reordering an album; the album artwork files written out here (3D record with an edge fade, the 2D
      sleeve for the square and the share card); the phone lyric sheet; Persian title sizing; the old-file trap.
      Before: Updated 2026-11-20 06:05 PST — album 2 (Roya) retired; its number is not reused. -->
@@ -94,6 +95,10 @@ recording goes up under a new catalogue path.
 `https://f005.backblazeb2.com/file/roya-audio/songs/AA-TT.mp3` in a
 browser. A song that will not play on the site has, so far, always been
 a file that never reached the bucket or went to the wrong folder.
+
+Every song's address is a whole Backblaze URL in `songs.js`; to move them
+to another host, see [HOSTING.md](HOSTING.md) (the songs' download button
+also needs the new host to allow the site to fetch from it).
 
 Songs need no `Content-Disposition` header (unlike narrations): the
 download button fetches the file and saves it itself, which is why the

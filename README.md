@@ -1,10 +1,11 @@
-<!-- Version 3 · last updated 2026-11-30 06:20 PST — brought up to date: 124 books, 35 narrations, two albums (23 songs),
+<!-- Version 4 · last updated 2026-12-11 10:11 PST — 125 books, 36 narrations, 17 series; books for adult readers (adult:, fa:, the 18+ mark, their text and read-along on Backblaze); HOSTING.md, the guide to moving the site off GitHub or Backblaze; the gate's new baseline (14).
+     Before: Version 3 · 2026-11-30 06:20 PST — brought up to date: 124 books, 35 narrations, two albums (23 songs),
      the Listen stage, the outside modules in assets/, the twenty-one ?v= stamps, and the old-index.html trap.
      Before: Version 2 · 2026-11-11 19:50 PST — the book PDFs moved to Backblaze B2 (roya-audio/pdfs/), beside the narrations and songs.
      Before: Updated 2026-10-31 20:20 PDT — 119 books; the Record Room (3 albums, 17 songs); the Roya Library is the landing view; narrations and songs on Backblaze B2 -->
 # Chew Z — Short Fiction
 
-**124 dark noir novellas, free to read, under the Roya Publication
+**125 dark noir novellas, free to read, under the Roya Publication
 imprint — and, under Songs, two albums of songs written beside
 them. Live at <https://www.chewzfiction.com>.**
 
@@ -19,8 +20,8 @@ The site opens on the **Roya Library**, which has five views:
 | | |
 |---|---|
 | **About** | the imprint's own page: the lede, the Door/Room/Key glossary, **Pick a mood** (nine books under Noir, Transgressive and Plausible), **Start here** (six series as full-bleed rows), and every series listed |
-| **Library** | the shelf — all 124 covers, filterable by series and by door, sortable, searchable |
-| **Listen** | the 35 books that have a narration, as a stage and a strip: one book large, every recording in a strip beneath it |
+| **Library** | the shelf — all 125 covers, filterable by series and by door, sortable, searchable |
+| **Listen** | the 36 books that have a narration, as a stage and a strip: one book large, every recording in a strip beneath it |
 | **Notes** | the author's notes behind the stories |
 | **Songs** | the Record Room: *Minister of Calm* (15 songs) and *آروم همین‌جاست* (8), each song with its lyric sheet. See [ADDING-A-SONG.md](ADDING-A-SONG.md) |
 
@@ -81,6 +82,8 @@ from it as the page runs.
 | `synopsis` | the full description |
 | `audio` | optional. A **whole** Backblaze address, not a path in this repo |
 | `runtime` | optional. Whole minutes, floored — only with `audio` |
+| `fa` | optional. The book's own Persian title, shown on its own line under the English (assets/bookmeta) |
+| `adult` | optional. `true` for a book for adult readers: the 18+ mark, the question before it opens, and its text kept on Backblaze. See *Books for adult readers* |
 
 ### The four doors — how the person got out
 
@@ -89,7 +92,7 @@ exactly one, and the About panel defines them in these words:
 
 | door | meaning | books |
 |---|---|---|
-| **Rite** | they practised something | 36 |
+| **Rite** | they practised something | 37 |
 | **Withholding** | they went without something | 36 |
 | **Dose** | they took something | 30 |
 | **Ordeal** | they endured something | 22 |
@@ -99,15 +102,15 @@ from, write whatever is true of that story. `door` is the menu.
 
 ### Series
 
-**16 of them**, in the `TRILOGIES` block at the foot of `stories.js`.
+**17 of them**, in the `TRILOGIES` block at the foot of `stories.js`.
 Each names its books by number; a book in one then labels itself on its
 own row — "LES FOLIES · 2 of 3" — with nothing written per book. **40
 books are standalone.**
 
-Eight set `numbered: false` and show the name without the position,
+Nine set `numbered: false` and show the name without the position,
 because their books share a world rather than an order. Two carry a
 painted panorama (`banner`) in place of a row of spines; the other
-fourteen show spines, which is right for a thematic group where a single
+fifteen show spines, which is right for a thematic group where a single
 panorama would claim more continuity than there is.
 
 ### Everything else fed in
@@ -141,6 +144,11 @@ album, the album artwork files, and the share pages. The fuller house
 standard for the sleeve itself is `roya-recordings-format.md`, which
 lives with the production notes rather than here.
 
+**[HOSTING.md](HOSTING.md)** — where every file lives, every line in
+the code that names a host, and the steps for moving the site off GitHub
+Pages or the files off Backblaze. **Read it before any change of host,
+and keep a backup as it describes.**
+
 **[CUSTOMISING.md](CUSTOMISING.md)** — everything else: backdrops and
 their sizes, series and their banners, bilingual titles, the cover
 window, the door filter and the three dials, the About panel's sections,
@@ -166,9 +174,13 @@ of the four, that `room` and `key` carry their em dash, and that the
 numbers still run in order.
 
 A clean new book reports **0 failures**. The catalogue as a whole
-currently sits at **9 failures** (2026-11-30), all of one kind: nine
+currently sits at **14 failures** (2026-12-11), of two kinds: nine
 books whose card shows a reading time a minute or so off their own
-text — a known backlog, not a regression. Compare against that figure
+text — a known backlog, not a regression — and five narrations sent
+without `Content-Disposition` (Nos. 4, 106, 117, 119 and 126), so their
+Download button plays instead of saving. `bash upload-audio.sh --fix 4 106 126`
+mends three of them; 117 and 119 are `-v2` files and need the `b2`
+command in ADDING-AUDIO.md, *Audio is NOT cache-busted*. Compare against that figure
 rather than against zero, and make sure your change does not add to it.
 
 **Run it where Backblaze can be reached** (a Codespace). From a machine
@@ -195,9 +207,12 @@ upload-audio.sh       puts a narration on Backblaze with the right headers
 optimize-art.py       makes the .webp twin of every picture (needs --write)
 
 pdfs/                 NOT IN THE REPO. Your working copy of the novellas
-                      (01.pdf … 124.pdf) for build-reader.py; readers get
+                      (01.pdf … 126.pdf) for build-reader.py; readers get
                       them from Backblaze — see "Where the PDFs live"
 assets/pdfs/pdfs.js   the one place the PDFs' Backblaze address lives
+assets/bookmeta/      the Persian title line and the adult-book module: the
+                      18+ mark, the question before opening, and the one
+                      place adult books' reader files' address lives
 covers/NN.jpg         800x1200 STANDING 3D render on the shelf — the shelf
                       row, large views, and the share image
 covers/NN.webp        its twin, asked for first. Made by optimize-art.py
@@ -213,10 +228,16 @@ assets/libbar/        the Library's control bar                     } small
 assets/lrseries/      the Listen view's series filter               } module
 assets/lrstage/       the Listen view as a stage and a strip        } with its
 assets/overrides/     overrides for library/roya-library.css        } own ?v=
+assets/abhead/        the About page's "where to find / how they work"
+assets/navicons/      the section menu as icon tiles
+assets/reccard/       the book card (Reading Room style)
+assets/recpill/       on a phone, the player folded into a pill
 assets/audio/         empty and gitignored — the narrations are NOT here
 library/              the Roya Library: its two code files and its pictures
 read/NN.json          the novella as text, for reading on the site
 read/NN.sync.json     beside it when the book has a narration
+                      (NOT for adult books: theirs are on Backblaze,
+                      roya-audio/read/ — see "Books for adult readers")
 share/                one small page per book, narration, album and song,
                       so shared links show a picture. NN-slug.html is a
                       book; listen-NN-slug.html its narration on the Listen
@@ -326,6 +347,43 @@ which is what had started deploys timing out.
   equally true of the old GitHub copies, so it is Safari, not the move.
   Readers save from the viewer's Share menu, or File → Save As.
 
+## Books for adult readers
+
+**From No. 126, HUNGRY GHOSTS.** A book with explicit content is marked
+`adult: true` in `stories.js`, and three things follow from that one field,
+all in the module `assets/bookmeta/` (two lines in `index.html`; delete them
+and the site is as it was):
+
+- **The 18+ mark.** A small round seal reading **18+** beside the title,
+  everywhere the title appears — shelf, Library, card, reader, Listen. It
+  echoes the seal printed on the cover (bottom left, in the series' red).
+  Its style is `.bm-18` in `assets/bookmeta/bookmeta.css`.
+- **One question before the book opens** — in the reader, as a PDF, or
+  when its narration is played: *For adult readers… I'm 18 or over — open
+  it / Go back*. Asked once per visit. It is a warning, not a lock; anyone
+  can open the files' addresses directly.
+- **Its text is not in this repository.** `read/NN.json` is the whole book,
+  and for an explicit book that stays off a public code host. It lives on
+  Backblaze beside the PDF, at `roya-audio/read/NN.json`, with its
+  read-along at `roya-audio/read/NN.sync.json`. `script.js` asks for
+  `read/NN.json` as for any book; the module sends the request to
+  `READ_BASE` instead. **Replacing either file means raising `READ_V` in
+  `bookmeta.js`**, its header, and its `?v=` in `index.html` — Backblaze
+  tells browsers to keep files for 30 days.
+
+The card, cover, synopsis and share page stay non-explicit, like any
+other book's: the synopsis never says the book is erotic. The optional
+`fa:` field (the Persian title under the English) lives in the same
+module and works for any book.
+
+`check-book.js` knows the difference: for an adult book it fails if a
+reader file **is** in the repo, and checks the bucket's copies instead —
+there, JSON, the reading time the book's own, and the read-along beside it
+with a length matching `runtime`.
+
+The steps are in [ADDING-A-BOOK.md](ADDING-A-BOOK.md) §2c and, for the
+recording, [ADDING-AUDIO.md](ADDING-AUDIO.md), *Books for adult readers*.
+
 ## The generated things
 
 None is written by hand:
@@ -408,7 +466,7 @@ sentence being spoken.
 the public `roya-audio` bucket, and must be served as `audio/mpeg` —
 GitHub Releases was tried and serves everything as
 `application/octet-stream`, which Safari refuses. See
-[ADDING-AUDIO.md](ADDING-AUDIO.md). 35 books are narrated, about 82
+[ADDING-AUDIO.md](ADDING-AUDIO.md). 36 books are narrated, about 88
 hours, and each has its own share page, `share/listen-NN-slug.html`,
 which opens Listen with that book on the stage.
 `read/01.sync.json` is still published for a book 1 narration that was
@@ -423,7 +481,7 @@ figure follows, in one of two ways:
 
 *Counted as the page runs* — from the length of `STORIES`, so they can
 never disagree with the catalogue: the shelf's "showing N of N", the
-order menu's gloss, and in the Library the rail's `124 STORIES`, the
+order menu's gloss, and in the Library the rail's `125 STORIES`, the
 collection heading, the footer and the About note.
 
 *Not counted at all, on purpose* — the three `description` / `og:` /
@@ -441,11 +499,13 @@ reword them by hand and update `SCALE` in both scripts.
 
 ## Cache-busting
 
-**Twenty-one** places in `index.html` end in `?v=` and a number. Five
-near the top are the share and preloaded images; ten belong to the
-modules under `assets/` (intro, libbar, lrseries, lrstage, overrides —
-a stylesheet and a script each, the overrides a stylesheet only — and
-`assets/pdfs/pdfs.js`); all fifteen are separate and lag deliberately.
+**Thirty-one** places in `index.html` end in `?v=` and a number
+(counted 2026-12-11). Five near the top are the share and preloaded
+images; twenty belong to the modules under `assets/` (abhead, bookmeta,
+intro, libbar, lrseries, lrstage, navicons, reccard and recpill — a
+stylesheet and a script each — plus `assets/overrides/` and
+`assets/pdfs/pdfs.js`, one file each); all twenty-five are separate and
+lag deliberately.
 The six that matter are the two main stylesheets and the four main
 scripts:
 
@@ -515,6 +575,11 @@ The domain is managed at Porkbun — chewzfiction.com is canonical,
 chewzroya.com redirects to it. Two files at the root must never be
 deleted: **`CNAME`**, which holds the custom domain, and
 **`.nojekyll`**, which stops GitHub processing the files through Jekyll.
+
+**Everything needed to move it — every file's home, every line that
+names a host, the DNS records and a backup routine — is in
+[HOSTING.md](HOSTING.md).** The large files (PDFs, recordings, songs,
+adult books' text) are not on GitHub at all; they are on Backblaze B2.
 
 The site ran on Netlify for a while from the same repository. That was
 removed because every commit spent build credit on a site that needs no

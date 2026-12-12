@@ -1,4 +1,5 @@
-/* Version 489 · last updated 2026-12-11 09:56 PST — No. 126 revised: 65,000 words, new synopsis, its narration (runtime 330)
+/* Version 490 · last updated 2026-12-11 17:44 PST — No. 126 re-voiced (text version 81): audio 126-v2.mp3, runtime 378, 65,700 words
+   Before: Version 489 · 2026-12-11 09:56 PST — No. 126 revised: 65,000 words, new synopsis, its narration (runtime 330)
    Before: Version 488 · 2026-12-09 22:07 PST — No. 126 The House Had Two Languages, with fa: and adult: (see assets/bookmeta); new series Hungry Ghosts
    Before: Version 487 · 2026-12-01 18:00 PST — every book's synopsis rewritten to one standard (title meaning, theme, setup, open close; ~70–80 words) */
 /* AUDIO IS HOSTED OFF THE REPO.
@@ -1644,14 +1645,14 @@ const STORIES = [
     /* For adult readers: an 18+ mark beside the title, and one question
        before the book opens (assets/bookmeta). */
     adult: true,
-    words: "65,000 words",
+    words: "65,700 words",
     hook: "A Tehran flat, a mother\u2019s two words over everything she loves, and a door across the hall that has no reason to stay open",
     door: "Rite",
     room: "The Flat in Tehran \u2014 two o\u2019clock on a summer afternoon, the city\u2019s power shared out and gone, the cooler dead and the rooms gone silent, and across the hall a door standing open that has no reason to stay open",
     key: "The Afternoon Sleep \u2014 the hour after lunch when a Tehran household lies down and nobody speaks, when nothing is said in the house and everything in it can be heard",
     notes: [3, 3, 2],
-    audio: "https://f005.backblazeb2.com/file/roya-audio/126.mp3",
-    runtime: 330,
+    audio: "https://f005.backblazeb2.com/file/roya-audio/126-v2.mp3",
+    runtime: 378,
     synopsis: "The house of the title has two languages: the one its family speaks, and a second that uses the same words, which nobody teaches and no one ever names aloud. Every home carries one, and so does every life. This is a story about the oldest rule a family keeps without saying it. S\u0101m\u0101n is eighteen, twelve days from the army, when he hears his mother speak it. Two winters later he comes home heavier and quieter, to a summer of power cuts and a house where the second language no longer whispers, until his mother turns her mouth to his ear and tells him not to be shy."
   }
 ];

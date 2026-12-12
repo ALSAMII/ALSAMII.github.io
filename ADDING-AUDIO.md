@@ -1,4 +1,5 @@
-<!-- Version 4 · last updated 2026-11-30 06:50 PST — 35 narrated books listed; the Listen stage described; the
+<!-- Version 5 · last updated 2026-12-11 10:11 PST — books for adult readers: recorded locally, the 18-second adult intro, the read-along built from the recording's own timings, the mp3 at 48 kbps, the reader files on Backblaze (roya-audio/read/), the question before play; 36 narrated books; five recordings missing Content-Disposition; HOSTING.md.
+     Version 4 · 2026-11-30 06:50 PST — 35 narrated books listed; the Listen stage described; the
      grep guard's expected counts corrected (35 / 37); re-cut recordings as NN-v2.mp3; check-book run from a Codespace.
      Version 3 · 2026-11-25 07:55 PST — every recording has its own share page (share/listen-NN-slug.html); run build-share-pages.js after adding one.
      Earlier: uploads go through bash upload-audio.sh; check-book.js asks the bucket for Content-Disposition; audio on Backblaze B2; uploads must set Content-Disposition;
@@ -141,13 +142,24 @@ catalogue with no argument.
 
 ## Which books are narrated
 
-As of 2026-11-30, thirty-five books carry `audio`, about **82 h** in all,
+As of 2026-12-11, thirty-six books carry `audio`, about **88 h** in all,
 and every one has its sync file:
 
 **2**, **4**, **5**, **6**, **7**, **8**, **9**, **11**, **12**, **13**,
 **19**, **22**, **26**, **31**, **35**, **40**, **48**, **52**, **68**,
 **70**, **75**, **77**, **78**, **79**, **82**, **87**, **89**, **91**,
-**102**, **106**, **107**, **108**, **113**, **117** and **119**.
+**102**, **106**, **107**, **108**, **113**, **117**, **119** and **126**.
+
+No. 126 is a book for adult readers: its sync file is on Backblaze, not
+in `read/`. See *Books for adult readers* below.
+
+**⚠ Five recordings are missing `Content-Disposition` today**
+(2026-12-11): Nos. **4, 106, 117, 119 and 126**, so their Download button
+plays the book instead of saving it. `bash upload-audio.sh --fix 4 106 126`
+mends three in place. 117 and 119 point at `NN-v2.mp3`, which `--fix`
+does not name; mend those with `b2 file update` or re-upload them with the
+command in *Audio is NOT cache-busted*, then run `node check-book.js` to
+confirm.
 
 Nos. 117 and 119 point at `NN-v2.mp3` — re-cuts, uploaded under a new
 name rather than over the old file (see *Audio is NOT cache-busted*).
@@ -191,6 +203,78 @@ The first `silence_start` is the music ending, the first `silence_end`
 is the voice beginning. Use the midpoint. Cutting slightly early is
 harmless — the aligner absorbs a little silence — but cutting into the
 first word is not.
+
+## Books for adult readers
+
+**From No. 126 (HUNGRY GHOSTS).** A book marked `adult: true` in
+`stories.js` is narrated, hosted and read along to differently in five
+ways. The site side is here; the recording standard (voice, sound,
+pronunciation, the opening) is `roya-adult-audiobook-canon.md`, which
+lives with the production canon in `Claude Exchange/Out/Project files/`,
+not in this repo.
+
+**1. It is recorded locally, never by an outside voice service.**
+ElevenLabs' usage policy bans erotic material of the kind these books
+contain, and a flagged book puts the whole account at risk. So the whole
+book is read by local voices (Kokoro) on Claude's side: Onyx, slowed and
+darkened, for the narration, and, in No. 126, a second voice (a Nicole and
+Kore blend) for the one chapter told in the first person by a woman.
+Nothing about the site depends on how it was recorded.
+
+**2. It opens with the adult intro, not the house piano.** Eighteen
+seconds of a dark cello cue (2 s fade in, 2 s fade out), then the title,
+*Roya Publication number …*, *By Chew Zee*, an adult-listeners line, the
+synopsis, the author's note and the book. For No. 126 the first word comes
+at **18.75 s**.
+
+**3. Its read-along is built by the recording, not by
+`build-audio-sync.py`.** The voice is generated sentence by sentence, so
+the exact start and end of every take is known when the book is recorded
+and the read-along is written from those times: no aligner, no `--intro`
+to measure. The file has exactly the shape described in *What the sync
+file looks like* (`duration`, and `blocks` of `i` and `sentences`), with
+`i` indexing the same `read/NN.json` that was built with it. **Upload the
+reader text and the read-along together**: a sync file built against a
+different reader text highlights the wrong sentences.
+
+**4. Its files sit on Backblaze, all of them:**
+
+```
+roya-audio/126-v2.mp3            the recording (bucket root; v2 is the re-voiced cut of 2026-12-11)
+roya-audio/pdfs/126.pdf          the PDF
+roya-audio/read/126.json         the reader text
+roya-audio/read/126.sync.json    the read-along
+```
+
+The two `read/` files never go in the repo; `assets/bookmeta/bookmeta.js`
+sends the reader's requests for them to Backblaze (`READ_BASE`). The JSON
+files can go up through the Backblaze website (they are fetched by
+script, and the website sends them as `application/json`). **The mp3 goes
+up with `bash upload-audio.sh NN`**, like every narration, or Download
+plays it instead of saving it. No. 126's first cut went up through the website
+without the header. Its re-voiced cut is `126-v2.mp3`, which `upload-audio.sh`
+does not name, so it goes up with the `b2 file upload` command in *Audio is NOT
+cache-busted* (target `126-v2.mp3`, `filename="126-v2.mp3"`).
+
+**The mp3 is 48 kbps mono at 24 kHz**, not the catalogue's 32k: about
+119 MB for 5 h 30 min. The production keeps it that way; nothing on the
+site depends on the bitrate.
+
+**5. It asks before it plays.** The first play of an adult book's
+narration, from Listen or the reader, raises the same *I'm 18 or over*
+question as opening it. That is in `bookmeta.js` too.
+
+**Replacing an adult recording:** upload the new mp3 as `NN-v2.mp3`
+(as for any re-cut), point `audio:` at it and update `runtime`; upload the
+new `read/NN.json` and `read/NN.sync.json` over the old ones; then raise
+`READ_V` in `assets/bookmeta/bookmeta.js`, its header and its `?v=` in
+`index.html`. Without the raise, returning readers get the old text from
+their own cache against the new recording, and the highlighting drifts.
+
+`node check-book.js NN` checks all of it: the recording's type and
+disposition (step 6), the PDF (step 7), and for adult books the bucket's
+reader text, its reading time, the read-along beside it, and that the
+read-along's length matches `runtime` (step 8).
 
 ## ⚠ Audio is NOT cache-busted
 
@@ -331,6 +415,10 @@ is check the pip/apt packages are present and this document explains
 what they're for.
 
 ## Where the recordings live
+
+(Moving them to another host: every line that names Backblaze, and what a
+new host has to send, is in [HOSTING.md](HOSTING.md).)
+
 
 **Backblaze B2, public bucket `roya-audio`.** Not this repository.
 

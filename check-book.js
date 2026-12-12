@@ -1,11 +1,12 @@
-// Version 4 · last updated 2026-11-17 06:50 PST
+// Version 5 · last updated 2026-12-11 10:40 PST — adult books (adult: true): the reader text and read-along are checked on Backblaze, and must NOT be in the repo
+// Before: Version 4 · 2026-11-17 06:50 PST
 /*
    CHECKS THAT A BOOK IS ACTUALLY FINISHED — every file on disk, every
    generated page rebuilt, every field filled.
 
        node check-book.js 105      # one book
        node check-book.js          # every book in stories.js
-       node check-book.js --offline   # skip asking Backblaze (steps 6 and 7)
+       node check-book.js --offline   # skip asking Backblaze (steps 6, 7 and 8)
 
    Run it as the last step of ADDING-A-BOOK.md, before committing, and
    again after the Pages build if you want to be sure.
@@ -100,7 +101,15 @@ function checkBook(s) {
   check(exists(`library/covers/${p}.webp`),
         `library/covers/${p}.webp — 560x840 flat front. Page 1 of the book's PDF ` +
         `is this picture: extract it and resize.`);
-  check(exists(`read/${p}.json`),          `read/${p}.json`);
+  /* An adult book's reader text is the whole book, so it lives on Backblaze
+     (roya-audio/read/), never in this repo — see assets/bookmeta/bookmeta.js.
+     Step 8 asks the bucket for it. Here, its presence in the repo is the fault. */
+  if (s.adult) {
+    check(!exists(`read/${p}.json`) && !exists(`read/${p}.sync.json`),
+          `adult book: no read/${p}.json or read/${p}.sync.json in the repo (they belong on Backblaze, roya-audio/read/)`);
+  } else {
+    check(exists(`read/${p}.json`),          `read/${p}.json`);
+  }
 
   /* The pair render is optional, but the two files go together: the shelf
      asks for the .jpg and falls back quietly, while the Library asks for
@@ -167,7 +176,7 @@ function checkBook(s) {
      what matters is that it does not round to a DIFFERENT displayed time
      than the real text would. That is the error that put a series' six
      hours on a two-hour book. */
-  const actual = readWords(n);
+  const actual = s.adult ? null : readWords(n);   /* adult: step 8 */
   if (actual) {
     const stored = parseInt(String(s.words).replace(/[^0-9]/g, ""), 10);
     const drift = Math.abs(stored - actual) / actual;
@@ -267,6 +276,56 @@ async function checkPdfHost(books) {
   }
 }
 
+
+/* 8. an adult book's reader files on Backblaze. assets/bookmeta/bookmeta.js
+   sends the reader's requests for read/NN.json and read/NN.sync.json to
+   READ_BASE for every book marked adult: true. So the checks that steps 1, 4
+   and 5 make on a local file are made here on the bucket's copy: it is
+   there, it is JSON, its reading time is the book's own, and a narrated book
+   has its read-along beside it. Same network caveat as steps 6 and 7. */
+function wordsOf(json) {
+  const blocks = json.blocks || [];
+  const text = blocks.map(b => typeof b.h === "string" ? b.h : "").join(" ");
+  return (text.replace(/<[^>]+>/g, " ").match(/[A-Za-z’'\-]+/g) || []).length;
+}
+async function checkAdultReadHost(books) {
+  const adult = books.filter(s => s.adult);
+  if (!adult.length) return;
+  const bm = exists("assets/bookmeta/bookmeta.js") ? fs.readFileSync("assets/bookmeta/bookmeta.js", "utf8") : "";
+  const m = /var READ_BASE = "([^"]+)"/.exec(bm), v = /var READ_V = "([^"]+)"/.exec(bm);
+  console.log(`\n── adult books: the reader files on Backblaze (${adult.length} book(s))`);
+  check(!!m, `assets/bookmeta/bookmeta.js gives the reader-file address (READ_BASE)`);
+  if (!m) return;
+  if (typeof fetch !== "function") { warn(false, `this Node has no fetch() — use Node 18 or later`); return; }
+  for (const s of adult) {
+    const p = pad(s.num), url = m[1] + p + ".json" + (v ? "?v=" + v[1] : "");
+    let r, j = null;
+    try { r = await fetch(url, { redirect: "follow" }); }
+    catch (e) { warn(false, `No. ${s.num}: could not reach ${url} (${e.message}) — run this in a Codespace`); continue; }
+    check(r.status === 200, `No. ${s.num}: read/${p}.json is on Backblaze (HTTP ${r.status}) — upload it as roya-audio/read/${p}.json`);
+    if (r.status !== 200) continue;
+    try { j = await r.json(); } catch (e) {}
+    check(!!j && Array.isArray(j.blocks), `No. ${s.num}: read/${p}.json is the reader's JSON (blocks)`);
+    if (!j) continue;
+    const actual = wordsOf(j), stored = parseInt(String(s.words).replace(/[^0-9]/g, ""), 10);
+    warn(Math.abs(stored - actual) / actual < 0.05,
+         `No. ${s.num}: stored ${stored.toLocaleString()} words vs ${actual.toLocaleString()} in the bucket's read/${p}.json`);
+    check(readingTime(s.words) === readingTime(actual + " words"),
+          `No. ${s.num}: reading time is the book's own: "${readingTime(s.words)}"`);
+    if (s.audio) {
+      const su = m[1] + p + ".sync.json" + (v ? "?v=" + v[1] : "");
+      let q = null, sj = null;
+      try { q = await fetch(su, { redirect: "follow" }); sj = q.status === 200 ? await q.json() : null; } catch (e) {}
+      check(!!sj && Array.isArray(sj.blocks),
+            `No. ${s.num}: read/${p}.sync.json is on Backblaze beside it (the read-along)`);
+      if (sj && s.runtime) {
+        warn(Math.floor((sj.duration || 0) / 60) === s.runtime,
+             `No. ${s.num}: the read-along's length (${Math.floor((sj.duration||0)/60)} min) matches runtime: ${s.runtime}`);
+      }
+    }
+  }
+}
+
 /* ── run ─────────────────────────────────────────────────────────────── */
 const OFFLINE = process.argv.includes("--offline");
 const arg = process.argv.slice(2).find(a => !a.startsWith("--"));
@@ -300,7 +359,7 @@ check(new Set(nums).size === nums.length, `no duplicate numbers`);
 check(nums.every((v, i) => i === 0 || v > nums[i-1]), `numbers run in order`);
 
 (async () => {
-  if (!OFFLINE) { await checkAudioHost(list); await checkPdfHost(list); }
+  if (!OFFLINE) { await checkAudioHost(list); await checkPdfHost(list); await checkAdultReadHost(list); }
   console.log(`\n${failures ? "✗" : "✓"} ${list.length} book(s): ` +
               `${failures} failure(s), ${warnings} warning(s).`);
   if (failures) {

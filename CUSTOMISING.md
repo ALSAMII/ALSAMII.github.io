@@ -1,4 +1,5 @@
-<!-- Version 4 · last updated 2026-12-01 18:00 PST — the cover wall noted under the modules.
+<!-- Version 5 · last updated 2026-12-11 10:11 PST — a book's own Persian title (fa:) and the adult-book marks (the 18+ seal, the question) in assets/bookmeta; Publishing points at HOSTING.md.
+     Version 4 · 2026-12-01 18:00 PST — the cover wall noted under the modules.
      Version 3 · 2026-11-30 07:00 PST — brought up to date at 124 books and 16 series: the modules
      beside the Library, the two Pick-a-mood lists now differing in all three groups, four recommended series in the
      Library, hand edits to the two generated files, the module stamps, and the old-index.html trap.
@@ -210,9 +211,17 @@ there too, or its name will start appearing twice.
 
 ## Bilingual (Persian) titles
 
-Two separate places on the site can carry a title in both scripts, and
-they use two different mechanisms — worth knowing which one applies
-before touching either.
+Three places on the site can carry a title in both scripts, and they
+use three different mechanisms — worth knowing which one applies before
+touching any.
+
+**A book's own title, everywhere it appears** (since No. 126): add
+`fa: "خانه دو زبان داشت"` to the book's block in `stories.js`. The module
+`assets/bookmeta/` finds every element whose whole text is the book's
+English title and adds the Persian on its own line beneath it (`.bm-fa`,
+in the Gulzar/Nastaliq face, ember-coloured, centred under a centred
+title). It never changes the title's own text, so search, sorting,
+sharing and the feeds are untouched. Nothing else needs writing.
 
 **A series title**, like "From the Delgoshā · از دلگشا", is written as
 one string in `stories.js` and split automatically. `splitScripts()` in
@@ -238,6 +247,37 @@ Both conventions share the same instinct — `dir="rtl"` on the Persian
 span controls the order of its own glyphs, not which side of the row it
 sits on, and `width: fit-content` keeps a short Persian run from
 claiming the full row and pushing everything else to one side.
+
+---
+
+## Books for adult readers: the 18+ seal and the question
+
+`adult: true` on a book's block in `stories.js` turns on two things, both
+in `assets/bookmeta/` (a stylesheet and a script, each with its own
+`?v=` in `index.html` that must equal the "Served as" line in its header):
+
+- **The 18+ seal** beside the title wherever it appears: a small round
+  outlined mark in the ember colour, `.bm-18` in `bookmeta.css`. It is the
+  site's echo of the seal printed bottom-left on the cover. To restyle it,
+  change `.bm-18` (and the light-theme values at the end of the file); it
+  follows the site's tokens, so both themes come with it.
+- **The question before opening** (`.bm-gate…` in the stylesheet, `ask()`
+  in the script): the seal, *For adult readers*, the book's title, one
+  sentence (*This book contains explicit sexual content and themes some
+  readers will find disturbing. All characters are adults.*), and two
+  buttons, *I'm 18 or over — open it* and *Go back*. It is asked before the
+  reader opens, before the PDF opens, and before the narration first plays,
+  and once answered it is not asked again that visit. Change the wording in
+  `ask()`.
+
+It is a warning, not a lock: the files' own addresses open without it.
+Where an adult book's text lives, and why it is not in the repo, is in
+README.md (*Books for adult readers*) and ADDING-A-BOOK.md §2c.
+
+To take the whole thing away, delete the module's two lines in
+`index.html`: the titles go back to plain, nothing asks, and the adult
+books' reader text can no longer be found (it is fetched through the
+module), so Read falls back to the PDF.
 
 ---
 
@@ -967,6 +1007,10 @@ and nothing to pay for.
 - DNS lives at Porkbun: an ALIAS on the apex and a CNAME on `www`, both
   pointing at `alsamii.github.io`. Leave the MX, SPF and
   `_acme-challenge` records alone — they are email and certificates.
+
+**Moving the site** to another host, or the files off Backblaze: every
+file's home, every line that names a host, the DNS records and a backup
+routine are in [HOSTING.md](HOSTING.md).
 
 Batch several changes into one commit where you can. Nothing breaks if
 you don't, but it keeps the history readable.

@@ -1,4 +1,5 @@
-<!-- Version 4 · last updated 2026-12-01 18:05 PST — the synopsis standard (title meaning, theme, setup, open close; 70–80 words).
+<!-- Version 5 · last updated 2026-12-11 10:11 PST — books for adult readers (§2c): adult: and fa:, the 18+ mark and the cover seal, the reader text and read-along on Backblaze (never in the repo), READ_V; check-book's adult checks; HOSTING.md.
+     Version 4 · 2026-12-01 18:05 PST — the synopsis standard (title meaning, theme, setup, open close; 70–80 words).
      Version 3 · 2026-11-30 06:30 PST — brought up to date at 124 books: the cover files spelled out
      (standing render vs flat front, thumb, pair webp), the narration steps now go through upload-audio.sh and the
      listen share page, the twenty-one ?v= stamps, the old-index.html trap, and the stale counts corrected.
@@ -32,6 +33,8 @@ filter, the dials, the newsletter — see [CUSTOMISING.md](CUSTOMISING.md).
    `.webp` (the pair render)
 2. Add the book's block to `stories.js`
 2b. Run `python3 optimize-art.py --write` → writes `covers/NN.webp`
+2c. *If it is for adult readers:* `adult: true` (and `fa:` for a Persian title),
+   and its reader text goes to **Backblaze**, not the repo — see §2c
 3. Run `node build-feeds.js` → `feed.xml`, `sitemap.xml`
 4. Run `node build-share-pages.js` → updates the `share/` folder
 5. Run `python3 build-reader.py NN` → writes `read/NN.json`
@@ -51,7 +54,7 @@ all — they say "Over a hundred", which stays true to 199. Step 3 checks
 that rather than rewriting it. See "The shelf count" in
 [README.md](README.md).
 
-Everything after this is the same steps, explained. There are 124 books
+Everything after this is the same steps, explained. There are 125 books
 as this is written; the two lettered steps are the ones most often
 skipped.
 
@@ -144,7 +147,7 @@ both should exist; but the `.jpg` is the one that must be present, and
 the `.webp` is made from it by `optimize-art.py` (see step 2b). If your
 artwork is a PNG, convert it first.
 
-**800 × 1200, JPEG.** All 124 covers are that size, a few hundred KB
+**800 × 1200, JPEG.** All 125 covers are that size, a few hundred KB
 each. Anything much heavier is worth re-saving.
 
 **Keep the PDF small** — the house format asks for under 5 MB, and most
@@ -172,7 +175,7 @@ glass zoom. 3:2 landscape; older ones are 2496 × 1664 and newer ones
 reach into `covers/pairs/`, and the Roya Library asks for
 `covers/pairs/NN.webp` *first* — so without it, every Library view of
 that book spends a failed request before falling back to the `.jpg`.
-Every one of the 124 pairs has its webp today, so the fallback chain in
+Every pair render has its webp today, so the fallback chain in
 roya-library.js is no longer exercised — keep it that way. The pair is
 also what stands on the Listen stage when the book has a narration. A missing one
 costs a request on every Library view; it breaks nothing.
@@ -418,6 +421,73 @@ Skipping this step isn't fatal; it just quietly costs every visitor a
 
 ---
 
+## 2c. If the book is for adult readers
+
+**Since No. 126 (HUNGRY GHOSTS).** A book with explicit sexual content
+goes up like any other, with four differences. All of them run through
+one module, `assets/bookmeta/`, and nothing else in the code knows about
+them.
+
+**1. Two fields on its block in `stories.js`:**
+
+```js
+  fa:    "خانه دو زبان داشت",   // optional, any book: its Persian title
+  adult: true,                   // a book for adult readers
+```
+
+`adult: true` puts a small **18+** seal beside the title wherever the
+title appears, and asks one question before the book opens — in the
+reader, as a PDF, or when its narration plays (*I'm 18 or over — open it /
+Go back*), once per visit. `fa:` shows the Persian title on its own line
+under the English. Both are read only by `assets/bookmeta/bookmeta.js`.
+
+**2. The emblem, on the cover and on the page.** The printed cover
+carries the same mark the site draws: a small round **18+** seal with two
+rings, bottom left, in the series' brick red, with the CHEW Z and
+A ROYA PUBLICATION lines at the foot in the same red (HUNGRY GHOSTS
+direction, set on No. 126; the full cover rules are in the house format,
+`roya-publication-format.md`, not here). On the site the seal is drawn by
+`.bm-18` in `assets/bookmeta/bookmeta.css`; nothing is added to the cover
+files themselves. The cover files, flat front, thumb and pair are made
+exactly as in §1.
+
+**3. Its text never goes in this repository.** `read/NN.json` is the
+whole book and `read/NN.sync.json` holds it again sentence by sentence.
+For an adult book both go to **Backblaze**, beside the PDF:
+
+```
+roya-audio/pdfs/126.pdf         the PDF, as for every book
+roya-audio/read/126.json        the reader text (built in step 5)
+roya-audio/read/126.sync.json   the read-along, if narrated
+```
+
+The site still asks for `read/126.json`; the module sends that request to
+`READ_BASE` (`https://f005.backblazeb2.com/file/roya-audio/read/`) for any
+book marked adult. The bucket already allows chewzfiction.com to fetch
+from it (a CORS rule; see HOSTING.md). If the file is not there, Read says
+so and offers the PDF. **Do not commit either file**; `check-book.js` fails
+an adult book that has one in the repo.
+
+**Replacing either file:** upload it over the old one, then raise
+`READ_V` in `assets/bookmeta/bookmeta.js`, the version in that file's
+header, and its `?v=` in `index.html`. The shared stamp does **not**
+cover these files, and Backblaze tells browsers to keep them for 30 days.
+
+**4. The words stay quiet.** The `synopsis`, `hook`, `room`, `key`, the
+share page and the feed describe the book as they would any noir: they do
+not say it is erotic. The 18+ seal and the question do that job.
+
+**Its narration**, if it has one, is recorded differently (no outside
+voice service) and opens with its own intro: see
+[ADDING-AUDIO.md](ADDING-AUDIO.md), *Books for adult readers*.
+
+`node check-book.js NN` handles all of this: for an adult book it checks
+the bucket's `read/NN.json` (there, JSON, the reading time the book's
+own) and, if narrated, `read/NN.sync.json` beside it with a length
+matching `runtime`, in place of the local file checks.
+
+---
+
 ## 3. Rebuild the feeds
 
 ```
@@ -564,11 +634,12 @@ arithmetic, which is closer to the limit than it looks.
 
 ## 6. Raise the cache-buster
 
-In `index.html`, **twenty-one** places end in `?v=` and a number. Six
-of them are the shared set; the other fifteen are separate and lag
-deliberately — five near the top for the share and preloaded images,
-and ten for the modules under `assets/` (intro, libbar, lrseries,
-lrstage, overrides, pdfs). The shared six, as they stood on 2026-11-30:
+In `index.html`, **thirty-one** places end in `?v=` and a number
+(2026-12-11). Six of them are the shared set; the other twenty-five are
+separate and lag deliberately — five near the top for the share and
+preloaded images, and twenty for the modules under `assets/` (abhead,
+bookmeta, intro, libbar, lrseries, lrstage, navicons, overrides, pdfs,
+reccard, recpill). The shared six, as they stood on 2026-11-30:
 
 ```html
 <link rel="stylesheet" href="style.css?v=733">
@@ -615,7 +686,9 @@ rewrite the address — a version on it is a request for a file that
 does not exist, and the site goes blank.
 
 **`read/NN.json` and `read/NN.sync.json` *are* covered** — the reader
-fetches both through the same stamp. That was not always true, and the
+fetches both through the same stamp. **Except for an adult book**, whose
+two files are on Backblaze and follow `READ_V` in
+`assets/bookmeta/bookmeta.js` instead (§2c). That was not always true, and the
 day it mattered was the re-typesetting of No. 85: readers who had opened
 it before went on being served the old text out of their own cache, with
 nothing to tell either side. If you replace a book's text, raise the
@@ -643,6 +716,7 @@ sitemap.xml             rebuilt in step 3
 share/41-the-title.html rebuilt in step 4 (and listen-41-….html if narrated)
 read/41.json            the reading text, built in step 5
 read/41.sync.json       only if narrated
+                        (adult book: NEITHER — both go to Backblaze, §2c)
 covers/41.jpg + .webp   the standing render and its twin
 covers/thumb/41.webp    the standing render, small
 covers/pairs/41.jpg + .webp   the pair render
@@ -657,7 +731,12 @@ for `stories.js` and `songs.js`: an older copy silently undoes everything
 after it.
 
 **The PDF does not go to GitHub.** Upload it to Backblaze, bucket
-`roya-audio`, folder `pdfs` → `roya-audio/pdfs/41.pdf`.
+`roya-audio`, folder `pdfs` → `roya-audio/pdfs/41.pdf`. For an adult
+book, `read/41.json` (and `read/41.sync.json`) go up beside it, into the
+folder `read` → `roya-audio/read/`.
+
+**What lives where, and how to move it if GitHub or Backblaze ever
+goes:** [HOSTING.md](HOSTING.md).
 
 **Never delete `CNAME`.** It's a one-line file at the root holding the
 custom domain. If it goes, the site silently reverts to
