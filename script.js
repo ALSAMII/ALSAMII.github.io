@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 72 · last updated 2026-12-11 18:18 PST — Pick a mood, 126: new synopsis (option 1) and an 18+ line under it
+   Version 73 · last updated 2026-12-12 05:33 PST — listening while browsing: the reader's ⌄ puts a narrated book into a bar at the foot of the page; the phone's lock screen shows the book, not the last song
+   Before: Version 72 · 2026-12-11 18:18 PST — Pick a mood, 126: new synopsis (option 1) and an 18+ line under it
    Before: Version 71 · 2026-12-11 17:20 PST — Pick a mood, Transgressive: 8, 113, 126 (113 takes 40's row, 126 takes 106's)
    Before: Version 70 · 2026-12-03 13:16 PST — Play album (and Lyrics) bring back a closed player bar when the album's song is already cued
    Before: Version 69 · 2026-12-03 13:12 PST — the Persian album's " · Persian" is its own span (hidden on desktop)
@@ -4365,6 +4366,12 @@
 
   function openReader(s) {
     var n = String(s.num).padStart(2, "0");
+    /* A book playing in the bar at the foot of the page. The same book
+       opened again (its cover, Read, Listen) is that book brought back up,
+       at the sentence it has reached, without reloading the recording. Any
+       other book takes over from it the ordinary way. */
+    if (bdMin && readerBook === n) { bdExpand(); return; }
+    if (bdMin) bdForget();
     readerBook = n;
     readerTitle.textContent = s.title;
     readerEnd.textContent = "End \u00b7 " + s.title;
@@ -4441,6 +4448,7 @@
   }
 
   function closeReader() {
+    if (bdMin) { bdStop(); return; }
     markPlace();
     if (readerAudioEl) readerAudioEl.pause();
     reader.classList.remove("show");
@@ -4478,6 +4486,8 @@
     });
 
     readerPlay.addEventListener("click", function () {
+      if (bdKeepPlaying && Date.now() < bdKeepPlaying && !readerAudioEl.paused) { bdKeepPlaying = 0; return; }
+      bdKeepPlaying = 0;
       if (readerAudioEl.paused) readerAudioEl.play().catch(function () { /* blocked or no src */ });
       else readerAudioEl.pause();
     });
@@ -4569,6 +4579,255 @@
       if (document.visibilityState === "hidden") saveAudioNow();
     });
     window.addEventListener("pagehide", saveAudioNow);
+
+    /* ---- Listening while browsing ---------------------------------
+       The reader is a full-screen overlay, and closing it stopped the
+       narration, so a listener had to choose between the book and the rest
+       of the site. The ⌄ in the reader's bar now puts the book away into a
+       bar at the foot of the page, the way the song player sits under the
+       Record Room: cover, title, play, fifteen seconds back and forward, the
+       position, and the way back up. The recording never stops or reloads;
+       the reader is hidden exactly as closeReader hides it, with the place
+       saved first, so the Library behind it is fully usable again. The ×
+       in the bar is the reader's own close. Styles: assets/bookdock/. */
+    readerAudioEl.addEventListener("play", function () {
+      /* one thing playing at a time: a song stops when a book starts */
+      [].forEach.call(document.querySelectorAll("audio"), function (a) {
+        if (a !== readerAudioEl && a.id !== "ambient" && !a.paused) a.pause();
+      });
+      bookMsOwn();
+    });
+    ["play", "pause", "timeupdate", "loadedmetadata", "ended"].forEach(function (ev) {
+      readerAudioEl.addEventListener(ev, bdPaint);
+    });
+    readerAudioEl.addEventListener("pause", bookMsPos);
+    readerAudioEl.addEventListener("seeked", bookMsPos);
+    readerAudioEl.addEventListener("loadedmetadata", bookMsPos);
+
+    var bdMinBtn = document.createElement("button");
+    bdMinBtn.className = "reader-btn bd-min-btn";
+    bdMinBtn.type = "button";
+    bdMinBtn.setAttribute("aria-label", "Keep listening while you browse");
+    bdMinBtn.title = "Keep listening while you browse";
+    bdMinBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    bdMinBtn.addEventListener("click", bdMinimise);
+    var bdTools = reader.querySelector(".reader-tools");
+    if (bdTools) bdTools.insertBefore(bdMinBtn, bdTools.firstChild);
+    /* only a narrated book has anything to keep playing */
+    var bdMinShow = function () { bdMinBtn.hidden = !!readerAudioBar.hidden; };
+    bdMinShow();
+    new MutationObserver(bdMinShow).observe(readerAudioBar, { attributes: true, attributeFilter: ["hidden"] });
+  }
+
+  var bdMin = false;           /* a book is playing in the bar, reader put away */
+  var bdKeepPlaying = 0;       /* see readerPlay: Listen on the book already playing */
+  var bdScroll = 0;            /* the reader's scroll, kept while it is hidden */
+  var bdDock = null;
+  var bdDrag = false;
+
+  function bdStory() {
+    if (!readerBook) return null;
+    var want = Number(readerBook);
+    for (var i = 0; i < STORIES.length; i++) if (STORIES[i].num === want) return STORIES[i];
+    return null;
+  }
+  function bdDuration() {
+    var d = readerAudioEl.duration;
+    if (!d || !isFinite(d)) d = currentSync ? currentSync.duration : 0;
+    return d || 0;
+  }
+  function bdBuild() {
+    if (bdDock) return bdDock;
+    var I_BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 6A7.6 7.6 0 1 1 4.9 15"/><path d="M11.6 2.9L8.2 6l3.4 3.1"/><text x="12" y="15.4" text-anchor="middle" font-size="7.6" font-family="Jost, Arial, sans-serif" font-weight="600" fill="currentColor" stroke="none">15</text></svg>';
+    var I_FWD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.8 6A7.6 7.6 0 1 0 19.1 15"/><path d="M12.4 2.9l3.4 3.1-3.4 3.1"/><text x="12" y="15.4" text-anchor="middle" font-size="7.6" font-family="Jost, Arial, sans-serif" font-weight="600" fill="currentColor" stroke="none">15</text></svg>';
+    var I_UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+    var I_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    var d = document.createElement("div");
+    d.className = "bd-dock";
+    d.id = "bookDock";
+    d.hidden = true;
+    d.setAttribute("role", "region");
+    d.setAttribute("aria-label", "Now listening");
+    d.innerHTML =
+      '<div class="bd-bar">' +
+        '<button class="bd-open" type="button" data-bd="open" aria-label="Back to the book">' +
+          '<img class="bd-art" alt="" width="30" height="45">' +
+          '<span class="bd-id"><b class="bd-ttl"></b><span class="bd-sub"><span class="bd-who"></span><span class="bd-tm2"></span></span></span>' +
+        '</button>' +
+        '<button class="bd-btn" type="button" data-bd="back" aria-label="Back fifteen seconds" title="Back 15 seconds">' + I_BACK + '</button>' +
+        '<button class="bd-btn big" type="button" data-bd="play" aria-label="Play"></button>' +
+        '<button class="bd-btn" type="button" data-bd="fwd" aria-label="Forward fifteen seconds" title="Forward 15 seconds">' + I_FWD + '</button>' +
+        '<div class="bd-rail" role="slider" tabindex="0" aria-label="Playback position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="bd-fill"></i></div>' +
+        '<span class="bd-tm"></span>' +
+        '<button class="bd-btn bd-up" type="button" data-bd="open" aria-label="Back to the book" title="Back to the book">' + I_UP + '</button>' +
+        '<button class="bd-x" type="button" data-bd="close" aria-label="Stop listening" title="Stop listening">' + I_X + '</button>' +
+      '</div>';
+    document.body.appendChild(d);
+    d.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-bd]");
+      if (!b) return;
+      var act = b.getAttribute("data-bd");
+      if (act === "open") bdExpand();
+      else if (act === "close") bdStop();
+      else if (act === "play") {
+        if (readerAudioEl.paused) readerAudioEl.play().catch(function () {});
+        else readerAudioEl.pause();
+      } else if (act === "back") {
+        readerAudioEl.currentTime = Math.max(0, readerAudioEl.currentTime - 15);
+      } else if (act === "fwd") {
+        var dd = bdDuration();
+        readerAudioEl.currentTime = Math.min(dd || Infinity, readerAudioEl.currentTime + 15);
+      }
+    });
+    var rail = d.querySelector(".bd-rail");
+    var seek = function (e) {
+      var r = rail.getBoundingClientRect(), dd = bdDuration();
+      if (!dd || !r.width) return;
+      var x = (e.touches ? e.touches[0].clientX : e.clientX);
+      readerAudioEl.currentTime = Math.max(0, Math.min(1, (x - r.left) / r.width)) * dd;
+      bdPaint();
+    };
+    rail.addEventListener("pointerdown", function (e) {
+      bdDrag = true; seek(e);
+      var mv = function (e2) { seek(e2); };
+      var up = function () {
+        bdDrag = false;
+        document.removeEventListener("pointermove", mv);
+        document.removeEventListener("pointerup", up);
+      };
+      document.addEventListener("pointermove", mv);
+      document.addEventListener("pointerup", up);
+    });
+    rail.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { readerAudioEl.currentTime += 15; e.preventDefault(); }
+      else if (e.key === "ArrowLeft") { readerAudioEl.currentTime = Math.max(0, readerAudioEl.currentTime - 15); e.preventDefault(); }
+    });
+    bdDock = d;
+    return d;
+  }
+  function bdPaint() {
+    if (!bdDock || bdDock.hidden) return;
+    var playing = !readerAudioEl.paused && !readerAudioEl.ended;
+    var pb = bdDock.querySelector('[data-bd="play"]');
+    pb.innerHTML = playing
+      ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5.5" width="4" height="13" rx="0.75"/><rect x="14" y="5.5" width="4" height="13" rx="0.75"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+    pb.setAttribute("aria-label", playing ? "Pause" : "Play");
+    var d = bdDuration(), t = readerAudioEl.currentTime || 0;
+    var p = d ? Math.max(0, Math.min(100, t / d * 100)) : 0;
+    bdDock.querySelector(".bd-fill").style.width = p.toFixed(2) + "%";
+    bdDock.querySelector(".bd-rail").setAttribute("aria-valuenow", Math.round(p));
+    /* counting down, like the song bar, so it ends on the card's figure */
+    var left = d ? "\u2212" + fmtTime(Math.max(0, d - t)) : "";
+    bdDock.querySelector(".bd-tm").textContent = left;
+    bdDock.querySelector(".bd-tm2").textContent = left ? " \u00b7 " + left : "";
+  }
+  function bdFill() {
+    var s = bdStory();
+    bdBuild();
+    if (!s) return;
+    var img = bdDock.querySelector(".bd-art");
+    var src = stamped(s.cover || coverFor(s.num));
+    if (img.getAttribute("src") !== src) { img.src = src; }
+    bdDock.querySelector(".bd-ttl").textContent = s.title;
+    bdDock.querySelector(".bd-who").textContent = "No. " + s.num + " \u00b7 Chew Z";
+  }
+  function bdMinimise() {
+    if (!readerBook || readerAudioBar.hidden) return;
+    markPlace();
+    bdScroll = readerScroll.scrollTop;
+    bdMin = true;
+    bdFill();
+    reader.classList.remove("show");
+    document.body.classList.remove("gallery-on");
+    setTimeout(function () { if (bdMin) reader.hidden = true; }, 250);
+    bdDock.hidden = false;
+    document.body.classList.add("bd-dock-on");
+    bdPaint();
+  }
+  function bdHideDock() {
+    if (bdDock) bdDock.hidden = true;
+    document.body.classList.remove("bd-dock-on");
+  }
+  function bdExpand() {
+    if (!bdMin) return;
+    bdMin = false;
+    bdHideDock();
+    /* Listen on this same book presses play once the bar is up; it is
+       already playing, so that press is let through as a no-op */
+    if (!readerAudioEl.paused) bdKeepPlaying = Date.now() + 6500;
+    reader.hidden = false;
+    document.body.classList.add("gallery-on");
+    requestAnimationFrame(function () {
+      reader.classList.add("show");
+      readerScroll.scrollTop = bdScroll;
+      if (currentSync) updateHighlight(readerAudioEl.currentTime || 0);
+      readerScroll.focus({ preventScroll: true });
+    });
+  }
+  /* the bar's ×: the book is closed the way closeReader closes it, except
+     that the place was already saved when the reader was put away, and a
+     hidden reader has no height to measure a new one from */
+  function bdStop() {
+    readerAudioEl.pause();          /* its pause handler saves the listening place */
+    bdForget();
+    readerBook = null;
+  }
+  function bdForget() {
+    bdMin = false;
+    bdHideDock();
+    reader.classList.remove("show");
+    document.body.classList.remove("gallery-on");
+    reader.hidden = true;
+  }
+
+  /* The phone's lock screen and Control Centre show whatever the page last
+     told the Media Session. Only the song player ever told it anything, so
+     a book playing on a locked phone was announced as the last song heard
+     ("Here Be No Dragons"), and its buttons drove the song player. A book
+     now claims the session whenever it starts: its own title, cover and
+     controls. The song player claims it back when a song starts. */
+  var BMS = ("mediaSession" in navigator) ? navigator.mediaSession : null;
+  function bookMsAct(name, fn) { try { BMS.setActionHandler(name, fn); } catch (e) { /* not offered here */ } }
+  function bookMsOwn() {
+    window.__msOwner = "book";
+    if (!BMS) return;
+    var s = bdStory();
+    if (s && typeof MediaMetadata !== "undefined") {
+      var cov = new URL(stamped(s.cover || coverFor(s.num)), location.href).href;
+      try {
+        BMS.metadata = new MediaMetadata({
+          title: s.title, artist: "Chew Z", album: "Audiobook \u00b7 No. " + s.num,
+          artwork: [{ src: cov, sizes: "800x1200", type: "image/jpeg" }]
+        });
+      } catch (e) { /* an old browser's MediaMetadata — the book still plays */ }
+    }
+    BMS.playbackState = "playing";
+    bookMsAct("play", function () { readerAudioEl.play().catch(function () {}); });
+    bookMsAct("pause", function () { readerAudioEl.pause(); });
+    bookMsAct("seekbackward", function (d) { readerAudioEl.currentTime = Math.max(0, readerAudioEl.currentTime - ((d && d.seekOffset) || 15)); });
+    bookMsAct("seekforward", function (d) { readerAudioEl.currentTime = Math.min(bdDuration() || Infinity, readerAudioEl.currentTime + ((d && d.seekOffset) || 15)); });
+    bookMsAct("seekto", function (d) { if (d && isFinite(d.seekTime)) readerAudioEl.currentTime = d.seekTime; });
+    bookMsAct("previoustrack", null);
+    bookMsAct("nexttrack", null);
+    bookMsPos();
+  }
+  function bookMsPos() {
+    if (!BMS || !BMS.setPositionState || window.__msOwner === "song") return;
+    var d = readerAudioEl.duration;
+    if (!isFinite(d) || d <= 0) return;
+    if (readerAudioEl.paused) BMS.playbackState = "paused";
+    try { BMS.setPositionState({ duration: d, playbackRate: readerAudioEl.playbackRate || 1, position: Math.min(readerAudioEl.currentTime, d) }); } catch (e) {}
+  }
+  if (reader) {
+    /* a song starting puts a book that was waiting in the bar away for good:
+       it has just been paused, and two bars at the foot of the page is one
+       too many */
+    document.addEventListener("play", function (e) {
+      if (e.target === readerAudioEl || !e.target || e.target.id === "ambient") return;
+      if (!readerAudioEl.paused) readerAudioEl.pause();
+      if (bdMin) bdStop();
+    }, true);
 
     /* The seek strip: a click or drag anywhere along it jumps there,
        same gesture as the volume/type-size controls elsewhere in the
@@ -5366,16 +5625,23 @@
     } catch (e) { /* an old browser's MediaMetadata — the music still plays */ }
   }
   function msPos() {
-    if (!MS || !MS.setPositionState) return;
+    if (!MS || !MS.setPositionState || window.__msOwner === "book") return;
     var d = audio.duration;
     if (!isFinite(d) || d <= 0) return;
     try { MS.setPositionState({ duration: d, playbackRate: audio.playbackRate || 1, position: Math.min(audio.currentTime, d) }); } catch (e) {}
   }
   if (MS) {
-    audio.addEventListener("play",  function () { msMeta(); MS.playbackState = "playing"; msPos(); });
-    audio.addEventListener("pause", function () { MS.playbackState = "paused"; msPos(); });
+    /* the reader's audiobook takes the session over while it plays (see
+       bookMsOwn), so a song starting claims its buttons back as well as its
+       title — set once at start-up, they would still be driving the book */
+    audio.addEventListener("play",  function () { window.__msOwner = "song"; msSong(); msMeta(); MS.playbackState = "playing"; msPos(); });
+    audio.addEventListener("pause", function () { if (window.__msOwner === "book") return; MS.playbackState = "paused"; msPos(); });
     audio.addEventListener("loadedmetadata", msPos);
     audio.addEventListener("seeked", msPos);
+    msSong();
+  }
+  function msSong() {
+    if (!MS) return;
     msAct("play",  function () { if (cur) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); } });
     msAct("pause", function () { audio.pause(); });
     msAct("previoustrack", function () { playPrev(); });
