@@ -75,7 +75,9 @@ Whoever holds the large files (Backblaze today) must:
    `application/json` for the reader files. Safari refuses a recording
    sent as `application/octet-stream`; that is why GitHub Releases
    failed as a host.
-3. **Send `Content-Disposition: attachment` with every narration.**
+3. **Send `Content-Disposition: attachment` with every narration** (a
+   safety net since 2026-12-11: `assets/dlsave/` now saves downloads by
+   fetching them, which needs only point 4).
    Without it, *Download the recording* plays the book in a browser tab
    instead of saving it. On B2 it is set at upload by `upload-audio.sh`;
    the B2 website cannot set it. A new host needs its own way to set it,

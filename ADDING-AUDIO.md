@@ -36,7 +36,16 @@ Two things a book can have, independently of each other:
 Neither is tied to publishing the book. A novella that went up two years
 ago can gain a recording tomorrow, and nothing else about it changes.
 
-**Upload with `bash upload-audio.sh NN`, never through the Backblaze website.**
+**Since 2026-12-11 the site no longer depends on the header.** The module
+`assets/dlsave/dlsave.js` catches every click on a narration link, fetches
+the file itself and saves it under the book's name ("Chew Z - Title (No. NN).mp3"),
+so Download saves even a file uploaded through the Backblaze website. It needs
+the bucket's CORS rule for chewzfiction.com, which is already there. If the
+fetch fails, the link opens the file as before. The paragraph below still
+holds for anyone opening a recording's address directly, and
+`node check-book.js` still reports a missing header, now as the lesser fault.
+
+**Upload with `bash upload-audio.sh NN` where you can; the website upload is now acceptable.**
 The website cannot set `Content-Disposition`, and a file without it makes
 **Download the recording** play the book in a browser tab instead of saving
 it. That is how Nos. 107, 108 and 113 shipped on 2026-10-14; nobody noticed

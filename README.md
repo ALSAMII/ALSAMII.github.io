@@ -210,6 +210,8 @@ pdfs/                 NOT IN THE REPO. Your working copy of the novellas
                       (01.pdf … 126.pdf) for build-reader.py; readers get
                       them from Backblaze — see "Where the PDFs live"
 assets/pdfs/pdfs.js   the one place the PDFs' Backblaze address lives
+assets/dlsave/        makes every narration Download save the file, whatever
+                      headers the bucket sends (fetch, then save)
 assets/bookmeta/      the Persian title line and the adult-book module: the
                       18+ mark, the question before opening, and the one
                       place adult books' reader files' address lives
@@ -499,13 +501,13 @@ reword them by hand and update `SCALE` in both scripts.
 
 ## Cache-busting
 
-**Thirty-one** places in `index.html` end in `?v=` and a number
+**Thirty-two** places in `index.html` end in `?v=` and a number
 (counted 2026-12-11). Five near the top are the share and preloaded
-images; twenty belong to the modules under `assets/` (abhead, bookmeta,
+images; twenty-one belong to the modules under `assets/` (abhead, bookmeta,
 intro, libbar, lrseries, lrstage, navicons, reccard and recpill — a
-stylesheet and a script each — plus `assets/overrides/` and
-`assets/pdfs/pdfs.js`, one file each); all twenty-five are separate and
-lag deliberately.
+stylesheet and a script each — plus `assets/overrides/`,
+`assets/pdfs/pdfs.js` and `assets/dlsave/dlsave.js`, one file each); all
+twenty-six are separate and lag deliberately.
 The six that matter are the two main stylesheets and the four main
 scripts:
 

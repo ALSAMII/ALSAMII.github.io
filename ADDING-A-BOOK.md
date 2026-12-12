@@ -634,12 +634,12 @@ arithmetic, which is closer to the limit than it looks.
 
 ## 6. Raise the cache-buster
 
-In `index.html`, **thirty-one** places end in `?v=` and a number
-(2026-12-11). Six of them are the shared set; the other twenty-five are
+In `index.html`, **thirty-two** places end in `?v=` and a number
+(2026-12-11). Six of them are the shared set; the other twenty-six are
 separate and lag deliberately — five near the top for the share and
-preloaded images, and twenty for the modules under `assets/` (abhead,
-bookmeta, intro, libbar, lrseries, lrstage, navicons, overrides, pdfs,
-reccard, recpill). The shared six, as they stood on 2026-11-30:
+preloaded images, and twenty-one for the modules under `assets/` (abhead,
+bookmeta, dlsave, intro, libbar, lrseries, lrstage, navicons, overrides,
+pdfs, reccard, recpill). The shared six, as they stood on 2026-11-30:
 
 ```html
 <link rel="stylesheet" href="style.css?v=733">

@@ -1,20 +1,9 @@
-Book card — title number and smaller buttons
-Version 1 · last updated 2026-12-01 18:58 PST
+Version 1 · last updated 2026-12-11 18:05 PST — the download fix only (built on the live site as of 2026-12-11 17:58)
 
-This folder replaces the three earlier book-card folders
-(book-card-reading-room, book-card-header, book-card-title-number).
-Do not upload an index.html from any of those.
+Upload to GitHub, repo ALSAMII.github.io:
+  1. assets/dlsave/dlsave.js   (new: drag the dlsave folder into assets/)
+  2. README.md, ADDING-A-BOOK.md, ADDING-AUDIO.md, HOSTING.md   (repo root; they now describe the fix)
+  3. index.html   (repo root, last; Version 831 — it loads the new module)
 
-What changed (phone book card):
-- The number sits in front of the title as "Nº 119 |" — the title's own
-  typeface, a little smaller, in muted honey, with a thin divider line.
-- The Close (X) button is smaller and more see-through over the cover.
-- The enlarge button was shrunk to match it, so the two corners balance.
-
-Upload order (GitHub, repo ALSAMII.github.io):
-1. assets/reccard/reccard.css   (into assets/reccard/)
-2. assets/reccard/reccard.js    (into assets/reccard/)
-3. index.html                   (repo root, last)
-
-Stamps: reccard css/js ?v=4 (match their file headers). The shared
-?v=736 stamp is unchanged. No B2 changes.
+Nothing goes to Backblaze. Then open the site in a private window and press
+Download on any narration: it should save "Chew Z - <title> (No. NN).mp3".
