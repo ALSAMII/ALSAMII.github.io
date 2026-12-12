@@ -1,5 +1,7 @@
 /* ══════════════ BOOK MARKS: PERSIAN TITLES AND ADULT BOOKS ══════════════
-   Version 9 · last updated 2026-12-11 23:00 PST — No. 126's phone scene zoomed out to 88%; the plate's black now matches the page, so no dark box shows above and below
+   Version 11 · last updated 2026-12-12 04:58 PST — phone: No. 126's English title and 18+ on one line, the Persian title and italic line on the next
+   Before: Version 10 · 2026-12-12 04:38 PST — No. 126's new bedroom painting: phones get their own narrow crop (start-126-m) at full row height
+   Before: Version 9 · 2026-12-11 23:00 PST — No. 126's phone scene zoomed out to 88%; the plate's black now matches the page, so no dark box shows above and below
    Before: Version 8 · 2026-12-11 18:59 PST — No. 126's phone scene drawn once (no repeat above and below), a little smaller; the shorter painting
    Before: Version 7 · 2026-12-11 18:33 PST — No. 126's phone scene placed like No. 113's (the new bedroom painting)
    Before: Version 6 · 2026-12-11 18:18 PST — Pick a mood: the 18+ line under No. 126's synopsis (.ab-warn)
@@ -8,7 +10,7 @@
    Before: Version 3 · 2026-12-11 17:39 PST — phone: No. 126's scene in Pick a mood moved right, so Sāmān stands clear of the text
    Before: Version 2 · 2026-12-11 17:20 PST — in the About picks, the Persian title sits beside the English on the same line
    Before: Version 1 · 2026-12-09 21:43 PST — new, with No. 126
-   Served as assets/bookmeta/bookmeta.css?v=9 — keep the two numbers equal.
+   Served as assets/bookmeta/bookmeta.css?v=11 — keep the two numbers equal.
    See bookmeta.js. Colours come from the site's own tokens, so both themes
    follow; the few fixed values are set again for light at the end. */
 
@@ -36,21 +38,33 @@
 .ab-name .bm-18{ margin-right: 0.55em; }
 .ab-name .bm-fa{ display: inline; margin: 0 0.15em 0 0; font-size: 0.82em; line-height: 1; vertical-align: 0.05em; }
 
-/* No. 126's scene in Pick a mood, on a phone. The bedroom painting sits
-   in the plate's right third, like No. 113's. Drawn at 88% of the row's width (zoomed out),
-   84px in from the box's right edge (the box runs 80px past the
-   screen) and drawn once (no-repeat: the row is
-   taller than the plate, and a repeat showed a copy above and below),
-   it puts Sāmān in the doorway and Mahnāz on the bed beside the
-   paragraph, with plain black above and below. Lives here rather than in style.css because it belongs to
-   this book. */
+/* No. 126's scene in Pick a mood, on a phone. Phones get their own,
+   narrower crop of the bedroom painting (start-126-m, portrait), drawn at
+   the row's full height like No. 78's and held 66px in from the box's
+   right edge (the box runs about 80px past the screen), so Sāmān in the
+   doorway and Mahnāz on the bed sit beside the paragraph. Desktop keeps
+   the wide crop in start-126. !important on the image because script.js
+   sets the desktop plate inline. Lives here rather than in style.css
+   because it belongs to this book. */
 @media (max-width: 760px){
   html #royaLibrary#royaLibrary .mob-sec .ab-row[data-rec="126"] .ab-art{
-    background-size: 88% auto;
-    background-position: calc(100% - 84px) 62%;
+    background-image: url("../start-126-m.webp?v=1") !important;
+    background-size: auto 100%;
+    background-position: calc(100% - 66px) 50%;
     background-repeat: no-repeat;
   }
 }
+
+/* No. 126's heading on a phone: the English title and the 18+ seal on one
+   line (it may run over the painting), then the Persian title with the
+   italic line beside it. The newline is a pseudo-element before the
+   Persian, so the markup stays the same as every other row. */
+@media (max-width: 760px){
+  html #royaLibrary#royaLibrary .mob-sec .ab-row[data-rec="126"] .ab-name{ white-space: nowrap; }
+  html #royaLibrary#royaLibrary .mob-sec .ab-row[data-rec="126"] .ab-name .bm-fa::before{ content: "\A"; white-space: pre; }
+  html #royaLibrary#royaLibrary .mob-sec .ab-row[data-rec="126"] .ab-gl{ display: inline; margin: 0 0 0 0.45em; }
+}
+
 
 /* No. 126's italic line ("the same words, a second meaning") on a line of
    its own under the title, at every width, so it never runs into the
