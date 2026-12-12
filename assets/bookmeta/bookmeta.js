@@ -1,8 +1,9 @@
 /* ══════════════ BOOK MARKS: PERSIAN TITLES AND ADULT BOOKS ══════════════
-   Version 3 · last updated 2026-12-11 09:22 PST — the read-along file comes from Backblaze too; the question is asked before an adult book's narration plays
+   Version 4 · last updated 2026-12-11 17:44 PST — READ_V 2 → 3: No. 126's reader text and read-along replaced (text version 81, re-voiced recording)
+   Before: Version 3 · 2026-12-11 09:22 PST — the read-along file comes from Backblaze too; the question is asked before an adult book's narration plays
    Before: Version 2 · 2026-12-09 22:12 PST — an adult book's reader text is fetched from Backblaze, not GitHub
    Before: Version 1 · 21:43 PST — new, with No. 126
-   Served as assets/bookmeta/bookmeta.js?v=3 — keep the two numbers equal.
+   Served as assets/bookmeta/bookmeta.js?v=4 — keep the two numbers equal.
 
    Two optional fields on a book's block in stories.js, read here and
    nowhere else:
@@ -48,7 +49,7 @@
                         .map(function (s) { return String(s.num).padStart(2, "0"); });
 
   var READ_BASE = "https://f005.backblazeb2.com/file/roya-audio/read/";
-  var READ_V = "2";                          /* raise when a text is replaced */
+  var READ_V = "3";                          /* raise when a text is replaced */
 
   function norm(t) { return String(t || "").replace(/\s+/g, " ").trim().toLowerCase(); }
   var SKIP = /^(SCRIPT|STYLE|OPTION|TITLE|TEXTAREA|INPUT|SELECT|NOSCRIPT|META)$/;
