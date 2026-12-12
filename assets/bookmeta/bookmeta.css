@@ -1,6 +1,13 @@
 /* ══════════════ BOOK MARKS: PERSIAN TITLES AND ADULT BOOKS ══════════════
-   Version 1 · last updated 2026-12-09 21:43 PST — new, with No. 126
-   Served as assets/bookmeta/bookmeta.css?v=1 — keep the two numbers equal.
+   Version 8 · last updated 2026-12-11 18:59 PST — No. 126's phone scene drawn once (no repeat above and below), a little smaller; the shorter painting
+   Before: Version 7 · 2026-12-11 18:33 PST — No. 126's phone scene placed like No. 113's (the new bedroom painting)
+   Before: Version 6 · 2026-12-11 18:18 PST — Pick a mood: the 18+ line under No. 126's synopsis (.ab-warn)
+   Before: Version 5 · 2026-12-11 17:50 PST — the phone position redone for No. 126's wider scene
+   Before: Version 4 · 2026-12-11 17:45 PST — No. 126's italic line in Pick a mood on a line of its own, under the title
+   Before: Version 3 · 2026-12-11 17:39 PST — phone: No. 126's scene in Pick a mood moved right, so Sāmān stands clear of the text
+   Before: Version 2 · 2026-12-11 17:20 PST — in the About picks, the Persian title sits beside the English on the same line
+   Before: Version 1 · 2026-12-09 21:43 PST — new, with No. 126
+   Served as assets/bookmeta/bookmeta.css?v=5 — keep the two numbers equal.
    See bookmeta.js. Colours come from the site's own tokens, so both themes
    follow; the few fixed values are set again for light at the end. */
 
@@ -21,6 +28,33 @@
    the Persian stands at a readable size of its own */
 .bm-in .bm-fa{ font-size: max(1.5em, 17px); margin-top: 0.35em; }
 .bm-in .bm-18{ font-size: max(0.85em, 10px); }
+
+/* the About picks (Pick a mood): the row's head is one line of number,
+   title and italic gloss; a Persian line of its own would push the gloss
+   down and break the rhythm of the three rows, so here it sits inline */
+.ab-name .bm-18{ margin-right: 0.55em; }
+.ab-name .bm-fa{ display: inline; margin: 0 0.15em 0 0; font-size: 0.82em; line-height: 1; vertical-align: 0.05em; }
+
+/* No. 126's scene in Pick a mood, on a phone. The bedroom painting sits
+   in the plate's right third, like No. 113's. Drawn at the row's width,
+   84px in from the box's right edge (the box runs 80px past the
+   screen) and drawn once (no-repeat: the row is
+   taller than the plate, and a repeat showed a copy above and below),
+   it puts Sāmān in the doorway and Mahnāz on the bed beside the
+   paragraph, with plain black above and below. Lives here rather than in style.css because it belongs to
+   this book. */
+@media (max-width: 760px){
+  html #royaLibrary#royaLibrary .mob-sec .ab-row[data-rec="126"] .ab-art{
+    background-size: 100% auto;
+    background-position: calc(100% - 84px) 60%;
+    background-repeat: no-repeat;
+  }
+}
+
+/* No. 126's italic line ("the same words, a second meaning") on a line of
+   its own under the title, at every width, so it never runs into the
+   scene beside it */
+html #royaLibrary#royaLibrary .ab-row[data-rec="126"] .ab-gl{ display: block; margin-left: 0; margin-top: 0.3rem; }
 
 /* the 18+ mark beside the title: a small seal, like the one on the cover */
 .bm-18{
@@ -86,3 +120,9 @@ html[data-theme="light"] .bm-gate{ background: rgba(20, 23, 26, 0.55); }
 html[data-theme="light"] .bm-gate-card{ background: #f4f5f6; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25); }
 html[data-theme="light"] .bm-gate-yes{ background: #8a6a3e; border-color: #8a6a3e; color: #fff; }
 html[data-theme="light"] .bm-gate-yes:hover{ background: #7a5c33; border-color: #7a5c33; }
+
+/* Pick a mood: the adult line under a synopsis, small italics on its own line */
+html #royaLibrary#royaLibrary .ab-row .ab-syn .ab-warn{
+  display: block; margin-top: 0.45em; font-style: italic; font-size: 0.82em;
+  letter-spacing: 0.02em; opacity: 0.72;
+}
