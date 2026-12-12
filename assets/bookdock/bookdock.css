@@ -1,0 +1,120 @@
+/* ══════════════════ THE BOOK BAR ══════════════════
+   Version 1 · last updated 2026-12-12 05:33 PST — new: keep listening to a book while browsing
+   Served as assets/bookdock/bookdock.css?v=1 — keep the two numbers equal.
+
+   The audiobook's own player bar, at the foot of the page, for a book put
+   away from the reader with the ⌄ in its top bar. Built by script.js (the
+   "Listening while browsing" block beside the reader), which owns the
+   recording; this file only draws it. It borrows the song bar's look
+   (assets: style.css, .rec-dock) — the same veil, hairline and round
+   controls — so the two read as one family, but it is its own element:
+   the song bar's rules are tied to the song bar's children. */
+
+.bd-dock{
+  position: fixed; left: 0; right: 0; bottom: 0;
+  z-index: 66;                       /* the song bar's level; under the reader (70) */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-top: 1px solid var(--ember-soft);
+  background: var(--veil);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  color: var(--parchment);
+}
+.bd-dock[hidden]{ display: none; }
+
+/* the position: a rail between the controls and the time on a desktop,
+   a thin line along the top edge of the bar on a phone (see the foot) */
+.bd-rail{
+  position: relative; flex: 1 1 auto; min-width: 6rem; height: 14px;
+  cursor: pointer; touch-action: none;
+}
+.bd-rail::before{
+  content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px;
+  background: var(--hairline);
+}
+.bd-fill{
+  position: absolute; left: 0; top: 6px; height: 2px; width: 0;
+  background: var(--ember);
+}
+.bd-fill::after{
+  content: ""; position: absolute; right: -5px; top: -4px;
+  width: 10px; height: 10px; border-radius: 50%; background: var(--ember-lit);
+}
+.bd-rail:focus-visible{ outline: 1px solid var(--ember-soft); outline-offset: 2px; }
+
+.bd-bar{
+  display: flex; align-items: center; gap: 0.9rem;
+  padding: 0.6rem clamp(1.25rem, 4vw, 3.5rem);
+  padding-left: max(clamp(1.25rem, 4vw, 3.5rem), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(1.25rem, 4vw, 3.5rem), env(safe-area-inset-right, 0px));
+}
+/* cover and title: pressing them brings the book back up */
+.bd-open{
+  appearance: none; background: none; border: 0; padding: 0; margin: 0;
+  display: flex; align-items: center; gap: 0.8rem; min-width: 0; flex: 0 1 22rem;
+  color: inherit; text-align: left; cursor: pointer;
+}
+.bd-art{
+  width: 30px; height: 45px; flex: none; object-fit: cover; display: block;
+  border: 1px solid var(--hairline);
+}
+.bd-id{ display: flex; flex-direction: column; min-width: 0; gap: 0.1rem; }
+.bd-ttl{
+  display: block; font-family: var(--serif-read); font-weight: 400;
+  font-size: 1.05rem; line-height: 1.25; color: var(--parchment);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.bd-sub{
+  display: block; font-family: var(--sans); font-size: 0.66rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--ember);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.bd-open:hover .bd-ttl{ color: var(--ember-lit); }
+.bd-tm2{ display: none; font-variant-numeric: tabular-nums; }
+
+.bd-btn{
+  appearance: none; background: none; border: 1px solid var(--hairline);
+  color: var(--parchment); width: 2.05rem; height: 2.05rem; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer; flex: none; padding: 0;
+}
+.bd-btn:hover{ border-color: var(--ember-soft); color: var(--ember-lit); }
+.bd-btn svg{ width: 15px; height: 15px; }
+.bd-btn.big{ width: 2.6rem; height: 2.6rem; border-color: var(--ember-soft); color: var(--ember-lit); }
+.bd-btn.big svg{ width: 16px; height: 16px; }
+.bd-tm{
+  flex: none; min-width: 4.6rem; text-align: right;
+  font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums; color: var(--faded);
+}
+.bd-x{
+  appearance: none; background: none; border: 0; padding: 0.35rem; cursor: pointer;
+  color: var(--faded); line-height: 0; flex: none;
+}
+.bd-x svg{ width: 14px; height: 14px; }
+.bd-x:hover{ color: var(--ember-lit); }
+
+/* the reader's own ⌄, beside the type-size buttons */
+.reader-btn.bd-min-btn[hidden]{ display: none; }
+
+/* room under the page and the Library for the bar, and the up-arrow lifted over it */
+body.bd-dock-on{ padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
+body.bd-dock-on #royaLibrary{ padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
+body.bd-dock-on #royaLibrary .mob{ padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
+/* one bar at a time: the song bar and the phone's song pill stand down
+   while a book is in the bar (a song starting puts the book away) */
+body.bd-dock-on .rec-dock, body.bd-dock-on .rpill, body.bd-dock-on .rpill-band{ display: none !important; }
+body.bd-dock-on .to-top{ bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)) !important; }
+
+@media (max-width: 760px){
+  .bd-open{ flex: 1 1 auto; }
+  .bd-rail{ position: absolute; left: 0; right: 0; top: -7px; min-width: 0; }
+  .bd-fill::after{ display: none; }
+  .bd-bar{ gap: 0.55rem; padding-top: 0.55rem; padding-bottom: 0.55rem; }
+  .bd-art{ width: 28px; height: 42px; }
+  .bd-ttl{ font-size: 0.98rem; }
+  .bd-sub{ font-size: 0.6rem; letter-spacing: 0.12em; }
+  .bd-up{ display: none; }           /* the cover and title already bring the book up */
+  .bd-tm{ display: none; }           /* the time goes under the title instead */
+  .bd-tm2{ display: inline; }
+  .bd-btn{ width: 2.2rem; height: 2.2rem; }
+  .bd-btn.big{ width: 2.6rem; height: 2.6rem; }
+}
