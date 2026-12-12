@@ -1,24 +1,20 @@
-Version 9 · last updated 2026-12-12 04:38 PST — No. 126's bedroom painting: wide crop on desktop, narrow crop on phones
+Version 10 · last updated 2026-12-12 04:58 PST — phone: No. 126's title on one line
 
 About → Pick a mood → Transgressive reads 8, 113, 126.
 
-New in this version: No. 126's scene is the new bedroom painting
-(Sāmān in the doorway, Mahnāz asleep), faded into the page black.
-  · Desktop: assets/start-126 is a wide crop that fills the space
-    after the paragraph.
-  · Phones: assets/start-126-m (new file) is a narrow crop drawn at
-    the row's full height, like No. 78's, beside the paragraph.
-(bookmeta.css v10, index.html v835, shared stamp ?v=754)
+New in this version (phones only): No. 126's English title and the 18+
+seal sit on one line, and the Persian title has the italic line
+"the same words, a second meaning" beside it on the next line.
+(bookmeta.css v11, index.html v836)
 
-Still in this folder: the option 1 synopsis with the
-"Adult fiction · 18+ · explicit sexual content." line under it
-(script.js v72).
+Already live on GitHub, leave as they are: script.js, assets/start-126.webp,
+assets/start-126.jpg, assets/start-126-m.webp, assets/start-126-m.jpg.
 
-None of this folder is on GitHub yet. Upload all of it, in this order:
-  1. assets/start-126.webp, assets/start-126.jpg,
-     assets/start-126-m.webp and assets/start-126-m.jpg
-  2. assets/bookmeta/bookmeta.css
-  3. script.js
-  4. index.html  (last)
+Upload these two, in this order:
+  1. assets/bookmeta/bookmeta.css
+  2. index.html  (last)
+
+The bookmeta.css on GitHub is still Version 9, which is why phones were
+not yet showing the new full-height painting. This upload fixes that too.
 
 Don't upload index.html, script.js or bookmeta.css from any older Out folder.
