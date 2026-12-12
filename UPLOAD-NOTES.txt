@@ -1,20 +1,22 @@
-Version 7 · last updated 2026-12-11 18:59 PST — No. 126's shorter painting, drawn once on a phone
+Version 9 · last updated 2026-12-12 04:38 PST — No. 126's bedroom painting: wide crop on desktop, narrow crop on phones
 
 About → Pick a mood → Transgressive reads 8, 113, 126.
 
-New in this version: No. 126's scene is the shorter bedroom painting
-(Sāmān in the doorway, Mahnāz asleep), faded into black at the top,
-bottom, left and right. On a phone it is now drawn once, with plain
-black above and below (Version 6 repeated it), a little smaller and
-pulled in from the screen edge so the whole scene shows beside the
-paragraph. (assets/start-126, bookmeta.css v8, index.html v833)
+New in this version: No. 126's scene is the new bedroom painting
+(Sāmān in the doorway, Mahnāz asleep), faded into the page black.
+  · Desktop: assets/start-126 is a wide crop that fills the space
+    after the paragraph.
+  · Phones: assets/start-126-m (new file) is a narrow crop drawn at
+    the row's full height, like No. 78's, beside the paragraph.
+(bookmeta.css v10, index.html v835, shared stamp ?v=754)
 
-Still in this folder from Version 5: the option 1 synopsis with the
+Still in this folder: the option 1 synopsis with the
 "Adult fiction · 18+ · explicit sexual content." line under it
 (script.js v72).
 
 None of this folder is on GitHub yet. Upload all of it, in this order:
-  1. assets/start-126.webp and assets/start-126.jpg
+  1. assets/start-126.webp, assets/start-126.jpg,
+     assets/start-126-m.webp and assets/start-126-m.jpg
   2. assets/bookmeta/bookmeta.css
   3. script.js
   4. index.html  (last)
