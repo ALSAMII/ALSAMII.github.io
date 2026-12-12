@@ -1,5 +1,7 @@
 /* ============================================================
-   Version 70 · last updated 2026-12-03 13:16 PST — Play album (and Lyrics) bring back a closed player bar when the album's song is already cued
+   Version 72 · last updated 2026-12-11 18:18 PST — Pick a mood, 126: new synopsis (option 1) and an 18+ line under it
+   Before: Version 71 · 2026-12-11 17:20 PST — Pick a mood, Transgressive: 8, 113, 126 (113 takes 40's row, 126 takes 106's)
+   Before: Version 70 · 2026-12-03 13:16 PST — Play album (and Lyrics) bring back a closed player bar when the album's song is already cued
    Before: Version 69 · 2026-12-03 13:12 PST — the Persian album's " · Persian" is its own span (hidden on desktop)
    Before: Version 68 · 2026-12-03 12:57 PST — an album's sound (`sound` in songs.js) gets its own line under the album title
    Before: Version 67 · 2026-12-03 06:42 PST — each album cover carries its title as a label (the caption under it is hidden)
@@ -2808,15 +2810,29 @@
       var ROOT = document.getElementById("royaLibrary");
       if (!ROOT) return;
 
-      var FROM = "106", TO = 113, GROUP = "transgressive";
-      var ART  = "assets/start-113.webp";
+      var GROUP = "transgressive";
       var LISTEN_SVG = '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3.1 13.2a8.9 8.9 0 0 1 17.8 0"/><path d="M5.6 13.2a6.4 6.4 0 0 1 12.8 0"/><path d="M6.2 14.2H4.6a2.2 2.2 0 0 0-2.2 2.2v1.9a2.2 2.2 0 0 0 2.2 2.2h1.6"/><rect x="6.2" y="13.3" width="3" height="7.5" rx="1.5"/><path d="M17.8 14.2h1.6a2.2 2.2 0 0 1 2.2 2.2v1.9a2.2 2.2 0 0 1-2.2 2.2h-1.6"/><rect x="14.8" y="13.3" width="3" height="7.5" rx="1.5"/></svg>';
-      var GLOSS_LINE = "she brought everyone back but the one she wanted";
-      var NOTE =
-        "Twenty-six years an anaesthetist, twenty thousand people under, every " +
-        "one brought back. Then her husband dies on the kitchen floor and his " +
-        "heart goes to a boy who wakes saying things only a dead man could " +
-        "know. There is a medicine in her cabinet that does more than sleep.";
+      /* Version 71 (2026-12-11): the Transgressive row reads 8, 113, 126.
+         The generated rows are 8, 40, 106; the 40 row becomes 113 and the
+         106 row becomes 126, each in its own place, so the order is the
+         generated order. Each swap carries its own scene, line and note. */
+      var SWAPS = [
+        { from: "40", to: 113, art: "assets/start-113.webp",
+          gloss: "she brought everyone back but the one she wanted",
+          note:
+            "Twenty-six years an anaesthetist, twenty thousand people under, every " +
+            "one brought back. Then her husband dies on the kitchen floor and his " +
+            "heart goes to a boy who wakes saying things only a dead man could " +
+            "know. There is a medicine in her cabinet that does more than sleep." },
+        { from: "106", to: 126, art: "assets/start-126.webp",
+          gloss: "the same words, a second meaning",
+          note:
+            "The house has two languages: the one its family speaks, and a second " +
+            "that uses the same words to mean something else. At eighteen, " +
+            "S\u0101m\u0101n hears his mother speak it through a bedroom door. Two " +
+            "winters later, in a summer of afternoon power cuts, she stops whispering it.",
+          warn: "Adult fiction \u00b7 18+ \u00b7 explicit sexual content." }
+      ];
 
       function book(n) {
         var list = (typeof STORIES !== "undefined" ? STORIES : []);
@@ -2825,13 +2841,15 @@
       }
 
       function apply() {
-        var b = book(TO);
-        if (!b) return;                                   /* catalogue moved */
 
         ROOT.querySelectorAll(".ab-group").forEach(function (g) {
           var h3 = g.querySelector(".ab-gh h3");
           if (!h3 || h3.textContent.trim().toLowerCase() !== GROUP) return;
 
+          SWAPS.forEach(function (sw) {
+          var b = book(sw.to);
+          if (!b) return;                                 /* catalogue moved */
+          var FROM = sw.from, TO = sw.to, ART = sw.art, GLOSS_LINE = sw.gloss, NOTE = sw.note;
           var row = g.querySelector('.ab-row[data-rec="' + FROM + '"]');
           if (!row) return;                                /* already swapped */
 
@@ -2892,7 +2910,16 @@
           }
 
           var syn = row.querySelector(".ab-syn");
-          if (syn) syn.textContent = NOTE;
+          if (syn) {
+            syn.textContent = NOTE;
+            if (sw.warn) {
+              var w = document.createElement("span");
+              w.className = "ab-warn";
+              w.textContent = sw.warn;
+              syn.appendChild(w);
+            }
+          }
+          });
         });
       }
 
