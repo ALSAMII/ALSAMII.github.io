@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 73 · last updated 2026-12-12 05:33 PST — listening while browsing: the reader's ⌄ puts a narrated book into a bar at the foot of the page; the phone's lock screen shows the book, not the last song
+   Version 74 · last updated 2026-12-12 05:40 PST — Download the recording saves the file again on a phone that had already played the book (?dl=2 past the browser's 30-day copy)
+   Before: Version 73 · 2026-12-12 05:33 PST — listening while browsing: the reader's ⌄ puts a narrated book into a bar at the foot of the page; the phone's lock screen shows the book, not the last song
    Before: Version 72 · 2026-12-11 18:18 PST — Pick a mood, 126: new synopsis (option 1) and an 18+ line under it
    Before: Version 71 · 2026-12-11 17:20 PST — Pick a mood, Transgressive: 8, 113, 126 (113 takes 40's row, 126 takes 106's)
    Before: Version 70 · 2026-12-03 13:16 PST — Play album (and Lyrics) bring back a closed player bar when the album's song is already cued
@@ -4618,6 +4619,26 @@
     bdMinShow();
     new MutationObserver(bdMinShow).observe(readerAudioBar, { attributes: true, attributeFilter: ["hidden"] });
   }
+
+  /* The Listen panel's "Download the recording" is a plain link to the file
+     on Backblaze, which sends it with Content-Disposition: attachment so the
+     browser saves it rather than playing it. That header was added to the
+     files later than they were first listened to, and Backblaze lets a
+     browser keep a file for thirty days (Cache-Control max-age=2592000), so
+     a phone that had already played a book went on answering the link from
+     its own copy, without the header, and played the book in a tab instead
+     of saving it. The link now carries ?dl=2: Backblaze ignores the query
+     and sends the same file, with the header, but to the browser it is a
+     different address with nothing cached against it. Bump the number if
+     the files' headers ever change again. Set on window, in the capture
+     phase, so it is in place before the adult-book question in
+     assets/bookmeta reads the link. */
+  window.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[data-listendl]") : null;
+    if (!a || /[?&]dl=\d/.test(a.getAttribute("href") || "")) return;
+    var h = a.getAttribute("href") || "";
+    a.setAttribute("href", h + (h.indexOf("?") < 0 ? "?" : "&") + "dl=2");
+  }, true);
 
   var bdMin = false;           /* a book is playing in the bar, reader put away */
   var bdKeepPlaying = 0;       /* see readerPlay: Listen on the book already playing */
