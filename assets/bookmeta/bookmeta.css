@@ -1,5 +1,6 @@
 /* ══════════════ BOOK MARKS: PERSIAN TITLES AND ADULT BOOKS ══════════════
-   Version 11 · last updated 2026-12-12 04:58 PST — phone: No. 126's English title and 18+ on one line, the Persian title and italic line on the next
+   Version 12 · last updated 2026-12-12 22:51 PST — No. 126's phone image is the new bedroom painting (start-126-m ?v=2)
+   Before: Version 11 · 2026-12-12 04:58 PST — phone: No. 126's English title and 18+ on one line, the Persian title and italic line on the next
    Before: Version 10 · 2026-12-12 04:38 PST — No. 126's new bedroom painting: phones get their own narrow crop (start-126-m) at full row height
    Before: Version 9 · 2026-12-11 23:00 PST — No. 126's phone scene zoomed out to 88%; the plate's black now matches the page, so no dark box shows above and below
    Before: Version 8 · 2026-12-11 18:59 PST — No. 126's phone scene drawn once (no repeat above and below), a little smaller; the shorter painting
@@ -10,7 +11,7 @@
    Before: Version 3 · 2026-12-11 17:39 PST — phone: No. 126's scene in Pick a mood moved right, so Sāmān stands clear of the text
    Before: Version 2 · 2026-12-11 17:20 PST — in the About picks, the Persian title sits beside the English on the same line
    Before: Version 1 · 2026-12-09 21:43 PST — new, with No. 126
-   Served as assets/bookmeta/bookmeta.css?v=11 — keep the two numbers equal.
+   Served as assets/bookmeta/bookmeta.css?v=12 — keep the two numbers equal.
    See bookmeta.js. Colours come from the site's own tokens, so both themes
    follow; the few fixed values are set again for light at the end. */
 
@@ -48,7 +49,7 @@
    because it belongs to this book. */
 @media (max-width: 760px){
   html #royaLibrary#royaLibrary .mob-sec .ab-row[data-rec="126"] .ab-art{
-    background-image: url("../start-126-m.webp?v=1") !important;
+    background-image: url("../start-126-m.webp?v=2") !important;
     background-size: auto 100%;
     background-position: calc(100% - 66px) 50%;
     background-repeat: no-repeat;
