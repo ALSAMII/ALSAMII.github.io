@@ -1,5 +1,6 @@
 /* ══════════════ BOOK MARKS: PERSIAN TITLES AND ADULT BOOKS ══════════════
-   Version 13 · last updated 2026-12-14 06:28 PST — No. 126's phone image is the door painting (start-126-m ?v=3), shifted right
+   Version 14 · last updated 2026-12-14 12:25 PST — No. 113's italic line under its title, like 126's
+   Before: Version 13 · 2026-12-14 06:28 PST — No. 126's phone image is the door painting (start-126-m ?v=3), shifted right
    Before: Version 12 · 2026-12-12 22:51 PST — No. 126's phone image is the new bedroom painting (start-126-m ?v=2)
    Before: Version 11 · 2026-12-12 04:58 PST — phone: No. 126's English title and 18+ on one line, the Persian title and italic line on the next
    Before: Version 10 · 2026-12-12 04:38 PST — No. 126's new bedroom painting: phones get their own narrow crop (start-126-m) at full row height
@@ -12,7 +13,7 @@
    Before: Version 3 · 2026-12-11 17:39 PST — phone: No. 126's scene in Pick a mood moved right, so Sāmān stands clear of the text
    Before: Version 2 · 2026-12-11 17:20 PST — in the About picks, the Persian title sits beside the English on the same line
    Before: Version 1 · 2026-12-09 21:43 PST — new, with No. 126
-   Served as assets/bookmeta/bookmeta.css?v=13 — keep the two numbers equal.
+   Served as assets/bookmeta/bookmeta.css?v=14 — keep the two numbers equal.
    See bookmeta.js. Colours come from the site's own tokens, so both themes
    follow; the few fixed values are set again for light at the end. */
 
@@ -69,10 +70,12 @@
 }
 
 
-/* No. 126's italic line ("the same words, a second meaning") on a line of
-   its own under the title, at every width, so it never runs into the
-   scene beside it */
-html #royaLibrary#royaLibrary .ab-row[data-rec="126"] .ab-gl{ display: block; margin-left: 0; margin-top: 0.3rem; }
+/* The italic line on a line of its own under the title, at every width
+   (phones keep 126's beside its Persian title, above): No. 126's "the same
+   words, a second meaning", so it never runs into the scene beside it, and
+   No. 113's "she brought everyone back but the one she wanted" */
+html #royaLibrary#royaLibrary .ab-row[data-rec="126"] .ab-gl,
+html #royaLibrary#royaLibrary .ab-row[data-rec="113"] .ab-gl{ display: block; margin-left: 0; margin-top: 0.3rem; }
 
 /* the 18+ mark beside the title: a small seal, like the one on the cover */
 .bm-18{
