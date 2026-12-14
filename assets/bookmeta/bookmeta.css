@@ -1,5 +1,6 @@
 /* ══════════════ BOOK MARKS: PERSIAN TITLES AND ADULT BOOKS ══════════════
-   Version 12 · last updated 2026-12-12 22:51 PST — No. 126's phone image is the new bedroom painting (start-126-m ?v=2)
+   Version 13 · last updated 2026-12-14 06:28 PST — No. 126's phone image is the door painting (start-126-m ?v=3), shifted right
+   Before: Version 12 · 2026-12-12 22:51 PST — No. 126's phone image is the new bedroom painting (start-126-m ?v=2)
    Before: Version 11 · 2026-12-12 04:58 PST — phone: No. 126's English title and 18+ on one line, the Persian title and italic line on the next
    Before: Version 10 · 2026-12-12 04:38 PST — No. 126's new bedroom painting: phones get their own narrow crop (start-126-m) at full row height
    Before: Version 9 · 2026-12-11 23:00 PST — No. 126's phone scene zoomed out to 88%; the plate's black now matches the page, so no dark box shows above and below
@@ -11,7 +12,7 @@
    Before: Version 3 · 2026-12-11 17:39 PST — phone: No. 126's scene in Pick a mood moved right, so Sāmān stands clear of the text
    Before: Version 2 · 2026-12-11 17:20 PST — in the About picks, the Persian title sits beside the English on the same line
    Before: Version 1 · 2026-12-09 21:43 PST — new, with No. 126
-   Served as assets/bookmeta/bookmeta.css?v=12 — keep the two numbers equal.
+   Served as assets/bookmeta/bookmeta.css?v=13 — keep the two numbers equal.
    See bookmeta.js. Colours come from the site's own tokens, so both themes
    follow; the few fixed values are set again for light at the end. */
 
@@ -40,18 +41,19 @@
 .ab-name .bm-fa{ display: inline; margin: 0 0.15em 0 0; font-size: 0.82em; line-height: 1; vertical-align: 0.05em; }
 
 /* No. 126's scene in Pick a mood, on a phone. Phones get their own,
-   narrower crop of the bedroom painting (start-126-m, portrait), drawn at
-   the row's full height like No. 78's and held 66px in from the box's
-   right edge (the box runs about 80px past the screen), so Sāmān in the
-   doorway and Mahnāz on the bed sit beside the paragraph. Desktop keeps
+   narrower crop of the painting (start-126-m, portrait), drawn at
+   the row's full height like No. 78's and held 40px in from the box's
+   right edge (the box runs about 80px past the screen; 40px pushes the
+   door frame on the painting's right just off the screen), so Sāmān's hand on
+   the door and Mahnāz at the wardrobe sit beside the paragraph. Desktop keeps
    the wide crop in start-126. !important on the image because script.js
    sets the desktop plate inline. Lives here rather than in style.css
    because it belongs to this book. */
 @media (max-width: 760px){
   html #royaLibrary#royaLibrary .mob-sec .ab-row[data-rec="126"] .ab-art{
-    background-image: url("../start-126-m.webp?v=2") !important;
+    background-image: url("../start-126-m.webp?v=3") !important;
     background-size: auto 100%;
-    background-position: calc(100% - 66px) 50%;
+    background-position: calc(100% - 40px) 50%;
     background-repeat: no-repeat;
   }
 }
