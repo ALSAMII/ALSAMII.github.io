@@ -1,20 +1,21 @@
-Version 10 · last updated 2026-12-12 04:58 PST — phone: No. 126's title on one line
+Version 1 · last updated 2026-12-14 06:28 PST — No. 126's door paintings
 
-About → Pick a mood → Transgressive reads 8, 113, 126.
+About → Pick a mood → Transgressive, row 126, gets the two new paintings:
+  · Desktop: assets/start-126.webp / .jpg (2172 × 724). The wide
+    painting (Sāmān at the door, the bed under the window, Mahnāz at
+    the wardrobe) sits in the space after the synopsis.
+  · Phones: assets/start-126-m.webp / .jpg (776 × 1237). The tall
+    painting, from Sāmān's hand on the door to Mahnāz at the wardrobe,
+    beside the paragraph.
+Both fade into the page black at the top, bottom and sides.
+(bookmeta.css v13, index.html v839, shared stamp ?v=757)
 
-New in this version (phones only): No. 126's English title and the 18+
-seal sit on one line, and the Persian title has the italic line
-"the same words, a second meaning" beside it on the next line.
-(bookmeta.css v11, index.html v836)
+script.js is unchanged and already live (v74), so it isn't in this folder.
 
-Already live on GitHub, leave as they are: script.js, assets/start-126.webp,
-assets/start-126.jpg, assets/start-126-m.webp, assets/start-126-m.jpg.
+Upload in this order:
+  1. assets/start-126.webp, assets/start-126.jpg,
+     assets/start-126-m.webp, assets/start-126-m.jpg
+  2. assets/bookmeta/bookmeta.css
+  3. index.html  (last)
 
-Upload these two, in this order:
-  1. assets/bookmeta/bookmeta.css
-  2. index.html  (last)
-
-The bookmeta.css on GitHub is still Version 9, which is why phones were
-not yet showing the new full-height painting. This upload fixes that too.
-
-Don't upload index.html, script.js or bookmeta.css from any older Out folder.
+Don't upload index.html or bookmeta.css from any older Out folder.
