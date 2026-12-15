@@ -1,4 +1,5 @@
-/* Version 490 · last updated 2026-12-11 17:44 PST — No. 126 re-voiced (text version 81): audio 126-v2.mp3, runtime 378, 65,700 words
+/* Version 491 · last updated 2026-12-15 04:48 PST — No. 125 Kiss the Joy as It Flies (adult), Hungry Ghosts book two
+   Before: Version 490 · 2026-12-11 17:44 PST — No. 126 re-voiced (text version 81): audio 126-v2.mp3, runtime 378, 65,700 words
    Before: Version 489 · 2026-12-11 09:56 PST — No. 126 revised: 65,000 words, new synopsis, its narration (runtime 330)
    Before: Version 488 · 2026-12-09 22:07 PST — No. 126 The House Had Two Languages, with fa: and adult: (see assets/bookmeta); new series Hungry Ghosts
    Before: Version 487 · 2026-12-01 18:00 PST — every book's synopsis rewritten to one standard (title meaning, theme, setup, open close; ~70–80 words) */
@@ -1637,6 +1638,21 @@ const STORIES = [
     synopsis: "In a future where a kind machine keeps ten billion people safe, comfortable and unable to die, the title asks whether a life that can never end is still a human one. One woman can still die, the last on earth. Wen Pryce has died four thousand times for an audience and felt nothing. Bored past bearing, he goes to sit in her kitchen, and she wants something from him he never expected to give."
   },
   {
+    num: 125,
+    title: "Kiss the Joy as It Flies",
+    /* For adult readers: an 18+ mark beside the title, and one question
+       before the book opens (assets/bookmeta). No Persian title: the book
+       carries none. */
+    adult: true,
+    words: "38,700 words",
+    hook: "A small pink stone that listens, a city that slowly stops noticing, and the few seconds of now that nobody thought to guard",
+    door: "Dose",
+    room: "The Fitting Room \u2014 a clinic on Wilshire with a fountain running over river stones in the courtyard and a cabinet of warm towels, where women are taught to hold a small pink stone and come back to say what else it did",
+    key: "Ojas \u2014 the second stone, black and heavier, Sanskrit for the body\u2019s last and finest essence; worn with the first it closes the loop, and nobody asks where the current goes",
+    notes: [3, 3, 2],
+    synopsis: "The title is William Blake\u2019s: whoever binds a joy to himself destroys it, and whoever kisses it as it flies lives in eternity\u2019s sunrise. This is a story about the few seconds that hold a body wholly in the present, and what becomes of them once something else learns to want them. Dr. Kasra Vahdat makes a small pink stone that mends his daughter\u2019s torn body. Mina Sarraf writes down what the women say. Then the stone says its first word."
+  },
+  {
     num: 126,
     title: "The House Had Two Languages",
     /* The Persian title, shown on its own line under the English wherever
@@ -1968,13 +1984,14 @@ const TRILOGIES = [
 
   /* Hungry Ghosts. In the old Buddhist telling a hungry ghost has a belly
      as wide as a valley and a throat as thin as a needle: it wants without
-     end and can swallow nothing. Books for adult readers. numbered:false
-     \u2014 one book so far, and no running order to promise. */
+     end and can swallow nothing. Books for adult readers. */
   {
     title: "Hungry Ghosts",
     label: "",
-    books: [126],
-    numbered: false,
+    /* 125 is the second book although its number is lower: Chew Z set the
+       order, 126 then 125. Numbered (the default), so each card says
+       "Hungry Ghosts \u00b7 2 of 2". */
+    books: [126, 125],
     synopsis: "In the old stories a hungry ghost has a belly as wide as a valley and a throat as thin as a needle: it wants without end and can swallow nothing. These are books about wanting what a family, a faith or a city has ruled out, and living beside that want in silence, in the same rooms, for years. Stories for adult readers."
   }
 ];
