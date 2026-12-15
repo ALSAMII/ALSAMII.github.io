@@ -1,5 +1,6 @@
 /* ══════════════ BOOK MARKS: PERSIAN TITLES AND ADULT BOOKS ══════════════
-   Version 15 · last updated 2026-12-14 16:04 PST — Pick a mood: every book's italic line under its title; No. 126's phone painting the height of its text
+   Version 16 · last updated 2026-12-14 19:42 PST — Pick a mood: No. 78's Persian title in the same face and style as No. 126's
+   Before: Version 15 · 2026-12-14 16:04 PST — Pick a mood: every book's italic line under its title; No. 126's phone painting the height of its text
    Before: Version 14 · 2026-12-14 12:25 PST — No. 113's italic line under its title, like 126's
    Before: Version 13 · 2026-12-14 06:28 PST — No. 126's phone image is the door painting (start-126-m ?v=3), shifted right
    Before: Version 12 · 2026-12-12 22:51 PST — No. 126's phone image is the new bedroom painting (start-126-m ?v=2)
@@ -14,7 +15,7 @@
    Before: Version 3 · 2026-12-11 17:39 PST — phone: No. 126's scene in Pick a mood moved right, so Sāmān stands clear of the text
    Before: Version 2 · 2026-12-11 17:20 PST — in the About picks, the Persian title sits beside the English on the same line
    Before: Version 1 · 2026-12-09 21:43 PST — new, with No. 126
-   Served as assets/bookmeta/bookmeta.css?v=15 — keep the two numbers equal.
+   Served as assets/bookmeta/bookmeta.css?v=16 — keep the two numbers equal.
    See bookmeta.js. Colours come from the site's own tokens, so both themes
    follow; the few fixed values are set again for light at the end. */
 
@@ -41,6 +42,23 @@
    down and break the rhythm of the three rows, so here it sits inline */
 .ab-name .bm-18{ margin-right: 0.55em; }
 .ab-name .bm-fa{ display: inline; margin: 0 0.15em 0 0; font-size: 0.82em; line-height: 1; vertical-align: 0.05em; }
+
+/* The Persian titles the Library itself sets beside a Pick a mood title
+   (PICKFA in library/roya-library.js: No. 78's خاموشی) were in the
+   Library's naskh face. They now match No. 126's above: Gulzar nastaliq,
+   the same size against the title, colour and weight. */
+html #royaLibrary#royaLibrary .ab-row .ab-fa{
+  font-family: "Gulzar", "Noto Nastaliq Urdu", "Markazi Text", serif;
+  font-weight: 400; font-style: normal;
+  font-size: 1.158em; line-height: 1; vertical-align: 0.05em;
+  color: var(--ember); opacity: 1;
+}
+/* It sits beside the title rather than inside it, so its em is the
+   heading's (17px), not the title's: 1.158em is 126's 0.82 of a 24px
+   title on a desktop, 0.965em the same of a 20px title on a phone. */
+@media (max-width: 760px){
+  html #royaLibrary#royaLibrary .ab-row .ab-fa{ font-size: 0.965em; }
+}
 
 /* No. 126's scene in Pick a mood, on a phone. Phones get their own,
    narrower crop of the painting (start-126-m, portrait), drawn at
