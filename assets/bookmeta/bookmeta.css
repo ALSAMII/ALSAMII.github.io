@@ -1,5 +1,6 @@
 /* ══════════════ BOOK MARKS: PERSIAN TITLES AND ADULT BOOKS ══════════════
-   Version 14 · last updated 2026-12-14 12:25 PST — No. 113's italic line under its title, like 126's
+   Version 15 · last updated 2026-12-14 16:04 PST — Pick a mood: every book's italic line under its title; No. 126's phone painting the height of its text
+   Before: Version 14 · 2026-12-14 12:25 PST — No. 113's italic line under its title, like 126's
    Before: Version 13 · 2026-12-14 06:28 PST — No. 126's phone image is the door painting (start-126-m ?v=3), shifted right
    Before: Version 12 · 2026-12-12 22:51 PST — No. 126's phone image is the new bedroom painting (start-126-m ?v=2)
    Before: Version 11 · 2026-12-12 04:58 PST — phone: No. 126's English title and 18+ on one line, the Persian title and italic line on the next
@@ -13,7 +14,7 @@
    Before: Version 3 · 2026-12-11 17:39 PST — phone: No. 126's scene in Pick a mood moved right, so Sāmān stands clear of the text
    Before: Version 2 · 2026-12-11 17:20 PST — in the About picks, the Persian title sits beside the English on the same line
    Before: Version 1 · 2026-12-09 21:43 PST — new, with No. 126
-   Served as assets/bookmeta/bookmeta.css?v=14 — keep the two numbers equal.
+   Served as assets/bookmeta/bookmeta.css?v=15 — keep the two numbers equal.
    See bookmeta.js. Colours come from the site's own tokens, so both themes
    follow; the few fixed values are set again for light at the end. */
 
@@ -43,7 +44,7 @@
 
 /* No. 126's scene in Pick a mood, on a phone. Phones get their own,
    narrower crop of the painting (start-126-m, portrait), drawn at
-   the row's full height like No. 78's and held 40px in from the box's
+   the height of the row's text and held 40px in from the box's
    right edge (the box runs about 80px past the screen; 40px pushes the
    door frame on the painting's right just off the screen), so Sāmān's hand on
    the door and Mahnāz at the wardrobe sit beside the paragraph. Desktop keeps
@@ -53,7 +54,11 @@
 @media (max-width: 760px){
   html #royaLibrary#royaLibrary .mob-sec .ab-row[data-rec="126"] .ab-art{
     background-image: url("../start-126-m.webp?v=3") !important;
-    background-size: auto 100%;
+    /* the height of the row's text, not of the whole box: the box runs
+       about 30px above the row and the text starts 22px inside it, the
+       same again below, so 108px off the box's height lines the painting
+       up with the title at the top and Listen at the bottom */
+    background-size: auto calc(100% - 108px);
     background-position: calc(100% - 40px) 50%;
     background-repeat: no-repeat;
   }
@@ -70,12 +75,11 @@
 }
 
 
-/* The italic line on a line of its own under the title, at every width
-   (phones keep 126's beside its Persian title, above): No. 126's "the same
-   words, a second meaning", so it never runs into the scene beside it, and
-   No. 113's "she brought everyone back but the one she wanted" */
-html #royaLibrary#royaLibrary .ab-row[data-rec="126"] .ab-gl,
-html #royaLibrary#royaLibrary .ab-row[data-rec="113"] .ab-gl{ display: block; margin-left: 0; margin-top: 0.3rem; }
+/* Pick a mood: every book's italic line on a line of its own under the
+   title, at every width, so it never runs into the scene beside it (126
+   began it; the rest followed). On a phone No. 126's stays beside its
+   Persian title (above), whose rule is the more specific. */
+html #royaLibrary#royaLibrary .ab-row .ab-gl{ display: block; margin-left: 0; margin-top: 0.3rem; }
 
 /* the 18+ mark beside the title: a small seal, like the one on the cover */
 .bm-18{
