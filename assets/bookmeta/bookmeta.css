@@ -1,5 +1,6 @@
 /* ══════════════ BOOK MARKS: PERSIAN TITLES AND ADULT BOOKS ══════════════
-   Version 16 · last updated 2026-12-14 19:42 PST — Pick a mood: No. 78's Persian title in the same face and style as No. 126's
+   Version 17 · last updated 2026-12-15 19:45 PST — a Japanese title (No. 127's 入れ墨) in the Persian title's place, size and colour, in a brush face
+   Before: Version 16 · 2026-12-14 19:42 PST — Pick a mood: No. 78's Persian title in the same face and style as No. 126's
    Before: Version 15 · 2026-12-14 16:04 PST — Pick a mood: every book's italic line under its title; No. 126's phone painting the height of its text
    Before: Version 14 · 2026-12-14 12:25 PST — No. 113's italic line under its title, like 126's
    Before: Version 13 · 2026-12-14 06:28 PST — No. 126's phone image is the door painting (start-126-m ?v=3), shifted right
@@ -15,7 +16,7 @@
    Before: Version 3 · 2026-12-11 17:39 PST — phone: No. 126's scene in Pick a mood moved right, so Sāmān stands clear of the text
    Before: Version 2 · 2026-12-11 17:20 PST — in the About picks, the Persian title sits beside the English on the same line
    Before: Version 1 · 2026-12-09 21:43 PST — new, with No. 126
-   Served as assets/bookmeta/bookmeta.css?v=16 — keep the two numbers equal.
+   Served as assets/bookmeta/bookmeta.css?v=17 — keep the two numbers equal.
    See bookmeta.js. Colours come from the site's own tokens, so both themes
    follow; the few fixed values are set again for light at the end. */
 
@@ -29,6 +30,20 @@
   color: var(--ember);
 }
 
+/* A Japanese title (ja: in stories.js) carries bm-fa too, so it stands
+   exactly where a Persian one does, the same size, colour and line height
+   everywhere below. Only the face changes: Yuji Syuku, a brush hand, as
+   Gulzar is a pen hand, loaded in index.html for the title's own
+   characters only. */
+.bm-fa.bm-ja{
+  font-family: "Yuji Syuku", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  letter-spacing: 0.06em;
+  /* kanji fill their square where nastaliq sits high and light in a tall
+     line, so a touch larger and a shorter line give the same weight and
+     the same gap under the English as 126's Persian */
+  font-size: 0.88em; line-height: 1.3; margin-top: 0.05em;
+}
+
 /* under a centred title */
 .bm-fa.bm-c{ margin-left: auto; margin-right: auto; }
 
@@ -36,12 +51,14 @@
    the Persian stands at a readable size of its own */
 .bm-in .bm-fa{ font-size: max(1.5em, 17px); margin-top: 0.35em; }
 .bm-in .bm-18{ font-size: max(0.85em, 10px); }
+.bm-in .bm-fa.bm-ja{ font-size: max(1.65em, 18px); line-height: 1.45; }
 
 /* the About picks (Pick a mood): the row's head is one line of number,
    title and italic gloss; a Persian line of its own would push the gloss
    down and break the rhythm of the three rows, so here it sits inline */
 .ab-name .bm-18{ margin-right: 0.55em; }
 .ab-name .bm-fa{ display: inline; margin: 0 0.15em 0 0; font-size: 0.82em; line-height: 1; vertical-align: 0.05em; }
+.ab-name .bm-fa.bm-ja{ font-size: 0.9em; line-height: 1; margin: 0 0.15em 0 0; }
 
 /* The Persian titles the Library itself sets beside a Pick a mood title
    (PICKFA in library/roya-library.js: No. 78's خاموشی) were in the

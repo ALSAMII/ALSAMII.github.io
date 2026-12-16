@@ -1,9 +1,10 @@
 /* ══════════════ BOOK MARKS: PERSIAN TITLES AND ADULT BOOKS ══════════════
-   Version 4 · last updated 2026-12-11 17:44 PST — READ_V 2 → 3: No. 126's reader text and read-along replaced (text version 81, re-voiced recording)
+   Version 5 · last updated 2026-12-15 19:45 PST — a book's Japanese title (ja:, No. 127's 入れ墨) set like the Persian
+   Before: Version 4 · 2026-12-11 17:44 PST — READ_V 2 → 3: No. 126's reader text and read-along replaced (text version 81, re-voiced recording)
    Before: Version 3 · 2026-12-11 09:22 PST — the read-along file comes from Backblaze too; the question is asked before an adult book's narration plays
    Before: Version 2 · 2026-12-09 22:12 PST — an adult book's reader text is fetched from Backblaze, not GitHub
    Before: Version 1 · 21:43 PST — new, with No. 126
-   Served as assets/bookmeta/bookmeta.js?v=4 — keep the two numbers equal.
+   Served as assets/bookmeta/bookmeta.js?v=5 — keep the two numbers equal.
 
    Two optional fields on a book's block in stories.js, read here and
    nowhere else:
@@ -11,6 +12,10 @@
      fa:    "خانه دو زبان داشت"   the book's own Persian title. Shown on a
                                   line of its own under the English, wherever
                                   the English title stands alone on the page.
+     ja:    "入れ墨"               the same for a Japanese title. It takes the
+                                  Persian title's place, size, colour and
+                                  line exactly (class bm-fa), set left to
+                                  right in a Japanese brush face (bm-ja).
      adult: true                  a book for adult readers. A small 18+ mark
                                   beside its title everywhere, and one plain
                                   question before it opens: in the reader, as
@@ -40,7 +45,7 @@
 (function () {
   "use strict";
   if (typeof STORIES === "undefined") return;
-  var BOOKS = STORIES.filter(function (s) { return s.fa || s.adult; });
+  var BOOKS = STORIES.filter(function (s) { return s.fa || s.ja || s.adult; });
   if (!BOOKS.length) return;
 
   var byTitle = {};
@@ -55,6 +60,13 @@
   var SKIP = /^(SCRIPT|STYLE|OPTION|TITLE|TEXTAREA|INPUT|SELECT|NOSCRIPT|META)$/;
 
   /* ── the marks ── */
+  /* the second-language title: Persian (right to left) or Japanese */
+  function second(s) {
+    var f = document.createElement("span");
+    if (s.fa) { f.className = "bm-fa"; f.lang = "fa"; f.dir = "rtl"; f.textContent = s.fa; }
+    else { f.className = "bm-fa bm-ja"; f.lang = "ja"; f.dir = "ltr"; f.textContent = s.ja; }
+    return f;
+  }
   function mark(el, s) {
     if (el.dataset.bm) return;
     el.dataset.bm = "1";
@@ -66,11 +78,8 @@
       a.setAttribute("aria-label", "for adult readers");
       el.appendChild(a);
     }
-    if (s.fa) {
-      var f = document.createElement("span");
-      f.className = "bm-fa";
-      f.lang = "fa"; f.dir = "rtl";
-      f.textContent = s.fa;
+    if (s.fa || s.ja) {
+      var f = second(s);
       el.appendChild(f);
       centre(el, f);
     }
@@ -114,9 +123,8 @@
         a.title = "For adult readers"; a.setAttribute("aria-label", "for adult readers");
         el.insertBefore(a, rest);
       }
-      if (s.fa) {
-        var f = document.createElement("span");
-        f.className = "bm-fa"; f.lang = "fa"; f.dir = "rtl"; f.textContent = s.fa;
+      if (s.fa || s.ja) {
+        var f = second(s);
         el.appendChild(f);
         centre(el, f);
       }
