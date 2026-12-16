@@ -1,5 +1,5 @@
 /* ══════════════ BOOK MARKS: PERSIAN TITLES AND ADULT BOOKS ══════════════
-   Version 5 · last updated 2026-12-15 19:45 PST — a book's Japanese title (ja:, No. 127's 入れ墨) set like the Persian
+   Version 5 · last updated 2026-12-15 19:35 PST — a book's Japanese title (ja:, No. 127's 入れ墨) set like the Persian
    Before: Version 4 · 2026-12-11 17:44 PST — READ_V 2 → 3: No. 126's reader text and read-along replaced (text version 81, re-voiced recording)
    Before: Version 3 · 2026-12-11 09:22 PST — the read-along file comes from Backblaze too; the question is asked before an adult book's narration plays
    Before: Version 2 · 2026-12-09 22:12 PST — an adult book's reader text is fetched from Backblaze, not GitHub
