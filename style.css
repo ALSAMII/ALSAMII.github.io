@@ -1,6 +1,7 @@
 /* ============================================================
    CHEW Z — Short Fiction
-   Version 86 · last updated 2026-12-05 21:41 PST — Recommended series: "Start the series" is a filled button in a quiet bronze, a little narrower
+   Version 87 · last updated 2026-12-16 09:49 PST — reader: the Back to the narration pill (.rf-pill) and the Chapters list (.rc-panel)
+   Before: Version 86 · 2026-12-05 21:41 PST — Recommended series: "Start the series" is a filled button in a quiet bronze, a little narrower
    Before: Version 85 · 2026-12-03 13:16 PST — the lyric sheet runs to the foot of the screen when the player bar isn't showing
    Before: Version 84 · 2026-12-03 13:12 PST — desktop: the Persian album's English line drops "· Persian", runs under the buttons (so they sit beside the Persian title) and sits a little further down
    Before: Version 83 · 2026-12-03 13:07 PST — desktop: an album's sound line runs under the title and the buttons, so Play album and Share sit right beside the title; that line (and the Persian album's English line) a little lower
@@ -6356,6 +6357,82 @@ body.gallery-on .to-top { display: none; }
      aloud. */
   background: color-mix(in srgb, var(--ember) 22%, transparent);
 }
+
+/* Back to the narration. Shown only once the listener has scrolled away
+   from the line being read (script.js, rfPaint); the arrow turns to point
+   up when that line is above them. */
+.rf-pill {
+  position: absolute;
+  left: 50%;
+  bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem 0.6rem 0.9rem;
+  border: 1px solid var(--ember-soft);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--night) 88%, transparent);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: var(--ember);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  animation: rfIn 0.25s ease;
+}
+.rf-pill[hidden] { display: none; }
+.rf-pill svg { width: 1rem; height: 1rem; transition: transform 0.2s ease; }
+.rf-pill.rf-up svg { transform: rotate(180deg); }
+.rf-pill:hover, .rf-pill:focus-visible { color: var(--gold-lt, #e3c88e); border-color: var(--ember); }
+@keyframes rfIn { from { opacity: 0; transform: translate(-50%, 0.5rem); } to { opacity: 1; transform: translateX(-50%); } }
+
+/* The Chapters list: every heading in the book, under the bar, with the
+   time it starts in the recording. The one now playing is marked. */
+.rc-btn[hidden] { display: none; }
+.rc-panel {
+  position: absolute;
+  top: calc(3.6rem + env(safe-area-inset-top, 0px));
+  right: clamp(0.6rem, 3vw, 1.5rem);
+  z-index: 4;
+  width: min(22rem, calc(100vw - 1.2rem));
+  max-height: min(65vh, 34rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.4rem 0;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: var(--night);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+}
+.rc-panel[hidden] { display: none; }
+.rc-panel ol { list-style: none; margin: 0; padding: 0; }
+.rc-panel button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  background: none;
+  color: var(--faded);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+.rc-panel button:hover, .rc-panel button:focus-visible { color: var(--ember); background: color-mix(in srgb, var(--ember) 8%, transparent); }
+.rc-panel .rc-name { min-width: 0; }
+.rc-panel .rc-time { flex: 0 0 auto; font-variant-numeric: tabular-nums; letter-spacing: 0.06em; color: var(--ember-dim); }
+.rc-panel button.rc-now { color: var(--ember); }
+.rc-panel button.rc-now .rc-name::before { content: "\25B8\00a0"; }
 
 .reader-end {
   max-width: 34rem;

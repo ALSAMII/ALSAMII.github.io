@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 76 · last updated 2026-12-15 20:52 PST — Start a series: Hungry Ghosts moved to the top, above Here Be Delos
+   Version 77 · last updated 2026-12-16 09:49 PST — Listen/reader: scrolling by hand stops the page following the narration (a pill leads back); a Chapters list jumps the page and the recording to any heading
+   Before: Version 76 · 2026-12-15 20:52 PST — Start a series: Hungry Ghosts moved to the top, above Here Be Delos
    Before: Version 75 · 2026-12-15 20:46 PST — Start a series: Hungry Ghosts, last, with its own plate (series-hungry-row-1) and its line: a thread through a needle's eye, with a travelling glint; an 18+ seal beside an adult series' title (adult: true)
    Before: Version 74 · 2026-12-12 05:40 PST — Download the recording saves the file again on a phone that had already played the book (?dl=2 past the browser's 30-day copy)
    Before: Version 73 · 2026-12-12 05:33 PST — listening while browsing: the reader's ⌄ puts a narrated book into a bar at the foot of the page; the phone's lock screen shows the book, not the last song
@@ -4146,6 +4147,15 @@
   var syncTimeline = [];  /* flat, reading-order list of {start, el} for the open book */
   var currentSync  = null;
   var highlightedEl = null;
+  /* Follow mode. While it is on, the page keeps the sentence being read in
+     view. The moment the listener scrolls by hand it turns off, so they can
+     look around the book, or find a chapter, without the page dragging them
+     back every few seconds; a pill offers the way back. rfAutoUntil marks
+     scrolling the page did itself, so it is never mistaken for the
+     listener's. */
+  var rfFollow = true;
+  var rfAutoUntil = 0;
+  var rfPill = null;
   var audioSaveTimer = null;
   var wordCountCache = {};  /* book number -> total words, counted once */
   var readerTotalWords = 0; /* for the book currently open */
@@ -4318,6 +4328,8 @@
   function setupAudio(s, n, sync) {
     syncTimeline = [];
     highlightedEl = null;
+    rfFollow = true;
+    if (rfPill) rfPill.hidden = true;
     currentSync = (sync && s.audio) ? sync : null;
 
     readerAudioEl.pause();
@@ -4391,11 +4403,44 @@
     el.classList.add("playing");
     highlightedEl = el;
 
+    if (!rfFollow) { rfPaint(); return; }
     var r = el.getBoundingClientRect();
     var sr = readerScroll.getBoundingClientRect();
     if (r.top < sr.top + 40 || r.bottom > sr.bottom - 40) {
+      rfAutoUntil = Date.now() + 1200;
       el.scrollIntoView({ block: "center", behavior: "smooth" });
     }
+  }
+
+  /* ---- Follow, and the way back to it -------------------------- */
+  function rfSet(on) {
+    rfFollow = on;
+    rfPaint();
+  }
+  /* The pill shows only while the page is not following and there is a
+     sentence being read; its arrow points to where that sentence is. */
+  function rfPaint() {
+    if (!rfPill) return;
+    var show = !rfFollow && !!highlightedEl && syncTimeline.length > 0 && !reader.hidden;
+    if (show) {
+      var r = highlightedEl.getBoundingClientRect();
+      var sr = readerScroll.getBoundingClientRect();
+      rfPill.classList.toggle("rf-up", r.top < sr.top);
+    }
+    rfPill.hidden = !show;
+  }
+  function rfBack() {
+    rfSet(true);
+    if (highlightedEl) {
+      rfAutoUntil = Date.now() + 1200;
+      highlightedEl.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+  }
+  /* The listener moving the page themselves: the wheel, a finger, the
+     scrolling keys, or the scrollbar. */
+  function rfUser() {
+    if (!syncTimeline.length) return;
+    if (rfFollow) rfSet(false); else rfPaint();
   }
 
   function wordCountFor(n, blocks) {
@@ -4430,6 +4475,7 @@
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
           var max = readerScroll.scrollHeight - readerScroll.clientHeight;
+          rfAutoUntil = Date.now() + 600;
           readerScroll.scrollTop = max * place;
           markPlace();
           readerScroll.focus({ preventScroll: true });
@@ -4523,8 +4569,134 @@
       var t = parseFloat(el.dataset.t);
       if (isNaN(t)) return;
       readerAudioEl.currentTime = t;
+      rfFollow = true;
       updateHighlight(t);
+      rfPaint();
     });
+
+    /* Follow mode: hand scrolling turns it off (see rfUser). */
+    readerScroll.addEventListener("wheel", rfUser, { passive: true });
+    readerScroll.addEventListener("touchmove", rfUser, { passive: true });
+    readerScroll.addEventListener("keydown", function (e) {
+      if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) rfUser();
+    });
+    /* the scrollbar itself: a press on the scroll box, not on the text */
+    readerScroll.addEventListener("pointerdown", function (e) {
+      if (e.target === readerScroll) rfUser();
+    });
+    readerScroll.addEventListener("scroll", function () {
+      if (!rfFollow) rfPaint();
+    }, { passive: true });
+
+    rfPill = document.createElement("button");
+    rfPill.type = "button";
+    rfPill.className = "rf-pill";
+    rfPill.hidden = true;
+    rfPill.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span>Back to the narration</span>';
+    rfPill.setAttribute("aria-label", "Back to the line being read");
+    rfPill.addEventListener("click", rfBack);
+    reader.appendChild(rfPill);
+
+    /* ---- Chapters --------------------------------------------------
+       Every heading in the book, as a list under the bar. Choosing one
+       takes the page there and, for a narrated book, the recording too,
+       from that chapter's first line; the page follows from there. A
+       book with fewer than two headings has no list to show. */
+    var rcBtn = document.createElement("button");
+    rcBtn.className = "reader-btn rc-btn";
+    rcBtn.type = "button";
+    rcBtn.setAttribute("aria-label", "Chapters");
+    rcBtn.setAttribute("aria-expanded", "false");
+    rcBtn.title = "Chapters";
+    rcBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg>';
+    var rcPanel = document.createElement("nav");
+    rcPanel.className = "rc-panel";
+    rcPanel.setAttribute("aria-label", "Chapters");
+    rcPanel.hidden = true;
+    reader.appendChild(rcPanel);
+    var rcTools = reader.querySelector(".reader-tools");
+    if (rcTools) rcTools.insertBefore(rcBtn, rcTools.firstChild);
+
+    /* the time a heading starts: its own first sentence, or the first
+       timed sentence after it */
+    var rcTime = function (h) {
+      var own = h.querySelector(".r-sent");
+      if (own) return parseFloat(own.dataset.t);
+      for (var el = h.nextElementSibling; el; el = el.nextElementSibling) {
+        var sn = el.querySelector ? el.querySelector(".r-sent") : null;
+        if (sn) return parseFloat(sn.dataset.t);
+        if (el.classList && el.classList.contains("r-h")) break;
+      }
+      return NaN;
+    };
+    var rcClose = function () {
+      rcPanel.hidden = true;
+      rcBtn.setAttribute("aria-expanded", "false");
+    };
+    var rcBuild = function () {
+      var heads = readerPage.querySelectorAll(".r-h");
+      rcPanel.innerHTML = "";
+      var nowT = readerAudioEl.src ? readerAudioEl.currentTime : -1;
+      var list = document.createElement("ol");
+      var current = null;
+      [].forEach.call(heads, function (h, i) {
+        var t = syncTimeline.length ? rcTime(h) : NaN;
+        var li = document.createElement("li");
+        var b = document.createElement("button");
+        b.type = "button";
+        var nm = document.createElement("span");
+        nm.className = "rc-name";
+        nm.textContent = h.textContent.trim();
+        b.appendChild(nm);
+        if (!isNaN(t)) {
+          var tm = document.createElement("span");
+          tm.className = "rc-time";
+          tm.textContent = fmtTime(t);
+          b.appendChild(tm);
+          if (nowT >= t - 0.5) current = b;
+        }
+        b.addEventListener("click", function () {
+          rcClose();
+          if (!isNaN(t) && readerAudioEl.src) {
+            try { readerAudioEl.currentTime = t; } catch (e) { /* not seekable yet */ }
+            rfFollow = true;
+            updateHighlight(t);
+            readerAudioEl.play().catch(function () { /* blocked */ });
+          } else {
+            rfSet(false);
+          }
+          rfAutoUntil = Date.now() + 1200;
+          h.scrollIntoView({ block: "start", behavior: "smooth" });
+          rfPaint();
+        });
+        li.appendChild(b);
+        list.appendChild(li);
+      });
+      if (current) current.classList.add("rc-now");
+      rcPanel.appendChild(list);
+      return current;
+    };
+    rcBtn.addEventListener("click", function () {
+      if (!rcPanel.hidden) { rcClose(); return; }
+      var cur = rcBuild();
+      rcPanel.hidden = false;
+      rcBtn.setAttribute("aria-expanded", "true");
+      if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "center" });
+    });
+    document.addEventListener("click", function (e) {
+      if (rcPanel.hidden) return;
+      if (!rcPanel.contains(e.target) && !rcBtn.contains(e.target)) rcClose();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !rcPanel.hidden) { rcClose(); e.stopPropagation(); }
+    }, true);
+    /* shown only for a book with at least two headings */
+    var rcShow = function () {
+      rcBtn.hidden = readerPage.querySelectorAll(".r-h").length < 2;
+      rcClose();
+    };
+    new MutationObserver(rcShow).observe(readerPage, { childList: true });
+    rcShow();
 
     readerPlay.addEventListener("click", function () {
       if (bdKeepPlaying && Date.now() < bdKeepPlaying && !readerAudioEl.paused) { bdKeepPlaying = 0; return; }
@@ -4821,7 +4993,9 @@
     document.body.classList.add("gallery-on");
     requestAnimationFrame(function () {
       reader.classList.add("show");
+      rfAutoUntil = Date.now() + 600;
       readerScroll.scrollTop = bdScroll;
+      rfFollow = true;
       if (currentSync) updateHighlight(readerAudioEl.currentTime || 0);
       readerScroll.focus({ preventScroll: true });
     });
