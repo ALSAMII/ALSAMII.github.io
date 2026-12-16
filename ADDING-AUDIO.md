@@ -1,4 +1,5 @@
-<!-- Version 5 · last updated 2026-12-11 10:11 PST — books for adult readers: recorded locally, the 18-second adult intro, the read-along built from the recording's own timings, the mp3 at 48 kbps, the reader files on Backblaze (roya-audio/read/), the question before play; 36 narrated books; five recordings missing Content-Disposition; HOSTING.md.
+<!-- Version 6 · last updated 2026-12-16 14:39 PST — Nos. 125 and 127 narrated with ElevenLabs from an edited audio script, the read-along carried from the script to the book (see "Narrated from an edited script"); 38 narrated books.
+     Version 5 · 2026-12-11 10:11 PST — books for adult readers: recorded locally, the 18-second adult intro, the read-along built from the recording's own timings, the mp3 at 48 kbps, the reader files on Backblaze (roya-audio/read/), the question before play; 36 narrated books; five recordings missing Content-Disposition; HOSTING.md.
      Version 4 · 2026-11-30 06:50 PST — 35 narrated books listed; the Listen stage described; the
      grep guard's expected counts corrected (35 / 37); re-cut recordings as NN-v2.mp3; check-book run from a Codespace.
      Version 3 · 2026-11-25 07:55 PST — every recording has its own share page (share/listen-NN-slug.html); run build-share-pages.js after adding one.
@@ -136,7 +137,7 @@ carried nineteen reverted audio lines with it. A reader found it, not a check.
 Before publishing a `stories.js` you did not just edit in place:
 
 ```
-grep -cE '^[[:space:]]*audio:[[:space:]]*"https://' stories.js   # expect 35 (2026-11-30)
+grep -cE '^[[:space:]]*audio:[[:space:]]*"https://' stories.js   # expect 38 (2026-12-16)
 grep -nE '^[[:space:]]*audio:[[:space:]]*"[^h]'    stories.js    # expect nothing
 ```
 
@@ -151,13 +152,13 @@ catalogue with no argument.
 
 ## Which books are narrated
 
-As of 2026-12-11, thirty-six books carry `audio`, about **88 h** in all,
+As of 2026-12-16, thirty-eight books carry `audio`, about **97 h** in all,
 and every one has its sync file:
 
 **2**, **4**, **5**, **6**, **7**, **8**, **9**, **11**, **12**, **13**,
 **19**, **22**, **26**, **31**, **35**, **40**, **48**, **52**, **68**,
 **70**, **75**, **77**, **78**, **79**, **82**, **87**, **89**, **91**,
-**102**, **106**, **107**, **108**, **113**, **117**, **119** and **126**.
+**102**, **106**, **107**, **108**, **113**, **117**, **119**, **125**, **126** and **127**.
 
 No. 126 is a book for adult readers: its sync file is on Backblaze, not
 in `read/`. See *Books for adult readers* below.
@@ -284,6 +285,25 @@ their own cache against the new recording, and the highlighting drifts.
 disposition (step 6), the PDF (step 7), and for adult books the bucket's
 reader text, its reading time, the read-along beside it, and that the
 read-along's length matches `runtime` (step 8).
+
+### Narrated from an edited script (Nos. 125 and 127)
+
+Nos. 125 and 127 are adult books narrated with ElevenLabs from an **audio
+script**: the book with its explicit passages taken out, so the service
+would voice it. The recording therefore follows the script, not
+`read/NN.json`, and aligning it straight against the book would drag
+every timing after the first cut. Their read-alongs were built in two
+steps instead: the recording aligned against the script's sentences
+(aeneas, the same settings as `build-audio-sync.py`), then each book
+sentence given the time of its own words found in order in the script.
+A book sentence the recording leaves out gets no time; a block none of
+whose sentences is read is left out of the sync file and renders plain,
+without a highlight. Sentence starts were then moved to the pause just
+before each one, so the highlight lands on the breath, not mid-word.
+
+Everything else is as for any adult book: the mp3 at 48 kbps mono 24 kHz
+in the bucket root, `read/NN.sync.json` beside the reader text on
+Backblaze, never in the repo. The cello intro runs to about 17 s.
 
 ## ⚠ Audio is NOT cache-busted
 

@@ -1,4 +1,5 @@
-/* Version 493 · last updated 2026-12-15 19:35 PST — No. 127's Japanese title 入れ墨 (ja:)
+/* Version 494 · last updated 2026-12-16 14:39 PST — narrations for No. 125 (3 h 39 m) and No. 127 (5 h 17 m)
+   Before: Version 493 · 2026-12-15 19:35 PST — No. 127's Japanese title 入れ墨 (ja:)
    Before: Version 492 · 2026-12-15 19:05 PST — No. 127 Irezumi (adult), Hungry Ghosts book three; No. 125's synopsis (Option 2)
    Before: Version 491 · 2026-12-15 04:48 PST — No. 125 Kiss the Joy as It Flies (adult), Hungry Ghosts book two
    Before: Version 490 · 2026-12-11 17:44 PST — No. 126 re-voiced (text version 81): audio 126-v2.mp3, runtime 378, 65,700 words
@@ -1652,6 +1653,11 @@ const STORIES = [
     room: "The Fitting Room \u2014 a clinic on Wilshire with a fountain running over river stones in the courtyard and a cabinet of warm towels, where women are taught to hold a small pink stone and come back to say what else it did",
     key: "Ojas \u2014 the second stone, black and heavier, Sanskrit for the body\u2019s last and finest essence; worn with the first it closes the loop, and nobody asks where the current goes",
     notes: [3, 3, 2],
+    /* Narrated with ElevenLabs from an edited audio script (2026-12-16):
+       the explicit passages are left out of the recording, so the
+       read-along lights only what is read aloud. */
+    audio: "https://f005.backblazeb2.com/file/roya-audio/125.mp3",
+    runtime: 219,
     synopsis: "The title comes from William Blake: hold on to a joy and you kill it; let it fly and it lives forever. Everyone knows those few seconds when there is no past and no future. Nobody thought to guard them. Dr. Kasra Vahdat makes a small pink stone to heal his daughter, and it works. Then his patients come back to tell him what else it does, and the stone, listening inside them, says its first word."
   },
   {
@@ -1687,6 +1693,11 @@ const STORIES = [
     room: "The Studio on Sawtelle \u2014 one long room between a ramen shop and a stationery store, a single padded table under a single lamp, smelling of camellia oil and of ink ground by hand",
     key: "The Eyes \u2014 a new image is not finished until its eyes are opened, and they go in last",
     notes: [2, 3, 3],
+    /* Narrated with ElevenLabs from an edited audio script (2026-12-16):
+       the explicit passages are left out of the recording, so the
+       read-along lights only what is read aloud. */
+    audio: "https://f005.backblazeb2.com/file/roya-audio/127.mp3",
+    runtime: 317,
     synopsis: "Irezumi is Japanese for ink put in: once the black ring branded on a thief\u2019s arm, later the art people chose, paid for and hid under their clothes for life. Naomi Hart, fourteen months a widow, walks into a Los Angeles studio with no sign and asks Reza Tavakoli to copy her husband\u2019s back piece onto her own skin, line for line. Two hundred hours under one lamp. The needle learns her, and she learns what she wants. The eyes go in last."
   }
 ];
