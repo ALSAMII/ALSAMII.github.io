@@ -1,5 +1,6 @@
 /* Roya Library — the section that replaces All Covers.
-   Version 146 · last updated 2026-11-19 20:45 PST — No. 119 replaces No. 26 in Pick a door · Noir (hand edit; carry it over if this file is regenerated)
+   Version 147 · last updated 2026-12-15 20:02 PST — COVER_V: a replaced library cover gets ?v= so browsers fetch the new one (No. 127, brighter and more vibrant, ?v=3) (hand edit; carry it over if this file is regenerated)
+   Before: Version 146 · 2026-11-19 20:45 PST — No. 119 replaces No. 26 in Pick a door · Noir (hand edit; carry it over if this file is regenerated)
    Cut from the sandbox by build-integration.py. Do not hand-edit:
    the next build overwrites it, and the sandbox is the source. */
 
@@ -105,7 +106,12 @@ const SERIES = DATA.series;
 const byNum = Object.fromEntries(BOOKS.map(b=>[b.n,b]));
 const pad = n => String(n).padStart(3,"0");
 const pad2 = n => String(n).padStart(2,"0");
-const cov  = n => basePath() + "library/covers/" + pad2(n) + ".webp";
+/* A flat cover replaced under the same name keeps showing the old one from
+   the browser's cache, because the address carries no version. List the
+   book here with a number one higher each time its library cover is
+   replaced. (hand edit; carry it over if this file is regenerated) */
+const COVER_V = { 127: 3 };   /* 127: brightened, then made more vibrant, 2026-12-15 */
+const cov  = n => basePath() + "library/covers/" + pad2(n) + ".webp" + (COVER_V[n] ? "?v=" + COVER_V[n] : "");
 /* the 3D standing render, as the shelf draws it. cov() is the flat front;
    the Listening Room wants the object, not the artwork. */
 const cov3d = n => basePath() + "covers/" + pad2(n) + ".jpg";
