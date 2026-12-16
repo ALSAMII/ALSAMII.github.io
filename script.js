@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 74 · last updated 2026-12-12 05:40 PST — Download the recording saves the file again on a phone that had already played the book (?dl=2 past the browser's 30-day copy)
+   Version 75 · last updated 2026-12-15 20:46 PST — Start a series: Hungry Ghosts, last, with its own plate (series-hungry-row-1) and its line: a thread through a needle's eye, with a travelling glint; an 18+ seal beside an adult series' title (adult: true)
+   Before: Version 74 · 2026-12-12 05:40 PST — Download the recording saves the file again on a phone that had already played the book (?dl=2 past the browser's 30-day copy)
    Before: Version 73 · 2026-12-12 05:33 PST — listening while browsing: the reader's ⌄ puts a narrated book into a bar at the foot of the page; the phone's lock screen shows the book, not the last song
    Before: Version 72 · 2026-12-11 18:18 PST — Pick a mood, 126: new synopsis (option 1) and an 18+ line under it
    Before: Version 71 · 2026-12-11 17:20 PST — Pick a mood, Transgressive: 8, 113, 126 (113 takes 40's row, 126 takes 106's)
@@ -2144,6 +2145,13 @@
           "<svg viewBox=\"0 0 600 22\" preserveAspectRatio=\"none\" aria-hidden=\"true\" class=\"sv-svg\" style=\"height:22px\"><line x1=\"0\" y1=\"8\" x2=\"600\" y2=\"8\" stroke=\"var(--sv-mark)\" stroke-width=\"1.4\"/><line x1=\"12\" y1=\"9\" x2=\"12\" y2=\"14.8\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"34\" y1=\"9\" x2=\"34\" y2=\"21.6\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"56\" y1=\"9\" x2=\"56\" y2=\"28.5\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"78\" y1=\"9\" x2=\"78\" y2=\"13.5\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"100\" y1=\"9\" x2=\"100\" y2=\"20.4\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"122\" y1=\"9\" x2=\"122\" y2=\"27.2\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"144\" y1=\"9\" x2=\"144\" y2=\"12.2\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"166\" y1=\"9\" x2=\"166\" y2=\"19.1\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"188\" y1=\"9\" x2=\"188\" y2=\"26.0\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"210\" y1=\"9\" x2=\"210\" y2=\"11.0\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"232\" y1=\"9\" x2=\"232\" y2=\"17.9\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"254\" y1=\"9\" x2=\"254\" y2=\"24.8\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"276\" y1=\"9\" x2=\"276\" y2=\"31.6\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"298\" y1=\"9\" x2=\"298\" y2=\"16.6\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"320\" y1=\"9\" x2=\"320\" y2=\"23.5\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"342\" y1=\"9\" x2=\"342\" y2=\"30.4\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"364\" y1=\"9\" x2=\"364\" y2=\"15.4\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"386\" y1=\"9\" x2=\"386\" y2=\"22.2\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"408\" y1=\"9\" x2=\"408\" y2=\"29.1\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"430\" y1=\"9\" x2=\"430\" y2=\"14.1\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"452\" y1=\"9\" x2=\"452\" y2=\"21.0\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"474\" y1=\"9\" x2=\"474\" y2=\"27.9\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"496\" y1=\"9\" x2=\"496\" y2=\"12.9\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"518\" y1=\"9\" x2=\"518\" y2=\"19.8\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"540\" y1=\"9\" x2=\"540\" y2=\"26.6\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"562\" y1=\"9\" x2=\"562\" y2=\"11.6\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/><line x1=\"584\" y1=\"9\" x2=\"584\" y2=\"18.5\" stroke=\"var(--sv-faint)\" stroke-width=\"1.2\"/></svg>",
         "The Unheard House":
           "<div class=\"sv-film\"><div class=\"sv-row\" style=\"height:7px\"><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i></div><div class=\"sv-filmline\" style=\"background:var(--sv-rule)\"></div><div class=\"sv-row\" style=\"height:7px\"><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-perf\" style=\"border-color:var(--sv-mark)\"></i></div></div>",
+        /* Hungry Ghosts: a gold thread runs in and passes through the eye
+           of a needle, as the thread on the series plate passes through the
+           ghost's needle throat; past the point it goes on only as a broken
+           line, wanting without end. A slow glint travels the thread and
+           stops at the eye (SVG animation, about every nine seconds). */
+        "Hungry Ghosts":
+          "<svg viewBox=\"0 0 600 22\" preserveAspectRatio=\"none\" aria-hidden=\"true\" class=\"sv-svg\" style=\"height:22px\"><defs><linearGradient id=\"hgGlint\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"0\" x2=\"110\" y2=\"0\"><stop offset=\"0\" stop-color=\"var(--sv-hi)\" stop-opacity=\"0\"/><stop offset=\".5\" stop-color=\"var(--sv-hi)\" stop-opacity=\"1\"/><stop offset=\"1\" stop-color=\"var(--sv-hi)\" stop-opacity=\"0\"/><animateTransform attributeName=\"gradientTransform\" type=\"translate\" values=\"-140 0;360 0;360 0\" keyTimes=\"0;.75;1\" dur=\"9s\" repeatCount=\"indefinite\"/></linearGradient></defs><line x1=\"0\" y1=\"11\" x2=\"352\" y2=\"11\" stroke=\"var(--sv-soft)\" stroke-width=\"1.05\"/><line x1=\"0\" y1=\"11\" x2=\"352\" y2=\"11\" stroke=\"url(#hgGlint)\" stroke-width=\"1.6\"/><path d=\"M332 11 L340 9.3 L466 10.5 L476 11 L466 11.5 L340 12.7 Z\" fill=\"none\" stroke=\"var(--sv-mark)\" stroke-width=\"1\"/><ellipse cx=\"347\" cy=\"11\" rx=\"6.5\" ry=\"0.85\" fill=\"none\" stroke=\"var(--sv-hi)\" stroke-width=\"0.9\"/><line x1=\"482\" y1=\"11\" x2=\"600\" y2=\"11\" stroke=\"var(--sv-faint)\" stroke-width=\"1\" stroke-dasharray=\"1.2 7\"/></svg>",
         "Daughters of Anahita":
           "<div class=\"sv-row\" style=\"height:22px\"><i class=\"sv-gap\"></i><i class=\"sv-dot\" style=\"width:5px;height:5px;background:var(--sv-soft)\"></i><i class=\"sv-gap\"></i><i class=\"sv-dot\" style=\"width:9px;height:9px;background:var(--sv-mark)\"></i><i class=\"sv-gap\"></i><i class=\"sv-dot\" style=\"width:14px;height:14px;background:var(--sv-hi)\"></i><i class=\"sv-gap\"></i></div>"
       };
@@ -2260,7 +2268,27 @@
                + "bloom until everyone in the room is dead; and a near future where "
                + "gene-editing and ambient AI have made the waiting perfect. Each "
                + "one asks the same uncomfortable thing \u2014 whether patience held "
-               + "that long is still patience, or something else wearing its face." }
+               + "that long is still patience, or something else wearing its face." },
+
+        /* Hungry Ghosts, the newest series, last in the section and below
+           the dedication like Anahita. Books for adult readers. The plate
+           is ChewZ's painting (2026-12-15): a woman at a window in a black
+           robe, the tattoo of the cup and the ghost on her back, her shadow
+           the ghost's, the offering and the ring on the table. */
+        { key: "Hungry Ghosts",
+          after: true,
+          adult: true,
+          art: "assets/series-hungry-row-1.webp",
+          eyebrow: "Wanting without end",
+          start: 126,
+          syn: "In the old Buddhist telling, a hungry ghost has a belly as wide "
+               + "as a valley and a throat as thin as a needle: it wants without "
+               + "end and can swallow nothing. Once a year, families leave a bowl "
+               + "out for them. Three books about wanting what a family, a faith "
+               + "or a city has ruled out \u2014 a mother and son in a Tehran flat "
+               + "with two languages, a small pink stone that listens, a widow "
+               + "under a tattooist\u2019s lamp for two hundred hours \u2014 and about "
+               + "living beside that want, in silence, for years. For adult readers." }
       ];
 
       /* The series as the catalogue has it. TRILOGIES carries the Persian
@@ -2335,6 +2363,18 @@
           fa.dir = "rtl";
           fa.textContent = r.fa;
           tb.appendChild(fa);
+        }
+        /* A series for adult readers carries the same 18+ seal its books
+           do, styled by assets/bookmeta/bookmeta.css (.bm-18). */
+        if (r.adult) {
+          var a18 = document.createElement("span");
+          a18.className = "bm-18";
+          a18.textContent = "18+";
+          a18.title = "For adult readers";
+          a18.setAttribute("aria-label", "for adult readers");
+          a18.style.marginLeft = "0";   /* the button's own gap spaces it */
+          a18.style.alignSelf = "center";
+          tb.appendChild(a18);
         }
         h3.appendChild(tb);
 
