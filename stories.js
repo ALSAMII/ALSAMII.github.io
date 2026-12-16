@@ -1,4 +1,4 @@
-/* Version 493 · last updated 2026-12-15 19:45 PST — No. 127's Japanese title 入れ墨 (ja:)
+/* Version 493 · last updated 2026-12-15 19:35 PST — No. 127's Japanese title 入れ墨 (ja:)
    Before: Version 492 · 2026-12-15 19:05 PST — No. 127 Irezumi (adult), Hungry Ghosts book three; No. 125's synopsis (Option 2)
    Before: Version 491 · 2026-12-15 04:48 PST — No. 125 Kiss the Joy as It Flies (adult), Hungry Ghosts book two
    Before: Version 490 · 2026-12-11 17:44 PST — No. 126 re-voiced (text version 81): audio 126-v2.mp3, runtime 378, 65,700 words
