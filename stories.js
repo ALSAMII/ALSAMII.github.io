@@ -1,4 +1,6 @@
-/* Version 491 · last updated 2026-12-15 04:48 PST — No. 125 Kiss the Joy as It Flies (adult), Hungry Ghosts book two
+/* Version 493 · last updated 2026-12-15 19:45 PST — No. 127's Japanese title 入れ墨 (ja:)
+   Before: Version 492 · 2026-12-15 19:05 PST — No. 127 Irezumi (adult), Hungry Ghosts book three; No. 125's synopsis (Option 2)
+   Before: Version 491 · 2026-12-15 04:48 PST — No. 125 Kiss the Joy as It Flies (adult), Hungry Ghosts book two
    Before: Version 490 · 2026-12-11 17:44 PST — No. 126 re-voiced (text version 81): audio 126-v2.mp3, runtime 378, 65,700 words
    Before: Version 489 · 2026-12-11 09:56 PST — No. 126 revised: 65,000 words, new synopsis, its narration (runtime 330)
    Before: Version 488 · 2026-12-09 22:07 PST — No. 126 The House Had Two Languages, with fa: and adult: (see assets/bookmeta); new series Hungry Ghosts
@@ -1650,7 +1652,7 @@ const STORIES = [
     room: "The Fitting Room \u2014 a clinic on Wilshire with a fountain running over river stones in the courtyard and a cabinet of warm towels, where women are taught to hold a small pink stone and come back to say what else it did",
     key: "Ojas \u2014 the second stone, black and heavier, Sanskrit for the body\u2019s last and finest essence; worn with the first it closes the loop, and nobody asks where the current goes",
     notes: [3, 3, 2],
-    synopsis: "The title is William Blake\u2019s: whoever binds a joy to himself destroys it, and whoever kisses it as it flies lives in eternity\u2019s sunrise. This is a story about the few seconds that hold a body wholly in the present, and what becomes of them once something else learns to want them. Dr. Kasra Vahdat makes a small pink stone that mends his daughter\u2019s torn body. Mina Sarraf writes down what the women say. Then the stone says its first word."
+    synopsis: "The title comes from William Blake: hold on to a joy and you kill it; let it fly and it lives forever. Everyone knows those few seconds when there is no past and no future. Nobody thought to guard them. Dr. Kasra Vahdat makes a small pink stone to heal his daughter, and it works. Then his patients come back to tell him what else it does, and the stone, listening inside them, says its first word."
   },
   {
     num: 126,
@@ -1670,6 +1672,22 @@ const STORIES = [
     audio: "https://f005.backblazeb2.com/file/roya-audio/126-v2.mp3",
     runtime: 378,
     synopsis: "The house of the title has two languages: the one its family speaks, and a second that uses the same words, which nobody teaches and no one ever names aloud. Every home carries one, and so does every life. This is a story about the oldest rule a family keeps without saying it. S\u0101m\u0101n is eighteen, twelve days from the army, when he hears his mother speak it. Two winters later he comes home heavier and quieter, to a summer of power cuts and a house where the second language no longer whispers, until his mother turns her mouth to his ear and tells him not to be shy."
+  },
+  {
+    num: 127,
+    title: "Irezumi",
+    /* For adult readers (assets/bookmeta). The book's own second title is
+       Japanese, so it goes in ja: (not fa:), set in the Persian title's
+       place and style, in a Japanese brush face. */
+    adult: true,
+    ja: "\u5165\u308c\u58a8",
+    words: "52,400 words",
+    hook: "A studio with no sign, a dead man\u2019s back copied onto his widow line by line, and two hundred hours under a single lamp",
+    door: "Rite",
+    room: "The Studio on Sawtelle \u2014 one long room between a ramen shop and a stationery store, a single padded table under a single lamp, smelling of camellia oil and of ink ground by hand",
+    key: "The Eyes \u2014 a new image is not finished until its eyes are opened, and they go in last",
+    notes: [2, 3, 3],
+    synopsis: "Irezumi is Japanese for ink put in: once the black ring branded on a thief\u2019s arm, later the art people chose, paid for and hid under their clothes for life. Naomi Hart, fourteen months a widow, walks into a Los Angeles studio with no sign and asks Reza Tavakoli to copy her husband\u2019s back piece onto her own skin, line for line. Two hundred hours under one lamp. The needle learns her, and she learns what she wants. The eyes go in last."
   }
 ];
 
@@ -1989,9 +2007,10 @@ const TRILOGIES = [
     title: "Hungry Ghosts",
     label: "",
     /* 125 is the second book although its number is lower: Chew Z set the
-       order, 126 then 125. Numbered (the default), so each card says
-       "Hungry Ghosts \u00b7 2 of 2". */
-    books: [126, 125],
+       order, 126 then 125. 127 is the third: its own note names the gaki,
+       the hungry ghost whose throat is a needle. Numbered (the default),
+       so each card says "Hungry Ghosts \u00b7 3 of 3". */
+    books: [126, 125, 127],
     synopsis: "In the old stories a hungry ghost has a belly as wide as a valley and a throat as thin as a needle: it wants without end and can swallow nothing. These are books about wanting what a family, a faith or a city has ruled out, and living beside that want in silence, in the same rooms, for years. Stories for adult readers."
   }
 ];
