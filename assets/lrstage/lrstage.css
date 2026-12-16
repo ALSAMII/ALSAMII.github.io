@@ -1,7 +1,9 @@
 /* ══════════════════ THE LISTENING ROOM: STAGE AND STRIP ══════════════════
-   Version 7 · last updated 2026-11-26 07:30 PST — the Recordings bar locks under the
+   Version 8 · last updated 2026-12-16 15:01 PST — the strip's pictures all on one line, whatever
+   the caption under them holds
+   Before: Version 7 · 2026-11-26 07:30 PST — the Recordings bar locks under the
    header instead of sliding over it; Share is a gold word beside the title
-   Served as assets/lrstage/lrstage.css?v=7. Goes with lrstage.js; see that
+   Served as assets/lrstage/lrstage.css?v=8. Goes with lrstage.js; see that
    file for what this is. Every selector is scoped to #royaLibrary and named
    .lst-something, except where it sets the library's own row parts
    (.lr-syn, .lr-acts, .lr-read) inside the stage — and only inside it.
@@ -114,6 +116,12 @@
   flex: 0 0 10.5rem; width: 10.5rem; min-width: 0; scroll-snap-align: start;
   background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
   opacity: .55; transition: opacity .2s ease;
+}
+/* A button centres what it holds, so a caption with a second line (the
+   Persian or Japanese title) lifted that book's picture above the others in
+   the row. Stacked from the top, every picture sits on the same line. */
+#royaLibrary .lst-th {
+  display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch;
 }
 #royaLibrary .lst-th:hover, #royaLibrary .lst-th.is-on { opacity: 1 }
 #royaLibrary .lst-th img {

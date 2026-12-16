@@ -1,7 +1,9 @@
 /* ══════════════════ THE LISTENING ROOM: STAGE AND STRIP ══════════════════
-   Version 4 · last updated 2026-11-26 07:30 PST — Share is a word beside the title,
+   Version 5 · last updated 2026-12-16 15:01 PST — the strip's captions take the title without the
+   18+ seal or the Persian/Japanese line bookmeta adds (No. 127 showed "18+入れ墨" twice)
+   Before: Version 4 · 2026-11-26 07:30 PST — Share is a word beside the title,
    no longer an icon on the cover; the header's foot measured for the bar
-   Served as assets/lrstage/lrstage.js?v=4 — keep the two numbers equal.
+   Served as assets/lrstage/lrstage.js?v=5 — keep the two numbers equal.
 
    The Listening Room used to be a column of rows: a standing 3D cover on the
    left, the words on the right, one book under another. This turns it into
@@ -116,9 +118,16 @@
     var k = row.querySelector("[data-rec]");
     return k ? +k.getAttribute("data-rec") : NaN;
   }
+  /* The title alone. assets/bookmeta may already have marked the row's name
+     with its 18+ seal and a Persian or Japanese title by the time this reads
+     it; taking textContent then gave "Irezumi18+入れ墨", which the caption
+     showed as plain text and bookmeta marked a second time. */
   function titleOf(row) {
     var t = row.querySelector(".lr-name");
-    return t ? t.textContent : "";
+    if (!t) return "";
+    var c = t.cloneNode(true);
+    [].forEach.call(c.querySelectorAll(".bm-18, .bm-fa"), function (x) { x.remove(); });
+    return c.textContent.trim();
   }
 
   /* ─────────────────────────────── build ─────────────────────────────── */
