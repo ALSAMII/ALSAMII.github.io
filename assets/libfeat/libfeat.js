@@ -1,6 +1,7 @@
 /* ══════════════════ THE LIBRARY'S FEATURE ROW (Option D) ══════════════════
-   Version 1 · last updated 2026-12-17 07:09 PST
-   Served as assets/libfeat/libfeat.js?v=1 — keep the two numbers equal.
+   Version 2 · last updated 2026-12-17 07:13 PST — the enlarged view's cover column ripples under the pointer (stripRipple, at the end)
+   Before: Version 1 · 2026-12-17 07:09 PST — the feature row
+   Served as assets/libfeat/libfeat.js?v=2 — keep the two numbers equal.
 
    In the cards view the first book of the list stands on its own above the
    wall: its cover, a small line (New · No. · reading time · series), the
@@ -116,4 +117,51 @@
   });
   mo.observe(ROOT, { childList: true, subtree: true });
   apply();
+}());
+
+/* ── The enlarged view's cover column ripples ──
+   Added in v2. Under a mouse, each cover in the column is scaled by how near
+   it is to the pointer: 1.28 for the one under it, falling smoothly to 1 at
+   about 300px away (a cosine, so the swell has no edge). The scale goes in a
+   CSS variable (--rs) that style.css reads; the nearest gets .rl-near and the
+   next ones .rl-mid so they also come up in light. Touch screens are left
+   alone. The column is redrawn on every step, so the listener sits on the
+   document and finds the column afresh each time. */
+(function stripRipple() {
+  "use strict";
+  if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  var MAXS = 1.28, R = 300, raf = 0, lastY = null, lastStrip = null;
+
+  function clear(strip) {
+    if (!strip) return;
+    strip.querySelectorAll("img").forEach(function (im) {
+      im.style.removeProperty("--rs");
+      im.classList.remove("rl-near", "rl-mid");
+    });
+  }
+  function paint() {
+    raf = 0;
+    var strip = lastStrip;
+    if (!strip || lastY == null || !strip.isConnected) return;
+    var best = null, bestD = 1e9;
+    strip.querySelectorAll("img").forEach(function (im) {
+      var r = im.getBoundingClientRect();
+      var d = Math.abs(lastY - (r.top + r.height / 2));
+      var k = d >= R ? 0 : (1 + Math.cos(Math.PI * d / R)) / 2;
+      var s = 1 + (MAXS - 1) * k;
+      if (k > 0) im.style.setProperty("--rs", s.toFixed(3)); else im.style.removeProperty("--rs");
+      im.classList.toggle("rl-mid", k > 0.35);
+      im.classList.remove("rl-near");
+      if (d < bestD) { bestD = d; best = im; }
+    });
+    if (best && bestD < R) { best.classList.add("rl-near"); best.classList.remove("rl-mid"); }
+  }
+  document.addEventListener("pointermove", function (e) {
+    var strip = e.target.closest && e.target.closest("#royaLibrary .zoom.is-full .zoom-strip");
+    if (!strip) { if (lastStrip) { clear(lastStrip); lastStrip = null; lastY = null; } return; }
+    lastStrip = strip; lastY = e.clientY;
+    if (!raf) raf = requestAnimationFrame(paint);
+  }, { passive: true });
+  document.addEventListener("scroll", function () { if (lastStrip && !raf) raf = requestAnimationFrame(paint); }, { passive: true, capture: true });
+  document.addEventListener("pointerleave", function () { clear(lastStrip); lastStrip = null; lastY = null; });
 }());

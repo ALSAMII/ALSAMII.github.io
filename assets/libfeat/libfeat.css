@@ -1,66 +1,36 @@
 /* ══════════════════ THE LIBRARY'S FEATURE ROW AND CLEAN WALL (Option D) ══════════════════
-   Version 1 · last updated 2026-12-17 07:09 PST
-   Served as assets/libfeat/libfeat.css?v=1 — keep the two numbers equal.
+   Version 2 · last updated 2026-12-17 07:26 PST — the wall back to its old size and worn frame (only the
+   filter and the line pattern stay off); the row's cover in the same frame; Read the story as a gilt
+   ticket; on a phone, space between the filter bar and the row
+   Before: Version 1 · 2026-12-17 07:09 PST
+   Served as assets/libfeat/libfeat.css?v=2 — keep the two numbers equal.
 
    Two things, both in the cards view only (the Rows view is not touched):
 
    1. The feature row (see libfeat.js): the first book of the list, its
-      cover at 150px, a small gold line, the title in Cormorant at regular
+      cover in the worn frame, a small gold line, the title in Cormorant at regular
       weight, the hook in italic, Read the story and Listen.
 
-   2. The wall, cleaned so the covers look sharp and true:
-      · no worn board frame — a thin gilt hairline and a soft shadow;
-      · no "press" filter (it drew every cover at 90% colour, 94% light);
-      · the wall stands above the Library's fine line pattern and edge
-        vignette (.lib::after / ::before), which sat over the covers and
-        made them look soft — the background keeps both;
-      · the enlarge button only on hover;
-      · a little larger: about six across at 1440px, two across on a phone.
+   2. The wall keeps its size and worn frame; the dulling filter and the
+      fine line pattern no longer lie over the covers (see below).
 
    #royaLibrary#royaLibrary (two ids) so these win over the generated sheet
    and assets/overrides/library-overrides.css without !important. */
 
-/* ── the wall: desktop ── */
+/* ── the wall ──
+   Same size and the same worn board frame as before (v2, at ChewZ's asking);
+   only two things that blurred the covers are taken away:
+   · the "press" filter (every cover drawn at 90% colour, 94% light);
+   · the fine line pattern and edge vignette (.lib::after / ::before), which
+     lay over the covers — the wall now stands above them, the background
+     keeps both. The first book is left out of the wall (it is the row). */
 html #royaLibrary#royaLibrary .grid:not(.is-list),
+html #royaLibrary#royaLibrary .mob-grid:not(.is-rows),
 html #royaLibrary#royaLibrary .rl-feat{ position: relative; z-index: 7; }
-html #royaLibrary#royaLibrary .grid:not(.is-list){
-  grid-template-columns: repeat(auto-fill, minmax(10.25rem, 1fr));
-  gap: 1.75rem 1.3rem;
-}
 html #royaLibrary#royaLibrary .grid:not(.is-list) .rl-featured,
 html #royaLibrary#royaLibrary .mob-grid:not(.is-rows) .rl-featured{ display: none; }
-html #royaLibrary#royaLibrary .grid:not(.is-list) .bcard-plate{
-  border: 0; border-image: none; padding: 0; background: #0a0806;
-  box-shadow: 0 10px 20px rgba(0,0,0,.7), 0 0 0 1px rgba(199,148,61,.4);
-  transition: box-shadow .22s, transform .22s;
-}
 html #royaLibrary#royaLibrary .grid:not(.is-list) .bcard-plate img,
 html #royaLibrary#royaLibrary .mob-grid:not(.is-rows) .mcard-plate img{ filter: none; }
-html #royaLibrary#royaLibrary .grid:not(.is-list) .bcard:hover .bcard-plate,
-html #royaLibrary#royaLibrary .grid:not(.is-list) .bcard:focus-visible .bcard-plate{
-  transform: translateY(-4px);
-  box-shadow: 0 18px 28px rgba(0,0,0,.75), 0 0 0 1px rgba(226,184,98,.8), 0 0 26px rgba(226,184,98,.2);
-}
-html #royaLibrary#royaLibrary .grid:not(.is-list) .bcard[aria-current="true"] .bcard-plate{
-  box-shadow: 0 10px 20px rgba(0,0,0,.7), 0 0 0 1px var(--bone), 0 0 26px rgba(226,184,98,.22);
-}
-html #royaLibrary#royaLibrary .grid:not(.is-list) .bcard-zoom{ opacity: 0; }
-html #royaLibrary#royaLibrary .grid:not(.is-list) .bcard:hover .bcard-zoom,
-html #royaLibrary#royaLibrary .grid:not(.is-list) .bcard:focus-within .bcard-zoom{ opacity: 1; }
-
-/* ── the wall: phone ── */
-html #royaLibrary#royaLibrary .mob-grid:not(.is-rows){
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.15rem .85rem;
-  position: relative; z-index: 7;
-}
-html #royaLibrary#royaLibrary .mob-grid:not(.is-rows) .mcard-plate{
-  border: 0; border-image: none; padding: 0; background: #0a0806;
-  box-shadow: 0 8px 16px rgba(0,0,0,.7), 0 0 0 1px rgba(199,148,61,.4);
-}
-html #royaLibrary#royaLibrary .mob-grid:not(.is-rows) .mcard[aria-current="true"] .mcard-plate{
-  box-shadow: 0 8px 16px rgba(0,0,0,.7), 0 0 0 1px var(--bone), 0 0 20px rgba(226,184,98,.22);
-}
 
 /* ── the feature row ── */
 html #royaLibrary#royaLibrary .rl-feat{
@@ -69,15 +39,16 @@ html #royaLibrary#royaLibrary .rl-feat{
   border-bottom: 1px solid rgba(199,148,61,.25);
   background: radial-gradient(ellipse 40% 100% at 10% 50%, rgba(199,148,61,.12), transparent 70%);
 }
-html #royaLibrary#royaLibrary .rl-feat-cov{ display: block; padding: 0; border: 0; background: none; cursor: pointer; }
-html #royaLibrary#royaLibrary .rl-feat-cov img{
-  display: block; width: 100%; height: auto; aspect-ratio: 2/3; object-fit: cover;
-  box-shadow: 0 16px 30px rgba(0,0,0,.8), 0 0 0 1px rgba(226,184,98,.5);
-  transition: transform .22s, box-shadow .22s;
+html #royaLibrary#royaLibrary .rl-feat-cov{
+  display: block; padding: 0; cursor: pointer; background: #0a0806;
+  border: 9px solid transparent; border-image: url(../../library/frame.png) 28 round;
+  box-shadow: 0 0 28px rgba(198,150,70,.17), 0 10px 20px rgba(0,0,0,.6);
+  transition: transform .2s, box-shadow .2s;
 }
-html #royaLibrary#royaLibrary .rl-feat-cov:hover img{
-  transform: translateY(-3px);
-  box-shadow: 0 22px 34px rgba(0,0,0,.8), 0 0 0 1px rgba(226,184,98,.85), 0 0 26px rgba(226,184,98,.2);
+html #royaLibrary#royaLibrary .rl-feat-cov img{ display: block; width: 100%; height: auto; aspect-ratio: 2/3; object-fit: cover; }
+html #royaLibrary#royaLibrary .rl-feat-cov:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 0 34px rgba(198,150,70,.3), 0 12px 22px rgba(0,0,0,.65);
 }
 html #royaLibrary#royaLibrary .rl-feat-body{ min-width: 0; text-align: left; }
 html #royaLibrary#royaLibrary .rl-feat-k{
@@ -99,24 +70,44 @@ html #royaLibrary#royaLibrary .rl-feat-h{
   color: var(--dust, #a8987a);
 }
 html #royaLibrary#royaLibrary .rl-feat-acts{ display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+/* Read the story: a small gilt ticket — a bronze field with a fine inner
+   rule, the words in dark ink, the arrow easing forward on hover. Listen is
+   its outlined twin. */
 html #royaLibrary#royaLibrary .rl-feat-read,
 html #royaLibrary#royaLibrary .rl-feat-listen{
-  display: inline-flex; align-items: center; gap: .5rem; cursor: pointer;
+  position: relative; display: inline-flex; align-items: center; gap: .6rem; cursor: pointer;
   font-family: var(--sans, "Jost", sans-serif); font-size: .75rem; font-weight: 600;
-  letter-spacing: .16em; text-transform: uppercase; padding: .62rem 1rem .55rem;
-  transition: background .16s, color .16s, border-color .16s;
+  letter-spacing: .2em; text-transform: uppercase; line-height: 1;
+  padding: .85rem 1.25rem .8rem 1.35rem; border-radius: 2px;
+  transition: background .2s, color .2s, box-shadow .2s, transform .2s;
 }
-html #royaLibrary#royaLibrary .rl-feat-read{ background: #a07a43; color: #120d08; border: 1px solid #a07a43; }
-html #royaLibrary#royaLibrary .rl-feat-read:hover{ background: #c09257; border-color: #c09257; }
-html #royaLibrary#royaLibrary .rl-feat-listen{ color: var(--bone, #efe3ca); border: 1px solid rgba(199,148,61,.6); }
-html #royaLibrary#royaLibrary .rl-feat-listen:hover{ border-color: #e2b862; color: #e2b862; }
+html #royaLibrary#royaLibrary .rl-feat-read{
+  color: #1a120a;
+  background: linear-gradient(180deg, #d7ae68 0%, #b88b4a 52%, #9c7339 100%);
+  box-shadow: inset 0 0 0 1px rgba(26,18,10,.55), inset 0 0 0 3px rgba(240,214,160,.45),
+              0 6px 16px rgba(0,0,0,.55), 0 0 22px rgba(199,148,61,.18);
+  text-shadow: 0 1px 0 rgba(255,236,196,.35);
+}
+html #royaLibrary#royaLibrary .rl-feat-read:hover{
+  background: linear-gradient(180deg, #e6c07a 0%, #c99a55 52%, #a97d3f 100%);
+  box-shadow: inset 0 0 0 1px rgba(26,18,10,.55), inset 0 0 0 3px rgba(255,232,186,.6),
+              0 8px 20px rgba(0,0,0,.6), 0 0 30px rgba(226,184,98,.32);
+  transform: translateY(-1px);
+}
+html #royaLibrary#royaLibrary .rl-feat-read svg{ transition: transform .2s; }
+html #royaLibrary#royaLibrary .rl-feat-read:hover svg{ transform: translateX(3px); }
+html #royaLibrary#royaLibrary .rl-feat-listen{
+  color: #e2b862; background: rgba(12,10,7,.6);
+  box-shadow: inset 0 0 0 1px rgba(226,184,98,.65), inset 0 0 0 3px rgba(12,10,7,.9), inset 0 0 0 4px rgba(226,184,98,.25);
+}
+html #royaLibrary#royaLibrary .rl-feat-listen:hover{ background: rgba(226,184,98,.12); color: #f0cf86; }
 html #royaLibrary#royaLibrary .rl-feat svg{ width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* phone: a smaller cover beside the words, the hook held to three lines */
 @media (max-width: 46rem){
   html #royaLibrary#royaLibrary .rl-feat{
     grid-template-columns: 6.6rem minmax(0, 1fr); gap: .95rem; align-items: start;
-    margin: 0 .7rem 1.1rem; padding: .2rem 0 1rem;
+    margin: 1.35rem .7rem 1.25rem; padding: 0 0 1.2rem;
   }
   html #royaLibrary#royaLibrary .rl-feat-k{ font-size: .625rem; letter-spacing: .15em; line-height: 1.5; }
   html #royaLibrary#royaLibrary .rl-feat-t{ font-size: 1.3125rem; }
@@ -125,11 +116,12 @@ html #royaLibrary#royaLibrary .rl-feat svg{ width: 1rem; height: 1rem; fill: non
     display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
   }
   html #royaLibrary#royaLibrary .rl-feat-read,
-  html #royaLibrary#royaLibrary .rl-feat-listen{ font-size: .6875rem; padding: .5rem .75rem .45rem; letter-spacing: .12em; }
+  html #royaLibrary#royaLibrary .rl-feat-listen{ font-size: .6875rem; padding: .7rem .95rem .65rem 1.05rem; letter-spacing: .16em; }
+  html #royaLibrary#royaLibrary .rl-feat-cov{ border-width: 6px; }
 }
 
 /* light theme */
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .rl-feat-t{ color: #241c0f; }
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .rl-feat-h{ color: #6d5c3e; }
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .rl-feat-k{ color: #8a6420; }
-:root[data-lt="light-off"] #royaLibrary#royaLibrary .rl-feat-listen{ color: #241c0f; border-color: rgba(96,76,42,.5); }
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .rl-feat-listen{ color: #6b4c17; background: rgba(247,241,226,.7); }
