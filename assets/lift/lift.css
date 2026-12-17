@@ -1,0 +1,48 @@
+/* ══════════════════ PICTURES A SHADE BRIGHTER ══════════════════
+   Version 1 · last updated 2026-12-17 14:23 PST
+   Served as assets/lift/lift.css?v=1 — keep the two numbers equal.
+
+   Asked for 2026-12-17: the pictures read better against the black page a
+   shade brighter. One lift, set once below (--pic-lift), applied to every
+   picture that stands on the black:
+     About      the start rows' art (.ab-art), the series plates (.rs-plate),
+                the dedication (.rs-ded), the intro video posters
+     Library    the cards (.bcard / .mcard plates), the feature row's cover,
+                the record's and the phone sheet's front-and-back pair
+     Enlarged   the pair, and the current cover in the filmstrip
+     Listen     the stage pictures and the strip's thumbnails
+     Songs      the album cover in front
+   Left as they are, on purpose: the dimmed covers in the filmstrip and the
+   albums not in front (they are dimmed so the chosen one stands out), the
+   blurred backdrops, and the whole light theme (its own filters stay).
+
+   Two ids (#royaLibrary#royaLibrary) and the :not() on the theme so these
+   win over the generated sheet and style.css; where a picture already had a
+   filter (the pair: contrast and saturation; the album: its shadows) the
+   lift is added in front of it, the rest kept as it was.
+   To tune: change --pic-lift. To take it off: remove its line in index.html. */
+
+:root{ --pic-lift: brightness(1.09) saturate(1.05); }
+
+html:root:not([data-lt="light-off"]) #royaLibrary#royaLibrary .rvi-thumb img,
+html:root:not([data-lt="light-off"]) #royaLibrary#royaLibrary .ab-art,
+html:root:not([data-lt="light-off"]) #royaLibrary#royaLibrary .rs-plate img,
+html:root:not([data-lt="light-off"]) #royaLibrary#royaLibrary .rs-ded img,
+html:root:not([data-lt="light-off"]) #royaLibrary#royaLibrary .bcard-plate img,
+html:root:not([data-lt="light-off"]) #royaLibrary#royaLibrary .mcard-plate img,
+html:root:not([data-lt="light-off"]) #royaLibrary#royaLibrary .rl-feat-cov img,
+html:root:not([data-lt="light-off"]) #royaLibrary#royaLibrary .zoom-plate img,
+html:root:not([data-lt="light-off"]) #royaLibrary#royaLibrary .zoom.is-full .zoom-strip img[aria-current="true"],
+html:root:not([data-lt="light-off"]) #royaLibrary#royaLibrary .lst-slide img,
+html:root:not([data-lt="light-off"]) #royaLibrary#royaLibrary .lst-th img{
+  filter: var(--pic-lift);
+}
+/* the record's and the phone sheet's pair kept their contrast and saturation */
+html:root:not([data-lt="light-off"]) #royaLibrary#royaLibrary .rec-pair img,
+html:root:not([data-lt="light-off"]) #royaLibrary#royaLibrary .sheet-pair img{
+  filter: var(--pic-lift) contrast(1.04) saturate(.95);
+}
+/* the album in front kept its two shadows */
+html:root:not([data-lt="light-off"]) #royaLibrary#royaLibrary .rec-item[aria-selected="true"] .rec-item-art img{
+  filter: var(--pic-lift) drop-shadow(0 18px 30px rgba(0,0,0,0.6)) drop-shadow(0 0 34px rgba(216,166,95,0.14));
+}
