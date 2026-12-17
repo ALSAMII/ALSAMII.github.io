@@ -1,6 +1,8 @@
 /* ============================================================
    CHEW Z — Short Fiction
-   Version 87 · last updated 2026-12-16 09:49 PST — reader: the Back to the narration pill (.rf-pill) and the Chapters list (.rc-panel)
+   Version 89 · last updated 2026-12-17 06:45 PST — the enlarged pair fades softly into the black at its edges
+   Before: Version 88 · 2026-12-17 06:39 PST — desktop enlarged cover: the covers stand in a column at the right, the pair fills the window
+   Before: Version 87 · 2026-12-16 09:49 PST — reader: the Back to the narration pill (.rf-pill) and the Chapters list (.rc-panel)
    Before: Version 86 · 2026-12-05 21:41 PST — Recommended series: "Start the series" is a filled button in a quiet bronze, a little narrower
    Before: Version 85 · 2026-12-03 13:16 PST — the lyric sheet runs to the foot of the screen when the player bar isn't showing
    Before: Version 84 · 2026-12-03 13:12 PST — desktop: the Persian album's English line drops "· Persian", runs under the buttons (so they sit beside the Persian title) and sits a little further down
@@ -9618,6 +9620,74 @@ html #royaLibrary .mcard[data-rl-on][aria-current="true"]{border-color:var(--gol
   }
   html #royaLibrary#royaLibrary .zoom.is-full .zoom-x svg { width: .78rem; height: .78rem }
 }
+
+/* ── Desktop: the pair fills the window (2026-12-17, at ChewZ's asking) ──
+   On a desktop the enlarged view is WIDE and SHORT: at 1288x677 the pair
+   came out 641x427 with half the width empty, because the row of covers
+   along the foot, 4rem of top padding and 2.6rem of bottom padding all came
+   off the one axis the picture was short of. The phone already solved this
+   (the block above): the covers stand in a column down the right edge, the
+   arrows go into that column, the close goes top left, and the picture gets
+   everything else. The same arrangement for desktop, with a wider column
+   and the caption at its desktop size. Measured at 1288x677 the pair grows
+   from 641 to about 850 wide; at 1440x900 to about 1190. */
+@media (min-width: 46.0625rem) and (min-height: 34.0625rem) {
+  html #royaLibrary#royaLibrary .zoom.is-full { --rl-strip: 6.2rem }
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip {
+    top: 0; bottom: 0; left: auto; right: 0;
+    width: var(--rl-strip);
+    flex-direction: column; gap: .5rem;
+    padding: 3.2rem .6rem;
+    overflow-x: hidden; overflow-y: auto;
+    background: linear-gradient(to left, rgba(5,4,3,.94) 0, rgba(5,4,3,.72) 62%, transparent 100%);
+  }
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip img { width: 100%; height: auto; transform: none; margin: 0 }
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-scroll { inset: 0 var(--rl-strip) 0 0 }
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-fig {
+    height: 100%; width: 100%; margin: 0;
+    padding: 1rem 1.4rem .9rem 3.6rem;   /* the left inset clears the close */
+    gap: .55rem;
+  }
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-plate {
+    flex: 1 1 auto; min-height: 0; width: 100%; max-width: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-plate img {
+    width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; margin: 0;
+  }
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-cap { flex: 0 0 auto }
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav {
+    width: 2.1rem; height: 2.1rem;
+    top: auto; bottom: auto; left: auto; transform: none;
+    right: calc((var(--rl-strip) - 2.1rem) / 2);
+    background: rgba(5,4,3,.95);
+  }
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav.rot-r { top: .6rem }
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav.rot-r svg { transform: rotate(180deg) }
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav.rot-l { bottom: .6rem }
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav.rot-l svg { transform: rotate(0deg) }
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-x { top: .8rem; left: .8rem; right: auto }
+  :root[data-lt="light-off"] #royaLibrary#royaLibrary .zoom.is-full .zoom-strip { background: linear-gradient(to left, rgba(236,226,202,.95) 0, rgba(236,226,202,.75) 62%, transparent 100%) }
+}
+
+/* ── The enlarged pair melts into the black (2026-12-17, at ChewZ's asking) ──
+   A soft fade on all four edges, so the render's lit wall and shelf do not
+   stop at a hard line against the #050403 of the overlay. Two masks
+   intersected: the sides over 6% of the width, top and bottom over 7% of the
+   height. Phone and desktop alike. Lifted while the picture is magnified, when
+   the edges are cropped by the plate anyway and a fade would only dim what the
+   reader is looking at. */
+html #royaLibrary#royaLibrary .zoom.is-full .zoom-plate img{
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image:
+    linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+          mask-composite: intersect;
+}
+html #royaLibrary#royaLibrary .zoom[data-rl-zoom="1"] .zoom-plate img{ -webkit-mask-image:none; mask-image:none }
 
 /* ── The About note, in the same face as the statement above it ───────
    The generated sheet sets .ab-note in --essay (Spectral) — a second
