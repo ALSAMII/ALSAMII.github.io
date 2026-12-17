@@ -1,6 +1,7 @@
 /* ============================================================
    CHEW Z — Short Fiction
-   Version 89 · last updated 2026-12-17 06:45 PST — the enlarged pair fades softly into the black at its edges
+   Version 90 · last updated 2026-12-17 07:09 PST — enlarged view: the cover column redrawn (round gold arrows in their own space, covers fade under them, current book ringed in gold)
+   Before: Version 89 · 2026-12-17 06:45 PST — the enlarged pair fades softly into the black at its edges
    Before: Version 88 · 2026-12-17 06:39 PST — desktop enlarged cover: the covers stand in a column at the right, the pair fills the window
    Before: Version 87 · 2026-12-16 09:49 PST — reader: the Back to the narration pill (.rf-pill) and the Chapters list (.rc-panel)
    Before: Version 86 · 2026-12-05 21:41 PST — Recommended series: "Start the series" is a filled button in a quiet bronze, a little narrower
@@ -9632,12 +9633,12 @@ html #royaLibrary .mcard[data-rl-on][aria-current="true"]{border-color:var(--gol
    and the caption at its desktop size. Measured at 1288x677 the pair grows
    from 641 to about 850 wide; at 1440x900 to about 1190. */
 @media (min-width: 46.0625rem) and (min-height: 34.0625rem) {
-  html #royaLibrary#royaLibrary .zoom.is-full { --rl-strip: 6.2rem }
+  html #royaLibrary#royaLibrary .zoom.is-full { --rl-strip: 6.6rem }
   html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip {
     top: 0; bottom: 0; left: auto; right: 0;
     width: var(--rl-strip);
     flex-direction: column; gap: .5rem;
-    padding: 3.2rem .6rem;
+    padding: 3.5rem .8rem;
     overflow-x: hidden; overflow-y: auto;
     background: linear-gradient(to left, rgba(5,4,3,.94) 0, rgba(5,4,3,.72) 62%, transparent 100%);
   }
@@ -9657,9 +9658,9 @@ html #royaLibrary .mcard[data-rl-on][aria-current="true"]{border-color:var(--gol
   }
   html #royaLibrary#royaLibrary .zoom.is-full .zoom-cap { flex: 0 0 auto }
   html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav {
-    width: 2.1rem; height: 2.1rem;
+    width: 2.3rem; height: 2.3rem; display: grid; place-items: center;
     top: auto; bottom: auto; left: auto; transform: none;
-    right: calc((var(--rl-strip) - 2.1rem) / 2);
+    right: calc((var(--rl-strip) - 2.3rem) / 2);
     background: rgba(5,4,3,.95);
   }
   html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav.rot-r { top: .6rem }
@@ -9688,6 +9689,59 @@ html #royaLibrary#royaLibrary .zoom.is-full .zoom-plate img{
           mask-composite: intersect;
 }
 html #royaLibrary#royaLibrary .zoom[data-rl-zoom="1"] .zoom-plate img{ -webkit-mask-image:none; mask-image:none }
+
+/* ── The cover column in the enlarged view, redrawn (2026-12-17, at ChewZ's asking) ──
+   Was: square boxes with a chevron sitting ON the first and last covers, and
+   every cover at half opacity in a grey hairline. Now:
+     · the column is a quiet panel with one gold hairline on its inner edge;
+     · the two controls are round, ringed in gold, with a slender arrow, and
+       stand in a space of their own at each end — the covers fade out under
+       them instead of being covered by them;
+     · the other covers rest dimmed and slightly desaturated, come up on hover,
+       and the current book is full brightness with a gold ring and glow.
+   The arrow is drawn by a mask on ::before so the generated markup (a caret
+   svg) does not have to change; the svg is hidden. Phone and desktop alike:
+   both use the column now. */
+html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip{
+  background: rgba(7,6,4,.94);
+  border-left: 1px solid rgba(199,148,61,.28);
+  gap: .7rem;
+  padding-top: 3.5rem; padding-bottom: 3.5rem;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 3.6rem, #000 calc(100% - 3.6rem), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 3.6rem, #000 calc(100% - 3.6rem), transparent 100%);
+}
+html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip::-webkit-scrollbar{ display:none }
+html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip img{
+  border: 0; border-radius: 1px;
+  opacity: .42; filter: saturate(.7);
+  box-shadow: 0 6px 12px rgba(0,0,0,.6), 0 0 0 1px rgba(199,148,61,.22);
+  transition: opacity .18s, filter .18s, box-shadow .18s, transform .18s;
+}
+html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip img:hover{ opacity: .9; filter: none; transform: translateX(-2px) }
+html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip img[aria-current="true"]{
+  opacity: 1; filter: none;
+  box-shadow: 0 0 0 1px #e2b862, 0 0 0 3px rgba(7,6,4,.94), 0 0 0 4px rgba(226,184,98,.45), 0 0 22px rgba(226,184,98,.3);
+}
+html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav{
+  display: grid; place-items: center; padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(226,184,98,.6);
+  background: rgba(12,10,7,.96);
+  color: #e2b862;
+  box-shadow: 0 4px 14px rgba(0,0,0,.6);
+  transition: border-color .16s, background .16s, color .16s;
+}
+html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav:hover{ border-color: #e2b862; background: #e2b862; color: #120d08 }
+html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav svg{ display: none }
+html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav::before{
+  content: ""; width: 46%; height: 46%; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20V4M5.5 10.5L12 4l6.5 6.5' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20V4M5.5 10.5L12 4l6.5 6.5' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav.rot-l::before{ transform: rotate(180deg) }
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .zoom.is-full .zoom-strip{ background: rgba(236,226,202,.96); border-left-color: rgba(96,76,42,.35) }
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .zoom.is-full .zoom-nav{ background: rgba(247,241,226,.96); border-color: rgba(138,100,32,.6); color: #8a6420 }
 
 /* ── The About note, in the same face as the statement above it ───────
    The generated sheet sets .ab-note in --essay (Spectral) — a second
