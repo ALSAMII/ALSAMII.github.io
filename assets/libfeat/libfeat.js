@@ -1,12 +1,13 @@
 /* ══════════════════ THE LIBRARY'S FEATURE ROW (Option D) ══════════════════
-   Version 7 · last updated 2026-12-17 09:23 PST — no track along the foot of the filmstrip
+   Version 8 · last updated 2026-12-17 12:19 PST — the filmstrip starts at the arrows (no half-width gap at the ends); no fade over an end cover; the strip only picks a book by resting away from its ends
+   Before: Version 7 · 2026-12-17 09:23 PST — no track along the foot of the filmstrip
    Before: Version 6 · 2026-12-17 09:03 PST — the filmstrip scrolls smoothly (a trackpad 1:1, a wheel eased, no back-and-forth), picks the book it comes to rest on, and a swipe on the picture steps books; the strip follows the finger on a phone held upright
    Before: Version 5 · 2026-12-17 08:34 PST — the enlarged view's filmstrip (enlargedStrip): numbers, the gold track, a smooth glide; the ripple is gone with the column
    Before: Version 4 · 2026-12-17 08:09 PST — on a phone held sideways the enlarged view fits the visible screen (fitZoom, at the end)
    Before: Version 3 · 2026-12-17 07:59 PST — Read the story carries a text arrow, as Start the series does
    Before: Version 2 · 2026-12-17 07:13 PST — the enlarged view's cover column ripples under the pointer (stripRipple, at the end)
    Before: Version 1 · 2026-12-17 07:09 PST — the feature row
-   Served as assets/libfeat/libfeat.js?v=7 — keep the two numbers equal.
+   Served as assets/libfeat/libfeat.js?v=8 — keep the two numbers equal.
 
    In the cards view the first book of the list stands on its own above the
    wall: its cover, a small line (New · No. · reading time · series), the
@@ -154,7 +155,13 @@
       n.textContent = im.dataset.zoom;
       im.insertAdjacentElement("afterend", n);
     });
-    st.addEventListener("scroll", function () { lastLeft = st.scrollLeft; }, { passive: true });
+    function edge() {
+      var max = st.scrollWidth - st.clientWidth, a = st.scrollLeft <= 2, b = st.scrollLeft >= max - 2;
+      var v = a && b ? "both" : a ? "start" : b ? "end" : "";
+      if (st.dataset.edge !== v) { if (v) st.dataset.edge = v; else delete st.dataset.edge; }
+    }
+    st.addEventListener("scroll", function () { lastLeft = st.scrollLeft; edge(); }, { passive: true });
+    edge();
 
     /* glide from where the strip was to the new book */
     var n = curOf(st);
@@ -166,7 +173,7 @@
         st.scrollLeft = from;
         requestAnimationFrame(function () { st.scrollTo({ left: want, behavior: "smooth" }); });
       }
-      lastN = n;
+      lastN = n; edge();
     });
   }
   function scan() {
@@ -237,6 +244,10 @@
        glide we started, and not in the moment after the window was redrawn */
     if (Date.now() - userAt > 3000 || Date.now() - drawnAt < 500) return;
     userAt = 0;
+    /* at either end the first or last books cannot reach the middle, so the
+       strip is left where it is and a click picks them */
+    var max = st.scrollWidth - st.clientWidth;
+    if (st.scrollLeft <= 1 || st.scrollLeft >= max - 1) return;
     var im = nearest(st);
     if (!im || im.getAttribute("aria-current") === "true") return;
     var left = im.offsetLeft + im.offsetWidth / 2 - st.clientWidth / 2;

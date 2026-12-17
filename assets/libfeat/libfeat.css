@@ -1,5 +1,6 @@
 /* ══════════════════ THE LIBRARY'S FEATURE ROW AND CLEAN WALL (Option D) ══════════════════
-   Version 6 · last updated 2026-12-17 09:23 PST — no track along the foot of the filmstrip
+   Version 7 · last updated 2026-12-17 12:19 PST — the filmstrip starts at the arrows: no half-width gap at the ends, no fade over an end cover
+   Before: Version 6 · 2026-12-17 09:23 PST — no track along the foot of the filmstrip
    Before: Version 5 · 2026-12-17 09:03 PST — the turned strip on a phone held upright is moved by libfeat.js (touch-action:none)
    Before: Version 4 · 2026-12-17 08:34 PST — the enlarged cover's compact filmstrip (end of file)
    Before: Version 3 · 2026-12-17 07:59 PST — Read the story set exactly as About's Start the series
@@ -7,7 +8,7 @@
    filter and the line pattern stay off); the row's cover in the same frame; Read the story as About's
    Start the series; on a phone, space between the filter bar and the row
    Before: Version 1 · 2026-12-17 07:09 PST
-   Served as assets/libfeat/libfeat.css?v=6 — keep the two numbers equal.
+   Served as assets/libfeat/libfeat.css?v=7 — keep the two numbers equal.
 
    Two things, both in the cards view only (the Rows view is not touched):
 
@@ -180,16 +181,23 @@ html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip{
   height: var(--fs-h); box-sizing: border-box;
   display: grid; grid-auto-flow: column; grid-template-rows: minmax(0, 1fr) auto;
   grid-auto-columns: var(--fs-cw); column-gap: 8px; row-gap: 3px; align-items: end; justify-items: center;
-  /* half the strip's width at each end, so the first and last books can
-     still come to the middle: cqw is the window (container-type above), and
-     the strip is the window less an arrow's room either side */
-  --fs-end: max(0px, calc(50cqw - var(--fs-nb) - 1.3rem - var(--fs-cw) / 2));
-  padding: 0 var(--fs-end) 14px; gap: 3px 8px;
+  /* no padding at the ends: the covers run from arrow to arrow, and the
+     first and last books sit at the ends rather than in the middle */
+  padding: 0 6px 14px; gap: 3px 8px;   /* 6px: room for the lifted, ringed cover at an end */
   overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none;
   background: none; border: 0;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
           mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
 }
+/* at an end, no fade on that side, so the first or last cover shows whole
+   (libfeat.js sets data-edge as the strip scrolls) */
+html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip[data-edge="start"]{
+  -webkit-mask-image: linear-gradient(to right, #000 93%, transparent); mask-image: linear-gradient(to right, #000 93%, transparent);
+}
+html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip[data-edge="end"]{
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%); mask-image: linear-gradient(to right, transparent, #000 7%);
+}
+html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip[data-edge="both"]{ -webkit-mask-image: none; mask-image: none; }
 html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip::-webkit-scrollbar{ display: none; }
 /* the band behind it, the full width of the window */
 html #royaLibrary#royaLibrary .zoom.is-full::after{
@@ -214,7 +222,7 @@ html #royaLibrary#royaLibrary .zoom.is-full .rl-fs-n{
 }
 html #royaLibrary#royaLibrary .zoom.is-full img[aria-current="true"] + .rl-fs-n{ color: #e2b862; }
 @media (max-width: 46rem), (orientation: landscape) and (max-height: 34rem){
-  html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip{ grid-template-rows: minmax(0, 1fr); padding-bottom: 9px; column-gap: 7px; gap: 0 7px; }
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip{ grid-template-rows: minmax(0, 1fr); padding: 0 5px 9px; column-gap: 7px; gap: 0 7px; }
   html #royaLibrary#royaLibrary .zoom.is-full .rl-fs-n{ display: none; }
 }
 
