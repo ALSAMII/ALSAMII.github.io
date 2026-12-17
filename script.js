@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 77 · last updated 2026-12-16 09:49 PST — Listen/reader: scrolling by hand stops the page following the narration (a pill leads back); a Chapters list jumps the page and the recording to any heading
+   Version 78 · last updated 2026-12-16 20:19 PST — Start a series: Hungry Ghosts' new synopsis (Budai and the gaki; pain, seduction, pleasure, grief; ends "even as we are taught to hide them")
+   Before: Version 77 · 2026-12-16 09:49 PST — Listen/reader: scrolling by hand stops the page following the narration (a pill leads back); a Chapters list jumps the page and the recording to any heading
    Before: Version 76 · 2026-12-15 20:52 PST — Start a series: Hungry Ghosts moved to the top, above Here Be Delos
    Before: Version 75 · 2026-12-15 20:46 PST — Start a series: Hungry Ghosts, last, with its own plate (series-hungry-row-1) and its line: a thread through a needle's eye, with a travelling glint; an 18+ seal beside an adult series' title (adult: true)
    Before: Version 74 · 2026-12-12 05:40 PST — Download the recording saves the file again on a phone that had already played the book (?dl=2 past the browser's 30-day copy)
@@ -2173,22 +2174,23 @@
            section can keep growing from both ends. */
         /* Hungry Ghosts, the newest series, first in the section at
            ChewZ's asking (2026-12-15). Books for adult readers. The plate
-           is ChewZ's painting (2026-12-15): a woman at a window in a black
-           robe, the tattoo of the cup and the ghost on her back, her shadow
-           the ghost's, the offering and the ring on the table. */
+           is ChewZ's painting (2026-12-16): a woman at a window, her body
+           tattooed with peonies, pomegranates and a fan; on the wall the gaki,
+           the hungry ghost, reaching; on the table Budai laughing beside the
+           offering, the candle and the ring she has taken off. */
         { key: "Hungry Ghosts",
           adult: true,
           art: "assets/series-hungry-row-1.webp",
           eyebrow: "Wanting without end",
           start: 126,
-          syn: "In the old Buddhist telling, a hungry ghost has a belly as wide "
-               + "as a valley and a throat as thin as a needle: it wants without "
-               + "end and can swallow nothing. Once a year, families leave a bowl "
-               + "out for them. Three books about wanting what a family, a faith "
-               + "or a city has ruled out \u2014 a mother and son in a Tehran flat "
-               + "with two languages, a small pink stone that listens, a widow "
-               + "under a tattooist\u2019s lamp for two hundred hours \u2014 and about "
-               + "living beside that want, in silence, for years. For adult readers." },
+          syn: "Two big-bellied figures stand in the Buddhist telling. Budai, the "
+               + "laughing monk, is round with contentment: he has had enough. The "
+               + "gaki, the hungry ghost, has a belly as wide as a valley and a "
+               + "throat as thin as a needle: it wants without end and can swallow "
+               + "nothing. Once a year families leave a bowl out for it. These books "
+               + "live between the two. Pain, seduction, pleasure and grief are what "
+               + "make us feel human; they hold us to the moment we are in, even "
+               + "as we are taught to hide them. For adult readers." },
         { key: "Here Be Delos",
           art: "assets/series-delos-row-1.webp",
           eyebrow: "Stranger than we can suppose",
