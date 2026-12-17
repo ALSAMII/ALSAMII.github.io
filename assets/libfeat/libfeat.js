@@ -1,9 +1,10 @@
 /* ══════════════════ THE LIBRARY'S FEATURE ROW (Option D) ══════════════════
-   Version 4 · last updated 2026-12-17 08:09 PST — on a phone held sideways the enlarged view fits the visible screen (fitZoom, at the end)
+   Version 5 · last updated 2026-12-17 08:34 PST — the enlarged view's filmstrip (enlargedStrip): numbers, the gold track, a smooth glide; the ripple is gone with the column
+   Before: Version 4 · 2026-12-17 08:09 PST — on a phone held sideways the enlarged view fits the visible screen (fitZoom, at the end)
    Before: Version 3 · 2026-12-17 07:59 PST — Read the story carries a text arrow, as Start the series does
    Before: Version 2 · 2026-12-17 07:13 PST — the enlarged view's cover column ripples under the pointer (stripRipple, at the end)
    Before: Version 1 · 2026-12-17 07:09 PST — the feature row
-   Served as assets/libfeat/libfeat.js?v=4 — keep the two numbers equal.
+   Served as assets/libfeat/libfeat.js?v=5 — keep the two numbers equal.
 
    In the cards view the first book of the list stands on its own above the
    wall: its cover, a small line (New · No. · reading time · series), the
@@ -120,51 +121,85 @@
   apply();
 }());
 
-/* ── The enlarged view's cover column ripples ──
-   Added in v2. Under a mouse, each cover in the column is scaled by how near
-   it is to the pointer: 1.28 for the one under it, falling smoothly to 1 at
-   about 300px away (a cosine, so the swell has no edge). The scale goes in a
-   CSS variable (--rs) that style.css reads; the nearest gets .rl-near and the
-   next ones .rl-mid so they also come up in light. Touch screens are left
-   alone. The column is redrawn on every step, so the listener sits on the
-   document and finds the column afresh each time. */
-(function stripRipple() {
+/* ── The enlarged view's filmstrip ──
+   Added in v5 (replaces v2's ripple on the old column). style.css and
+   libfeat.css lay the library's own strip of covers out as a slim filmstrip
+   along the foot; this adds what CSS cannot:
+     · each cover's number in a <span class="rl-fs-n" data-zoom> after it
+       (the data-zoom makes a click on the number do what a click on the cover
+       does, through the library's own handler);
+     · the fine track with the gold marker (.rl-fs-prog), moved as the strip
+       scrolls;
+     · a smooth glide: the library redraws the whole window on every step and
+       script.js puts the new strip straight onto the new book, which reads as
+       a jump; the strip is put back where it was and glides there instead;
+     · a mouse wheel moves the strip sideways in an eased glide (a trackpad
+       or a finger already scrolls it natively). */
+(function enlargedStrip() {
   "use strict";
-  if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  var MAXS = 1.28, R = 300, raf = 0, lastY = null, lastStrip = null;
+  var ROOT = document.getElementById("royaLibrary");
+  if (!ROOT) return;
+  var lastLeft = null, lastN = null;
 
-  function clear(strip) {
-    if (!strip) return;
-    strip.querySelectorAll("img").forEach(function (im) {
-      im.style.removeProperty("--rs");
-      im.classList.remove("rl-near", "rl-mid");
+  function curOf(st) { var c = st.querySelector('img[aria-current="true"]'); return c ? +c.dataset.zoom : null; }
+  function prog(st) {
+    var z = st.closest(".zoom"), bar = z && z.querySelector(".rl-fs-prog i");
+    if (!bar) return;
+    var max = st.scrollWidth - st.clientWidth, f = max > 0 ? st.scrollLeft / max : 0;
+    bar.style.left = "calc(" + (f * 100).toFixed(2) + "% - " + (f * bar.offsetWidth).toFixed(1) + "px)";
+  }
+  function dress(st) {
+    if (st.dataset.rlFs) return;
+    st.dataset.rlFs = "1";
+    st.querySelectorAll("img[data-zoom]").forEach(function (im) {
+      var n = document.createElement("span");
+      n.className = "rl-fs-n"; n.dataset.zoom = im.dataset.zoom; n.setAttribute("aria-hidden", "true");
+      n.textContent = im.dataset.zoom;
+      im.insertAdjacentElement("afterend", n);
+    });
+    var z = st.closest(".zoom");
+    if (z && !z.querySelector(".rl-fs-prog")) {
+      var pr = document.createElement("div"); pr.className = "rl-fs-prog"; pr.innerHTML = "<i></i>";
+      z.appendChild(pr);
+    }
+    st.addEventListener("scroll", function () { lastLeft = st.scrollLeft; prog(st); }, { passive: true });
+
+    /* glide from where the strip was to the new book */
+    var n = curOf(st);
+    requestAnimationFrame(function () {
+      if (!st.isConnected) return;
+      var want = st.scrollLeft;   /* where script.js just put it */
+      if (lastLeft != null && n != null && lastN != null && n !== lastN && Math.abs(want - lastLeft) > 1) {
+        st.scrollLeft = lastLeft;
+        requestAnimationFrame(function () { st.scrollTo({ left: want, behavior: "smooth" }); });
+      }
+      lastN = n; prog(st);
     });
   }
-  function paint() {
-    raf = 0;
-    var strip = lastStrip;
-    if (!strip || lastY == null || !strip.isConnected) return;
-    var best = null, bestD = 1e9;
-    strip.querySelectorAll("img").forEach(function (im) {
-      var r = im.getBoundingClientRect();
-      var d = Math.abs(lastY - (r.top + r.height / 2));
-      var k = d >= R ? 0 : (1 + Math.cos(Math.PI * d / R)) / 2;
-      var s = 1 + (MAXS - 1) * k;
-      if (k > 0) im.style.setProperty("--rs", s.toFixed(3)); else im.style.removeProperty("--rs");
-      im.classList.toggle("rl-mid", k > 0.35);
-      im.classList.remove("rl-near");
-      if (d < bestD) { bestD = d; best = im; }
-    });
-    if (best && bestD < R) { best.classList.add("rl-near"); best.classList.remove("rl-mid"); }
+  function scan() {
+    var st = ROOT.querySelector(".zoom.is-full .zoom-strip");
+    if (st) dress(st); else { lastN = null; }
   }
-  document.addEventListener("pointermove", function (e) {
-    var strip = e.target.closest && e.target.closest("#royaLibrary .zoom.is-full .zoom-strip");
-    if (!strip) { if (lastStrip) { clear(lastStrip); lastStrip = null; lastY = null; } return; }
-    lastStrip = strip; lastY = e.clientY;
-    if (!raf) raf = requestAnimationFrame(paint);
-  }, { passive: true });
-  document.addEventListener("scroll", function () { if (lastStrip && !raf) raf = requestAnimationFrame(paint); }, { passive: true, capture: true });
-  document.addEventListener("pointerleave", function () { clear(lastStrip); lastStrip = null; lastY = null; });
+  new MutationObserver(scan).observe(ROOT, { childList: true, subtree: true });
+  scan();
+
+  /* a mouse wheel: an eased sideways glide */
+  var target = null, raf = 0, wst = null;
+  document.addEventListener("wheel", function (e) {
+    var st = e.target.closest && e.target.closest("#royaLibrary .zoom.is-full .zoom-strip");
+    if (!st || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    if (st !== wst) { wst = st; target = null; }
+    var max = st.scrollWidth - st.clientWidth;
+    var dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+    target = Math.max(0, Math.min(max, (target == null ? st.scrollLeft : target) + dy * 1.1));
+    if (!raf) raf = requestAnimationFrame(function step() {
+      if (!wst || !wst.isConnected) { raf = 0; target = null; return; }
+      var d = target - wst.scrollLeft;
+      if (Math.abs(d) < .5) { wst.scrollLeft = target; target = null; raf = 0; return; }
+      wst.scrollLeft += d * .18; raf = requestAnimationFrame(step);
+    });
+  }, { passive: false, capture: true });
 }());
 
 /* ── The enlarged view fits the part of the screen you can see ──
