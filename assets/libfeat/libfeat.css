@@ -1,11 +1,13 @@
 /* ══════════════════ THE LIBRARY'S FEATURE ROW AND CLEAN WALL (Option D) ══════════════════
-   Version 4 · last updated 2026-12-17 08:34 PST — the enlarged cover's compact filmstrip (end of file)
+   Version 6 · last updated 2026-12-17 09:23 PST — no track along the foot of the filmstrip
+   Before: Version 5 · 2026-12-17 09:03 PST — the turned strip on a phone held upright is moved by libfeat.js (touch-action:none)
+   Before: Version 4 · 2026-12-17 08:34 PST — the enlarged cover's compact filmstrip (end of file)
    Before: Version 3 · 2026-12-17 07:59 PST — Read the story set exactly as About's Start the series
    Before: Version 2 · 2026-12-17 07:26 PST — the wall back to its old size and worn frame (only the
    filter and the line pattern stay off); the row's cover in the same frame; Read the story as About's
    Start the series; on a phone, space between the filter bar and the row
    Before: Version 1 · 2026-12-17 07:09 PST
-   Served as assets/libfeat/libfeat.css?v=4 — keep the two numbers equal.
+   Served as assets/libfeat/libfeat.css?v=6 — keep the two numbers equal.
 
    Two things, both in the cards view only (the Rows view is not touched):
 
@@ -124,8 +126,7 @@ html #royaLibrary#royaLibrary .rl-feat svg{ width: 1rem; height: 1rem; fill: non
        Pick a mood rows; the line under it keeps its small spaced capitals;
      · a slim strip along the foot: small covers, each with its number in
        italics under it (desktop); the chosen book lifted, a touch larger and
-       ringed in gold; round gold arrows at each end; a fine track with a gold
-       marker for where you are in the catalogue;
+       ringed in gold; round gold arrows at each end;
      · the strip scrolls natively (trackpad, finger), a mouse wheel glides it
        sideways, and stepping to another book glides it to the new one
        (libfeat.js, enlargedStrip).
@@ -217,17 +218,10 @@ html #royaLibrary#royaLibrary .zoom.is-full img[aria-current="true"] + .rl-fs-n{
   html #royaLibrary#royaLibrary .zoom.is-full .rl-fs-n{ display: none; }
 }
 
-/* where you are: a fine track with a gold marker (libfeat.js moves it) */
-html #royaLibrary#royaLibrary .zoom.is-full .rl-fs-prog{
-  position: absolute; z-index: 4; bottom: 5px; height: 1px; pointer-events: none;
-  left: calc(var(--fs-nb) + 1.3rem); right: calc(var(--fs-nb) + 1.3rem); background: rgba(199,148,61,.22);
-}
-html #royaLibrary#royaLibrary .zoom.is-full .rl-fs-prog i{
-  position: absolute; top: -1px; left: 0; width: 20px; height: 3px; border-radius: 2px; background: #e2b862;
-}
-@media (max-width: 46rem), (orientation: landscape) and (max-height: 34rem){
-  html #royaLibrary#royaLibrary .zoom.is-full .rl-fs-prog{ bottom: 3px; }
-  html #royaLibrary#royaLibrary .zoom.is-full .rl-fs-prog i{ width: 14px; height: 2px; }
+/* a phone held upright turns the whole window a quarter; the strip is then
+   moved by libfeat.js under the finger, so the browser keeps its hands off */
+@media (max-width: 46rem) and (orientation: portrait){
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip{ touch-action: none; }
 }
 
 /* the arrows: round, gold, one at each end of the strip */

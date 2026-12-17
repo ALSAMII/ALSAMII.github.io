@@ -1,10 +1,12 @@
 /* ══════════════════ THE LIBRARY'S FEATURE ROW (Option D) ══════════════════
-   Version 5 · last updated 2026-12-17 08:34 PST — the enlarged view's filmstrip (enlargedStrip): numbers, the gold track, a smooth glide; the ripple is gone with the column
+   Version 7 · last updated 2026-12-17 09:23 PST — no track along the foot of the filmstrip
+   Before: Version 6 · 2026-12-17 09:03 PST — the filmstrip scrolls smoothly (a trackpad 1:1, a wheel eased, no back-and-forth), picks the book it comes to rest on, and a swipe on the picture steps books; the strip follows the finger on a phone held upright
+   Before: Version 5 · 2026-12-17 08:34 PST — the enlarged view's filmstrip (enlargedStrip): numbers, the gold track, a smooth glide; the ripple is gone with the column
    Before: Version 4 · 2026-12-17 08:09 PST — on a phone held sideways the enlarged view fits the visible screen (fitZoom, at the end)
    Before: Version 3 · 2026-12-17 07:59 PST — Read the story carries a text arrow, as Start the series does
    Before: Version 2 · 2026-12-17 07:13 PST — the enlarged view's cover column ripples under the pointer (stripRipple, at the end)
    Before: Version 1 · 2026-12-17 07:09 PST — the feature row
-   Served as assets/libfeat/libfeat.js?v=5 — keep the two numbers equal.
+   Served as assets/libfeat/libfeat.js?v=7 — keep the two numbers equal.
 
    In the cards view the first book of the list stands on its own above the
    wall: its cover, a small line (New · No. · reading time · series), the
@@ -128,8 +130,6 @@
      · each cover's number in a <span class="rl-fs-n" data-zoom> after it
        (the data-zoom makes a click on the number do what a click on the cover
        does, through the library's own handler);
-     · the fine track with the gold marker (.rl-fs-prog), moved as the strip
-       scrolls;
      · a smooth glide: the library redraws the whole window on every step and
        script.js puts the new strip straight onto the new book, which reads as
        a jump; the strip is put back where it was and glides there instead;
@@ -142,38 +142,31 @@
   var lastLeft = null, lastN = null;
 
   function curOf(st) { var c = st.querySelector('img[aria-current="true"]'); return c ? +c.dataset.zoom : null; }
-  function prog(st) {
-    var z = st.closest(".zoom"), bar = z && z.querySelector(".rl-fs-prog i");
-    if (!bar) return;
-    var max = st.scrollWidth - st.clientWidth, f = max > 0 ? st.scrollLeft / max : 0;
-    bar.style.left = "calc(" + (f * 100).toFixed(2) + "% - " + (f * bar.offsetWidth).toFixed(1) + "px)";
-  }
   function dress(st) {
     if (st.dataset.rlFs) return;
     st.dataset.rlFs = "1";
+    drawnAt = Date.now();
+    var from = lastLeft, fromN = lastN;   /* where the previous strip was, before this one scrolls at all */
+    if (from != null) st.scrollLeft = from;   /* no frame of the new strip anywhere else */
     st.querySelectorAll("img[data-zoom]").forEach(function (im) {
       var n = document.createElement("span");
       n.className = "rl-fs-n"; n.dataset.zoom = im.dataset.zoom; n.setAttribute("aria-hidden", "true");
       n.textContent = im.dataset.zoom;
       im.insertAdjacentElement("afterend", n);
     });
-    var z = st.closest(".zoom");
-    if (z && !z.querySelector(".rl-fs-prog")) {
-      var pr = document.createElement("div"); pr.className = "rl-fs-prog"; pr.innerHTML = "<i></i>";
-      z.appendChild(pr);
-    }
-    st.addEventListener("scroll", function () { lastLeft = st.scrollLeft; prog(st); }, { passive: true });
+    st.addEventListener("scroll", function () { lastLeft = st.scrollLeft; }, { passive: true });
 
     /* glide from where the strip was to the new book */
     var n = curOf(st);
     requestAnimationFrame(function () {
       if (!st.isConnected) return;
       var want = st.scrollLeft;   /* where script.js just put it */
-      if (lastLeft != null && n != null && lastN != null && n !== lastN && Math.abs(want - lastLeft) > 1) {
-        st.scrollLeft = lastLeft;
+      if (from != null && n != null && fromN != null && n !== fromN && Math.abs(want - from) > 1) {
+        st.dataset.rlTouched = "1";   /* script.js's settle loop stands down */
+        st.scrollLeft = from;
         requestAnimationFrame(function () { st.scrollTo({ left: want, behavior: "smooth" }); });
       }
-      lastN = n; prog(st);
+      lastN = n;
     });
   }
   function scan() {
@@ -183,23 +176,151 @@
   new MutationObserver(scan).observe(ROOT, { childList: true, subtree: true });
   scan();
 
-  /* a mouse wheel: an eased sideways glide */
+  /* ── wheels ──
+     A trackpad sends a stream of small pixel deltas, sideways and up-down
+     mixed; easing those towards a target while the sideways ones scroll
+     natively pulled the strip back and forth. So a trackpad moves the strip
+     directly, 1:1, whichever way the fingers go; only a mouse wheel's notches
+     (line mode, or big pixel jumps) get the eased glide. */
   var target = null, raf = 0, wst = null;
+  function glideStop() { target = null; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
   document.addEventListener("wheel", function (e) {
     var st = e.target.closest && e.target.closest("#royaLibrary .zoom.is-full .zoom-strip");
-    if (!st || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (!st) return;
+    byUser();
+    var ax = Math.abs(e.deltaX), ay = Math.abs(e.deltaY);
+    var notch = e.deltaMode === 1 || (ax < 1 && ay >= 50 && Number.isInteger(e.deltaY));
+    if (!notch) {                       /* trackpad: direct */
+      glideStop();
+      if (ax >= ay) return;            /* sideways: the browser scrolls it natively */
+      e.preventDefault();
+      st.scrollLeft += e.deltaY;
+      return;
+    }
     e.preventDefault();
     if (st !== wst) { wst = st; target = null; }
     var max = st.scrollWidth - st.clientWidth;
     var dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
     target = Math.max(0, Math.min(max, (target == null ? st.scrollLeft : target) + dy * 1.1));
     if (!raf) raf = requestAnimationFrame(function step() {
-      if (!wst || !wst.isConnected) { raf = 0; target = null; return; }
+      if (!wst || !wst.isConnected || target == null) { raf = 0; target = null; return; }
       var d = target - wst.scrollLeft;
-      if (Math.abs(d) < .5) { wst.scrollLeft = target; target = null; raf = 0; return; }
-      wst.scrollLeft += d * .18; raf = requestAnimationFrame(step);
+      if (Math.abs(d) < 1) { wst.scrollLeft = target; target = null; raf = 0; return; }
+      /* at least a whole pixel a frame: the browser rounds smaller steps away,
+         and the glide would never arrive */
+      var stp = d * .2;
+      if (Math.abs(stp) < 1) stp = d > 0 ? 1 : -1;
+      var before = wst.scrollLeft;
+      wst.scrollLeft = before + stp;
+      if (wst.scrollLeft === before) { target = null; raf = 0; return; }   /* at an end */
+      raf = requestAnimationFrame(step);
     });
   }, { passive: false, capture: true });
+
+  /* ── scrolling picks the book ──
+     When the strip comes to rest, the cover nearest its middle glides to the
+     centre and is shown, as if it had been clicked: no click needed. Not while
+     a finger is still down, and not for the glides we start ourselves. */
+  var restT = 0, down = false, userAt = 0, drawnAt = 0;
+  function byUser() { userAt = Date.now(); }
+  function nearest(st) {
+    var mid = st.scrollLeft + st.clientWidth / 2, best = null, bd = 1e9;
+    st.querySelectorAll("img[data-zoom]").forEach(function (im) {
+      var d = Math.abs(im.offsetLeft + im.offsetWidth / 2 - mid);
+      if (d < bd) { bd = d; best = im; }
+    });
+    return best;
+  }
+  function rest(st) {
+    if (down || target != null || !st.isConnected) return;
+    /* only a scroll the reader made: not the library's own centring, not a
+       glide we started, and not in the moment after the window was redrawn */
+    if (Date.now() - userAt > 3000 || Date.now() - drawnAt < 500) return;
+    userAt = 0;
+    var im = nearest(st);
+    if (!im || im.getAttribute("aria-current") === "true") return;
+    var left = im.offsetLeft + im.offsetWidth / 2 - st.clientWidth / 2;
+    st.scrollTo({ left: left, behavior: "smooth" });
+    setTimeout(function () { if (im.isConnected) im.click(); }, 260);
+  }
+  document.addEventListener("scroll", function (e) {
+    var st = e.target;
+    if (!st || !st.classList || !st.classList.contains("zoom-strip") || !st.closest("#royaLibrary .zoom.is-full")) return;
+    clearTimeout(restT);
+    restT = setTimeout(function () { rest(st); }, 180);
+  }, { passive: true, capture: true });
+  document.addEventListener("touchstart", function (e) { if (e.target.closest && e.target.closest(".zoom-strip")) { down = true; byUser(); } }, { passive: true, capture: true });
+  document.addEventListener("touchmove", function (e) { if (down) byUser(); }, { passive: true, capture: true });
+  document.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse" && e.target.classList && e.target.classList.contains("zoom-strip")) byUser(); }, { passive: true, capture: true });
+  document.addEventListener("touchend", function (e) {
+    if (!down) return; down = false;
+    var st = ROOT.querySelector(".zoom.is-full .zoom-strip");
+    if (st) { clearTimeout(restT); restT = setTimeout(function () { rest(st); }, 220); }
+  }, { passive: true, capture: true });
+
+  /* ── the strip on a phone held upright ──
+     There the whole window is turned a quarter (style.css), and the browser
+     will not scroll a turned strip under a finger. So the strip follows the
+     finger itself — along the window's own axis — and coasts to a stop when
+     it is let go, after which it settles on a book as any scroll does.
+     libfeat.css gives the turned strip touch-action:none for this. */
+  function isTurned(z) {
+    var t = z && getComputedStyle(z).transform;
+    return !!t && t !== "none" && /matrix\([^,]+,\s*-?1(\.0+)?,/.test(t);
+  }
+  var tst = null, tp = 0, tv = 0, tt = 0, coast = 0;
+  document.addEventListener("touchstart", function (e) {
+    var st = e.target.closest && e.target.closest("#royaLibrary .zoom.is-full .zoom-strip");
+    if (!st || e.touches.length !== 1 || !isTurned(st.closest(".zoom"))) { tst = null; return; }
+    if (coast) { cancelAnimationFrame(coast); coast = 0; }
+    tst = st; tp = e.touches[0].clientY; tv = 0; tt = performance.now();
+  }, { passive: true, capture: true });
+  document.addEventListener("touchmove", function (e) {
+    if (!tst) return;
+    var y = e.touches[0].clientY, now = performance.now();
+    var d = y - tp;                    /* the window's +x is the screen's +y */
+    tst.scrollLeft -= d;
+    tv = -d / Math.max(1, now - tt);   /* px per ms */
+    tp = y; tt = now; byUser();
+  }, { passive: true, capture: true });
+  document.addEventListener("touchend", function () {
+    if (!tst) return;
+    var st = tst; tst = null;
+    var v = tv * 16;                   /* px per frame */
+    if (Math.abs(v) < 1) return;
+    coast = requestAnimationFrame(function go() {
+      if (!st.isConnected) { coast = 0; return; }
+      var before = st.scrollLeft;
+      st.scrollLeft = before + v; v *= 0.94; byUser();
+      if (Math.abs(v) < 0.6 || st.scrollLeft === before) { coast = 0; return; }
+      coast = requestAnimationFrame(go);
+    });
+  }, { passive: true, capture: true });
+
+  /* ── a swipe on the picture steps to the next or previous book ──
+     One finger, mostly sideways, at least 45px, and only while the picture
+     is not magnified (then a drag pans it, script.js). In a phone held
+     upright the window is turned a quarter, so the swipe is read along the
+     window's own axis. */
+  var sx = 0, sy = 0, sOn = false;
+  document.addEventListener("touchstart", function (e) {
+    sOn = false;
+    if (e.touches.length !== 1) return;
+    var pl = e.target.closest && e.target.closest("#royaLibrary .zoom.is-full .zoom-plate");
+    if (!pl || pl.closest(".zoom").dataset.rlZoom === "1") return;
+    sOn = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true, capture: true });
+  document.addEventListener("touchend", function (e) {
+    if (!sOn) return; sOn = false;
+    var z = ROOT.querySelector(".zoom.is-full"); if (!z) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    var t = getComputedStyle(z).transform;
+    var turned = !!t && t !== "none" && /matrix\([^,]+,\s*-?1(\.0+)?,/.test(t);   /* turned a quarter */
+    var along = turned ? dy : dx, across = turned ? dx : dy;
+    if (Math.abs(along) < 45 || Math.abs(along) < Math.abs(across) * 1.3) return;
+    var nav = z.querySelector(along < 0 ? ".zoom-nav.rot-l" : ".zoom-nav.rot-r");
+    if (nav) nav.click();
+  }, { passive: true, capture: true });
 }());
 
 /* ── The enlarged view fits the part of the screen you can see ──
