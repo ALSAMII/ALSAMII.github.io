@@ -1,0 +1,119 @@
+/* ══════════════════ THE LIBRARY'S FEATURE ROW (Option D) ══════════════════
+   Version 1 · last updated 2026-12-17 07:09 PST
+   Served as assets/libfeat/libfeat.js?v=1 — keep the two numbers equal.
+
+   In the cards view the first book of the list stands on its own above the
+   wall: its cover, a small line (New · No. · reading time · series), the
+   title in Cormorant, the hook in italic, and Read the story (and Listen,
+   when it has a narration). Sorted Newest with no filter that is the newest
+   book; sorted or filtered any other way it is whichever book comes first.
+   The book is then left out of the wall below so it is not shown twice.
+
+   WHY THIS IS A SEPARATE FILE
+   Like assets/libbar, it rearranges what library/roya-library.js draws
+   (generated; must not be hand-edited) from outside. Every control here
+   carries the library's own data- attributes (data-rec, data-sheet,
+   data-read, data-listen, data-zoom), so the library's document-level click
+   handler does the work exactly as it does on a card. The title is plain
+   text, so assets/bookmeta adds the 18+ seal and the Persian or Japanese
+   line to it the same way it does everywhere else.
+
+   HOW IT SURVIVES A REDRAW
+   The library rewrites the stage on every change, so after each draw the
+   row is put back (a MutationObserver, synchronous, before paint). Putting
+   it back is idempotent: if the row already shows the right book nothing
+   is touched, which is also what stops it answering its own mutations.
+   Taking it off again is deleting its two lines in index.html.
+   ──────────────────────────────────────────────────────────────────── */
+
+(function libFeat() {
+  "use strict";
+
+  var ROOT = document.getElementById("royaLibrary");
+  if (!ROOT) return;
+
+  var MAX = 0;
+  try { STORIES.forEach(function (s) { if (s.num > MAX) MAX = s.num; }); } catch (e) {}
+
+  var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+  var LISTEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg>';
+
+  function txt(el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
+
+  /* one wall: [grid, card selector, open attribute, title, hook, meta] */
+  var WALLS = [
+    [".grid:not(.is-list)", ".bcard", "rec", ".bcard-ti", ".bcard-hook", ".bcard-meta"],
+    [".mob-grid:not(.is-rows)", ".mcard", "sheet", ".mcard-ti", ".mcard-hook", ".mcard-meta"]
+  ];
+
+  function build(w, grid) {
+    var card = grid.querySelector(w[1]);
+    if (!card) return null;
+    var n = +card.dataset[w[2]];
+    var img = card.querySelector("img");
+    var title = txt(card.querySelector(w[3]));
+    /* the card's title may already carry bookmeta's marks; take the bare title */
+    var t0 = card.querySelector(w[3]);
+    if (t0 && t0.firstChild && t0.firstChild.nodeType === 3) title = t0.firstChild.nodeValue.trim();
+    var hook = txt(card.querySelector(w[4])).replace(/\.$/, "");
+    var meta = card.querySelectorAll(w[5] + " span");
+    var rt = meta.length ? txt(meta[0]) : "";
+    var series = meta.length > 2 ? txt(meta[meta.length - 1]) : "";
+    var listen = card.querySelector("[data-listen]");
+
+    var kick = (n === MAX ? "New \u00b7 " : "") + "No. " + n +
+               (rt ? " \u00b7 " + rt : "") +
+               (series && !/^stand ?alone$/i.test(series) ? " \u00b7 " + series : "");
+
+    var f = document.createElement("div");
+    f.className = "rl-feat";
+    f.dataset.n = String(n);
+    f.innerHTML =
+      '<button class="rl-feat-cov" type="button" data-' + w[2] + '="' + n + '" aria-label="Open ' + title.replace(/"/g, "&quot;") + '">' +
+        '<img alt="" src="' + (img ? img.getAttribute("src") : "") + '">' +
+      '</button>' +
+      '<div class="rl-feat-body">' +
+        '<p class="rl-feat-k"></p>' +
+        '<h3 class="rl-feat-t"><span class="rl-feat-tl" role="button" tabindex="0" data-' + w[2] + '="' + n + '"></span></h3>' +
+        '<p class="rl-feat-h"></p>' +
+        '<div class="rl-feat-acts">' +
+          '<span class="rl-feat-read" role="button" tabindex="0" data-read="' + n + '">Read the story ' + ARROW + '</span>' +
+          (listen ? '<span class="rl-feat-listen" role="button" tabindex="0" data-listen="' + n + '">' + LISTEN + ' Listen</span>' : '') +
+        '</div>' +
+      '</div>';
+    f.querySelector(".rl-feat-k").textContent = kick;
+    f.querySelector(".rl-feat-tl").textContent = title;
+    f.querySelector(".rl-feat-h").textContent = hook;
+    card.classList.add("rl-featured");
+    return f;
+  }
+
+  function apply() {
+    var keep = [];
+    WALLS.forEach(function (w) {
+      var grid = ROOT.querySelector(w[0]);
+      if (!grid) return;
+      var prev = grid.previousElementSibling;
+      var have = prev && prev.classList.contains("rl-feat") ? prev : null;
+      var first = grid.querySelector(w[1]);
+      if (!first) return;
+      var n = first.dataset[w[2]];
+      if (have && have.dataset.n === n && first.classList.contains("rl-featured")) { keep.push(have); return; }
+      if (have) have.remove();
+      grid.querySelectorAll(".rl-featured").forEach(function (c) { c.classList.remove("rl-featured"); });
+      var f = build(w, grid);
+      if (f) { grid.parentNode.insertBefore(f, grid); keep.push(f); }
+    });
+    /* rows left from a wall that is no longer drawn (list view, a search with no results) */
+    ROOT.querySelectorAll(".rl-feat").forEach(function (x) { if (keep.indexOf(x) < 0) x.remove(); });
+  }
+
+  var busy = false;
+  var mo = new MutationObserver(function () {
+    if (busy) return;
+    busy = true;
+    try { apply(); } finally { busy = false; }
+  });
+  mo.observe(ROOT, { childList: true, subtree: true });
+  apply();
+}());
