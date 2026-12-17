@@ -1,7 +1,9 @@
 /* ══════════════════ THE LIBRARY'S FEATURE ROW (Option D) ══════════════════
-   Version 2 · last updated 2026-12-17 07:13 PST — the enlarged view's cover column ripples under the pointer (stripRipple, at the end)
+   Version 4 · last updated 2026-12-17 08:09 PST — on a phone held sideways the enlarged view fits the visible screen (fitZoom, at the end)
+   Before: Version 3 · 2026-12-17 07:59 PST — Read the story carries a text arrow, as Start the series does
+   Before: Version 2 · 2026-12-17 07:13 PST — the enlarged view's cover column ripples under the pointer (stripRipple, at the end)
    Before: Version 1 · 2026-12-17 07:09 PST — the feature row
-   Served as assets/libfeat/libfeat.js?v=2 — keep the two numbers equal.
+   Served as assets/libfeat/libfeat.js?v=4 — keep the two numbers equal.
 
    In the cards view the first book of the list stands on its own above the
    wall: its cover, a small line (New · No. · reading time · series), the
@@ -36,7 +38,6 @@
   var MAX = 0;
   try { STORIES.forEach(function (s) { if (s.num > MAX) MAX = s.num; }); } catch (e) {}
 
-  var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
   var LISTEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg>';
 
   function txt(el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
@@ -78,7 +79,7 @@
         '<h3 class="rl-feat-t"><span class="rl-feat-tl" role="button" tabindex="0" data-' + w[2] + '="' + n + '"></span></h3>' +
         '<p class="rl-feat-h"></p>' +
         '<div class="rl-feat-acts">' +
-          '<span class="rl-feat-read" role="button" tabindex="0" data-read="' + n + '">Read the story ' + ARROW + '</span>' +
+          '<span class="rl-feat-read" role="button" tabindex="0" data-read="' + n + '">Read the story<span class="rl-arr" aria-hidden="true">\u2192</span></span>' +
           (listen ? '<span class="rl-feat-listen" role="button" tabindex="0" data-listen="' + n + '">' + LISTEN + ' Listen</span>' : '') +
         '</div>' +
       '</div>';
@@ -164,4 +165,56 @@
   }, { passive: true });
   document.addEventListener("scroll", function () { if (lastStrip && !raf) raf = requestAnimationFrame(paint); }, { passive: true, capture: true });
   document.addEventListener("pointerleave", function () { clear(lastStrip); lastStrip = null; lastY = null; });
+}());
+
+/* ── The enlarged view fits the part of the screen you can see ──
+   Added in v4. On an iPhone held sideways Safari keeps a band at each side
+   for the camera and the rounded corners, and the page (initial-scale 0.85,
+   no width) is laid out wider than what is shown between them: the overlay,
+   sized to the page, ran past the right-hand band and the column of covers
+   was cut off. When the visible area (visualViewport) is smaller than the
+   page's, the overlay's fixed box is set to exactly that area; when they
+   match (every desktop, and phones held upright) nothing is touched. The box
+   is the overlay itself, or the phone layout's .phone-over that holds it. */
+(function fitZoom() {
+  "use strict";
+  var ROOT = document.getElementById("royaLibrary");
+  var vv = window.visualViewport;
+  if (!ROOT || !vv) return;
+  var PROPS = ["left", "top", "width", "height", "right", "bottom", "inset"];
+  var touched = null;
+
+  function box(z) {
+    if (getComputedStyle(z).position === "fixed") return z;
+    var p = z.closest(".phone-over");
+    return p && getComputedStyle(p).position === "fixed" ? p : null;
+  }
+  function reset() {
+    if (touched) PROPS.forEach(function (k) { touched.style.removeProperty(k); });
+    touched = null;
+  }
+  function fit() {
+    var z = ROOT.querySelector(".zoom.is-full");
+    if (!z) { reset(); return; }
+    var b = box(z);
+    if (!b) { reset(); return; }
+    var de = document.documentElement;
+    var lw = de.clientWidth, lh = window.innerHeight;
+    var off = vv.offsetLeft || vv.offsetTop;
+    var smaller = vv.width < lw - 2 || vv.height < lh - 2;
+    if (!off && !smaller) { reset(); return; }
+    if (touched && touched !== b) reset();
+    touched = b;
+    b.style.setProperty("inset", "auto");
+    b.style.setProperty("left", vv.offsetLeft + "px");
+    b.style.setProperty("top", vv.offsetTop + "px");
+    b.style.setProperty("width", vv.width + "px");
+    b.style.setProperty("height", vv.height + "px");
+  }
+  var raf = 0;
+  function soon() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; fit(); }); }
+  new MutationObserver(soon).observe(ROOT, { childList: true, subtree: true });
+  vv.addEventListener("resize", soon);
+  vv.addEventListener("scroll", soon);
+  window.addEventListener("orientationchange", function () { setTimeout(soon, 250); });
 }());

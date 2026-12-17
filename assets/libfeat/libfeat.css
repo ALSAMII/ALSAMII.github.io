@@ -1,9 +1,10 @@
 /* ══════════════════ THE LIBRARY'S FEATURE ROW AND CLEAN WALL (Option D) ══════════════════
-   Version 2 · last updated 2026-12-17 07:26 PST — the wall back to its old size and worn frame (only the
-   filter and the line pattern stay off); the row's cover in the same frame; Read the story as a gilt
-   ticket; on a phone, space between the filter bar and the row
+   Version 3 · last updated 2026-12-17 07:59 PST — Read the story set exactly as About's Start the series
+   Before: Version 2 · 2026-12-17 07:26 PST — the wall back to its old size and worn frame (only the
+   filter and the line pattern stay off); the row's cover in the same frame; Read the story as About's
+   Start the series; on a phone, space between the filter bar and the row
    Before: Version 1 · 2026-12-17 07:09 PST
-   Served as assets/libfeat/libfeat.css?v=2 — keep the two numbers equal.
+   Served as assets/libfeat/libfeat.css?v=3 — keep the two numbers equal.
 
    Two things, both in the cards view only (the Rows view is not touched):
 
@@ -70,37 +71,27 @@ html #royaLibrary#royaLibrary .rl-feat-h{
   color: var(--dust, #a8987a);
 }
 html #royaLibrary#royaLibrary .rl-feat-acts{ display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
-/* Read the story: a small gilt ticket — a bronze field with a fine inner
-   rule, the words in dark ink, the arrow easing forward on hover. Listen is
-   its outlined twin. */
+/* Read the story is set exactly as About's "Start the series" (style.css,
+   .rs-cta, Version 86): a muted bronze fill, dark lettering in the condensed
+   face, no glow, a touch lighter on hover, the arrow easing forward.
+   Listen is its outlined twin in the same size. */
 html #royaLibrary#royaLibrary .rl-feat-read,
 html #royaLibrary#royaLibrary .rl-feat-listen{
-  position: relative; display: inline-flex; align-items: center; gap: .6rem; cursor: pointer;
-  font-family: var(--sans, "Jost", sans-serif); font-size: .75rem; font-weight: 600;
-  letter-spacing: .2em; text-transform: uppercase; line-height: 1;
-  padding: .85rem 1.25rem .8rem 1.35rem; border-radius: 2px;
-  transition: background .2s, color .2s, box-shadow .2s, transform .2s;
+  display: inline-flex; align-items: center; justify-content: center; gap: .75em; cursor: pointer;
+  min-height: 2.9rem; padding: 0 1.25rem; border-radius: 3px;
+  font-family: var(--cond); font-weight: 600; font-size: .72rem;
+  letter-spacing: .18em; text-transform: uppercase; line-height: 1;
+  transition: background-color .2s, border-color .2s, color .2s;
 }
-html #royaLibrary#royaLibrary .rl-feat-read{
-  color: #1a120a;
-  background: linear-gradient(180deg, #d7ae68 0%, #b88b4a 52%, #9c7339 100%);
-  box-shadow: inset 0 0 0 1px rgba(26,18,10,.55), inset 0 0 0 3px rgba(240,214,160,.45),
-              0 6px 16px rgba(0,0,0,.55), 0 0 22px rgba(199,148,61,.18);
-  text-shadow: 0 1px 0 rgba(255,236,196,.35);
-}
-html #royaLibrary#royaLibrary .rl-feat-read:hover{
-  background: linear-gradient(180deg, #e6c07a 0%, #c99a55 52%, #a97d3f 100%);
-  box-shadow: inset 0 0 0 1px rgba(26,18,10,.55), inset 0 0 0 3px rgba(255,232,186,.6),
-              0 8px 20px rgba(0,0,0,.6), 0 0 30px rgba(226,184,98,.32);
-  transform: translateY(-1px);
-}
-html #royaLibrary#royaLibrary .rl-feat-read svg{ transition: transform .2s; }
-html #royaLibrary#royaLibrary .rl-feat-read:hover svg{ transform: translateX(3px); }
-html #royaLibrary#royaLibrary .rl-feat-listen{
-  color: #e2b862; background: rgba(12,10,7,.6);
-  box-shadow: inset 0 0 0 1px rgba(226,184,98,.65), inset 0 0 0 3px rgba(12,10,7,.9), inset 0 0 0 4px rgba(226,184,98,.25);
-}
-html #royaLibrary#royaLibrary .rl-feat-listen:hover{ background: rgba(226,184,98,.12); color: #f0cf86; }
+html #royaLibrary#royaLibrary .rl-feat-read{ color: #17110a; background: #9c7d52; border: 1px solid #9c7d52; }
+html #royaLibrary#royaLibrary .rl-feat-read:hover,
+html #royaLibrary#royaLibrary .rl-feat-read:focus-visible{ color: #17110a; background: #ad8d60; border-color: #ad8d60; }
+html #royaLibrary#royaLibrary .rl-feat-read .rl-arr{ transition: transform .2s; }
+html #royaLibrary#royaLibrary .rl-feat-read:hover .rl-arr{ transform: translateX(3px); }
+html #royaLibrary#royaLibrary .rl-feat-listen{ color: var(--ochre); background: none; border: 1px solid var(--ochre); }
+html #royaLibrary#royaLibrary .rl-feat-listen:hover,
+html #royaLibrary#royaLibrary .rl-feat-listen:focus-visible{ color: var(--gold-lt); border-color: var(--gold-lt); }
+@media (prefers-reduced-motion: reduce){ html #royaLibrary#royaLibrary .rl-feat-read .rl-arr{ transition: none } }
 html #royaLibrary#royaLibrary .rl-feat svg{ width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* phone: a smaller cover beside the words, the hook held to three lines */
@@ -115,8 +106,6 @@ html #royaLibrary#royaLibrary .rl-feat svg{ width: 1rem; height: 1rem; fill: non
     font-size: .9375rem; margin: .3rem 0 .6rem;
     display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
   }
-  html #royaLibrary#royaLibrary .rl-feat-read,
-  html #royaLibrary#royaLibrary .rl-feat-listen{ font-size: .6875rem; padding: .7rem .95rem .65rem 1.05rem; letter-spacing: .16em; }
   html #royaLibrary#royaLibrary .rl-feat-cov{ border-width: 6px; }
 }
 
@@ -124,4 +113,3 @@ html #royaLibrary#royaLibrary .rl-feat svg{ width: 1rem; height: 1rem; fill: non
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .rl-feat-t{ color: #241c0f; }
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .rl-feat-h{ color: #6d5c3e; }
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .rl-feat-k{ color: #8a6420; }
-:root[data-lt="light-off"] #royaLibrary#royaLibrary .rl-feat-listen{ color: #6b4c17; background: rgba(247,241,226,.7); }
