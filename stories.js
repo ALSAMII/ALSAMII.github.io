@@ -1,4 +1,5 @@
-/* Version 494 · last updated 2026-12-16 14:39 PST — narrations for No. 125 (3 h 39 m) and No. 127 (5 h 17 m)
+/* Version 495 · last updated 2026-12-17 05:38 PST — No. 128 Enough the Day You Were Born (adult), Hungry Ghosts book four; the series' Library synopsis matches its Start a series one
+   Before: Version 494 · 2026-12-16 14:39 PST — narrations for No. 125 (3 h 39 m) and No. 127 (5 h 17 m)
    Before: Version 493 · 2026-12-15 19:35 PST — No. 127's Japanese title 入れ墨 (ja:)
    Before: Version 492 · 2026-12-15 19:05 PST — No. 127 Irezumi (adult), Hungry Ghosts book three; No. 125's synopsis (Option 2)
    Before: Version 491 · 2026-12-15 04:48 PST — No. 125 Kiss the Joy as It Flies (adult), Hungry Ghosts book two
@@ -1699,6 +1700,19 @@ const STORIES = [
     audio: "https://f005.backblazeb2.com/file/roya-audio/127.mp3",
     runtime: 317,
     synopsis: "Irezumi is Japanese for ink put in: once the black ring branded on a thief\u2019s arm, later the art people chose, paid for and hid under their clothes for life. Naomi Hart, fourteen months a widow, walks into a Los Angeles studio with no sign and asks Reza Tavakoli to copy her husband\u2019s back piece onto her own skin, line for line. Two hundred hours under one lamp. The needle learns her, and she learns what she wants. The eyes go in last."
+  },
+  {
+    num: 128,
+    title: "Enough the Day You Were Born",
+    /* For adult readers (assets/bookmeta). No second-language title. */
+    adult: true,
+    words: "62,800 words",
+    hook: "Twin brothers, two silver baby cups, and the first loaf of the day torn in three at four in the morning",
+    door: "Rite",
+    room: "The Bakery on Sherman Way — a steel counter in Van Nuys between a tyre shop and a dress shop, the warmest room in the Valley from two in the morning until ten",
+    key: "The Silver Cups — two baby cups hammered in Tehran in 1974 for the twins, one dented, one perfect, shining on a care-home windowsill",
+    notes: [2, 2, 3],
+    synopsis: "The title is what a mother says over a silver baby cup: you were enough the day you were born, before you won or lost a single thing. Daniel Sohrabi lost everything one decision at a time \u2014 four restaurants, the house, the name \u2014 and now shapes bread through the night in a Van Nuys bakery, writing three small things in a notebook before he sleeps. Then his twin calls. Arash never failed, and he is raising thirty floors of dark glass on the lot where Daniel\u2019s first restaurant stood. All Daniel has to do is want something again."
   }
 ];
 
@@ -2020,8 +2034,10 @@ const TRILOGIES = [
     /* 125 is the second book although its number is lower: Chew Z set the
        order, 126 then 125. 127 is the third: its own note names the gaki,
        the hungry ghost whose throat is a needle. Numbered (the default),
-       so each card says "Hungry Ghosts \u00b7 3 of 3". */
-    books: [126, 125, 127],
-    synopsis: "In the old stories a hungry ghost has a belly as wide as a valley and a throat as thin as a needle: it wants without end and can swallow nothing. These are books about wanting what a family, a faith or a city has ruled out, and living beside that want in silence, in the same rooms, for years. Stories for adult readers."
+       so each card says "Hungry Ghosts \u00b7 N of 4". 128 is the fourth
+       (2026-12-16): its note names the series, the ghost with the great
+       belly and the narrow throat. */
+    books: [126, 125, 127, 128],
+    synopsis: "Two big-bellied figures stand in the Buddhist telling. Budai, the laughing monk, is round with contentment: he has had enough. The gaki, the hungry ghost, has a belly as wide as a valley and a throat as thin as a needle: it wants without end and can swallow nothing. Once a year families leave a bowl out for it. These books live between the two. Pain, seduction, pleasure and grief are what make us feel human; they hold us to the moment we are in, even as we are taught to hide them. For adult readers."
   }
 ];
