@@ -1,5 +1,6 @@
 /* ══════════════════ THE LIBRARY'S FEATURE ROW (Option D) ══════════════════
-   Version 8 · last updated 2026-12-17 12:19 PST — the filmstrip starts at the arrows (no half-width gap at the ends); no fade over an end cover; the strip only picks a book by resting away from its ends
+   Version 9 · last updated 2026-12-17 18:16 PST — the feature row says New only on the whole catalogue, not with a series picked
+   Before: Version 8 · 2026-12-17 12:19 PST — the filmstrip starts at the arrows (no half-width gap at the ends); no fade over an end cover; the strip only picks a book by resting away from its ends
    Before: Version 7 · 2026-12-17 09:23 PST — no track along the foot of the filmstrip
    Before: Version 6 · 2026-12-17 09:03 PST — the filmstrip scrolls smoothly (a trackpad 1:1, a wheel eased, no back-and-forth), picks the book it comes to rest on, and a swipe on the picture steps books; the strip follows the finger on a phone held upright
    Before: Version 5 · 2026-12-17 08:34 PST — the enlarged view's filmstrip (enlargedStrip): numbers, the gold track, a smooth glide; the ripple is gone with the column
@@ -7,7 +8,7 @@
    Before: Version 3 · 2026-12-17 07:59 PST — Read the story carries a text arrow, as Start the series does
    Before: Version 2 · 2026-12-17 07:13 PST — the enlarged view's cover column ripples under the pointer (stripRipple, at the end)
    Before: Version 1 · 2026-12-17 07:09 PST — the feature row
-   Served as assets/libfeat/libfeat.js?v=8 — keep the two numbers equal.
+   Served as assets/libfeat/libfeat.js?v=9 — keep the two numbers equal.
 
    In the cards view the first book of the list stands on its own above the
    wall: its cover, a small line (New · No. · reading time · series), the
@@ -46,6 +47,18 @@
 
   function txt(el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
 
+  /* is a series (or the stand-alones) picked? The library bar's series
+     control (assets/libbar) carries .is-set when one is, on desktop and phone
+     alike; without that module, the rail's pressed row or the phone button. */
+  function filtered() {
+    var lb = ROOT.querySelector(".lb-series");
+    if (lb) return lb.classList.contains("is-set");
+    var on = ROOT.querySelector('.side [data-filter][aria-pressed="true"]');
+    if (on) return on.getAttribute("data-filter") !== "all";
+    var pb = ROOT.querySelector(".pick-btn span");
+    return !!pb && !/:\s*All\s*$/.test(pb.textContent);
+  }
+
   /* one wall: [grid, card selector, open attribute, title, hook, meta] */
   var WALLS = [
     [".grid:not(.is-list)", ".bcard", "rec", ".bcard-ti", ".bcard-hook", ".bcard-meta"],
@@ -67,13 +80,16 @@
     var series = meta.length > 2 ? txt(meta[meta.length - 1]) : "";
     var listen = card.querySelector("[data-listen]");
 
-    var kick = (n === MAX ? "New \u00b7 " : "") + "No. " + n +
+    /* "New" only on the whole catalogue: with a series (or the stand-alones)
+       picked, the row is simply that list's first book */
+    var kick = (n === MAX && !filtered() ? "New \u00b7 " : "") + "No. " + n +
                (rt ? " \u00b7 " + rt : "") +
                (series && !/^stand ?alone$/i.test(series) ? " \u00b7 " + series : "");
 
     var f = document.createElement("div");
     f.className = "rl-feat";
     f.dataset.n = String(n);
+    f.dataset.f = filtered() ? "1" : "0";
     f.innerHTML =
       '<button class="rl-feat-cov" type="button" data-' + w[2] + '="' + n + '" aria-label="Open ' + title.replace(/"/g, "&quot;") + '">' +
         '<img alt="" src="' + (img ? img.getAttribute("src") : "") + '">' +
@@ -104,7 +120,7 @@
       var first = grid.querySelector(w[1]);
       if (!first) return;
       var n = first.dataset[w[2]];
-      if (have && have.dataset.n === n && first.classList.contains("rl-featured")) { keep.push(have); return; }
+      if (have && have.dataset.n === n && have.dataset.f === (filtered() ? "1" : "0") && first.classList.contains("rl-featured")) { keep.push(have); return; }
       if (have) have.remove();
       grid.querySelectorAll(".rl-featured").forEach(function (c) { c.classList.remove("rl-featured"); });
       var f = build(w, grid);
