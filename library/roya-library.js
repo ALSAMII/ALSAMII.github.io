@@ -1,5 +1,6 @@
 /* Roya Library — the section that replaces All Covers.
-   Version 147 · last updated 2026-12-15 20:02 PST — COVER_V: a replaced library cover gets ?v= so browsers fetch the new one (No. 127, brighter and more vibrant, ?v=3) (hand edit; carry it over if this file is regenerated)
+   Version 148 · last updated 2026-12-17 18:16 PST — SERIES_SYN: the Hungry Ghosts panel (lede, cap, body, and its mark: a full disc and an empty ring on a needle-thin line) (hand edit; carry it over if this file is regenerated)
+   Before: Version 147 · 2026-12-15 20:02 PST — COVER_V: a replaced library cover gets ?v= so browsers fetch the new one (No. 127, brighter and more vibrant, ?v=3) (hand edit; carry it over if this file is regenerated)
    Before: Version 146 · 2026-11-19 20:45 PST — No. 119 replaces No. 26 in Pick a door · Noir (hand edit; carry it over if this file is regenerated)
    Cut from the sandbox by build-integration.py. Do not hand-edit:
    the next build overwrites it, and the sandbox is the source. */
@@ -300,6 +301,12 @@ function sidebar(){
    thing only that series could put there. Its colours are CSS variables so the
    light theme can restate them rather than having a second copy of the markup. */
 const SERIES_SYN = {
+  "Hungry Ghosts": {
+    lede: "In the Buddhist telling there are two big-bellied figures. Budai, the laughing monk, is round with contentment: he has had enough, and it shows. The gaki, the hungry ghost, has a belly as wide as a valley and a throat as thin as a needle — it wants without end and can swallow nothing, and once a year families leave a bowl of rice out for it. Put plainly, a hungry ghost is a want that no amount can fill. Four books about people who stand between the two, and about what they finally let themselves want:",
+    cap:  "a belly round with enough, and a throat as thin as a needle",
+    body: "The way out is a rite kept with the body — a needle under a single lamp, the first loaf of the night, the hour after lunch when a Tehran house lies down — or, once, a small pink stone. What opens it is a want the person was taught to hide: pain, seduction, pleasure, grief. The room is the moment itself, held so close there is no past and no future in it. A Tehran flat in a summer of power cuts, a clinic on Wilshire, a studio on Sawtelle, a bakery in Van Nuys at four in the morning: four books that never meet, sharing one hunger. They are written for adult readers, and none of them looks away.",
+    dev:  "<div class=\"sv-row\" style=\"height:22px\"><i class=\"sv-gap\"></i><i class=\"sv-dot\" style=\"width:14px;height:14px;background:var(--sv-hi)\"></i><i class=\"sv-gap\" style=\"flex:1.6 1 0;height:1px;background:var(--sv-faint);opacity:.7\"></i><i class=\"sv-ring\" style=\"width:15px;height:15px;border:1.3px solid var(--sv-soft)\"></i><i class=\"sv-gap\" style=\"flex:.5 1 0\"></i></div>"
+  },
   "Here Be Delos": {
     lede: "On the oldest maps the edge of the known world carried a warning: where the mapmakers had not been, they wrote hic sunt dracones — here are dragons. These books keep the warning and change the creature. Delos is Greek for clear, visible, plain to see; it is also the second half of psychedelic, the word a psychiatrist built in 1956 out of psyche, the mind, and delos, made visible. And Delos is an island that drifted, unfixed and too hard to see for anyone to find, until four pillars rose out of the sea floor and held it still — and the sailors named it the one that can be seen. Each book follows one person and one substance, and the substance drifts through the life unnamed:",
     cap:  "a coastline that wanders, and the one place where it stops",
