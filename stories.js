@@ -1,4 +1,5 @@
-/* Version 495 · last updated 2026-12-17 05:38 PST — No. 128 Enough the Day You Were Born (adult), Hungry Ghosts book four; the series' Library synopsis matches its Start a series one
+/* Version 496 · last updated 2026-12-19 11:33 PST — narration for No. 128 (6 h 44 m, 18 s intro)
+   Before: Version 495 · 2026-12-17 05:38 PST — No. 128 Enough the Day You Were Born (adult), Hungry Ghosts book four; the series' Library synopsis matches its Start a series one
    Before: Version 494 · 2026-12-16 14:39 PST — narrations for No. 125 (3 h 39 m) and No. 127 (5 h 17 m)
    Before: Version 493 · 2026-12-15 19:35 PST — No. 127's Japanese title 入れ墨 (ja:)
    Before: Version 492 · 2026-12-15 19:05 PST — No. 127 Irezumi (adult), Hungry Ghosts book three; No. 125's synopsis (Option 2)
@@ -1712,6 +1713,11 @@ const STORIES = [
     room: "The Bakery on Sherman Way — a steel counter in Van Nuys between a tyre shop and a dress shop, the warmest room in the Valley from two in the morning until ten",
     key: "The Silver Cups — two baby cups hammered in Tehran in 1974 for the twins, one dented, one perfect, shining on a care-home windowsill",
     notes: [2, 2, 3],
+    /* Narrated with ElevenLabs from an edited audio script (2026-12-19):
+       an 18-second intro before the first words; the read-along lights
+       only what is read aloud. */
+    audio: "https://f005.backblazeb2.com/file/roya-audio/128.mp3",
+    runtime: 404,
     synopsis: "The title is what a mother says over a silver baby cup: you were enough the day you were born, before you won or lost a single thing. Daniel Sohrabi lost everything one decision at a time \u2014 four restaurants, the house, the name \u2014 and now shapes bread through the night in a Van Nuys bakery, writing three small things in a notebook before he sleeps. Then his twin calls. Arash never failed, and he is raising thirty floors of dark glass on the lot where Daniel\u2019s first restaurant stood. All Daniel has to do is want something again."
   }
 ];

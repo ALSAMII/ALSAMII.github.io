@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 78 · last updated 2026-12-16 20:19 PST — Start a series: Hungry Ghosts' new synopsis (Budai and the gaki; pain, seduction, pleasure, grief; ends "even as we are taught to hide them")
+   Version 79 · last updated 2026-12-19 04:25 PST — Start a series: each series' line says whether its books stand alone or are best read in order (order:; in order: Delgoshā, Unheard House, Anahita)
+   Before: Version 78 · 2026-12-16 20:19 PST — Start a series: Hungry Ghosts' new synopsis (Budai and the gaki; pain, seduction, pleasure, grief; ends "even as we are taught to hide them")
    Before: Version 77 · 2026-12-16 09:49 PST — Listen/reader: scrolling by hand stops the page following the narration (a pill leads back); a Chapters list jumps the page and the recording to any heading
    Before: Version 76 · 2026-12-15 20:52 PST — Start a series: Hungry Ghosts moved to the top, above Here Be Delos
    Before: Version 75 · 2026-12-15 20:46 PST — Start a series: Hungry Ghosts, last, with its own plate (series-hungry-row-1) and its line: a thread through a needle's eye, with a travelling glint; an 18+ seal beside an adult series' title (adult: true)
@@ -2179,6 +2180,7 @@
            the hungry ghost, reaching; on the table Budai laughing beside the
            offering, the candle and the ring she has taken off. */
         { key: "Hungry Ghosts",
+          order: "each stands alone",
           adult: true,
           art: "assets/series-hungry-row-1.webp",
           eyebrow: "Wanting without end",
@@ -2192,6 +2194,7 @@
                + "make us feel human; they hold us to the moment we are in, even "
                + "as we are taught to hide them. For adult readers." },
         { key: "Here Be Delos",
+          order: "each stands alone",
           art: "assets/series-delos-row-1.webp",
           eyebrow: "Stranger than we can suppose",
           start: 100,
@@ -2206,6 +2209,7 @@
                + "everything: where it grows, who found it, what it does, what it "
                + "costs." },
         { key: "Come In, the Water Is Lovely",
+          order: "each stands alone",
           art: "assets/series-waters-row-1.webp",
           eyebrow: "Everything got better",
           start: 93,
@@ -2218,6 +2222,7 @@
                + "nothing is taken, nothing is hidden, and there is nobody left to be "
                + "angry with." },
         { key: "From the Delgosh\u0101",
+          order: "best read in order",
           fa: "\u062f\u0644\u06af\u0634\u0627",
           art: "assets/series-delgosha-row-1.webp",
           eyebrow: "Delgosh\u0101 means heart-opening",
@@ -2233,6 +2238,7 @@
                + "name famous worldwide, a machine everyone uses. On the last "
                + "day, he\u2019s asked to speak as himself." },
         { key: "From the Unsaid",
+          order: "each stands alone",
           fa: "\u0646\u0627\u06af\u0641\u062a\u0647",
           art: "assets/series-unsaid-row-1.webp",
           eyebrow: "Notice how little cruelty it takes",
@@ -2249,6 +2255,7 @@
            ChewZ's asking — which keeps the dedication the last thing in
            the section, where it was put. */
         { key: "The Water Ordeals",
+          order: "each stands alone",
           art: "assets/series-ordeals-row-1.webp",
           eyebrow: "Somebody came up. Somebody did not",
           start: 51,
@@ -2260,6 +2267,7 @@
                + "that costs, and about the catch in it: the only person who can "
                + "tell you what happened down there is the one who came up." },
         { key: "The Unheard House",
+          order: "best read in order",
           art: "assets/series-unheard-row-1.webp",
           eyebrow: "Further in than any of us get",
           start: 63,
@@ -2277,6 +2285,7 @@
            place a seventh row can go without making the Forough page a
            divider between six series and one. */
         { key: "Daughters of Anahita",
+          order: "best read in order",
           after: true,
           art: "assets/series-anahita-row-1.webp",
           eyebrow: "Nobody is bought. Nobody is threatened",
@@ -2304,7 +2313,7 @@
         return null;
       }
 
-      /* "4 stories \u00b7 about 6 hours read \u00b7 starts at No. 93".
+      /* "4 stories \u00b7 about 6 hours read \u00b7 each stands alone \u00b7 starts at No. 93".
          The hours are the sum of the books\u2019 own reading times at the
          200 wpm readingTime() uses everywhere else, rounded to the nearest
          half so the line reads as an estimate rather than a measurement. */
@@ -2318,8 +2327,11 @@
         });
         var h = Math.round(mins / 60 * 2) / 2;
         var hw = (h % 1 ? Math.floor(h) + "\u00bd" : String(h));
+        /* r.order: whether a book can be read on its own or the series is
+           one story best read from the start (2026-12-19, at ChewZ's asking) */
         return n + " stor" + (n === 1 ? "y" : "ies") +
                " \u00b7 about " + hw + " hour" + (h === 1 ? "" : "s") + " read" +
+               (r.order ? " \u00b7 " + r.order : "") +
                " \u00b7 starts at No. " + r.start;
       }
 
