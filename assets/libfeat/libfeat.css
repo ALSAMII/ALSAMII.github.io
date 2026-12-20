@@ -1,5 +1,6 @@
 /* ══════════════════ THE LIBRARY'S FEATURE ROW AND CLEAN WALL (Option D) ══════════════════
-   Version 7 · last updated 2026-12-17 12:19 PST — the filmstrip starts at the arrows: no half-width gap at the ends, no fade over an end cover
+   Version 8 · last updated 2026-12-19 22:45 PST — Read the story and Listen smaller (most of all on a phone), so the row breathes
+   Before: Version 7 · 2026-12-17 12:19 PST — the filmstrip starts at the arrows: no half-width gap at the ends, no fade over an end cover
    Before: Version 6 · 2026-12-17 09:23 PST — no track along the foot of the filmstrip
    Before: Version 5 · 2026-12-17 09:03 PST — the turned strip on a phone held upright is moved by libfeat.js (touch-action:none)
    Before: Version 4 · 2026-12-17 08:34 PST — the enlarged cover's compact filmstrip (end of file)
@@ -8,7 +9,7 @@
    filter and the line pattern stay off); the row's cover in the same frame; Read the story as About's
    Start the series; on a phone, space between the filter bar and the row
    Before: Version 1 · 2026-12-17 07:09 PST
-   Served as assets/libfeat/libfeat.css?v=7 — keep the two numbers equal.
+   Served as assets/libfeat/libfeat.css?v=8 — keep the two numbers equal.
 
    Two things, both in the cards view only (the Rows view is not touched):
 
@@ -82,9 +83,9 @@ html #royaLibrary#royaLibrary .rl-feat-acts{ display: flex; flex-wrap: wrap; gap
 html #royaLibrary#royaLibrary .rl-feat-read,
 html #royaLibrary#royaLibrary .rl-feat-listen{
   display: inline-flex; align-items: center; justify-content: center; gap: .75em; cursor: pointer;
-  min-height: 2.9rem; padding: 0 1.25rem; border-radius: 3px;
-  font-family: var(--cond); font-weight: 600; font-size: .72rem;
-  letter-spacing: .18em; text-transform: uppercase; line-height: 1;
+  min-height: 2.45rem; padding: 0 1.05rem; border-radius: 3px;
+  font-family: var(--cond); font-weight: 600; font-size: .66rem;
+  letter-spacing: .16em; text-transform: uppercase; line-height: 1;
   transition: background-color .2s, border-color .2s, color .2s;
 }
 html #royaLibrary#royaLibrary .rl-feat-read{ color: #17110a; background: #9c7d52; border: 1px solid #9c7d52; }
@@ -111,6 +112,14 @@ html #royaLibrary#royaLibrary .rl-feat svg{ width: 1rem; height: 1rem; fill: non
     display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
   }
   html #royaLibrary#royaLibrary .rl-feat-cov{ border-width: 6px; }
+  /* v8: the two buttons small and side by side, sized to their words */
+  html #royaLibrary#royaLibrary .rl-feat-acts{ gap: .45rem; }
+  html #royaLibrary#royaLibrary .rl-feat-read,
+  html #royaLibrary#royaLibrary .rl-feat-listen{
+    min-height: 2rem; padding: 0 .7rem; gap: .5em;
+    font-size: .5625rem; letter-spacing: .13em;
+  }
+  html #royaLibrary#royaLibrary .rl-feat-acts svg{ width: .8rem; height: .8rem; }
 }
 
 /* light theme */
