@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 80 · last updated 2026-12-20 06:40 PST — Start a series: Hungry Ghosts' line notes that No. 129 follows No. 126
+   Version 81 · last updated 2026-12-20 07:06 PST — Pick a door: No. 126's card says it is book one of two
+   Before: Version 80 · 2026-12-20 06:40 PST — Start a series: Hungry Ghosts' line notes that No. 129 follows No. 126
    Before: Version 79 · 2026-12-19 04:25 PST — Start a series: each series' line says whether its books stand alone or are best read in order (order:; in order: Delgoshā, Unheard House, Anahita)
    Before: Version 78 · 2026-12-16 20:19 PST — Start a series: Hungry Ghosts' new synopsis (Budai and the gaki; pain, seduction, pleasure, grief; ends "even as we are taught to hide them")
    Before: Version 77 · 2026-12-16 09:49 PST — Listen/reader: scrolling by hand stops the page following the narration (a pill leads back); a Chapters list jumps the page and the recording to any heading
@@ -2889,7 +2890,8 @@
             "The house has two languages: the one its family speaks, and a second " +
             "that uses the same words to mean something else. At eighteen, " +
             "S\u0101m\u0101n hears his mother speak it through a bedroom door. Two " +
-            "winters later, in a summer of afternoon power cuts, she stops whispering it.",
+            "winters later, in a summer of afternoon power cuts, she stops whispering it. " +
+            "Book one of two; the second is No. 129, The House Was Always Hungry.",
           warn: "Adult fiction \u00b7 18+ \u00b7 explicit sexual content." }
       ];
 
