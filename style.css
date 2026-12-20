@@ -1,6 +1,7 @@
 /* ============================================================
    CHEW Z — Short Fiction
-   Version 92 · last updated 2026-12-17 08:34 PST — the enlarged view's column rules (v88, v90, v91) taken out: the compact filmstrip in assets/libfeat/libfeat.css v4 replaces them; v89's edge fade stays
+   Version 93 · last updated 2026-12-20 06:40 PST — reader: a little air before each Persian stanza and its English (No. 129's lullaby)
+   Before: Version 92 · 2026-12-17 08:34 PST — the enlarged view's column rules (v88, v90, v91) taken out: the compact filmstrip in assets/libfeat/libfeat.css v4 replaces them; v89's edge fade stays
    Before: Version 91 · 2026-12-17 07:13 PST — enlarged view: larger covers in the column (9rem), with a ripple under the pointer
    Before: Version 90 · 2026-12-17 07:09 PST — enlarged view: the cover column redrawn (round gold arrows in their own space, covers fade under them, current book ringed in gold)
    Before: Version 89 · 2026-12-17 06:45 PST — the enlarged pair fades softly into the black at its edges
@@ -6337,6 +6338,15 @@ body.gallery-on .to-top { display: none; }
   line-height: 1.9;
   color: var(--faded);
 }
+
+/* Persian verse with its English under it (No. 129's lullaby, from
+   build-reader.py's rtl_line): a little air where each Persian stanza
+   starts, less where its translation follows, so the stanzas read as
+   pairs instead of one long column. */
+.reader-page .r-v:has(> span[dir="rtl"]) { font-size: 1.06em; }
+.reader-page :not(.r-v:has(> span[dir="rtl"])) + .r-v:has(> span[dir="rtl"]) { margin-top: 1.1em; }
+.reader-page .r-v:has(> span[dir="rtl"]) + .r-v:not(:has(> span[dir="rtl"])),
+.reader-page .r-v:has(> span[dir="rtl"]) + p:not(.r-v) { margin-top: .45em; }
 
 .reader-page .r-wait {
   text-indent: 0;

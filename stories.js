@@ -1,4 +1,5 @@
-/* Version 496 · last updated 2026-12-19 11:33 PST — narration for No. 128 (6 h 44 m, 18 s intro)
+/* Version 497 · last updated 2026-12-20 06:40 PST — No. 129 The House Was Always Hungry (adult, fa:), Hungry Ghosts book five, the sequel to No. 126
+   Before: Version 496 · 2026-12-19 11:33 PST — narration for No. 128 (6 h 44 m, 18 s intro)
    Before: Version 495 · 2026-12-17 05:38 PST — No. 128 Enough the Day You Were Born (adult), Hungry Ghosts book four; the series' Library synopsis matches its Start a series one
    Before: Version 494 · 2026-12-16 14:39 PST — narrations for No. 125 (3 h 39 m) and No. 127 (5 h 17 m)
    Before: Version 493 · 2026-12-15 19:35 PST — No. 127's Japanese title 入れ墨 (ja:)
@@ -1719,6 +1720,21 @@ const STORIES = [
     audio: "https://f005.backblazeb2.com/file/roya-audio/128.mp3",
     runtime: 404,
     synopsis: "The title is what a mother says over a silver baby cup: you were enough the day you were born, before you won or lost a single thing. Daniel Sohrabi lost everything one decision at a time \u2014 four restaurants, the house, the name \u2014 and now shapes bread through the night in a Van Nuys bakery, writing three small things in a notebook before he sleeps. Then his twin calls. Arash never failed, and he is raising thirty floors of dark glass on the lot where Daniel\u2019s first restaurant stood. All Daniel has to do is want something again."
+  },
+  {
+    num: 129,
+    title: "The House Was Always Hungry",
+    /* For adult readers (assets/bookmeta). Hungry Ghosts: the sequel to
+       No. 126, the same Tehran flat ten years on. */
+    fa: "\u062e\u0627\u0646\u0647 \u0647\u0645\u06cc\u0634\u0647 \u06af\u0631\u0633\u0646\u0647 \u0628\u0648\u062f",
+    adult: true,
+    words: "181,700 words",
+    hook: "A widow\u2019s manuscript in a hatbox, a son home for his father\u2019s fortieth day, and a dish of New Year wheat counting down on the windowsill",
+    door: "Withholding",
+    room: "The Flat in Tehran, Ten Years On \u2014 the same fourth-floor rooms, where a board in the hall speaks when it is stepped on and a door at the end of the hall stands open the width of a finger",
+    key: "What She Never Said \u2014 the pages a mother keeps in a hatbox, written in the house\u2019s second language, that read like a widow\u2019s fable and are something else",
+    notes: [3, 3, 3],
+    synopsis: "The title is the first line of a manuscript a widow keeps in a hatbox: the house was always hungry. It has swallowed a marriage, a boyhood and nine years of her silence. This is a story about who writes the lives we believe we chose. S\u0101m\u0101n comes home from Montreal for his father\u2019s fortieth day, with his French wife, Claire. His mother has been counting the days by the wheat on the windowsill. She has waited a long time."
   }
 ];
 
@@ -2040,10 +2056,11 @@ const TRILOGIES = [
     /* 125 is the second book although its number is lower: Chew Z set the
        order, 126 then 125. 127 is the third: its own note names the gaki,
        the hungry ghost whose throat is a needle. Numbered (the default),
-       so each card says "Hungry Ghosts \u00b7 N of 4". 128 is the fourth
+       so each card says "Hungry Ghosts \u00b7 N of 5". 128 is the fourth
        (2026-12-16): its note names the series, the ghost with the great
-       belly and the narrow throat. */
-    books: [126, 125, 127, 128],
+       belly and the narrow throat. 129 is the fifth (2026-12-20): the
+       sequel to 126, Mahnaz's story ten years on. */
+    books: [126, 125, 127, 128, 129],
     synopsis: "Two big-bellied figures stand in the Buddhist telling. Budai, the laughing monk, is round with contentment: he has had enough. The gaki, the hungry ghost, has a belly as wide as a valley and a throat as thin as a needle: it wants without end and can swallow nothing. Once a year families leave a bowl out for it. These books live between the two. Pain, seduction, pleasure and grief are what make us feel human; they hold us to the moment we are in, even as we are taught to hide them. For adult readers."
   }
 ];

@@ -1,4 +1,5 @@
-# Version 356 · last updated 2026-10-07 12:46 PDT
+# Version 357 · last updated 2026-12-20 06:40 PST — Persian verse lines put back in reading order (No. 129's lullaby); a lone capitalised word ending an open sentence is not a heading
+# Before: Version 356 · 2026-10-07 12:46 PDT
 """
 BUILDS THE READING TEXT FROM THE PDFs, INTO /read
 
@@ -110,6 +111,69 @@ def line_html(line):
     return "".join(out).strip()
 
 
+# A line set in Persian. The PDF draws Persian as presentation forms —
+# each letter already shaped as initial, medial, final or isolated — in
+# the order they sit on the page, right to left read left to right. Read
+# naively that is a line spelled backwards in glyph codes, which a
+# browser shows as nonsense. No. 129 is the first book with whole stanzas
+# of it in the body: a lullaby, four lines to a stanza, and a quatrain.
+#
+# Put back, character by character: the line reversed into reading
+# order, each shaped form mapped back to its letter, and a zero-width
+# non-joiner restored wherever a letter that could join the next one was
+# drawn not joining it ("nameh-ye" and "mi-" are written that way, and
+# the non-joiner is not a glyph the page can show). Persian lines are set
+# alone, so a line that is mostly Persian is a line of verse and keeps
+# its break. Lines with a few Persian words in English prose (Nos. 78,
+# 81, 96, 120) are untouched: they fail the "mostly" test.
+_RTL_CH = re.compile(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]")
+_NONJOIN_NEXT = set("\u0627\u0622\u0623\u0625\u062F\u0630\u0631\u0632\u0698\u0648\u0624\u0629\u0671")
+
+
+def rtl_line(line):
+    """The line in reading order if it is mostly Persian, else None."""
+    import unicodedata
+    chars = [c for c in line["chars"] if c["text"].strip()]
+    if not chars:
+        return None
+    rtl = sum(1 for c in chars if _RTL_CH.match(c["text"]))
+    if rtl * 10 < len(chars) * 6:
+        return None
+    seq = sorted(line["chars"], key=lambda c: c["x0"])
+    out, prev = [], None
+    for ch in seq:
+        if prev is not None and ch["x0"] - prev["x1"] > prev["width"] * 0.2:
+            out.append(" ")
+        out.append(ch["text"])
+        prev = ch
+    vis = "".join(out).strip()
+    glyphs = list(vis)[::-1]                  # reading order
+    def form(c):
+        try:
+            n = unicodedata.name(c)
+        except ValueError:
+            return ""
+        for f in ("ISOLATED", "FINAL", "INITIAL", "MEDIAL"):
+            if f + " FORM" in n:
+                return f
+        return ""
+    res = []
+    for i, c in enumerate(glyphs):
+        base = (unicodedata.normalize("NFKC", c)
+                if "\uFB50" <= c <= "\uFEFF" else c)
+        # punctuation drawn mirrored on the page comes back the right way
+        base = {"(": ")", ")": "(", "[": "]", "]": "[", "\u00ab": "\u00bb", "\u00bb": "\u00ab"}.get(base, base)
+        res.append(base)
+        f = form(c)
+        nxt = glyphs[i + 1] if i + 1 < len(glyphs) else ""
+        if (f in ("ISOLATED", "FINAL") and nxt and form(nxt) in ("ISOLATED", "INITIAL")
+                and base[-1:] not in _NONJOIN_NEXT and len(base) == 1):
+            res.append("\u200c")
+    text = "".join(res)
+    text = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return '<span dir="rtl" lang="fa">' + text + "</span>"
+
+
 # Ends where the measure ran out rather than where the sentence did.
 # `full` cannot see this on a CENTRED line: a centred line never reaches
 # the right edge, so a part title or a centred italic caption that wraps
@@ -169,6 +233,9 @@ def extract(path):
     ital = []
     # Page and vertical position of the last heading line emitted.
     head_pos = None
+    # True while the lines just read were Persian verse or the English
+    # set under it (see rtl_line).
+    after_fa = False
 
     def flush():
         if para:
@@ -242,6 +309,24 @@ def extract(path):
                 if line["top"] > foot_edge and len(text) < 60:
                     continue
 
+                fa_line = rtl_line(line)
+                if fa_line:
+                    flush_italic()
+                    flush()
+                    blocks.append({"t": "v", "h": fa_line})
+                    after_fa = True
+                    continue
+                # The English under a Persian stanza is its translation,
+                # set in italic. A run of it goes through the same test
+                # as an epigraph (flush_italic): lines that each fill the
+                # measure were a paragraph and are joined; short lines
+                # were the stanza's own and keep their breaks.
+                if after_fa and line_is_italic(line) and size < body * HEAD_RATIO:
+                    flush()
+                    ital.append((line_html(line), line["x1"] >= right * FULL_LINE))
+                    continue
+                after_fa = False
+
                 html = line_html(line)
 
                 # Set larger than the body: a chapter, a part title.
@@ -262,8 +347,14 @@ def extract(path):
                 # at ordinary size instead — SESSION FOUR, REEL TWO.
                 # A short line shouting on its own is a heading too.
                 letters = re.sub(r"[^A-Za-z]", "", text)
+                # ...unless it is the last word of a sentence the line
+                # above left open: "a sign on its side ... that said WOMEN"
+                # / "ONLY." in No. 129, which a page wrapped so that the
+                # one capitalised word stood alone.
+                tail = (para and ends_mid_sentence(para[-1])
+                        and re.fullmatch(r"[A-Z][A-Z\u2019'-]*[.!?]?[\u201d\u2019\"]?", text))
                 if (letters and len(text) < 70 and text == text.upper()
-                        and len(letters) > 2):
+                        and len(letters) > 2 and not tail):
                     flush_italic()
                     flush()
                     in_verse = is_verse_head(text)

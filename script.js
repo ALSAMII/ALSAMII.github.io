@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 79 · last updated 2026-12-19 04:25 PST — Start a series: each series' line says whether its books stand alone or are best read in order (order:; in order: Delgoshā, Unheard House, Anahita)
+   Version 80 · last updated 2026-12-20 06:40 PST — Start a series: Hungry Ghosts' line notes that No. 129 follows No. 126
+   Before: Version 79 · 2026-12-19 04:25 PST — Start a series: each series' line says whether its books stand alone or are best read in order (order:; in order: Delgoshā, Unheard House, Anahita)
    Before: Version 78 · 2026-12-16 20:19 PST — Start a series: Hungry Ghosts' new synopsis (Budai and the gaki; pain, seduction, pleasure, grief; ends "even as we are taught to hide them")
    Before: Version 77 · 2026-12-16 09:49 PST — Listen/reader: scrolling by hand stops the page following the narration (a pill leads back); a Chapters list jumps the page and the recording to any heading
    Before: Version 76 · 2026-12-15 20:52 PST — Start a series: Hungry Ghosts moved to the top, above Here Be Delos
@@ -2180,7 +2181,8 @@
            the hungry ghost, reaching; on the table Budai laughing beside the
            offering, the candle and the ring she has taken off. */
         { key: "Hungry Ghosts",
-          order: "each stands alone",
+          /* 129 is the sequel to 126 (2026-12-20) */
+          order: "each stands alone; 129 follows 126",
           adult: true,
           art: "assets/series-hungry-row-1.webp",
           eyebrow: "Wanting without end",
