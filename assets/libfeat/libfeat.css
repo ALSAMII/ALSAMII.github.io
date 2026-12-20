@@ -1,5 +1,7 @@
 /* ══════════════════ THE LIBRARY'S FEATURE ROW AND CLEAN WALL (Option D) ══════════════════
-   Version 8 · last updated 2026-12-19 22:45 PST — Read the story and Listen smaller (most of all on a phone), so the row breathes
+   Version 10 · last updated 2026-12-20 07:05 PST — more space between the English and Persian titles (.75em, was .4em); re-stamped because index.html asked for ?v=9 before v9 was uploaded
+   Before: Version 9 · 2026-12-20 06:57 PST — a little air between the English title and the Persian one; the line under the title balanced, so no word is left alone
+   Before: Version 8 · 2026-12-19 22:45 PST — Read the story and Listen smaller (most of all on a phone), so the row breathes
    Before: Version 7 · 2026-12-17 12:19 PST — the filmstrip starts at the arrows: no half-width gap at the ends, no fade over an end cover
    Before: Version 6 · 2026-12-17 09:23 PST — no track along the foot of the filmstrip
    Before: Version 5 · 2026-12-17 09:03 PST — the turned strip on a phone held upright is moved by libfeat.js (touch-action:none)
@@ -9,7 +11,7 @@
    filter and the line pattern stay off); the row's cover in the same frame; Read the story as About's
    Start the series; on a phone, space between the filter bar and the row
    Before: Version 1 · 2026-12-17 07:09 PST
-   Served as assets/libfeat/libfeat.css?v=8 — keep the two numbers equal.
+   Served as assets/libfeat/libfeat.css?v=10 — keep the two numbers equal.
 
    Two things, both in the cards view only (the Rows view is not touched):
 
@@ -69,9 +71,9 @@ html #royaLibrary#royaLibrary .rl-feat-t{
 html #royaLibrary#royaLibrary .rl-feat-tl{ cursor: pointer; }
 html #royaLibrary#royaLibrary .rl-feat-tl:hover{ color: #e2b862; }
 html #royaLibrary#royaLibrary .rl-feat-t .bm-18{ font-size: max(.4em, 10px); vertical-align: .35em; }
-html #royaLibrary#royaLibrary .rl-feat-t .bm-fa{ font-size: .72em; }
+html #royaLibrary#royaLibrary .rl-feat-t .bm-fa{ font-size: .72em; margin-top: .75em; }   /* v9: air between the English and Persian titles */
 html #royaLibrary#royaLibrary .rl-feat-h{
-  margin: .45rem 0 .85rem; max-width: 54ch;
+  margin: .45rem 0 .85rem; max-width: 54ch; text-wrap: balance;   /* v9: no lone last word */
   font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.0625rem; line-height: 1.4;
   color: var(--dust, #a8987a);
 }

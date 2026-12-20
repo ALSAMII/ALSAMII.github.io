@@ -1,5 +1,7 @@
 /* ══════════════════ THE LIBRARY'S FEATURE ROW (Option D) ══════════════════
-   Version 9 · last updated 2026-12-17 18:16 PST — the feature row says New only on the whole catalogue, not with a series picked
+   Version 11 · last updated 2026-12-20 07:02 PST — the first book a sequel follows says "Book 1 of N" (No. 126)
+   Before: Version 10 · 2026-12-20 06:59 PST — a sequel's small line ends "Follows No. NN" (follows: in stories.js)
+   Before: Version 9 · 2026-12-17 18:16 PST — the feature row says New only on the whole catalogue, not with a series picked
    Before: Version 8 · 2026-12-17 12:19 PST — the filmstrip starts at the arrows (no half-width gap at the ends); no fade over an end cover; the strip only picks a book by resting away from its ends
    Before: Version 7 · 2026-12-17 09:23 PST — no track along the foot of the filmstrip
    Before: Version 6 · 2026-12-17 09:03 PST — the filmstrip scrolls smoothly (a trackpad 1:1, a wheel eased, no back-and-forth), picks the book it comes to rest on, and a swipe on the picture steps books; the strip follows the finger on a phone held upright
@@ -8,7 +10,7 @@
    Before: Version 3 · 2026-12-17 07:59 PST — Read the story carries a text arrow, as Start the series does
    Before: Version 2 · 2026-12-17 07:13 PST — the enlarged view's cover column ripples under the pointer (stripRipple, at the end)
    Before: Version 1 · 2026-12-17 07:09 PST — the feature row
-   Served as assets/libfeat/libfeat.js?v=9 — keep the two numbers equal.
+   Served as assets/libfeat/libfeat.js?v=11 — keep the two numbers equal.
 
    In the cards view the first book of the list stands on its own above the
    wall: its cover, a small line (New · No. · reading time · series), the
@@ -85,6 +87,17 @@
     var kick = (n === MAX && !filtered() ? "New \u00b7 " : "") + "No. " + n +
                (rt ? " \u00b7 " + rt : "") +
                (series && !/^stand ?alone$/i.test(series) ? " \u00b7 " + series : "");
+    /* a sequel names the book it follows (follows: in stories.js, v10) */
+    var bk = (typeof STORIES !== "undefined" && STORIES.filter) ?
+             STORIES.filter(function (b) { return b && b.num === n; })[0] : null;
+    if (bk && bk.follows) kick += " \u00b7 Follows No. " + bk.follows;
+    /* ...and the first book of such a pair or chain says which of how many
+       (No. 126: "Book 1 of 2"), counted from the follows: fields */
+    else if (bk && typeof STORIES !== "undefined") {
+      var len = 1, cur = n, nx;
+      while ((nx = STORIES.filter(function (b) { return b && b.follows === cur; })[0])) { len++; cur = nx.num; }
+      if (len > 1) kick += " \u00b7 Book 1 of " + len;
+    }
 
     var f = document.createElement("div");
     f.className = "rl-feat";
