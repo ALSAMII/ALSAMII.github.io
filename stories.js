@@ -1,4 +1,5 @@
-/* Version 499 · last updated 2026-12-20 06:59 PST — No. 129: follows: 126, and its synopsis names it the sequel to No. 126
+/* Version 500 · last updated 2026-12-20 07:02 PST — No. 126's synopsis: book one of two, the second No. 129
+   Before: Version 499 · 2026-12-20 06:59 PST — No. 129: follows: 126, and its synopsis names it the sequel to No. 126
    Before: Version 498 · 2026-12-20 06:57 PST — No. 129's hook: "She decided what he would want. Then she waited for him to want it"
    Before: Version 497 · 2026-12-20 06:40 PST — No. 129 The House Was Always Hungry (adult, fa:), Hungry Ghosts book five, the sequel to No. 126
    Before: Version 496 · 2026-12-19 11:33 PST — narration for No. 128 (6 h 44 m, 18 s intro)
@@ -1682,7 +1683,7 @@ const STORIES = [
     notes: [3, 3, 2],
     audio: "https://f005.backblazeb2.com/file/roya-audio/126-v2.mp3",
     runtime: 378,
-    synopsis: "The house of the title has two languages: the one its family speaks, and a second that uses the same words, which nobody teaches and no one ever names aloud. Every home carries one, and so does every life. This is a story about the oldest rule a family keeps without saying it. S\u0101m\u0101n is eighteen, twelve days from the army, when he hears his mother speak it. Two winters later he comes home heavier and quieter, to a summer of power cuts and a house where the second language no longer whispers, until his mother turns her mouth to his ear and tells him not to be shy."
+    synopsis: "The house of the title has two languages: the one its family speaks, and a second that uses the same words, which nobody teaches and no one ever names aloud. Every home carries one, and so does every life. This is a story about the oldest rule a family keeps without saying it. S\u0101m\u0101n is eighteen, twelve days from the army, when he hears his mother speak it. Two winters later he comes home heavier and quieter, to a summer of power cuts and a house where the second language no longer whispers, until his mother turns her mouth to his ear and tells him not to be shy. Book one of two; the second is No. 129, The House Was Always Hungry."
   },
   {
     num: 127,
