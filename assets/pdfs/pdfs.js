@@ -1,8 +1,9 @@
 /* ══════════════════ WHERE THE BOOK PDFs LIVE ══════════════════
-   Version 4 · last updated 2026-12-11 17:44 PST — V raised: No. 126's PDF replaced again (text version 81)
+   Version 5 · last updated 2026-12-20 13:27 PST — V raised: No. 129's PDF replaced (470 pages, with its eight plates)
+   Before: Version 4 · 2026-12-11 17:44 PST — V raised: No. 126's PDF replaced again (text version 81)
    Before: Version 3 · 2026-12-11 09:22 PST — V raised: No. 126's PDF replaced
    Before: Version 2 · 2026-11-18 05:30 PST
-   Served as assets/pdfs/pdfs.js?v=4 — keep the two numbers equal.
+   Served as assets/pdfs/pdfs.js?v=5 — keep the two numbers equal.
 
    The 119 novella PDFs moved off GitHub to Backblaze B2, beside the
    narration and the songs:
@@ -36,7 +37,7 @@
   "use strict";
 
   var BASE = "https://f005.backblazeb2.com/file/roya-audio/pdfs/";
-  var V = "4";                                  /* raise when a PDF is replaced */
+  var V = "5";                                  /* raise when a PDF is replaced */
   var OLD = /(?:^|\/)pdfs\/(\d{1,3})\.pdf(?:[?#].*)?$/i;
 
   function href(n) {
