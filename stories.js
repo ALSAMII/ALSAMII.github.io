@@ -1,4 +1,6 @@
-/* Version 497 · last updated 2026-12-20 06:40 PST — No. 129 The House Was Always Hungry (adult, fa:), Hungry Ghosts book five, the sequel to No. 126
+/* Version 499 · last updated 2026-12-20 06:59 PST — No. 129: follows: 126, and its synopsis names it the sequel to No. 126
+   Before: Version 498 · 2026-12-20 06:57 PST — No. 129's hook: "She decided what he would want. Then she waited for him to want it"
+   Before: Version 497 · 2026-12-20 06:40 PST — No. 129 The House Was Always Hungry (adult, fa:), Hungry Ghosts book five, the sequel to No. 126
    Before: Version 496 · 2026-12-19 11:33 PST — narration for No. 128 (6 h 44 m, 18 s intro)
    Before: Version 495 · 2026-12-17 05:38 PST — No. 128 Enough the Day You Were Born (adult), Hungry Ghosts book four; the series' Library synopsis matches its Start a series one
    Before: Version 494 · 2026-12-16 14:39 PST — narrations for No. 125 (3 h 39 m) and No. 127 (5 h 17 m)
@@ -1728,13 +1730,16 @@ const STORIES = [
        No. 126, the same Tehran flat ten years on. */
     fa: "\u062e\u0627\u0646\u0647 \u0647\u0645\u06cc\u0634\u0647 \u06af\u0631\u0633\u0646\u0647 \u0628\u0648\u062f",
     adult: true,
+    /* A sequel: the Library's feature row says "Follows No. 126"
+       (assets/libfeat). */
+    follows: 126,
     words: "181,700 words",
-    hook: "A widow\u2019s manuscript in a hatbox, a son home for his father\u2019s fortieth day, and a dish of New Year wheat counting down on the windowsill",
+    hook: "She decided what he would want. Then she waited for him to want it",
     door: "Withholding",
     room: "The Flat in Tehran, Ten Years On \u2014 the same fourth-floor rooms, where a board in the hall speaks when it is stepped on and a door at the end of the hall stands open the width of a finger",
     key: "What She Never Said \u2014 the pages a mother keeps in a hatbox, written in the house\u2019s second language, that read like a widow\u2019s fable and are something else",
     notes: [3, 3, 3],
-    synopsis: "The title is the first line of a manuscript a widow keeps in a hatbox: the house was always hungry. It has swallowed a marriage, a boyhood and nine years of her silence. This is a story about who writes the lives we believe we chose. S\u0101m\u0101n comes home from Montreal for his father\u2019s fortieth day, with his French wife, Claire. His mother has been counting the days by the wheat on the windowsill. She has waited a long time."
+    synopsis: "The title is the first line of a manuscript a widow keeps in a hatbox: the house was always hungry. It has swallowed a marriage, a boyhood and nine years of her silence. This is a story about who writes the lives we believe we chose. S\u0101m\u0101n comes home from Montreal for his father\u2019s fortieth day, with his French wife, Claire. His mother has been counting the days by the wheat on the windowsill. She has waited a long time. The sequel to No. 126, The House Had Two Languages."
   }
 ];
 
