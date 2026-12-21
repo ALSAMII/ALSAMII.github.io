@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 83 · last updated 2026-12-21 07:27 PST — Start a series: The Mother Tongue takes the first row and its painting (series-hungry-row-1); the Hungry Ghosts row is out until it has a painting of its own
+   Version 84 · last updated 2026-12-21 10:58 PST — Start a series: The Mother Tongue gets its own painting (series-mothertongue-row-2)
+   Before: Version 83 · last updated 2026-12-21 07:27 PST — Start a series: The Mother Tongue takes the first row and its painting (series-hungry-row-1); the Hungry Ghosts row is out until it has a painting of its own
    Before: Version 82 · last updated 2026-12-21 07:02 PST — Start a series: Hungry Ghosts (125, 127, 128) with a new line and text; The Mother Tongue (126, 129) added after it, with its own line
    Before: Version 81 · last updated 2026-12-20 07:06 PST — Pick a door: No. 126's card says it is book one of two
    Before: Version 80 · 2026-12-20 06:40 PST — Start a series: Hungry Ghosts' line notes that No. 129 follows No. 126
@@ -2183,8 +2184,12 @@
            section can keep growing from both ends. */
         /* The Mother Tongue (2026-12-21), first in the section. At ChewZ's
            asking it takes the row and the painting that were Hungry Ghosts'
-           (series-hungry-row-1: a woman at a window, her body tattooed, the
-           gaki on the wall, Budai on the table). Hungry Ghosts (125, 127,
+           (series-hungry-row-1), and from 2026-12-21 10:58 its own painting,
+           series-mothertongue-row-2: Mahnaz at a window over Tehran at dusk,
+           Behruz's Budai painting on the wall (a hungry ghost at his feet,
+           kept on purpose as the link to Hungry Ghosts), the hatbox, the
+           suitcase, the wheat on the sill. -row-2 because -row-1 is an
+           unused earlier upload and a new name skips browser caches. Hungry Ghosts (125, 127,
            128) has no row here until ChewZ paints its own plate; it stays a
            series in the Library, and its line is kept in DEV above. Read in
            order. Books for adult readers. */
@@ -2192,7 +2197,7 @@
           order: "best read in order",
           fa: "\u0632\u0628\u0627\u0646 \u0645\u0627\u062f\u0631\u06cc",
           adult: true,
-          art: "assets/series-hungry-row-1.webp",
+          art: "assets/series-mothertongue-row-2.webp",
           eyebrow: "The language nobody teaches",
           start: 126,
           syn: "Every family speaks two languages. The first is the one it "
