@@ -1,4 +1,5 @@
-/* Version 500 · last updated 2026-12-20 07:02 PST — No. 126's synopsis: book one of two, the second No. 129
+/* Version 501 · last updated 2026-12-21 07:02 PST — series: The Mother Tongue (126, 129) split out of Hungry Ghosts, which keeps 125, 127, 128 with a new synopsis
+   Before: Version 500 · last updated 2026-12-20 07:02 PST — No. 126's synopsis: book one of two, the second No. 129
    Before: Version 499 · 2026-12-20 06:59 PST — No. 129: follows: 126, and its synopsis names it the sequel to No. 126
    Before: Version 498 · 2026-12-20 06:57 PST — No. 129's hook: "She decided what he would want. Then she waited for him to want it"
    Before: Version 497 · 2026-12-20 06:40 PST — No. 129 The House Was Always Hungry (adult, fa:), Hungry Ghosts book five, the sequel to No. 126
@@ -1727,7 +1728,7 @@ const STORIES = [
   {
     num: 129,
     title: "The House Was Always Hungry",
-    /* For adult readers (assets/bookmeta). Hungry Ghosts: the sequel to
+    /* For adult readers (assets/bookmeta). The Mother Tongue: the sequel to
        No. 126, the same Tehran flat ten years on. */
     fa: "\u062e\u0627\u0646\u0647 \u0647\u0645\u06cc\u0634\u0647 \u06af\u0631\u0633\u0646\u0647 \u0628\u0648\u062f",
     adult: true,
@@ -2055,18 +2056,27 @@ const TRILOGIES = [
 
   /* Hungry Ghosts. In the old Buddhist telling a hungry ghost has a belly
      as wide as a valley and a throat as thin as a needle: it wants without
-     end and can swallow nothing. Books for adult readers. */
+     end and can swallow nothing. Books for adult readers. Three books in
+     Los Angeles that stand alone (2026-12-21): 125, 127, 128. 126 and 129,
+     one family in one Tehran flat, moved to The Mother Tongue below.
+     Numbered (the default), so each card says "Hungry Ghosts \u00b7 N of 3". */
   {
     title: "Hungry Ghosts",
     label: "",
-    /* 125 is the second book although its number is lower: Chew Z set the
-       order, 126 then 125. 127 is the third: its own note names the gaki,
-       the hungry ghost whose throat is a needle. Numbered (the default),
-       so each card says "Hungry Ghosts \u00b7 N of 5". 128 is the fourth
-       (2026-12-16): its note names the series, the ghost with the great
-       belly and the narrow throat. 129 is the fifth (2026-12-20): the
-       sequel to 126, Mahnaz's story ten years on. */
-    books: [126, 125, 127, 128, 129],
-    synopsis: "Two big-bellied figures stand in the Buddhist telling. Budai, the laughing monk, is round with contentment: he has had enough. The gaki, the hungry ghost, has a belly as wide as a valley and a throat as thin as a needle: it wants without end and can swallow nothing. Once a year families leave a bowl out for it. These books live between the two. Pain, seduction, pleasure and grief are what make us feel human; they hold us to the moment we are in, even as we are taught to hide them. For adult readers."
+    books: [125, 127, 128],
+    synopsis: "A hungry ghost, in the old Buddhist telling, has a belly as wide as a valley and a throat as thin as a needle: it wants without end and can swallow nothing. Once a year families leave a bowl of rice out for it, not to fill it, which nothing can, but so it is not forgotten. These books find that ghost in the living: the want no amount can fill, and the moment it is really asking for. Pain, seduction, pleasure and grief hold us to the moment we are in, even as we are taught to hide them. For adult readers."
+  },
+
+  /* The Mother Tongue (2026-12-21, ChewZ's name; it is also the title of
+     No. 129's third part). Mahnaz's story: one family in one fourth-floor
+     Tehran flat, one continuous story, read in order. Split out of Hungry
+     Ghosts. Books for adult readers. 130 joins it when it is published.
+     The copy never counts the books, so it holds when a new one joins.
+     Canon: claude/the-mother-tongue-series-canon.md in the project. */
+  {
+    title: "The Mother Tongue \u00b7 \u0632\u0628\u0627\u0646 \u0645\u0627\u062f\u0631\u06cc",
+    label: "",
+    books: [126, 129],
+    synopsis: "Every family speaks two languages. The first is the one it teaches. The second uses the same words, is never named aloud, and is learned by ear from whoever keeps the house. In a fourth-floor flat in Tehran, Mahn\u0101z has spoken it for thirty-three years: to a husband, to a son, and at last to the woman her son brings home. She never gives an order. She decides what each of them will want, and waits for them to want it. Read in order. For adult readers."
   }
 ];
