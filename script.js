@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 82 · last updated 2026-12-21 07:02 PST — Start a series: Hungry Ghosts (125, 127, 128) with a new line and text; The Mother Tongue (126, 129) added after it, with its own line
+   Version 83 · last updated 2026-12-21 07:27 PST — Start a series: The Mother Tongue takes the first row and its painting (series-hungry-row-1); the Hungry Ghosts row is out until it has a painting of its own
+   Before: Version 82 · last updated 2026-12-21 07:02 PST — Start a series: Hungry Ghosts (125, 127, 128) with a new line and text; The Mother Tongue (126, 129) added after it, with its own line
    Before: Version 81 · last updated 2026-12-20 07:06 PST — Pick a door: No. 126's card says it is book one of two
    Before: Version 80 · 2026-12-20 06:40 PST — Start a series: Hungry Ghosts' line notes that No. 129 follows No. 126
    Before: Version 79 · 2026-12-19 04:25 PST — Start a series: each series' line says whether its books stand alone or are best read in order (order:; in order: Delgoshā, Unheard House, Anahita)
@@ -2180,38 +2181,18 @@
            At ChewZ's asking, and it suits the page: Forough no longer has
            to be the last thing before the catalogue listing, and the
            section can keep growing from both ends. */
-        /* Hungry Ghosts, the newest series, first in the section at
-           ChewZ's asking (2026-12-15). Books for adult readers. The plate
-           is ChewZ's painting (2026-12-16): a woman at a window, her body
-           tattooed with peonies, pomegranates and a fan; on the wall the gaki,
-           the hungry ghost, reaching; on the table Budai laughing beside the
-           offering, the candle and the ring she has taken off. */
-        { key: "Hungry Ghosts",
-          /* three books that stand alone since 2026-12-21; 126 and 129 went
-             to The Mother Tongue */
-          order: "each stands alone",
-          adult: true,
-          art: "assets/series-hungry-row-1.webp",
-          eyebrow: "Wanting without end",
-          start: 125,
-          syn: "A hungry ghost, in the old Buddhist telling, has a belly as wide "
-               + "as a valley and a throat as thin as a needle: it wants without end "
-               + "and can swallow nothing. Once a year families leave a bowl of rice "
-               + "out for it, not to fill it, which nothing can, but so it is not "
-               + "forgotten. These books find that ghost in the living: the want no "
-               + "amount can fill, and the moment it is really asking for. Pain, "
-               + "seduction, pleasure and grief hold us to the moment we are in, "
-               + "even as we are taught to hide them. For adult readers." },
-        /* The Mother Tongue (2026-12-21), right after Hungry Ghosts, its kin.
-           One story in one Tehran flat, read in order. Books for adult
-           readers. The plate is No. 126's own painting (assets/start-126),
-           set on black at the row's 3:2, until the series has a plate of
-           its own. */
+        /* The Mother Tongue (2026-12-21), first in the section. At ChewZ's
+           asking it takes the row and the painting that were Hungry Ghosts'
+           (series-hungry-row-1: a woman at a window, her body tattooed, the
+           gaki on the wall, Budai on the table). Hungry Ghosts (125, 127,
+           128) has no row here until ChewZ paints its own plate; it stays a
+           series in the Library, and its line is kept in DEV above. Read in
+           order. Books for adult readers. */
         { key: "The Mother Tongue",
           order: "best read in order",
           fa: "\u0632\u0628\u0627\u0646 \u0645\u0627\u062f\u0631\u06cc",
           adult: true,
-          art: "assets/series-mothertongue-row-1.webp",
+          art: "assets/series-hungry-row-1.webp",
           eyebrow: "The language nobody teaches",
           start: 126,
           syn: "Every family speaks two languages. The first is the one it "
