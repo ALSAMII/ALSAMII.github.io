@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 84 · last updated 2026-12-21 10:58 PST — Start a series: The Mother Tongue gets its own painting (series-mothertongue-row-2)
+   Version 85 · last updated 2026-12-21 11:20 PST — the series paintings open full screen in landscape: the device's own full screen and a turned screen where allowed, a quarter-turned picture on a portrait phone otherwise
+   Before: Version 84 · last updated 2026-12-21 10:58 PST — Start a series: The Mother Tongue gets its own painting (series-mothertongue-row-2)
    Before: Version 83 · last updated 2026-12-21 07:27 PST — Start a series: The Mother Tongue takes the first row and its painting (series-hungry-row-1); the Hungry Ghosts row is out until it has a painting of its own
    Before: Version 82 · last updated 2026-12-21 07:02 PST — Start a series: Hungry Ghosts (125, 127, 128) with a new line and text; The Mother Tongue (126, 129) added after it, with its own line
    Before: Version 81 · last updated 2026-12-20 07:06 PST — Pick a door: No. 126's card says it is book one of two
@@ -3287,9 +3288,40 @@
 
       /* ── the picture, full screen ───────────────────────────────── */
 
+      /* 2026-12-21, ChewZ: the picture opens as large as the device allows,
+         in landscape. Where the browser lets a page go full screen and turn
+         the screen (Chrome on Android), it does both. Where it cannot (Safari
+         on iPhone), the stylesheet turns the picture itself a quarter turn
+         whenever the window is taller than wide, so a 3:2 painting fills the
+         phone instead of sitting in a thin band across the middle. The file
+         shown is the full 2430 x 1620 painting the row already loaded. */
+      function goBig(o) {
+        var fs = o.requestFullscreen || o.webkitRequestFullscreen;
+        if (!fs) return;
+        try {
+          var p = fs.call(o);
+          if (p && p.then) p.then(function () {
+            var so = screen.orientation;
+            if (so && so.lock) so.lock("landscape").catch(function () {});
+          }).catch(function () {});
+        } catch (err) {}
+      }
+      function leaveBig() {
+        try {
+          var so = screen.orientation;
+          if (so && so.unlock) so.unlock();
+        } catch (err) {}
+        var cur = document.fullscreenElement || document.webkitFullscreenElement;
+        if (cur && cur.classList && cur.classList.contains("rs-full")) {
+          var ex = document.exitFullscreen || document.webkitExitFullscreen;
+          try { var p = ex && ex.call(document); if (p && p.catch) p.catch(function () {}); } catch (err) {}
+        }
+      }
+
       function shut() {
         var o = document.querySelector(".rs-full");
         if (!o) return;
+        leaveBig();
         o.remove();
         document.documentElement.classList.remove("rs-full-open");
         if (opener && document.contains(opener)) opener.focus();
@@ -3323,6 +3355,7 @@
         document.body.appendChild(o);
         document.documentElement.classList.add("rs-full-open");
         x.focus();
+        goBig(o);
       }
 
       /* ── wiring, bound once ─────────────────────────────────────── */
@@ -3353,6 +3386,15 @@
           if (!o.contains(e.target)) return;
           if (e.target.closest(".rs-full-img")) return;
           shut();
+        });
+
+        /* Leaving full screen by the browser's own way out (Escape, the
+           back gesture) closes the picture too, so it never lingers. */
+        ["fullscreenchange", "webkitfullscreenchange"].forEach(function (ev) {
+          document.addEventListener(ev, function () {
+            var cur = document.fullscreenElement || document.webkitFullscreenElement;
+            if (!cur && document.querySelector(".rs-full")) shut();
+          });
         });
 
         document.addEventListener("keydown", function (e) {

@@ -1,6 +1,7 @@
 /* ============================================================
    CHEW Z — Short Fiction
-   Version 93 · last updated 2026-12-20 06:40 PST — reader: a little air before each Persian stanza and its English (No. 129's lullaby)
+   Version 94 · last updated 2026-12-21 11:20 PST — the series paintings' full-screen view: no padding in the browser's full screen, and a quarter-turned picture on an upright phone so it fills the screen in landscape
+   Before: Version 93 · last updated 2026-12-20 06:40 PST — reader: a little air before each Persian stanza and its English (No. 129's lullaby)
    Before: Version 92 · 2026-12-17 08:34 PST — the enlarged view's column rules (v88, v90, v91) taken out: the compact filmstrip in assets/libfeat/libfeat.css v4 replaces them; v89's edge fade stays
    Before: Version 91 · 2026-12-17 07:13 PST — enlarged view: larger covers in the column (9rem), with a ripple under the pointer
    Before: Version 90 · 2026-12-17 07:09 PST — enlarged view: the cover column redrawn (round gold arrows in their own space, covers fade under them, current book ringed in gold)
@@ -10271,6 +10272,26 @@ html #royaLibrary#royaLibrary .rs-max:focus-visible{ outline:1px solid var(--och
 
 /* The page behind must not scroll under the picture. */
 html.rs-full-open, html.rs-full-open body{ overflow:hidden }
+
+/* 2026-12-21: full screen means the whole screen, in landscape.
+   In the browser's own full screen the picture loses its frame of padding.
+   On a window taller than wide (a phone held upright, where the screen
+   could not be turned for us) the picture turns a quarter, so the 3:2
+   painting runs the long way down the phone: laid out at the window's
+   height by its width, then rotated, it fills the window exactly, still
+   at its own ratio (object-fit:contain). The close mark stays put. */
+.rs-full:fullscreen{ padding:0 }
+.rs-full:-webkit-full-screen{ padding:0 }
+@media (orientation: portrait){
+  .rs-full{ padding:0; overflow:hidden }
+  .rs-full-img{
+    width:100vh; height:100vw;
+    width:100dvh; height:100dvw;
+    max-width:none; max-height:none;
+    transform:rotate(90deg);
+    box-shadow:none;
+  }
+}
 
 /* No hover to reveal it on a touch screen, so it is simply there. */
 @media (hover: none){
