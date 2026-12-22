@@ -1,7 +1,8 @@
 /* ══════════════════ THE LIBRARY'S CONTROL BAR ══════════════════
-   Version 7 · last updated 2026-12-22 11:08 PST — the search stays in the rail on a desktop; on a
-   phone it is a round magnifier in the bar that opens across it when tapped
-   Served as assets/libbar/libbar.js?v=7 — keep the two numbers equal.
+   Version 8 · last updated 2026-12-22 14:56 PST — the count becomes the Library's title, above the
+   line; the search sits in the bar under Series, desktop and phone (no more magnifier)
+   Served as assets/libbar/libbar.js?v=8 — keep the two numbers equal.
+   Before: Version 7 · 2026-12-22 11:08 PST — the search stays in the rail on a desktop; a magnifier on a phone
    Before: Version 6 · 2026-11-06 04:30 PST
 
    Gives the Library the same opening Listen has: one line, then one bar.
@@ -166,21 +167,28 @@
     var n = ROOT.querySelectorAll(phone ? ".mob-grid > .mcard" : ".main .grid > .bcard").length;
 
     var bar = el("div", "lb-bar");
-    bar.appendChild(el("span", "lr-count lb-count", n + (n === 1 ? " story" : " stories")));
+    /* Version 8: the count is no longer in the bar. It heads the Library,
+       above "Every story here has a secret behind it", as a title: the
+       number in Cormorant italic, "stories" in spaced capitals, between two
+       gold rules (library-overrides.css v11). It still counts what is shown,
+       so a search or a series reads "8 stories". */
+    var old = ROOT.querySelector(".lb-title"); if (old) old.remove();
+    var title = el("div", "lb-title");
+    title.appendChild(el("span", "lb-n", String(n)));
+    title.appendChild(el("span", "lb-w", n === 1 ? "story" : "stories"));
+    title.setAttribute("aria-label", n + (n === 1 ? " story" : " stories"));
 
     var ctrls = el("span", "lb-ctrls");
     var sbox = search && search.parentElement;                   /* .side-search or .mob-search */
-    /* Version 7: on a desktop the search stays in the rail, under its own
-       "Search titles" heading, where the library draws it. Only the phone,
-       which has no rail, lifts it into the bar, where it rests as a round
-       magnifier and opens across the bar when tapped (see "the phone's
-       magnifier" below and library-overrides.css v9). */
-    if (sbox && phone) {
-      sbox.classList.add("lb-search"); ctrls.appendChild(sbox);
-      var x = el("button", "lb-sclose", "\u2715");
-      x.type = "button"; x.setAttribute("aria-label", "Close the search");
-      ctrls.appendChild(x);
-      if (searching || (search && search.value)) bar.classList.add("lb-searching");
+    /* Version 8: on desktop and phone alike the search sits in the bar on a
+       line of its own, directly under Series. On a desktop the rail's empty
+       "Search titles" heading is hidden while the Library is shown. */
+    var srow = null;
+    if (sbox) {
+      var lab = sbox.previousElementSibling;
+      if (lab && lab.classList.contains("side-lab")) lab.classList.add("lb-hidelab");
+      sbox.classList.add("lb-search");
+      srow = el("div", "lb-srow"); srow.appendChild(sbox);
     }
 
     if (phone) {
@@ -192,15 +200,17 @@
     ctrls.appendChild(sortPills());
 
     var tog = ROOT.querySelector(phone ? ".mob-ctrl .viewtog" : ".main-bar .viewtog");
-    if (tog) { tog.classList.add("lb-view"); ctrls.appendChild(tog); }
+    if (tog) { tog.classList.add("lb-view"); (phone && srow ? srow : ctrls).appendChild(tog); }
 
     bar.appendChild(ctrls);
+    if (srow) bar.appendChild(srow);
     /* a plain class for "a series is chosen", so the phone layout does not
        depend on :has(), which older iPhones do not understand */
     if (bar.querySelector(".lb-series.is-set")) bar.classList.add("lb-set");
     /* phone: out of the frozen header, to sit under it */
     var head = phone && lede.parentElement.classList.contains("mob-head") ? lede.parentElement : null;
     if (head) { head.after(lede); if (after !== lede) lede.after(after); }
+    lede.before(title);
     after.after(bar);
     ROOT.classList.add("lb-on");
     measure();
@@ -240,46 +250,6 @@
   window.addEventListener("resize", measure);
   /* belt and braces where ResizeObserver is missing: check on scroll too */
   if (!ro) ROOT.addEventListener("scroll", setTop, { passive: true });
-
-  /* ── the phone's magnifier ──
-     Closed, the search is a round magnifier beside grid/list; the input is
-     still there, invisible over it, so a tap lands in the field and the
-     keyboard opens at once. Focus opens it across the bar (lb-searching);
-     leaving it empty closes it; the ✕ empties it and closes it. "searching"
-     is kept here because the library redraws the bar on every keystroke. */
-  var searching = false;
-  var closingUntil = 0;   /* the library re-focuses the field after the redraw an emptied search causes */
-  function barNow() { return ROOT.querySelector(".lb-bar"); }
-  document.addEventListener("focusin", function (e) {
-    if (e.target && e.target.id === "libSearch" && Date.now() < closingUntil) { e.target.blur(); return; }
-    if (e.target && e.target.id === "libSearch" && ROOT.querySelector(".mob-ctrl, .lb-bar .lb-search")) {
-      if (!barNow() || !barNow().querySelector(".lb-search")) return;
-      searching = true; barNow().classList.add("lb-searching");
-    }
-  });
-  document.addEventListener("focusout", function (e) {
-    if (e.target && e.target.id === "libSearch" && !e.target.value) {
-      setTimeout(function () {
-        if (document.activeElement && document.activeElement.id === "libSearch") return;
-        searching = false; var b = barNow(); if (b) b.classList.remove("lb-searching");
-      }, 150);
-    }
-  });
-  document.addEventListener("click", function (e) {
-    var x = e.target.closest && e.target.closest(".lb-sclose");
-    if (!x) return;
-    e.preventDefault();
-    var s = document.getElementById("libSearch");
-    closingUntil = Date.now() + 600;
-    searching = false;
-    var b = barNow(); if (b) b.classList.remove("lb-searching");
-    if (s) {
-      s.blur();                     /* first, so the redraw does not hand focus back */
-      if (s.value) { s.value = ""; s.dispatchEvent(new Event("input", { bubbles: true })); }
-    }
-    searching = false;
-    b = barNow(); if (b) b.classList.remove("lb-searching");
-  });
 
   function run() {
     if (busy) return;
