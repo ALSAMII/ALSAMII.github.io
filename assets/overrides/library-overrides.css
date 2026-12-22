@@ -1,7 +1,9 @@
 /* ══════════════ OVERRIDES FOR THE GENERATED LIBRARY STYLESHEET ══════════════
-   Version 10 · last updated 2026-12-22 12:34 PST — About: the small lines under Library, Listen and
+   Version 11 · last updated 2026-12-22 14:56 PST — the Library: the count as a title above the line,
+   and the search under Series (the phone magnifier of Version 9 is gone)
+   Served as assets/overrides/library-overrides.css?v=11 — keep the two equal.
+   Before: Version 10 · 2026-12-22 12:34 PST — About: the small lines under Library, Listen and
    Albums at the size of the lines under Door, Room and Key
-   Served as assets/overrides/library-overrides.css?v=10 — keep the two equal.
    Before: Version 9 · 2026-12-22 11:36 PST — the About introduction as a wordmark band with the
    Roya crest; on a phone the Library search is a magnifier in the bar (the desktop search stays
    in the rail). Version 8 (the search beside the count) was never uploaded and is not in this file.
@@ -395,35 +397,44 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-acts:not(:has(.is-listen)) .b
 @media (max-width:46rem){#royaLibrary .rvi:not(.rvi-sec) .rvi-thumb::before{height:2.1rem;width:calc(2.1rem*100/155);left:calc(69.5% - 2.1rem*100/155 - .45rem);
   background-size:calc(2.1rem*960/155) auto;background-position:calc(-2.1rem*430/155) calc(-2.1rem*130/155)}}
 
-/* ══════════════ THE LIBRARY SEARCH (Version 9, 2026-12-22) ══════════════
-   (the browser's own clear mark is hidden: the library draws its own ✕) */
-#royaLibrary .side-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
-   Desktop: the search stays in the rail under "Search titles" (assets/libbar v7 no longer
-   lifts it into the bar). Phone: a round magnifier beside grid/list; a tap opens the field
-   across the whole bar, and ✕ empties and closes it. */
-@media (max-width:46rem){
-  #royaLibrary .lb-bar .lb-search{order:2;flex:none;width:2.3rem;height:2.3rem;margin-left:auto;
-    border:1px solid rgba(199,148,61,.42);border-radius:50%;display:flex;align-items:center;justify-content:center}
-  #royaLibrary .lb-bar .lb-search input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0;font-size:16px}
-  #royaLibrary .lb-bar .lb-search svg{position:static;transform:none;width:1rem;height:1rem}
-  #royaLibrary .lb-bar .lb-search .side-clear{display:none}
-  #royaLibrary .lb-view{margin-left:0}
-  #royaLibrary .lb-sclose{display:none}
-  /* open */
-  #royaLibrary .lb-bar.lb-searching > .lb-count,
-  #royaLibrary .lb-bar.lb-searching .lb-ctrls > :not(.lb-search):not(.lb-sclose){display:none!important}
-  #royaLibrary .lb-bar.lb-searching::after{display:none}
-  #royaLibrary .lb-bar.lb-searching .lb-search{order:1;flex:1 1 0;width:auto;height:auto;margin:0;border:0;border-radius:0}
-  #royaLibrary .lb-bar.lb-searching .lb-search input{position:static;opacity:1;height:auto;width:100%;
-    border:0;border-bottom:1px solid #c8ae78;border-radius:0;background:transparent;color:var(--bone,#ddd2bf);
-    font-family:var(--book,"EB Garamond",Georgia,serif);font-style:italic;font-size:16px;padding:.35em 1.8em .35em .1em}
-  #royaLibrary .lb-bar.lb-searching .lb-search svg{position:absolute;right:.2em;top:50%;transform:translateY(-50%);width:.95rem;height:.95rem}
-  #royaLibrary .lb-bar.lb-searching .lb-sclose{display:block;order:2;flex:none;background:none;border:0;color:#c7943d;
-    font-size:1rem;padding:.3rem .2rem .3rem .6rem;cursor:pointer}
-}
-
 /* ══════════════ ABOUT: THE THREE BUTTONS' SMALL LINES (Version 10, 2026-12-22) ══════════════
    "Read all 130", "40 read aloud" and "Songs from the stories" set at the same size as the
    lines under Door, Room and Key (1.18rem desktop, .88rem phone; was .9rem and .72rem). */
 #royaLibrary .abp .abp-note,#royaLibrary .abp[data-w] .abp-note{font-size:1.18rem}
 @media (max-width:46rem){#royaLibrary .abp .abp-note,#royaLibrary .abp[data-w] .abp-note{font-size:.88rem}}
+
+/* ══════════════ THE LIBRARY: A TITLE, AND THE SEARCH UNDER SERIES (Version 11, 2026-12-22) ══════════════
+   The story count leaves the bar and heads the Library, above "Every story here has a secret
+   behind it": the number in Cormorant italic with a gold sheen, "stories" in spaced Marcellus
+   capitals, between two gold rules that fade out. It still counts what is shown ("8 stories").
+   The search sits in the bar on a line of its own, directly under Series, desktop and phone,
+   with the grid/list pair beside it on a phone (assets/libbar v8). */
+#royaLibrary .lb-title{display:flex;align-items:center;justify-content:center;gap:1rem;width:100%;align-self:stretch;box-sizing:border-box;margin:1.6rem auto .55rem;line-height:1}
+#royaLibrary .lb-title::before,#royaLibrary .lb-title::after{content:"";flex:0 1 7rem;height:1px;
+  background:linear-gradient(90deg,rgba(199,148,61,0),rgba(199,148,61,.75))}
+#royaLibrary .lb-title::after{background:linear-gradient(90deg,rgba(199,148,61,.75),rgba(199,148,61,0))}
+#royaLibrary .lb-n{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:3.1rem;
+  letter-spacing:.01em;color:#d6ae62;background:linear-gradient(180deg,#f3dc9f 10%,#c9963f 60%,#9c6c2a 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:0 .06em .08em 0}
+#royaLibrary .lb-w{font-family:Marcellus,Georgia,serif;text-transform:uppercase;font-size:.95rem;letter-spacing:.42em;
+  color:#e9dcc0;margin-left:-.35rem;padding-top:.5rem}
+#royaLibrary .side-lab.lb-hidelab{display:none}
+#royaLibrary .lb-bar .lb-search input::-webkit-search-cancel-button,
+#royaLibrary .side-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+@media (min-width:46.01rem){
+  #royaLibrary .lb-bar{justify-content:flex-start}
+  #royaLibrary .lb-ctrls{width:100%;margin-left:0;justify-content:flex-start}
+  #royaLibrary .lb-ctrls .lb-view{margin-left:auto}
+  #royaLibrary .lb-srow{flex:0 0 100%;display:flex}
+  #royaLibrary .lb-srow .lb-search{width:22rem}
+}
+@media (max-width:46rem){
+  #royaLibrary .lb-title{margin:1.3rem auto 0;gap:.7rem}
+  #royaLibrary .lb-title::before,#royaLibrary .lb-title::after{flex-basis:3.5rem}
+  #royaLibrary .lb-n{font-size:2.45rem}
+  #royaLibrary .lb-w{font-size:.8rem;letter-spacing:.36em}
+  #royaLibrary .lb-bar::after{display:none}
+  #royaLibrary .lb-srow{order:7;flex:0 0 100%;display:flex;align-items:center;gap:.8rem}
+  #royaLibrary .lb-srow .lb-search{order:0;flex:1 1 0;width:auto;max-width:none;margin:0}
+  #royaLibrary .lb-srow .lb-view{order:1;flex:none}
+}
