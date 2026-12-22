@@ -1,4 +1,6 @@
-/* Version 502 · last updated 2026-12-22 08:16 PST — No. 130 Slave of the Moon (adult, fa:, follows: 129) joins The Mother Tongue; No. 126's synopsis names the books that continue it
+/* Version 504 · last updated 2026-12-22 10:20 PST — No. 129's narration now opens with the title, synopsis and author's note: runtime 966
+   Before: Version 503 · 2026-12-22 09:41 PST — No. 129's narration: audio (129.mp3 on Backblaze) and runtime 962
+   Before: Version 502 · 2026-12-22 08:16 PST — No. 130 Slave of the Moon (adult, fa:, follows: 129) joins The Mother Tongue; No. 126's synopsis names the books that continue it
    Before: Version 501 · 2026-12-21 07:02 PST — series: The Mother Tongue (126, 129) split out of Hungry Ghosts, which keeps 125, 127, 128 with a new synopsis
    Before: Version 500 · last updated 2026-12-20 07:02 PST — No. 126's synopsis: book one of two, the second No. 129
    Before: Version 499 · 2026-12-20 06:59 PST — No. 129: follows: 126, and its synopsis names it the sequel to No. 126
@@ -1742,6 +1744,13 @@ const STORIES = [
     room: "The Flat in Tehran, Ten Years On \u2014 the same fourth-floor rooms, where a board in the hall speaks when it is stepped on and a door at the end of the hall stands open the width of a finger",
     key: "What She Never Said \u2014 the pages a mother keeps in a hatbox, written in the house\u2019s second language, that read like a widow\u2019s fable and are something else",
     notes: [3, 3, 3],
+    /* Narration (2026-12-22): 16 h 06 min, mp3 48 kbps mono with chapter marks;
+       the 18-second adult intro, then the title, number, byline, adult line,
+       synopsis and author's note (added the same day), then the book to the
+       Afterword; no glossary. Its read-along, read/129.sync.json, is on
+       Backblaze beside read/129.json. */
+    audio: "https://f005.backblazeb2.com/file/roya-audio/129.mp3",
+    runtime: 966,
     synopsis: "The title is the first line of a manuscript a widow keeps in a hatbox: the house was always hungry. It has swallowed a marriage, a boyhood and nine years of her silence. This is a story about who writes the lives we believe we chose. S\u0101m\u0101n comes home from Montreal for his father\u2019s fortieth day, with his French wife, Claire. His mother has been counting the days by the wheat on the windowsill. She has waited a long time. The sequel to No. 126, The House Had Two Languages."
   },
   {
