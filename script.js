@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 88 · last updated 2026-12-21 21:37 PST — Start a series: The Mother Tongue's minimal noir painting (series-mothertongue-row-6)
+   Version 89 · last updated 2026-12-22 08:16 PST — Pick a mood: No. 126's note names the books that continue it, Nos. 129 and 130
+   Before: Version 88 · 2026-12-21 21:37 PST — Start a series: The Mother Tongue's minimal noir painting (series-mothertongue-row-6)
    Before: Version 87 · last updated 2026-12-21 20:03 PST — Start a series: The Mother Tongue's painting, cleaned up and upscaled (series-mothertongue-row-5)
    Before: Version 86 · last updated 2026-12-21 19:35 PST — Start a series: The Mother Tongue's new painting (series-mothertongue-row-3)
    Before: Version 85 · last updated 2026-12-21 11:20 PST — the series paintings open full screen in landscape: the device's own full screen and a turned screen where allowed, a quarter-turned picture on a portrait phone otherwise
@@ -2910,7 +2911,7 @@
             "that uses the same words to mean something else. At eighteen, " +
             "S\u0101m\u0101n hears his mother speak it through a bedroom door. Two " +
             "winters later, in a summer of afternoon power cuts, she stops whispering it. " +
-            "Book one of two; the second is No. 129, The House Was Always Hungry.",
+            "The first book; it continues in No. 129, The House Was Always Hungry, and No. 130, Slave of the Moon.",
           warn: "Adult fiction \u00b7 18+ \u00b7 explicit sexual content." }
       ];
 

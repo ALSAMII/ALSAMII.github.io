@@ -1,4 +1,5 @@
-/* Version 501 · last updated 2026-12-21 07:02 PST — series: The Mother Tongue (126, 129) split out of Hungry Ghosts, which keeps 125, 127, 128 with a new synopsis
+/* Version 502 · last updated 2026-12-22 08:16 PST — No. 130 Slave of the Moon (adult, fa:, follows: 129) joins The Mother Tongue; No. 126's synopsis names the books that continue it
+   Before: Version 501 · 2026-12-21 07:02 PST — series: The Mother Tongue (126, 129) split out of Hungry Ghosts, which keeps 125, 127, 128 with a new synopsis
    Before: Version 500 · last updated 2026-12-20 07:02 PST — No. 126's synopsis: book one of two, the second No. 129
    Before: Version 499 · 2026-12-20 06:59 PST — No. 129: follows: 126, and its synopsis names it the sequel to No. 126
    Before: Version 498 · 2026-12-20 06:57 PST — No. 129's hook: "She decided what he would want. Then she waited for him to want it"
@@ -1684,7 +1685,7 @@ const STORIES = [
     notes: [3, 3, 2],
     audio: "https://f005.backblazeb2.com/file/roya-audio/126-v2.mp3",
     runtime: 378,
-    synopsis: "The house of the title has two languages: the one its family speaks, and a second that uses the same words, which nobody teaches and no one ever names aloud. Every home carries one, and so does every life. This is a story about the oldest rule a family keeps without saying it. S\u0101m\u0101n is eighteen, twelve days from the army, when he hears his mother speak it. Two winters later he comes home heavier and quieter, to a summer of power cuts and a house where the second language no longer whispers, until his mother turns her mouth to his ear and tells him not to be shy. Book one of two; the second is No. 129, The House Was Always Hungry."
+    synopsis: "The house of the title has two languages: the one its family speaks, and a second that uses the same words, which nobody teaches and no one ever names aloud. Every home carries one, and so does every life. This is a story about the oldest rule a family keeps without saying it. S\u0101m\u0101n is eighteen, twelve days from the army, when he hears his mother speak it. Two winters later he comes home heavier and quieter, to a summer of power cuts and a house where the second language no longer whispers, until his mother turns her mouth to his ear and tells him not to be shy. The first book; it continues in No. 129, The House Was Always Hungry, and No. 130, Slave of the Moon."
   },
   {
     num: 127,
@@ -1742,6 +1743,25 @@ const STORIES = [
     key: "What She Never Said \u2014 the pages a mother keeps in a hatbox, written in the house\u2019s second language, that read like a widow\u2019s fable and are something else",
     notes: [3, 3, 3],
     synopsis: "The title is the first line of a manuscript a widow keeps in a hatbox: the house was always hungry. It has swallowed a marriage, a boyhood and nine years of her silence. This is a story about who writes the lives we believe we chose. S\u0101m\u0101n comes home from Montreal for his father\u2019s fortieth day, with his French wife, Claire. His mother has been counting the days by the wheat on the windowsill. She has waited a long time. The sequel to No. 126, The House Had Two Languages."
+  },
+  {
+    num: 130,
+    title: "Slave of the Moon",
+    /* For adult readers (assets/bookmeta). The Mother Tongue: Behruz's
+       nine years away, told in his own site diary, which comes home to
+       the Tehran flat after No. 129. */
+    fa: "\u063a\u0644\u0627\u0645\u0650 \u0642\u0645\u0631",
+    adult: true,
+    /* A sequel: the Library's feature row says "Follows No. 129"
+       (assets/libfeat). */
+    follows: 129,
+    words: "156,000 words",
+    hook: "He wrote everything down. He never knew who was listening",
+    door: "Dose",
+    room: "The Full Moon at Haad Rin \u2014 a beach in the Gulf of Thailand where twenty thousand strangers dance until the sun comes up, and a builder of fifty-five goes looking for one want that nobody wrote for him",
+    key: "The Site Diary \u2014 a builder\u2019s sheets in a square hand, the day\u2019s pours and deliveries on the left-hand page and on the right what he actually did, sewn into the back of a painting of a laughing monk",
+    notes: [2, 3, 3],
+    synopsis: "The title is the first line of a Rumi poem every Persian knows: I am the slave of the moon. The moon hides in his wife\u2019s name, Mahn\u0101z. This is a story about whether a man can want anything nobody wrote for him. At fifty-five Behruz leaves Tehran with one suitcase, for the taverns of Istanbul and a full moon on a Thai beach, and writes all of it down. Nine years later the diary comes home to his widow. The sequel to No. 129, The House Was Always Hungry."
   }
 ];
 
@@ -2070,13 +2090,13 @@ const TRILOGIES = [
   /* The Mother Tongue (2026-12-21, ChewZ's name; it is also the title of
      No. 129's third part). Mahnaz's story: one family in one fourth-floor
      Tehran flat, one continuous story, read in order. Split out of Hungry
-     Ghosts. Books for adult readers. 130 joins it when it is published.
+     Ghosts. Books for adult readers. 130 joined it on 2026-12-22.
      The copy never counts the books, so it holds when a new one joins.
      Canon: claude/the-mother-tongue-series-canon.md in the project. */
   {
     title: "The Mother Tongue \u00b7 \u0632\u0628\u0627\u0646 \u0645\u0627\u062f\u0631\u06cc",
     label: "",
-    books: [126, 129],
+    books: [126, 129, 130],
     synopsis: "Every family speaks two languages. The first is the one it teaches. The second uses the same words, is never named aloud, and is learned by ear from whoever keeps the house. In a fourth-floor flat in Tehran, Mahn\u0101z has spoken it for thirty-three years: to a husband, to a son, and at last to the woman her son brings home. She never gives an order. She decides what each of them will want, and waits for them to want it. Read in order. For adult readers."
   }
 ];
