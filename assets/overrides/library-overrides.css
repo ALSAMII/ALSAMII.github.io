@@ -1,7 +1,10 @@
 /* ══════════════ OVERRIDES FOR THE GENERATED LIBRARY STYLESHEET ══════════════
-   Version 4 · last updated 2026-12-21 22:01 PST — the list view's actions: one warm gold Read the
+   Version 5 · last updated 2026-12-22 08:16 PST — the Listen page on one screen: the tagline goes,
+   the introduction film becomes one slim line, the stage is tightened, and on a phone the book
+   stacks (picture full width, title and synopsis beneath)
+   Served as assets/overrides/library-overrides.css?v=5 — keep the two equal.
+   Before: Version 4 · 2026-12-21 22:01 PST — the list view's actions: one warm gold Read the
    story button, with Listen, PDF and Share as small icon links beneath it on a hairline
-   Served as assets/overrides/library-overrides.css?v=4 — keep the two equal.
    Before: Version 3 · 2026-12-01 17:55 PST — the cover wall (Library cards view)
    Before: Version 2 · 2026-10-19 20:50 PDT
 
@@ -283,3 +286,49 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-side .bcard-act:hover{color:#
 html #royaLibrary#royaLibrary .grid.is-list .bcard-side .bcard-act::before{
   content:""; position:absolute; left:0; top:.6rem; bottom:.05rem; width:1px; background:rgba(199,148,61,.3)}
 html #royaLibrary#royaLibrary .grid.is-list .bcard-acts:not(:has(.is-listen)) .bcard-side .bcard-act:first-child::before{display:none}
+
+/* ══════════════ THE LISTEN PAGE ON ONE SCREEN (Version 5, 2026-12-22) ══════════════
+   ChewZ's option B. Everything down to the strip of covers and its dots fits the
+   first screen of a laptop (1440 × 820 with browser bars) and of a phone (390 × 750).
+   Only the Listen view has .lst, so `:has(> .lst)` keeps all of this off the other views.
+   1. The stage, tightened: */
+#royaLibrary :has(> .lst) > .lr-bar{margin-top:0;margin-bottom:.8rem}
+#royaLibrary .lst{margin-top:0}
+#royaLibrary .lst-info{gap:.5rem}
+#royaLibrary .lst-info .lr-syn{-webkit-line-clamp:5;line-clamp:5}
+#royaLibrary .lst-strip{gap:1rem;padding:.8rem 0 .1rem}
+#royaLibrary .lst-th{flex-basis:7.2rem;width:7.2rem}
+#royaLibrary .lst-dots{padding:.55rem 0 .6rem}
+@media (max-width:46rem){
+  #royaLibrary .lr-bar{margin-bottom:.6rem}
+  #royaLibrary .lst-top{gap:.55rem}
+  #royaLibrary .lst-info{gap:.35rem}
+  #royaLibrary .lst-info .lr-syn{-webkit-line-clamp:2;line-clamp:2}
+  #royaLibrary .lst-strip{gap:.8rem;padding:.6rem 0 .1rem}
+  #royaLibrary .lst-th{flex-basis:5.2rem;width:5.2rem}
+  #royaLibrary .lst-dots{padding:.5rem 0 .6rem}
+}
+@media (min-width:46.01rem){
+  #royaLibrary .lst-top{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:2rem}
+  /* .abt is overflow:hidden, so on desktop the bar's sticky top only pushes it
+     down over the books once the top is short; it never held there anyway */
+  #royaLibrary :has(> .lst) > .lr-bar{position:relative;top:auto}
+}
+/* 2. The top: "Some books are better said than read" is hidden here, and the
+   introduction film becomes one slim pill: a gold play button, Introduction,
+   the title and its length. The film itself and what it opens are unchanged. */
+#royaLibrary :has(> .lst) > .ab-lede{display:none}
+#royaLibrary :has(> .lst) > .rvi.rvi-sec{margin:-.4rem auto .8rem;max-width:none;display:flex;justify-content:center}
+#royaLibrary :has(> .lst) > .rvi .rvi-link{width:auto;gap:.7rem;flex-direction:row-reverse;align-items:center;padding:.45rem 1.1rem .45rem .5rem;border:1px solid rgba(199,148,61,.35);border-radius:999px}
+#royaLibrary :has(> .lst) > .rvi .rvi-thumb{flex:0 0 1.9rem;width:1.9rem;height:1.9rem;padding:0;border-radius:50%;overflow:hidden}
+#royaLibrary :has(> .lst) > .rvi .rvi-thumb img{opacity:0}
+#royaLibrary :has(> .lst) > .rvi .rvi-play{background:#b9823f;color:#1c1107}
+#royaLibrary :has(> .lst) > .rvi .rvi-text{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+#royaLibrary :has(> .lst) > .rvi .rvi-kicker{margin:0;font-size:.62rem}
+#royaLibrary :has(> .lst) > .rvi .rvi-head{font-size:1.05rem;margin:0}
+#royaLibrary :has(> .lst) > .rvi .rvi-meta{margin:0;font-size:.65rem}
+@media (max-width:46rem){
+  #royaLibrary :has(> .lst) > .rvi.rvi-sec{margin:.1rem auto .7rem}
+  #royaLibrary :has(> .lst) > .rvi .rvi-kicker{display:none}
+  #royaLibrary :has(> .lst) > .rvi .rvi-head{font-size:.95rem}
+}
