@@ -1,8 +1,12 @@
 /* ══════════════ OVERRIDES FOR THE GENERATED LIBRARY STYLESHEET ══════════════
-   Version 5 · last updated 2026-12-22 08:16 PST — the Listen page on one screen: the tagline goes,
+   Version 7 · last updated 2026-12-22 09:10 PST — phone only: the Listen page's book picture a
+   little smaller, so everything down to the dots fits on one screen
+   Served as assets/overrides/library-overrides.css?v=7 — keep the two equal.
+   Before: Version 6 · 2026-12-22 09:08 PST — the Library and Songs introductions become the same
+   slim pill as the Listen page's
+   Before: Version 5 · 2026-12-22 08:16 PST — the Listen page on one screen: the tagline goes,
    the introduction film becomes one slim line, the stage is tightened, and on a phone the book
    stacks (picture full width, title and synopsis beneath)
-   Served as assets/overrides/library-overrides.css?v=5 — keep the two equal.
    Before: Version 4 · 2026-12-21 22:01 PST — the list view's actions: one warm gold Read the
    story button, with Listen, PDF and Share as small icon links beneath it on a hairline
    Before: Version 3 · 2026-12-01 17:55 PST — the cover wall (Library cards view)
@@ -302,6 +306,9 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-acts:not(:has(.is-listen)) .b
 @media (max-width:46rem){
   #royaLibrary .lr-bar{margin-bottom:.6rem}
   #royaLibrary .lst-top{gap:.55rem}
+  /* Version 7: the book picture a little smaller and centred (336 px wide at most, was the
+     full width), so the strip and its dots fit above an iPhone's browser bar */
+  #royaLibrary .lst-hero{max-width:21rem;margin:0 auto;width:100%}
   #royaLibrary .lst-info{gap:.35rem}
   #royaLibrary .lst-info .lr-syn{-webkit-line-clamp:2;line-clamp:2}
   #royaLibrary .lst-strip{gap:.8rem;padding:.6rem 0 .1rem}
@@ -331,4 +338,25 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-acts:not(:has(.is-listen)) .b
   #royaLibrary :has(> .lst) > .rvi.rvi-sec{margin:.1rem auto .7rem}
   #royaLibrary :has(> .lst) > .rvi .rvi-kicker{display:none}
   #royaLibrary :has(> .lst) > .rvi .rvi-head{font-size:.95rem}
+}
+
+/* ══════════════ THE LIBRARY AND SONGS INTRODUCTIONS, SLIM (Version 6, 2026-12-22) ══════════════
+   The same slim pill as the Listen page (above): a gold play button, Introduction, the title
+   and its length, on one centred line. The taglines stay. The film and what it opens are
+   unchanged; only these two introductions are touched (data-clip from assets/intro). */
+#royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]){margin:.2rem auto 1rem;max-width:none;display:flex;justify-content:center}
+#royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-link{width:auto;gap:.7rem;flex-direction:row-reverse;align-items:center;padding:.45rem 1.1rem .45rem .5rem;border:1px solid rgba(199,148,61,.35);border-radius:999px}
+#royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-thumb{flex:0 0 1.9rem;width:1.9rem;height:1.9rem;padding:0;border-radius:50%;overflow:hidden}
+#royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-thumb img{opacity:0}
+#royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-play{background:#b9823f;color:#1c1107}
+#royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-text{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+#royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-kicker{margin:0;font-size:.62rem}
+#royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-head{font-size:1.05rem;margin:0}
+#royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-meta{margin:0;font-size:.65rem}
+#royaLibrary .rvi.rvi-sec[data-clip="songs"]{margin-top:.8rem}
+@media (max-width:46rem){
+  #royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]){margin:.1rem auto .8rem}
+  #royaLibrary .rvi.rvi-sec[data-clip="songs"]{margin-top:.6rem}
+  #royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-kicker{display:none}
+  #royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-head{font-size:.95rem}
 }
