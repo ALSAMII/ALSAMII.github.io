@@ -1,7 +1,12 @@
 /* ══════════════ OVERRIDES FOR THE GENERATED LIBRARY STYLESHEET ══════════════
-   Version 7 · last updated 2026-12-22 09:10 PST — phone only: the Listen page's book picture a
+   Version 10 · last updated 2026-12-22 12:34 PST — About: the small lines under Library, Listen and
+   Albums at the size of the lines under Door, Room and Key
+   Served as assets/overrides/library-overrides.css?v=10 — keep the two equal.
+   Before: Version 9 · 2026-12-22 11:36 PST — the About introduction as a wordmark band with the
+   Roya crest; on a phone the Library search is a magnifier in the bar (the desktop search stays
+   in the rail). Version 8 (the search beside the count) was never uploaded and is not in this file.
+   Before: Version 7 · 2026-12-22 09:10 PST — phone only: the Listen page's book picture a
    little smaller, so everything down to the dots fits on one screen
-   Served as assets/overrides/library-overrides.css?v=7 — keep the two equal.
    Before: Version 6 · 2026-12-22 09:08 PST — the Library and Songs introductions become the same
    slim pill as the Listen page's
    Before: Version 5 · 2026-12-22 08:16 PST — the Listen page on one screen: the tagline goes,
@@ -360,3 +365,65 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-acts:not(:has(.is-listen)) .b
   #royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-kicker{display:none}
   #royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-head{font-size:.95rem}
 }
+
+/* ══════════════ THE ABOUT INTRODUCTION, A WORDMARK BAND (Version 9, 2026-12-22) ══════════════
+   ChewZ's option A: the About page's film link becomes one thin framed band. The gold play
+   button and the title sit on the left; the film's own end card supplies the right half:
+   the Roya crest (its gold lifted a little) beside CHEWZFICTION.COM. Only the About card
+   is touched (the other pages' introductions carry .rvi-sec). The crest is cut from the
+   same poster file the card already loads, so nothing new is uploaded. */
+#royaLibrary .rvi:not(.rvi-sec) .rvi-play::before{width:1.75rem;height:1.75rem;background:#b9823f;border:0}
+#royaLibrary .rvi:not(.rvi-sec) .rvi-play{color:#1c1107}
+#royaLibrary .rvi:not(.rvi-sec) .rvi-play svg{width:.6rem;height:.6rem}
+#royaLibrary .rvi:not(.rvi-sec){margin:.6rem auto 1.6rem;max-width:42rem}
+#royaLibrary .rvi:not(.rvi-sec) .rvi-link{position:relative;display:flex;align-items:center;gap:0;height:3.5rem;padding:0;border:1px solid rgba(199,148,61,.32);border-radius:.55rem;overflow:hidden;background:#000}
+#royaLibrary .rvi:not(.rvi-sec) .rvi-text::before{display:none}
+#royaLibrary .rvi:not(.rvi-sec) .rvi-text{position:relative;z-index:2;display:flex;align-items:baseline;gap:.6rem;padding:0 0 0 3.6rem;flex:0 1 auto}
+#royaLibrary .rvi:not(.rvi-sec) .rvi-kicker{display:none}
+#royaLibrary .rvi:not(.rvi-sec) .rvi-head{font-size:1.05rem;margin:0;white-space:nowrap}
+#royaLibrary .rvi:not(.rvi-sec) .rvi-meta{margin:0;font-size:.62rem}
+#royaLibrary .rvi:not(.rvi-sec) .rvi-thumb{position:absolute!important;inset:0;width:auto!important;flex:none!important;aspect-ratio:auto!important;background:transparent;overflow:hidden}
+#royaLibrary .rvi:not(.rvi-sec) .rvi-thumb img{position:absolute;width:58%;height:auto;right:-2%;top:50%;transform:translateY(-61%);object-fit:fill}
+#royaLibrary .rvi:not(.rvi-sec) .rvi-play{inset:0 auto 0 0;width:3.6rem}
+@media (max-width:46rem){#royaLibrary .rvi:not(.rvi-sec){margin:.4rem .7rem 1.3rem;max-width:none} #royaLibrary .rvi:not(.rvi-sec) .rvi-link{height:3.1rem} #royaLibrary .rvi:not(.rvi-sec) .rvi-head{font-size:.95rem} #royaLibrary .rvi:not(.rvi-sec) .rvi-text{padding-left:3.2rem} #royaLibrary .rvi:not(.rvi-sec) .rvi-play{width:3.2rem} #royaLibrary .rvi:not(.rvi-sec) .rvi-thumb img{width:52%;right:-9%} #royaLibrary .rvi:not(.rvi-sec) .rvi-meta{display:none}}
+#royaLibrary .rvi:not(.rvi-sec) .rvi-thumb img{-webkit-mask-image:linear-gradient(180deg,transparent 52%,#000 56%,#000 66%,transparent 70%);mask-image:linear-gradient(180deg,transparent 52%,#000 56%,#000 66%,transparent 70%)}
+#royaLibrary .rvi:not(.rvi-sec) .rvi-thumb::before{content:"";position:absolute;z-index:1;top:50%;transform:translateY(-50%);
+  height:2.5rem;width:calc(2.5rem*100/155);left:calc(57.9% - 2.5rem*100/155 - .7rem);
+  background:url('../intro/intro-poster-v3.webp') no-repeat;
+  background-size:calc(2.5rem*960/155) auto;background-position:calc(-2.5rem*430/155) calc(-2.5rem*130/155);
+  filter:saturate(1.45) brightness(1.18) contrast(1.05)}
+@media (max-width:46rem){#royaLibrary .rvi:not(.rvi-sec) .rvi-thumb::before{height:2.1rem;width:calc(2.1rem*100/155);left:calc(69.5% - 2.1rem*100/155 - .45rem);
+  background-size:calc(2.1rem*960/155) auto;background-position:calc(-2.1rem*430/155) calc(-2.1rem*130/155)}}
+
+/* ══════════════ THE LIBRARY SEARCH (Version 9, 2026-12-22) ══════════════
+   (the browser's own clear mark is hidden: the library draws its own ✕) */
+#royaLibrary .side-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+   Desktop: the search stays in the rail under "Search titles" (assets/libbar v7 no longer
+   lifts it into the bar). Phone: a round magnifier beside grid/list; a tap opens the field
+   across the whole bar, and ✕ empties and closes it. */
+@media (max-width:46rem){
+  #royaLibrary .lb-bar .lb-search{order:2;flex:none;width:2.3rem;height:2.3rem;margin-left:auto;
+    border:1px solid rgba(199,148,61,.42);border-radius:50%;display:flex;align-items:center;justify-content:center}
+  #royaLibrary .lb-bar .lb-search input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0;font-size:16px}
+  #royaLibrary .lb-bar .lb-search svg{position:static;transform:none;width:1rem;height:1rem}
+  #royaLibrary .lb-bar .lb-search .side-clear{display:none}
+  #royaLibrary .lb-view{margin-left:0}
+  #royaLibrary .lb-sclose{display:none}
+  /* open */
+  #royaLibrary .lb-bar.lb-searching > .lb-count,
+  #royaLibrary .lb-bar.lb-searching .lb-ctrls > :not(.lb-search):not(.lb-sclose){display:none!important}
+  #royaLibrary .lb-bar.lb-searching::after{display:none}
+  #royaLibrary .lb-bar.lb-searching .lb-search{order:1;flex:1 1 0;width:auto;height:auto;margin:0;border:0;border-radius:0}
+  #royaLibrary .lb-bar.lb-searching .lb-search input{position:static;opacity:1;height:auto;width:100%;
+    border:0;border-bottom:1px solid #c8ae78;border-radius:0;background:transparent;color:var(--bone,#ddd2bf);
+    font-family:var(--book,"EB Garamond",Georgia,serif);font-style:italic;font-size:16px;padding:.35em 1.8em .35em .1em}
+  #royaLibrary .lb-bar.lb-searching .lb-search svg{position:absolute;right:.2em;top:50%;transform:translateY(-50%);width:.95rem;height:.95rem}
+  #royaLibrary .lb-bar.lb-searching .lb-sclose{display:block;order:2;flex:none;background:none;border:0;color:#c7943d;
+    font-size:1rem;padding:.3rem .2rem .3rem .6rem;cursor:pointer}
+}
+
+/* ══════════════ ABOUT: THE THREE BUTTONS' SMALL LINES (Version 10, 2026-12-22) ══════════════
+   "Read all 130", "40 read aloud" and "Songs from the stories" set at the same size as the
+   lines under Door, Room and Key (1.18rem desktop, .88rem phone; was .9rem and .72rem). */
+#royaLibrary .abp .abp-note,#royaLibrary .abp[data-w] .abp-note{font-size:1.18rem}
+@media (max-width:46rem){#royaLibrary .abp .abp-note,#royaLibrary .abp[data-w] .abp-note{font-size:.88rem}}
