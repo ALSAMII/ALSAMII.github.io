@@ -1,6 +1,8 @@
 /* ══════════════ OVERRIDES FOR THE GENERATED LIBRARY STYLESHEET ══════════════
-   Version 3 · last updated 2026-12-01 17:55 PST — the cover wall (Library cards view)
-   Served as assets/overrides/library-overrides.css?v=3 — keep the two equal.
+   Version 4 · last updated 2026-12-21 22:01 PST — the list view's actions: one warm gold Read the
+   story button, with Listen, PDF and Share as small icon links beneath it on a hairline
+   Served as assets/overrides/library-overrides.css?v=4 — keep the two equal.
+   Before: Version 3 · 2026-12-01 17:55 PST — the cover wall (Library cards view)
    Before: Version 2 · 2026-10-19 20:50 PDT
 
    ⚠ v1 and v2 are the SAME CSS. The stamp moved for one reason: index.html
@@ -217,3 +219,67 @@
   content: ""; flex: 1; height: 1px; background: rgba(216,166,95,.4);
 }
 #royaLibrary .mob-grid:not(.is-rows) .mcard-no{ font-size: .9375rem; gap: .35rem; margin-top: .45rem; }
+
+
+/* ── the list view's actions (2026-12-21, ChewZ's pick: option A) ──
+   Every action used to be the same thin outlined box, so nothing led and the
+   boxes changed width from row to row (a book with a recording split Read
+   story and Listen; one without drew a wide Read story with an arrow).
+
+   Now, on every row: Read the story is the one filled button, in a warm
+   amber a step warmer than the gold elsewhere, and a little smaller than the
+   new-book card's. Under it, on a hairline, Listen (when the book has a
+   recording), PDF and Share as small icon links of equal width, with a thin
+   rule between them.
+
+   The markup is the generator's own: readRow() and the PDF/Share pair. The
+   two wrappers (.bcard-reads, .bcard-side) are set to display:contents so
+   all four controls become items of one wrapping row, Read taking the whole
+   first line. Desktop list view only (.grid.is-list); the cover wall, the
+   record panel, the sheet and the phone are untouched. */
+html #royaLibrary#royaLibrary .grid.is-list .bcard{grid-template-columns:5.9rem minmax(0,1fr) 12.25rem}
+html #royaLibrary#royaLibrary .grid.is-list .bcard-acts{
+  display:flex; flex-direction:row; flex-wrap:wrap; align-items:stretch; gap:0; row-gap:.6rem}
+html #royaLibrary#royaLibrary .grid.is-list .bcard-reads,
+html #royaLibrary#royaLibrary .grid.is-list .bcard-side{display:contents}
+
+html #royaLibrary#royaLibrary .grid.is-list .bcard-read[data-read]{
+  order:0; flex:1 0 100%; min-width:0; box-sizing:border-box;
+  display:flex; align-items:center; justify-content:space-between; gap:.5rem;
+  padding:.5rem .8rem; border:1px solid #b9823f; border-radius:2px;
+  background:#b9823f; color:#1c1107;
+  font-family:var(--cond); font-weight:600; font-size:.625rem; letter-spacing:.24em;
+  text-transform:uppercase; white-space:nowrap;
+  transition:background .15s, border-color .15s}
+/* One arrow on every row. A book with a recording draws Read story without
+   one (its split row had no room) and a book without one draws an SVG arrow,
+   so the two rows did not match. Here the drawn one is hidden and the same
+   glyph is set on both. */
+html #royaLibrary#royaLibrary .grid.is-list .bcard-read[data-read] svg{display:none}
+html #royaLibrary#royaLibrary .grid.is-list .bcard-read[data-read]::after{
+  content:"\2192"; font-family:var(--cond); font-weight:400; font-size:1rem; letter-spacing:0; line-height:1}
+/* Above the card's own shading, which otherwise darkens the button's right end. */
+html #royaLibrary#royaLibrary .grid.is-list .bcard-acts{position:relative; z-index:2}
+html #royaLibrary#royaLibrary .grid.is-list .bcard:hover .bcard-read[data-read],
+html #royaLibrary#royaLibrary .grid.is-list .bcard-read[data-read]:hover{
+  background:#cb9450; border-color:#cb9450; color:#1c1107}
+html #royaLibrary#royaLibrary .grid.is-list .bcard-read[data-read]:focus-visible{outline:1px solid var(--gold-lt); outline-offset:2px}
+
+html #royaLibrary#royaLibrary .grid.is-list .bcard-read.is-listen,
+html #royaLibrary#royaLibrary .grid.is-list .bcard-side .bcard-act{
+  order:1; flex:1 1 0; min-width:0; position:relative;
+  display:inline-flex; align-items:center; justify-content:center; gap:.32rem;
+  padding:.55rem .15rem 0; border:0; border-top:1px solid rgba(199,148,61,.3); border-radius:0;
+  background:none; color:var(--t-ctrl);
+  font-family:var(--cond); font-weight:600; font-size:.5625rem; letter-spacing:.16em;
+  text-transform:uppercase; white-space:nowrap; text-decoration:none}
+html #royaLibrary#royaLibrary .grid.is-list .bcard-read.is-listen svg,
+html #royaLibrary#royaLibrary .grid.is-list .bcard-side .bcard-act svg{width:.85rem; height:.85rem; stroke:currentColor; fill:none; stroke-width:1.5}
+html #royaLibrary#royaLibrary .grid.is-list .bcard:hover .bcard-read.is-listen,
+html #royaLibrary#royaLibrary .grid.is-list .bcard-read.is-listen:hover,
+html #royaLibrary#royaLibrary .grid.is-list .bcard-side .bcard-act:hover{color:#fff1d2; border-color:rgba(199,148,61,.3)}
+/* the thin rule between the small links: before PDF and Share, and before
+   PDF only when Listen is there to its left */
+html #royaLibrary#royaLibrary .grid.is-list .bcard-side .bcard-act::before{
+  content:""; position:absolute; left:0; top:.6rem; bottom:.05rem; width:1px; background:rgba(199,148,61,.3)}
+html #royaLibrary#royaLibrary .grid.is-list .bcard-acts:not(:has(.is-listen)) .bcard-side .bcard-act:first-child::before{display:none}
