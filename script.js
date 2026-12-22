@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 85 · last updated 2026-12-21 11:20 PST — the series paintings open full screen in landscape: the device's own full screen and a turned screen where allowed, a quarter-turned picture on a portrait phone otherwise
+   Version 86 · last updated 2026-12-21 19:35 PST — Start a series: The Mother Tongue's new painting (series-mothertongue-row-3)
+   Before: Version 85 · last updated 2026-12-21 11:20 PST — the series paintings open full screen in landscape: the device's own full screen and a turned screen where allowed, a quarter-turned picture on a portrait phone otherwise
    Before: Version 84 · last updated 2026-12-21 10:58 PST — Start a series: The Mother Tongue gets its own painting (series-mothertongue-row-2)
    Before: Version 83 · last updated 2026-12-21 07:27 PST — Start a series: The Mother Tongue takes the first row and its painting (series-hungry-row-1); the Hungry Ghosts row is out until it has a painting of its own
    Before: Version 82 · last updated 2026-12-21 07:02 PST — Start a series: Hungry Ghosts (125, 127, 128) with a new line and text; The Mother Tongue (126, 129) added after it, with its own line
@@ -2186,7 +2187,9 @@
         /* The Mother Tongue (2026-12-21), first in the section. At ChewZ's
            asking it takes the row and the painting that were Hungry Ghosts'
            (series-hungry-row-1), and from 2026-12-21 10:58 its own painting,
-           series-mothertongue-row-2: Mahnaz at a window over Tehran at dusk,
+           series-mothertongue-row-3 since 19:35 (row-2 before it): Mahnaz,
+           grey hair in a knot, the irezumi back piece and tattooed legs, a
+           sheer black robe, at a window over Tehran and Damavand at dusk,
            Behruz's Budai painting on the wall (a hungry ghost at his feet,
            kept on purpose as the link to Hungry Ghosts), the hatbox, the
            suitcase, the wheat on the sill. -row-2 because -row-1 is an
@@ -2198,7 +2201,7 @@
           order: "best read in order",
           fa: "\u0632\u0628\u0627\u0646 \u0645\u0627\u062f\u0631\u06cc",
           adult: true,
-          art: "assets/series-mothertongue-row-2.webp",
+          art: "assets/series-mothertongue-row-3.webp",
           eyebrow: "The language nobody teaches",
           start: 126,
           syn: "Every family speaks two languages. The first is the one it "
