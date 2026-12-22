@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 86 · last updated 2026-12-21 19:35 PST — Start a series: The Mother Tongue's new painting (series-mothertongue-row-3)
+   Version 87 · last updated 2026-12-21 20:03 PST — Start a series: The Mother Tongue's painting, cleaned up and upscaled (series-mothertongue-row-5)
+   Before: Version 86 · last updated 2026-12-21 19:35 PST — Start a series: The Mother Tongue's new painting (series-mothertongue-row-3)
    Before: Version 85 · last updated 2026-12-21 11:20 PST — the series paintings open full screen in landscape: the device's own full screen and a turned screen where allowed, a quarter-turned picture on a portrait phone otherwise
    Before: Version 84 · last updated 2026-12-21 10:58 PST — Start a series: The Mother Tongue gets its own painting (series-mothertongue-row-2)
    Before: Version 83 · last updated 2026-12-21 07:27 PST — Start a series: The Mother Tongue takes the first row and its painting (series-hungry-row-1); the Hungry Ghosts row is out until it has a painting of its own
@@ -2187,7 +2188,8 @@
         /* The Mother Tongue (2026-12-21), first in the section. At ChewZ's
            asking it takes the row and the painting that were Hungry Ghosts'
            (series-hungry-row-1), and from 2026-12-21 10:58 its own painting,
-           series-mothertongue-row-3 since 19:35 (row-2 before it): Mahnaz,
+           series-mothertongue-row-5 since 20:03, the dusk painting cleaned up
+           and upscaled (row-3, row-2 before it): Mahnaz,
            grey hair in a knot, the irezumi back piece and tattooed legs, a
            sheer black robe, at a window over Tehran and Damavand at dusk,
            Behruz's Budai painting on the wall (a hungry ghost at his feet,
@@ -2201,7 +2203,7 @@
           order: "best read in order",
           fa: "\u0632\u0628\u0627\u0646 \u0645\u0627\u062f\u0631\u06cc",
           adult: true,
-          art: "assets/series-mothertongue-row-3.webp",
+          art: "assets/series-mothertongue-row-5.webp",
           eyebrow: "The language nobody teaches",
           start: 126,
           syn: "Every family speaks two languages. The first is the one it "
