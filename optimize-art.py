@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Version 2 · last updated 2026-12-22 20:35 PST — also makes the Library grid's 400px covers (library/covers-400/) from library/covers/. Before: Version 1 (no version line)
 """
 optimize-art.py — make a .webp twin of every painting on the site.
 
@@ -12,6 +13,9 @@ assets/start-07.jpg it writes assets/start-07.webp beside it. script.js
 asks for the .webp first and falls back to the file that is already
 there, so the site works identically whether or not this has been run —
 it is just several times lighter once it has.
+
+It also makes the Library grid's small covers: for every
+library/covers/NN.webp it writes a 400px wide library/covers-400/NN.webp.
 
 Requires Pillow:  pip3 install --upgrade Pillow
 """
@@ -48,6 +52,18 @@ TARGETS = [
     ("assets",    "",                    1600,       78),
 ]
 
+# ---------------------------------------------------------------------
+# Smaller copies, written to a folder of their own under the same name.
+#
+# The Library grid draws a cover about 140 CSS px wide, so 400px is
+# sharp on a 2x desktop and a 3x phone. The 560px original stays where it
+# is: roya-library.js offers it to the browser for anything larger.
+# ---------------------------------------------------------------------
+SMALL = [
+    # from folder       to folder             width   quality
+    ("library/covers",  "library/covers-400",  400,       82),
+]
+
 SOURCE_EXT = (".jpg", ".jpeg", ".png")
 
 
@@ -55,10 +71,10 @@ def human(n):
     return f"{n/1024:.0f} KB" if n < 1024 * 1024 else f"{n/1024/1024:.2f} MB"
 
 
-def convert(path, max_w, quality, write):
+def convert(path, max_w, quality, write, out=None):
     """Return (bytes_before, bytes_after, note)."""
     before = os.path.getsize(path)
-    out = os.path.splitext(path)[0] + ".webp"
+    out = out or os.path.splitext(path)[0] + ".webp"
 
     if os.path.exists(out):
         return before, os.path.getsize(out), "exists, skipped"
@@ -112,6 +128,26 @@ def main():
             total_after += after
             cut = 100 - (after / before * 100) if before else 0
             rows.append((path, human(before), human(after), f"-{cut:.0f}%  {note}"))
+
+    for src, dest, max_w, quality in SMALL:
+        if not os.path.isdir(src):
+            continue
+        if args.write:
+            os.makedirs(dest, exist_ok=True)
+        for name in sorted(os.listdir(src)):
+            if not name.lower().endswith(".webp"):
+                continue
+            out = os.path.join(dest, name)
+            try:
+                before, after, note = convert(os.path.join(src, name), max_w,
+                                              quality, args.write, out)
+            except Exception as e:                      # noqa: BLE001
+                rows.append((out, "—", "—", f"failed: {e}"))
+                continue
+            total_before += before
+            total_after += after
+            cut = 100 - (after / before * 100) if before else 0
+            rows.append((out, human(before), human(after), f"-{cut:.0f}%  {note}"))
 
     if not rows:
         sys.exit("No artwork found. Run this from the repo root, "
