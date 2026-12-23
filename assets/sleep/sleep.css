@@ -1,0 +1,85 @@
+/* ══════════════ SLEEP TIMER FOR THE NARRATION ══════════════
+   Version 1 · last updated 2026-12-23 05:46 PST — new: the sleep timer on the reader's narration bar
+   Served as assets/sleep/sleep.css?v=1 — keep the two numbers equal.
+   See assets/sleep/sleep.js. Sits at the right end of .reader-audio. */
+
+.slp-wrap {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.slp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem;
+  color: var(--faded);
+}
+.slp-btn svg { width: 1.25rem; height: 1.25rem; }
+.slp-btn:hover, .slp-btn:focus-visible { color: var(--ember-lit); }
+.slp-btn.is-on { color: var(--ember); }
+.slp-btn.is-on svg { fill: currentColor; }
+
+/* the minutes left, beside the moon — same face and spacing as the time readout */
+.slp-left {
+  font-family: "Jost", system-ui, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.slp-left:empty { display: none; }
+
+.slp-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  z-index: 30;
+  min-width: 9.5rem;
+  padding: 0.4rem;
+  background: var(--raised);
+  border: 1px solid var(--hairline);
+  border-radius: 0.6rem;
+  box-shadow: 0 0.8rem 2rem var(--cast);
+}
+.slp-menu[hidden] { display: none; }
+
+.slp-head {
+  margin: 0.25rem 0.6rem 0.4rem;
+  font-family: "Jost", system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: var(--faded);
+}
+
+.slp-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.55rem 0.6rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: none;
+  color: var(--parchment);
+  font-family: "Jost", system-ui, sans-serif;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  text-align: left;
+  cursor: pointer;
+}
+.slp-menu button:hover,
+.slp-menu button:focus-visible { background: var(--field); outline: none; }
+.slp-menu button[aria-checked="true"] { color: var(--ember); }
+.slp-menu button[aria-checked="true"]::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Light theme: the colours above are the site's own variables, which the
+   light block at the end of style.css restates, so the menu follows it.
+   Only the selected item needs a deeper gold to keep its contrast. */
+html[data-theme="light"] .slp-menu button[aria-checked="true"],
+html[data-theme="light"] .slp-btn.is-on { color: var(--ember-dim); }
