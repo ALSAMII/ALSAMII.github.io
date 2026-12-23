@@ -1,4 +1,5 @@
-<!-- Version 5 · last updated 2026-12-11 10:11 PST — books for adult readers (§2c): adult: and fa:, the 18+ mark and the cover seal, the reader text and read-along on Backblaze (never in the repo), READ_V; check-book's adult checks; HOSTING.md.
+<!-- Version 6 · last updated 2026-12-22 20:35 PST — the Library grid's 400px covers (library/covers-400/), made by optimize-art.py in step 2b.
+     Version 5 · 2026-12-11 10:11 PST — books for adult readers (§2c): adult: and fa:, the 18+ mark and the cover seal, the reader text and read-along on Backblaze (never in the repo), READ_V; check-book's adult checks; HOSTING.md.
      Version 4 · 2026-12-01 18:05 PST — the synopsis standard (title meaning, theme, setup, open close; 70–80 words).
      Version 3 · 2026-11-30 06:30 PST — brought up to date at 124 books: the cover files spelled out
      (standing render vs flat front, thumb, pair webp), the narration steps now go through upload-audio.sh and the
@@ -33,6 +34,7 @@ filter, the dials, the newsletter — see [CUSTOMISING.md](CUSTOMISING.md).
    `.webp` (the pair render)
 2. Add the book's block to `stories.js`
 2b. Run `python3 optimize-art.py --write` → writes `covers/NN.webp`
+   and the Library grid's small cover, `library/covers-400/NN.webp`
 2c. *If it is for adult readers:* `adult: true` (and `fa:` for a Persian title),
    and its reader text goes to **Backblaze**, not the repo — see §2c
 3. Run `node build-feeds.js` → `feed.xml`, `sitemap.xml`
@@ -117,7 +119,8 @@ covers/pairs/41.jpg      1536×1024, the front-and-back pair render
 covers/pairs/41.webp     its twin, made by hand
 ```
 
-(`covers/41.webp` comes in step 2b.)
+(`covers/41.webp` and `library/covers-400/41.webp`, the flat front at
+400×600 for the Library grid, come in step 2b.)
 
 **The standing render and the flat front are different pictures.**
 Everything under `covers/` except `pairs/` is the book standing upright
@@ -164,6 +167,11 @@ the shelf render around it. If it is missing the section falls back to `covers/4
 than showing a hole, so a forgotten file is a book that looks slightly
 out of place rather than a broken page — but the flat art is what the
 frame was drawn for, and it is worth having.
+
+**The grid does not load that file; it loads a 400 × 600 copy,**
+`library/covers-400/41.webp`, which `optimize-art.py` makes in step 2b.
+Don't make it by hand. The 560 px file must still be there: the small one
+is made from it, and the site uses it wherever a cover is drawn larger.
 
 **The pair render: `covers/pairs/NN.jpg`,** and its `.webp`
 twin. Same zero-padded naming — a wider render pairing the front and
@@ -408,13 +416,18 @@ Every picture on the site is asked for as `.webp` first and falls back
 to the file actually named, so a missing twin costs one failed request
 per picture per visit. This script makes them: `covers/`, `assets/` and
 the scene paintings, at the widths and qualities set in its `TARGETS`
-list at the top.
+list at the top. It also makes the Library grid's small covers,
+`library/covers-400/NN.webp`, from `library/covers/NN.webp` (its `SMALL`
+list), so put the flat front in place before you run it.
 
 Two things to know. **It skips any picture whose `.webp` already
 exists** — which makes it safe to re-run, but also means that
 *replacing* a cover leaves the old twin in place and still being served.
-Delete `covers/NN.webp` first, then run it. And **it does not reach
-`covers/pairs/` or `library/covers/`** — those two you make by hand.
+Delete `covers/NN.webp` first, then run it. The same goes for a replaced
+flat front: delete `library/covers-400/NN.webp`, run it, and raise the
+book's number in `COVER_V` in `library/roya-library.js`. And **it does not
+make `covers/pairs/NN.webp` or the 560 px `library/covers/NN.webp`** —
+those two you make by hand.
 
 Skipping this step isn't fatal; it just quietly costs every visitor a
 404 per picture. Every book has its twin today; keep it that way.
@@ -721,6 +734,7 @@ covers/41.jpg + .webp   the standing render and its twin
 covers/thumb/41.webp    the standing render, small
 covers/pairs/41.jpg + .webp   the pair render
 library/covers/41.webp  the flat front
+library/covers-400/41.webp  the same, small, for the Library grid
 ```
 
 **⚠ Upload the newest `index.html`, never one from an earlier delivery.**
