@@ -1,6 +1,7 @@
 /* ══════════════ THE SONG FOR A BOOK ══════════════
-   Version 1 · last updated 2026-12-23 09:24 PST — new: a Song button on a book's page, for the books a song was written from
-   Served as assets/booksong/booksong.js?v=1 — keep the two numbers equal.
+   Version 2 · last updated 2026-12-23 09:44 PST — the Song pill also beside Listen on About's Pick a door rows (.ab-row)
+   Before: Version 1 · 2026-12-23 09:24 PST — new: a Song button on a book's page, for the books a song was written from
+   Served as assets/booksong/booksong.js?v=2 — keep the two numbers equal.
 
    WHAT. On a book's page in the Library (the desktop card, .rec, and the
    phone sheet, .sheet) a "Song" button sits right after Listen, drawn like it,
@@ -66,6 +67,30 @@
       b.setAttribute("aria-label", "Play the song for this book: " + songName(s));
       b.innerHTML = NOTE + " Song";
       anchor.after(b);
+    });
+    /* About · Pick a door: the same song as a pill beside the row's Listen
+       pill (or, for a book with no narration, after its reading time) */
+    LIB.querySelectorAll(".ab-row[data-rec]").forEach(function (row) {
+      var time = row.querySelector(".ab-time");
+      if (!time || time.querySelector(".bs-song")) return;
+      var s = SONG_FOR[Number(row.dataset.rec)];
+      if (!s) return;
+      var lsn = time.querySelector(".ab-lsn");
+      if (!lsn) {
+        var rule = document.createElement("i");
+        rule.className = "ab-lsn-rule";
+        rule.setAttribute("aria-hidden", "true");
+        time.appendChild(rule);
+      }
+      var p = document.createElement("i");
+      p.className = "ab-lsn bs-song";
+      p.setAttribute("role", "button");
+      p.setAttribute("tabindex", "0");
+      p.dataset.song = s.cat;
+      p.title = "Play the song for this book: " + songName(s);
+      p.setAttribute("aria-label", "Play the song for this book: " + songName(s));
+      p.innerHTML = NOTE + "<b>Song</b>";
+      if (lsn) lsn.after(p); else time.appendChild(p);
     });
     paintStates();
   }

@@ -1,6 +1,7 @@
 /* ══════════════ THE SONG FOR A BOOK ══════════════
-   Version 1 · last updated 2026-12-23 09:24 PST — new: the Song button on a book's page
-   Served as assets/booksong/booksong.css?v=1 — keep the two numbers equal.
+   Version 2 · last updated 2026-12-23 09:44 PST — the Song pill on About's Pick a door rows
+   Before: Version 1 · 2026-12-23 09:24 PST — new: the Song button on a book's page
+   Served as assets/booksong/booksong.css?v=2 — keep the two numbers equal.
    The button is an ordinary .bcard-act, so it already looks like PDF and
    Share; this only lights it while its song is playing. */
 
@@ -40,3 +41,7 @@ html[data-theme="light"] #royaLibrary#royaLibrary .bs-song.is-playing {
     padding-inline: 0.7rem !important;
   }
 }
+
+/* About · Pick a door: the Song pill sits beside the Listen pill */
+html #royaLibrary .ab-time .ab-lsn.bs-song { margin-left: 0.5rem; }
+html #royaLibrary .ab-time .ab-lsn-rule + .ab-lsn.bs-song { margin-left: 0; }
