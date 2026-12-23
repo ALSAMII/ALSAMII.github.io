@@ -1,5 +1,6 @@
 /* ══════════════ BOOK MARKS: PERSIAN TITLES AND ADULT BOOKS ══════════════
-   Version 17 · last updated 2026-12-15 19:35 PST — a Japanese title (No. 127's 入れ墨) in the Persian title's place, size and colour, in a brush face
+   Version 18 · last updated 2026-12-23 15:44 PST — the Listen choice box (Narrated · Listen here / Download): more room between the English title and the Persian under it, so the Persian's tall strokes no longer touch the English letters
+   Before: Version 17 · last updated 2026-12-15 19:35 PST — a Japanese title (No. 127's 入れ墨) in the Persian title's place, size and colour, in a brush face
    Before: Version 16 · 2026-12-14 19:42 PST — Pick a mood: No. 78's Persian title in the same face and style as No. 126's
    Before: Version 15 · 2026-12-14 16:04 PST — Pick a mood: every book's italic line under its title; No. 126's phone painting the height of its text
    Before: Version 14 · 2026-12-14 12:25 PST — No. 113's italic line under its title, like 126's
@@ -43,6 +44,11 @@
      the same gap under the English as 126's Persian */
   font-size: 0.88em; line-height: 1.3; margin-top: 0.05em;
 }
+
+/* The Listen choice box (.lsn-t) sets its English title large and tight
+   (1.7rem at line-height 1.15), so the Persian's tall strokes (گ, ک) rose
+   into the English letters' tails. A clear gap of its own here. */
+#royaLibrary .lsn-t .bm-fa{ margin-top: 0.55em; line-height: 1.6; }
 
 /* under a centred title */
 .bm-fa.bm-c{ margin-left: auto; margin-right: auto; }
