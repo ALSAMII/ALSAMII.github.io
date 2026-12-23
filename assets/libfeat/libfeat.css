@@ -1,5 +1,6 @@
 /* ══════════════════ THE LIBRARY'S FEATURE ROW AND CLEAN WALL (Option D) ══════════════════
-   Version 10 · last updated 2026-12-20 07:05 PST — more space between the English and Persian titles (.75em, was .4em); re-stamped because index.html asked for ?v=9 before v9 was uploaded
+   Version 11 · last updated 2026-12-23 13:20 PST — the enlarged cover: the two step arrows move beside the picture, a little larger, wherever it leaves a side margin (a phone held upright, any window 3:2 or wider); no scroll bar flickering at the edge while a cover is open
+   Before: Version 10 · last updated 2026-12-20 07:05 PST — more space between the English and Persian titles (.75em, was .4em); re-stamped because index.html asked for ?v=9 before v9 was uploaded
    Before: Version 9 · 2026-12-20 06:57 PST — a little air between the English title and the Persian one; the line under the title balanced, so no word is left alone
    Before: Version 8 · 2026-12-19 22:45 PST — Read the story and Listen smaller (most of all on a phone), so the row breathes
    Before: Version 7 · 2026-12-17 12:19 PST — the filmstrip starts at the arrows: no half-width gap at the ends, no fade over an end cover
@@ -277,3 +278,32 @@ html #royaLibrary#royaLibrary .zoom.is-full .rl-mag{ bottom: calc(var(--fs-h) + 
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .zoom.is-full::after{ background: linear-gradient(to top, rgba(236,226,202,1) 62%, rgba(236,226,202,0)); }
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .zoom.is-full .zoom-nav{ background: rgba(247,241,226,.96); border-color: rgba(138,100,32,.6); color: #8a6420; }
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .zoom.is-full .zoom-cap b{ color: #241c0f; text-shadow: none; }
+
+/* ── 2026-12-23: the step arrows beside the picture ──
+   Wherever the picture leaves a dark margin either side of it — a phone
+   held upright (the window is turned a quarter, so the picture runs the
+   long way) and any window at least 3:2 wide — the two arrows move off
+   the ends of the strip to the middle of those margins, a little larger,
+   so they are easy to reach and never sit on the cover. The strip then
+   runs nearly edge to edge. A squarer window (an iPad held upright) has
+   no side margin to spare, so there they stay at the strip's ends. */
+@media (max-width: 46rem) and (orientation: portrait), (min-aspect-ratio: 3/2){
+  html #royaLibrary#royaLibrary .zoom.is-full{ --fs-side: 3rem; }
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav.rot-r,
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav.rot-l{
+    width: var(--fs-side); height: var(--fs-side);
+    top: calc((100% - var(--fs-h)) / 2); bottom: auto;
+    transform: translateY(-50%);
+  }
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav.rot-r{ left: 1.1rem; right: auto; }
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav.rot-l{ right: 1.1rem; left: auto; }
+  html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip{ left: .9rem; right: .9rem; }
+}
+
+/* ── 2026-12-23: no scroll bar flickering at the edge ──
+   While a cover is open, the Library behind it does not scroll and shows no
+   scroll bar; on an iPhone its scroll indicator otherwise blinked at the
+   window's edge (the top right of the turned picture) whenever the page
+   behind it nudged. Its place is kept: closing the cover returns to it. */
+html #royaLibrary#royaLibrary:has(.zoom.is-full){ overflow: hidden !important; scrollbar-width: none; }
+html #royaLibrary#royaLibrary:has(.zoom.is-full)::-webkit-scrollbar{ display: none; }
