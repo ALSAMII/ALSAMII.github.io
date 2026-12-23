@@ -1,5 +1,6 @@
 /* Roya Library — the section that replaces All Covers.
-   Version 152 · last updated 2026-12-22 16:25 PST — on a desktop the Library opens at its top: the first draw no longer scrolls to the remembered book (hand edit; carry it over if this file is regenerated)
+   Version 153 · last updated 2026-12-22 16:48 PST — on a desktop the selected book is scrolled fully into view, clear of the sticky bar, after stepping or opening a shared link (hand edit; carry it over if this file is regenerated)
+   Before: Version 152 · 2026-12-22 16:25 PST — on a desktop the Library opens at its top: the first draw no longer scrolls to the remembered book (hand edit; carry it over if this file is regenerated)
    Before: Version 151 · 2026-12-22 08:16 PST — SERIES_SYN: The Mother Tongue gains one sentence for No. 130, Behruz's diary (hand edit; carry forward)
    Before: Version 150 · 2026-12-21 07:02 PST — SERIES_SYN: Hungry Ghosts rewritten (the title first, then the theme; its new line); The Mother Tongue panel added (hand edit; carry forward)
    Before: Version 149 · last updated 2026-12-20 06:40 PST — SERIES_SYN: Hungry Ghosts counts five books and names No. 129, the sequel to No. 126 (hand edit; carry forward)
@@ -200,9 +201,60 @@ let scrolledTo = null;
 /* where the page was before a record opened, so closing it returns there
    rather than to the top of whichever section is behind */
 let deskY = 0;
+/* the card the record was opened from, or null when a shared link opened it.
+   Closing on that same book returns to the exact place it was opened from;
+   closing on any other book also brings that book into view. */
+let deskN = null;
 function restoreY(){
-  const y = deskY;
-  requestAnimationFrame(()=>{ scroller().scrollTop=y; setTimeout(()=>{ scroller().scrollTop=y; }, 160); });
+  const y = deskY, moved = cur !== deskN;
+  const put = ()=>{ scroller().scrollTop=y; if(moved) fitSelected(); };
+  requestAnimationFrame(()=>{ put(); setTimeout(put, 160); });
+  if(moved) bringSelected();
+}
+
+/* Desktop: scroll just far enough that the whole selected card shows between
+   the sticky nav and control bar above it and the foot of the window.
+   scrollIntoView() in draw() cannot do this: it does not know about the bar. */
+const FIT_GAP = 16;
+function fitSelected(){
+  if (dev === "phone" || query.trim()) return;
+  let card = STAGE.querySelector('.bcard[aria-current="true"]');
+  /* the wall's first book is shown in the row above it (assets/libfeat) and
+     its own card is hidden, so that row is what has to be in view */
+  if (card && !card.getClientRects().length) card = STAGE.querySelector(".rl-feat");
+  if (!card) return;
+  const sc = scroller();
+  /* the bar sticks at the foot of the nav, so the two heights are added. Its
+     own `top` (--lb-top) is not read: it is corrected a moment after a redraw. */
+  let head = 0;
+  const nav = STAGE.querySelector(".dnav"), bar = STAGE.querySelector(".lb-bar");
+  if (nav) head = (parseFloat(getComputedStyle(nav).top) || 0) + nav.offsetHeight;
+  if (bar) head += bar.offsetHeight;
+  const at = sc.getBoundingClientRect().top, r = card.getBoundingClientRect();
+  const over  = r.top - at - head - FIT_GAP;
+  const under = r.bottom - at - sc.clientHeight + FIT_GAP;
+  /* the top wins when a card is taller than the room there is */
+  if (over < 0) sc.scrollTop += over;
+  else if (under > 0) sc.scrollTop += Math.min(under, over);
+}
+/* The modules in assets/ go on adding to the page after a draw (the bar, the
+   feature row, titles' second lines), and on a first visit they and the fonts
+   arrive after the book was selected. So the fit is made again whenever the
+   page changes height, before that frame is painted — until it has had a
+   second to settle, or the reader acts. */
+let fitRun = 0;
+["wheel","touchstart","pointerdown","keydown"].forEach(t=>
+  window.addEventListener(t, ()=>{ fitRun++; }, {capture:true, passive:true}));
+function bringSelected(){
+  const run = ++fitRun;
+  const main = STAGE.querySelector(".main");
+  if (!main) return;
+  /* also called once, in the coming frame, simply for being observed */
+  const ro = new ResizeObserver(()=>{ if (run === fitRun) fitSelected(); else ro.disconnect(); });
+  ro.observe(main);
+  const settle = ()=>setTimeout(()=>ro.disconnect(), 1000);
+  if (document.readyState === "complete") settle();
+  else window.addEventListener("load", settle, {once:true});
 }
 
 const ICON = {
@@ -1714,7 +1766,7 @@ function draw(){
   mobScroll();
   try{ localStorage.setItem("royaLibrary1", JSON.stringify({view,cur,light,soundOn})); }catch(e){}
 }
-function select(n){ cur=n; shelf=shelfOf(n); draw(); }
+function select(n){ cur=n; shelf=shelfOf(n); draw(); bringSelected(); }
 function step(d){
   const i = BOOKS.findIndex(x=>x.n===cur);
   select(BOOKS[Math.min(BOOKS.length-1, Math.max(0, i+d))].n);
@@ -1830,7 +1882,7 @@ document.addEventListener("click", e=>{
   const rc=e.target.closest("[data-rec]"); if(rc && zoomN==null){
     const n=+rc.dataset.rec;
     if(dev==="phone"){ sheetN=n; select(n); return; }
-    if(recN==null) deskY = scroller().scrollTop;
+    if(recN==null){ deskY = scroller().scrollTop; deskN = n; }
     recN=n; select(n); return; }
   if(recN!=null && e.target.matches("[data-recground]")){ recN=null; draw();
     restoreY(); return; }
@@ -2220,7 +2272,7 @@ try{
     view = "library";
     zoomN = null; readN = null; listenN = null; pickOpen = false;
     if (dev === "phone") { sheetN = b.n; recN = null; }
-    else { recN = b.n; sheetN = null; deskY = 0; }
+    else { recN = b.n; sheetN = null; deskY = 0; deskN = null; }
     select(b.n);
     return true;
   }
