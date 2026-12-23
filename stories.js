@@ -1,4 +1,5 @@
-/* Version 504 · last updated 2026-12-22 10:20 PST — No. 129's narration now opens with the title, synopsis and author's note: runtime 966
+/* Version 505 · last updated 2026-12-22 15:55 PST — word counts matched to the books' own text (Nos. 14, 16, 18, 22, 35, 49, 56, 80, 85, 88); No. 128 runtime 403
+   Before: Version 504 · 2026-12-22 10:20 PST — No. 129's narration now opens with the title, synopsis and author's note: runtime 966
    Before: Version 503 · 2026-12-22 09:41 PST — No. 129's narration: audio (129.mp3 on Backblaze) and runtime 962
    Before: Version 502 · 2026-12-22 08:16 PST — No. 130 Slave of the Moon (adult, fa:, follows: 129) joins The Mother Tongue; No. 126's synopsis names the books that continue it
    Before: Version 501 · 2026-12-21 07:02 PST — series: The Mother Tongue (126, 129) split out of Hungry Ghosts, which keeps 125, 127, 128 with a new synopsis
@@ -271,7 +272,7 @@ const STORIES = [
   {
     num: 14,
     title: "Fourteenth Trial",
-    words: "11,300 words",
+    words: "11,200 words",
     hook: "Only one of the two collars was treated",
     door: "Dose",
     room: "Certainty That Isn't Yours \u2014 you feel gifted, and it came in the collar",
@@ -295,7 +296,7 @@ const STORIES = [
   {
     num: 16,
     title: "The Fasting Ground",
-    words: "14,900 words",
+    words: "14,800 words",
     hook: "Fifteen years of proof that changed nothing",
     door: "Ordeal",
     room: "One True Thing \u2014 something about yourself you can't talk your way out of",
@@ -319,7 +320,7 @@ const STORIES = [
   {
     num: 18,
     title: "Between Kenoma and Pleroma",
-    words: "11,600 words",
+    words: "11,400 words",
     hook: "The kindness turns out to have a floor",
     door: "Rite",
     room: "Kindness With A Floor \u2014 the valley decides which griefs stay worth seeing",
@@ -369,7 +370,7 @@ const STORIES = [
   {
     num: 22,
     title: "Folie Douce",
-    words: "20,800 words",
+    words: "20,900 words",
     hook: "Nothing in the world requires him to hurry",
     door: "Withholding",
     room: "Nothing Making You Hurry \u2014 no rule anywhere requires him to be quick",
@@ -531,7 +532,7 @@ const STORIES = [
   {
     num: 35,
     title: "The Weight of Her",
-    words: "26,600 words",
+    words: "26,900 words",
     hook: "The first year has visitors and casseroles",
     door: "Withholding",
     room: "The Sixth Year \u2014 the visitors stopped, and nobody noticed they had",
@@ -707,7 +708,7 @@ const STORIES = [
   {
     num: 49,
     title: "The Sin Drinker",
-    words: "20,900 words",
+    words: "20,700 words",
     hook: "The town hired someone to hold its grudges",
     door: "Rite",
     room: "A Kind Town \u2014 pleasant, forgiving, and no longer able to recognise what is done to it",
@@ -793,7 +794,7 @@ const STORIES = [
   {
     num: 56,
     title: "The Long Part",
-    words: "10,700 words",
+    words: "10,600 words",
     hook: "Three days awake and moving, and she comes back further away each time",
     door: "Withholding",
     room: "The Long Part \u2014 the hours after the second night, where the trail stops being a trail",
@@ -1100,7 +1101,7 @@ const STORIES = [
   {
     num: 80,
     title: "The Reminder",
-    words: "16,600 words",
+    words: "17,600 words",
     hook: "Twelve years spent looking at the top two centimetres of strangers, and she has stopped seeing faces",
     door: "Rite",
     room: "The Van — three of them and no air conditioning through a summer that reaches forty-three degrees, working a street that has less on it to find every week",
@@ -1162,7 +1163,7 @@ const STORIES = [
   {
     num: 85,
     title: "Kafka at the Gate",
-    words: "9,900 words",
+    words: "9,800 words",
     hook: "Seventy years behind a working gate, and no charge, no hearing, and nobody to ask",
     door: "Withholding",
     room: "The Room — warm and dark and moving, which took some years to get used to and which he would now miss",
@@ -1200,7 +1201,7 @@ const STORIES = [
   {
     num: 88,
     title: "Head Office",
-    words: "10,500 words",
+    words: "10,300 words",
     hook: "Five years, one order, never a single query — until something starts covering up what he actually makes.",
     door: "Withholding",
     room: "Head Office — the source of every order he has ever run, which he has never seen, heard from, or recognized as himself",
@@ -1725,7 +1726,7 @@ const STORIES = [
        an 18-second intro before the first words; the read-along lights
        only what is read aloud. */
     audio: "https://f005.backblazeb2.com/file/roya-audio/128.mp3",
-    runtime: 404,
+    runtime: 403,
     synopsis: "The title is what a mother says over a silver baby cup: you were enough the day you were born, before you won or lost a single thing. Daniel Sohrabi lost everything one decision at a time \u2014 four restaurants, the house, the name \u2014 and now shapes bread through the night in a Van Nuys bakery, writing three small things in a notebook before he sleeps. Then his twin calls. Arash never failed, and he is raising thirty floors of dark glass on the lot where Daniel\u2019s first restaurant stood. All Daniel has to do is want something again."
   },
   {
