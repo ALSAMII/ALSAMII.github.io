@@ -1,5 +1,6 @@
 /* ══════════════ OVERRIDES FOR THE GENERATED LIBRARY STYLESHEET ══════════════
-   Version 11 · last updated 2026-12-22 14:56 PST — the Library: the count as a title above the line,
+   Version 12 · last updated 2026-12-23 14:38 PST — the Listen page: no dots under the strip; the strip as small front covers; four lines of synopsis on a phone; Listen as a slimmer gold pill, the colour of Read the story
+   Before: Version 11 · last updated 2026-12-22 14:56 PST — the Library: the count as a title above the line,
    and the search under Series (the phone magnifier of Version 9 is gone)
    Served as assets/overrides/library-overrides.css?v=11 — keep the two equal.
    Before: Version 10 · 2026-12-22 12:34 PST — About: the small lines under Library, Listen and
@@ -437,4 +438,33 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-acts:not(:has(.is-listen)) .b
   #royaLibrary .lb-srow{order:7;flex:0 0 100%;display:flex;align-items:center;gap:.8rem}
   #royaLibrary .lb-srow .lb-search{order:0;flex:1 1 0;width:auto;max-width:none;margin:0}
   #royaLibrary .lb-srow .lb-view{order:1;flex:none}
+}
+
+/* ══════════════ THE LISTEN PAGE, LIGHTER STRIP (Version 12, 2026-12-23) ══════════════
+   ChewZ's option A. The dots under the strip are gone; the strip is a row of
+   small front covers, the playing one ringed in gold — the title is already
+   above it — and the room that frees goes to the synopsis (four lines on a
+   phone, was two). The Listen pill takes the colour of a book card's Read the
+   story (solid #b99555, dark ink), a little slimmer than before, so it is the
+   first thing on the page to reach for. */
+#royaLibrary#royaLibrary .lst-dots{display:none}
+#royaLibrary#royaLibrary .lst-strip{gap:.5rem;padding:.7rem 0 .6rem}
+#royaLibrary#royaLibrary .lst-th{flex-basis:3.4rem;width:3.4rem;opacity:.55}
+#royaLibrary#royaLibrary .lst-th img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:30% 50%;border-radius:2px}
+#royaLibrary#royaLibrary .lst-th .lst-cap{display:none}
+#royaLibrary#royaLibrary .lst-th:hover,#royaLibrary#royaLibrary .lst-th.is-on{opacity:1}
+#royaLibrary#royaLibrary .lst-th.is-on img{box-shadow:0 0 0 1.5px #e2b862,0 0 10px rgba(226,184,98,.45)}
+#royaLibrary#royaLibrary .lst-info .lr-listen{
+  background:#b99555;border:1px solid #b99555;color:#160f06;
+  padding:.28rem .8rem;font-size:.64rem;box-shadow:none}
+#royaLibrary#royaLibrary .lst-info .lr-listen b{color:#160f06;font-weight:600}
+#royaLibrary#royaLibrary .lst-info .lr-listen svg{color:#160f06;stroke:#160f06}
+#royaLibrary#royaLibrary .lst-info .lr-listen:hover,
+#royaLibrary#royaLibrary .lst-info .lr-listen:focus-visible{background:#c9a565;border-color:#c9a565}
+@media (min-width:46.01rem){
+  #royaLibrary#royaLibrary .lst-th{flex-basis:4.2rem;width:4.2rem}
+  #royaLibrary#royaLibrary .lst-info .lr-listen{font-size:.74rem;padding:.3rem .9rem}
+}
+@media (max-width:46rem){
+  #royaLibrary#royaLibrary .lst-info .lr-syn{-webkit-line-clamp:4;line-clamp:4}
 }
