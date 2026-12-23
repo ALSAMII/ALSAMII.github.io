@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- Version 896 · last updated 2026-12-22 15:55 PST — reading times matched to the books' own text for nine books, No. 80's word count, No. 128's runtime (stories.js); shared stamp ?v=793. Before: Version 895 · 2026-12-22 14:56 PST — library-overrides.css v11 and libbar.js v8: the Library's count as a title above the line; the search under Series. Before: Version 894 · 2026-12-22 12:34 PST — library-overrides.css v10: About's three button lines at the size of Door, Room and Key's. Before: Version 893 · 2026-12-22 11:08 PST — library-overrides.css v9 and libbar.js v7: the About introduction as a wordmark band; the Library search in the rail on a desktop and a magnifier on a phone. Before: Version 892 · 2026-12-22 10:20 PST — No. 129's narration with its opening (runtime 966); shared stamp ?v=792. Before: Version 891 · 2026-12-22 09:41 PST — No. 129's narration (stories.js); shared stamp ?v=791. Before: Version 890 · 2026-12-22 09:10 PST — library-overrides.css v7: on a phone, the Listen page's book picture a little smaller. Before: Version 889 · 2026-12-22 09:08 PST — library-overrides.css v6: the Library and Songs introductions become the same slim pill as the Listen page's. Before: Version 888 · 2026-12-22 08:16 PST — No. 130 Slave of the Moon joins The Mother Tongue; the Listen page fits one screen (library-overrides.css v5); shared stamp ?v=790. Before: Version 887 · 2026-12-21 22:01 PST — library-overrides.css v4: the list view's actions, one warm gold Read the story button with Listen, PDF and Share beneath it. Before: Version 886 · 2026-12-21 21:37 PST — The Mother Tongue's minimal noir painting. -->
+<!-- Version 897 · last updated 2026-12-22 16:25 PST — roya-library.js v152: on a desktop the Library opens at its top, not part-way down; shared stamp ?v=794. Before: Version 896 · 2026-12-22 15:55 PST — reading times matched to the books' own text for nine books, No. 80's word count, No. 128's runtime (stories.js); shared stamp ?v=793. Before: Version 895 · 2026-12-22 14:56 PST — library-overrides.css v11 and libbar.js v8: the Library's count as a title above the line; the search under Series. Before: Version 894 · 2026-12-22 12:34 PST — library-overrides.css v10: About's three button lines at the size of Door, Room and Key's. Before: Version 893 · 2026-12-22 11:08 PST — library-overrides.css v9 and libbar.js v7: the About introduction as a wordmark band; the Library search in the rail on a desktop and a magnifier on a phone. Before: Version 892 · 2026-12-22 10:20 PST — No. 129's narration with its opening (runtime 966); shared stamp ?v=792. Before: Version 891 · 2026-12-22 09:41 PST — No. 129's narration (stories.js); shared stamp ?v=791. Before: Version 890 · 2026-12-22 09:10 PST — library-overrides.css v7: on a phone, the Listen page's book picture a little smaller. Before: Version 889 · 2026-12-22 09:08 PST — library-overrides.css v6: the Library and Songs introductions become the same slim pill as the Listen page's. Before: Version 888 · 2026-12-22 08:16 PST — No. 130 Slave of the Moon joins The Mother Tongue; the Listen page fits one screen (library-overrides.css v5); shared stamp ?v=790. Before: Version 887 · 2026-12-21 22:01 PST — library-overrides.css v4: the list view's actions, one warm gold Read the story button with Listen, PDF and Share beneath it. Before: Version 886 · 2026-12-21 21:37 PST — The Mother Tongue's minimal noir painting. -->
 <!-- The page opens zoomed out a little, so a phone shows a whole card —
      picture, title and summary — instead of most of one. 0.85 is the
      dial: 1 is the browser's own scale, lower shows more and sets the
@@ -168,10 +168,10 @@
      preloads — and the handful further down on assets/intro, assets/
      lrseries and assets/overrides are all separate, and lag
      deliberately. See README.md. -->
-<link rel="stylesheet" href="style.css?v=793">
+<link rel="stylesheet" href="style.css?v=794">
 <!-- The Roya Library. Loaded after style.css: every rule in it is scoped
      to #royaLibrary, so it cannot reach the page around it. -->
-<link rel="stylesheet" href="library/roya-library.css?v=793">
+<link rel="stylesheet" href="library/roya-library.css?v=794">
 <link rel="stylesheet" href="assets/intro/intro.css?v=12">
 <!-- The Listening Room's series filter. Loaded after roya-library.css
      because it leans on that file's own picker rules (.pickbox, .pick-btn,
@@ -1380,9 +1380,9 @@
 
 <!-- the book PDFs live on Backblaze; every PDF link goes through this (first) -->
 <script src="assets/pdfs/pdfs.js?v=5"></script>
-<script src="stories.js?v=793"></script>
-<script src="songs.js?v=793"></script>
-<script src="script.js?v=793"></script>
+<script src="stories.js?v=794"></script>
+<script src="songs.js?v=794"></script>
+<script src="script.js?v=794"></script>
 <!-- Stage 3. This one line is what points the nav item at the Roya Library
      instead of the old All Covers overlay. Remove it and the section goes
      back to being reachable only at ?library=1; the overlay is still in the
@@ -1398,7 +1398,7 @@
      Delete this one line and the site is exactly as it was: the old page
      first, with the Library one click away under ROYA LIBRARY in the nav. -->
 <script>window.ROYA_LIBRARY_HOME = true;</script>
-<script src="library/roya-library.js?v=793"></script>
+<script src="library/roya-library.js?v=794"></script>
 <!-- not deferred: it has to be watching before the first paint, or the
      Library's own header would show for a frame before the bar replaces it -->
 <script src="assets/libbar/libbar.js?v=8"></script>
