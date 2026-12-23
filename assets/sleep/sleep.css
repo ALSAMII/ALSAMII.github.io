@@ -1,6 +1,7 @@
 /* ══════════════ SLEEP TIMER FOR THE NARRATION ══════════════
-   Version 1 · last updated 2026-12-23 05:46 PST — new: the sleep timer on the reader's narration bar
-   Served as assets/sleep/sleep.css?v=1 — keep the two numbers equal.
+   Version 2 · last updated 2026-12-23 06:34 PST — the playback-speed button and menu (.spd-)
+   Before: Version 1 · 2026-12-23 05:46 PST — new: the sleep timer on the reader's narration bar
+   Served as assets/sleep/sleep.css?v=2 — keep the two numbers equal.
    See assets/sleep/sleep.js. Sits at the right end of .reader-audio. */
 
 .slp-wrap {
@@ -83,3 +84,19 @@
    Only the selected item needs a deeper gold to keep its contrast. */
 html[data-theme="light"] .slp-menu button[aria-checked="true"],
 html[data-theme="light"] .slp-btn.is-on { color: var(--ember-dim); }
+
+/* Playback speed: a text button showing the current rate, same quiet grey
+   as the moon, gold when it is anything other than 1×. Shares .slp-menu. */
+.spd-btn {
+  padding: 0.4rem 0.45rem;
+  min-width: 2.6rem;
+  color: var(--faded);
+  font-family: "Jost", system-ui, sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.spd-btn:hover, .spd-btn:focus-visible { color: var(--ember-lit); }
+.spd-btn.is-on { color: var(--ember); }
+.spd-wrap .slp-menu { min-width: 7rem; }
+html[data-theme="light"] .spd-btn.is-on { color: var(--ember-dim); }

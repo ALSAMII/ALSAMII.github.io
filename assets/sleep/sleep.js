@@ -1,6 +1,13 @@
 /* ══════════════ SLEEP TIMER FOR THE NARRATION ══════════════
-   Version 1 · last updated 2026-12-23 05:46 PST — new: a sleep timer (10, 20, 30 minutes) on the reader's narration bar; the type-size − and + buttons removed
-   Served as assets/sleep/sleep.js?v=1 — keep the two numbers equal.
+   Version 2 · last updated 2026-12-23 06:34 PST — playback speed (0.8× to 2×) beside the sleep timer, remembered on this device
+   Before: Version 1 · 2026-12-23 05:46 PST — new: a sleep timer (10, 20, 30 minutes) on the reader's narration bar; the type-size − and + buttons removed
+   Served as assets/sleep/sleep.js?v=2 — keep the two numbers equal.
+
+   SPEED. A second button, left of the moon, shows the current speed (1×).
+   Tapping it opens the same kind of menu: 0.8×, 1×, 1.25×, 1.5×, 1.75×, 2×.
+   The choice is kept on this device (localStorage "readerSpeed") and applied
+   to every narration, so a listener who likes 1.25× gets it each time. The
+   voice keeps its pitch at any speed (the browser does this by default).
 
    WHAT. A moon button at the right end of the narration bar (#readerAudioBar).
    Tapping it opens a small menu: Off, 10 min, 20 min, 30 min. While a timer
@@ -188,6 +195,78 @@
     });
 
     paint();
+
+    /* ── 3. playback speed ── */
+    var SPEEDS = [0.8, 1, 1.25, 1.5, 1.75, 2];
+    function savedSpeed() {
+      try {
+        var v = Number(localStorage.getItem("readerSpeed"));
+        return SPEEDS.indexOf(v) >= 0 ? v : 1;
+      } catch (e) { return 1; }
+    }
+    function label(v) { return String(v) + "\u00d7"; }
+
+    var sw = document.createElement("div");
+    sw.className = "slp-wrap spd-wrap";
+    sw.innerHTML =
+      '<button class="reader-btn spd-btn" type="button" aria-haspopup="true" aria-expanded="false"></button>' +
+      '<div class="slp-menu" role="menu" hidden>' +
+        '<p class="slp-head caps">Speed</p>' +
+        SPEEDS.map(function (v) {
+          return '<button type="button" role="menuitemradio" data-speed="' + v + '">' + label(v) + '</button>';
+        }).join("") +
+      '</div>';
+    bar.insertBefore(sw, wrap);
+
+    var sBtn  = sw.querySelector(".spd-btn");
+    var sMenu = sw.querySelector(".slp-menu");
+    var speed = savedSpeed();
+
+    function applySpeed() {
+      audio.defaultPlaybackRate = speed;
+      if (audio.playbackRate !== speed) audio.playbackRate = speed;
+      sBtn.textContent = label(speed);
+      sBtn.classList.toggle("is-on", speed !== 1);
+      sBtn.setAttribute("aria-label", "Playback speed, " + label(speed));
+      sBtn.title = "Playback speed";
+      sMenu.querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-checked", String(Number(b.dataset.speed) === speed));
+      });
+    }
+    function openSpeed(open, byKey) {
+      sMenu.hidden = !open;
+      sBtn.setAttribute("aria-expanded", String(open));
+      if (open) openMenu(false);
+      if (open && byKey) (sMenu.querySelector('[aria-checked="true"]') || sMenu.querySelector("button")).focus();
+    }
+    sBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      openSpeed(sMenu.hidden, e.detail === 0);
+    });
+    btn.addEventListener("click", function () { openSpeed(false); });
+    sMenu.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-speed]");
+      if (!b) return;
+      e.stopPropagation();
+      speed = Number(b.dataset.speed);
+      try { localStorage.setItem("readerSpeed", String(speed)); } catch (x) {}
+      applySpeed();
+      openSpeed(false);
+      if (e.detail === 0) sBtn.focus();
+    });
+    document.addEventListener("click", function (e) {
+      if (!sMenu.hidden && !sw.contains(e.target)) openSpeed(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !sMenu.hidden) {
+        e.stopPropagation();
+        openSpeed(false);
+        sBtn.focus();
+      }
+    }, true);
+    /* A new recording resets the rate to the default; put the choice back. */
+    ["loadedmetadata", "play"].forEach(function (ev) { audio.addEventListener(ev, applySpeed); });
+    applySpeed();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
