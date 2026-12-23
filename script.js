@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 91 · last updated 2026-12-23 06:34 PST — the narration bar shows hours and minutes only (16:06 / 0:25), no seconds (fmtHM)
+   Version 92 · last updated 2026-12-23 09:24 PST — window.recordRoom.play(cat): a song played in the bar at the foot of the page without opening Songs (for assets/booksong)
+   Before: Version 91 · last updated 2026-12-23 06:34 PST — the narration bar shows hours and minutes only (16:06 / 0:25), no seconds (fmtHM)
    Before: Version 90 · last updated 2026-12-23 05:01 PST — the opening page's pictures (scenes, shelf, stage, All Covers) wait until that page is actually on show, so none of them download behind the Library (whenPageShows)
    Before: Version 89 · last updated 2026-12-22 08:16 PST — Pick a mood: No. 126's note names the books that continue it, Nos. 129 and 130
    Before: Version 88 · 2026-12-21 21:37 PST — Start a series: The Mother Tongue's minimal noir painting (series-mothertongue-row-6)
@@ -6707,7 +6708,18 @@
 
   /* the About page's signpost and anything else on the page that wants
      to open the room without reaching into this closure */
-  window.recordRoom = { open: function () { open(); } };
+  window.recordRoom = {
+    open: function () { open(); },
+    /* Play one song in the bar at the foot of the page without opening
+       Songs: the book page's Song button (assets/booksong). The same song
+       again pauses or resumes it. */
+    play: function (cat) {
+      if (!BY_CAT[cat]) return;
+      if (cur && cur.cat === cat && dock && !dock.hidden) { togglePlay(); return; }
+      load(cat, true);
+    },
+    playing: function () { return cur && !audio.paused ? cur.cat : null; }
+  };
 
   /* ── go ─────────────────────────────────────────────────────── */
   var saved = readState();
