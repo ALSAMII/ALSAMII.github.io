@@ -1,0 +1,42 @@
+/* ══════════════ THE SONG FOR A BOOK ══════════════
+   Version 1 · last updated 2026-12-23 09:24 PST — new: the Song button on a book's page
+   Served as assets/booksong/booksong.css?v=1 — keep the two numbers equal.
+   The button is an ordinary .bcard-act, so it already looks like PDF and
+   Share; this only lights it while its song is playing. */
+
+html #royaLibrary#royaLibrary .bs-song.is-playing {
+  color: var(--ember-lit);
+  border-color: var(--ember);
+}
+html[data-theme="light"] #royaLibrary#royaLibrary .bs-song.is-playing {
+  color: var(--ember-dim);
+}
+
+/* Desktop book card: with Song added the row would wrap, leaving one
+   button alone on a second line. Where the Song button is present the
+   row's buttons are drawn a little slimmer so all five keep one line.
+   Books without a song are not touched. */
+@media (min-width: 64rem) {
+  html #royaLibrary#royaLibrary .rec .bcard-acts:has(.bs-song),
+  html #royaLibrary#royaLibrary .rec .bcard-acts:has(.bs-song) .bcard-reads,
+  html #royaLibrary#royaLibrary .rec .bcard-acts:has(.bs-song) .bcard-side {
+    flex-wrap: nowrap !important;
+    gap: 0.35rem !important;
+  }
+  html #royaLibrary#royaLibrary .rec .bcard-acts:has(.bs-song) .bcard-act,
+  html #royaLibrary#royaLibrary .rec .bcard-acts:has(.bs-song) .bcard-read.is-listen {
+    padding-inline: 0.6rem !important;
+  }
+  html #royaLibrary#royaLibrary .rec .bcard-acts:has(.bs-song) .bcard-read:not(.is-listen) {
+    padding-inline: 0.9rem !important;
+  }
+}
+@media (min-width: 64rem) and (max-width: 74.99rem) {
+  html #royaLibrary#royaLibrary .rec .bcard-acts:has(.bs-song) .bcard-act,
+  html #royaLibrary#royaLibrary .rec .bcard-acts:has(.bs-song) .bcard-read.is-listen {
+    padding-inline: 0.45rem !important;
+  }
+  html #royaLibrary#royaLibrary .rec .bcard-acts:has(.bs-song) .bcard-read:not(.is-listen) {
+    padding-inline: 0.7rem !important;
+  }
+}
