@@ -1,6 +1,7 @@
 /* ══════════════════ THE SECTION MENU — "ICON TILES" ══════════════════
-   Version 1 · last updated 2026-12-02 04:24 PST — first version
-   Served as assets/navicons/navicons.js?v=1 — keep the two numbers equal.
+   Version 2 · last updated 2026-12-23 06:07 PST — the icons go in as soon as this file runs, not at DOMContentLoaded, so the menu no longer grows under the reader after the Library appears
+   Before: Version 1 · 2026-12-02 04:24 PST — first version
+   Served as assets/navicons/navicons.js?v=2 — keep the two numbers equal.
 
    The five-section menu (About, Library, Listen, Songs, Notes) in the
    Icon Tiles style chosen on 2026-12-02: a small line drawing with each
@@ -48,6 +49,10 @@
     var root = document.getElementById("royaLibrary");
     if (root) new MutationObserver(schedule).observe(root, { childList: true, subtree: true });
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+  /* Straight away when the Library is already on the page (this file is
+     loaded just after library/roya-library.js), so the icons are in the
+     nav before the Library is first shown and the nav doesn't grow under
+     the reader. Waiting for DOMContentLoaded made it grow a moment later. */
+  if (document.getElementById("royaLibrary") || document.readyState !== "loading") start();
+  else document.addEventListener("DOMContentLoaded", start);
 })();
