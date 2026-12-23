@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 90 · last updated 2026-12-23 05:01 PST — the opening page's pictures (scenes, shelf, stage, All Covers) wait until that page is actually on show, so none of them download behind the Library (whenPageShows)
+   Version 91 · last updated 2026-12-23 06:34 PST — the narration bar shows hours and minutes only (16:06 / 0:25), no seconds (fmtHM)
+   Before: Version 90 · last updated 2026-12-23 05:01 PST — the opening page's pictures (scenes, shelf, stage, All Covers) wait until that page is actually on show, so none of them download behind the Library (whenPageShows)
    Before: Version 89 · last updated 2026-12-22 08:16 PST — Pick a mood: No. 126's note names the books that continue it, Nos. 129 and 130
    Before: Version 88 · 2026-12-21 21:37 PST — Start a series: The Mother Tongue's minimal noir painting (series-mothertongue-row-6)
    Before: Version 87 · last updated 2026-12-21 20:03 PST — Start a series: The Mother Tongue's painting, cleaned up and upscaled (series-mothertongue-row-5)
@@ -4309,6 +4310,16 @@
     return h + ":" + (m < 10 ? "0" : "") + m + ":" + ss;
   }
 
+  /* The narration bar's own readout: hours and minutes only (16:06, 0:25),
+     no seconds, so it takes less room beside the speed and sleep buttons.
+     Rounded down, like the card's 16H 06M. The chapter list and the docked
+     player keep fmtTime. */
+  function fmtHM(t) {
+    t = Math.max(0, Math.floor(t || 0));
+    var h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60;
+    return h + ":" + (m < 10 ? "0" : "") + m;
+  }
+
   /* Plain word count across every block, headings and verse included —
      close enough for an estimate, and simpler than trying to weight
      block types differently. */
@@ -4485,12 +4496,12 @@
     readerAudioFill.style.width = "0%";
     readerAudioTrack.style.setProperty("--pos", "0%");
     readerAudioTrack.setAttribute("aria-valuenow", "0");
-    readerAudioTime.textContent = "0:00 / " + fmtTime(currentSync ? currentSync.duration : 0);
+    readerAudioTime.textContent = "0:00 / " + fmtHM(currentSync ? currentSync.duration : 0);
     if (!currentSync) {
       readerAudioEl.addEventListener("loadedmetadata", function once() {
         readerAudioEl.removeEventListener("loadedmetadata", once);
         if (readerAudioEl.duration) {
-          readerAudioTime.textContent = "0:00 / " + fmtTime(readerAudioEl.duration);
+          readerAudioTime.textContent = "0:00 / " + fmtHM(readerAudioEl.duration);
         }
       });
     }
@@ -4866,7 +4877,7 @@
         readerAudioTrack.style.setProperty("--pos", pct.toFixed(2) + "%");
         readerAudioTrack.setAttribute("aria-valuenow", Math.round(pct));
       }
-      readerAudioTime.textContent = fmtTime(t) + " / " + fmtTime(d);
+      readerAudioTime.textContent = fmtHM(t) + " / " + fmtHM(d);
 
       /* Saved the same way the scroll position is: a little after
          things settle, keyed to the book, so a return visit picks up
@@ -5206,7 +5217,7 @@
         readerAudioFill.style.width = pct;
         readerAudioTrack.style.setProperty("--pos", pct);
         readerAudioTrack.setAttribute("aria-valuenow", Math.round(frac * 100));
-        readerAudioTime.textContent = fmtTime(frac * d) + " / " + fmtTime(d);
+        readerAudioTime.textContent = fmtHM(frac * d) + " / " + fmtHM(d);
       }
     };
     readerAudioTrack.addEventListener("pointerdown", function (e) {
