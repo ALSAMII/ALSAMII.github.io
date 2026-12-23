@@ -1,5 +1,6 @@
 /* Roya Library — the section that replaces All Covers.
-   Version 151 · last updated 2026-12-22 08:16 PST — SERIES_SYN: The Mother Tongue gains one sentence for No. 130, Behruz's diary (hand edit; carry forward)
+   Version 152 · last updated 2026-12-22 16:25 PST — on a desktop the Library opens at its top: the first draw no longer scrolls to the remembered book (hand edit; carry it over if this file is regenerated)
+   Before: Version 151 · 2026-12-22 08:16 PST — SERIES_SYN: The Mother Tongue gains one sentence for No. 130, Behruz's diary (hand edit; carry forward)
    Before: Version 150 · 2026-12-21 07:02 PST — SERIES_SYN: Hungry Ghosts rewritten (the title first, then the theme; its new line); The Mother Tongue panel added (hand edit; carry forward)
    Before: Version 149 · last updated 2026-12-20 06:40 PST — SERIES_SYN: Hungry Ghosts counts five books and names No. 129, the sequel to No. 126 (hand edit; carry forward)
    Before: Version 148 · 2026-12-17 18:16 PST — SERIES_SYN: the Hungry Ghosts panel (lede, cap, body, and its mark: a full disc and an empty ring on a needle-thin line) (hand edit; carry it over if this file is regenerated)
@@ -1698,8 +1699,9 @@ function draw(){
      other redraw: changing the sort redrew the grid and then scrolled to
      wherever the selected book had landed in the new order, which for a
      shelf sorted newest-first means the far bottom. Only a real change of
-     book scrolls now. */
-  const on = (query.trim() || cur === scrolledTo) ? null
+     book scrolls now. The first draw is not one either: scrolledTo is still
+     null, nobody has chosen a book yet, and the Library opens at its top. */
+  const on = (query.trim() || scrolledTo === null || cur === scrolledTo) ? null
            : STAGE.querySelector('.bcard[aria-current="true"]');
   if (on && on.scrollIntoView && dev !== "phone") {
     on.scrollIntoView({block:"nearest", inline:"center"});
