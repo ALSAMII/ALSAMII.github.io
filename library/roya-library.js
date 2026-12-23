@@ -1,5 +1,6 @@
 /* Roya Library — the section that replaces All Covers.
-   Version 153 · last updated 2026-12-22 16:48 PST — on a desktop the selected book is scrolled fully into view, clear of the sticky bar, after stepping or opening a shared link (hand edit; carry it over if this file is regenerated)
+   Version 154 · last updated 2026-12-22 20:35 PST — the grid, the rows and the enlarged view's strip load 400px covers from library/covers-400/, with the 560px file for anything drawn larger (hand edit; carry it over if this file is regenerated)
+   Before: Version 153 · 2026-12-22 16:48 PST — on a desktop the selected book is scrolled fully into view, clear of the sticky bar, after stepping or opening a shared link (hand edit; carry it over if this file is regenerated)
    Before: Version 152 · 2026-12-22 16:25 PST — on a desktop the Library opens at its top: the first draw no longer scrolls to the remembered book (hand edit; carry it over if this file is regenerated)
    Before: Version 151 · 2026-12-22 08:16 PST — SERIES_SYN: The Mother Tongue gains one sentence for No. 130, Behruz's diary (hand edit; carry forward)
    Before: Version 150 · 2026-12-21 07:02 PST — SERIES_SYN: Hungry Ghosts rewritten (the title first, then the theme; its new line); The Mother Tongue panel added (hand edit; carry forward)
@@ -118,6 +119,14 @@ const pad2 = n => String(n).padStart(2,"0");
    replaced. (hand edit; carry it over if this file is regenerated) */
 const COVER_V = { 127: 3 };   /* 127: brightened, then made more vibrant, 2026-12-15 */
 const cov  = n => basePath() + "library/covers/" + pad2(n) + ".webp" + (COVER_V[n] ? "?v=" + COVER_V[n] : "");
+/* The same flat front at 400 x 600, for wherever covers are drawn small: the
+   grid, the rows and the strip under the enlarged view. optimize-art.py makes
+   it from the 560px file. (hand edit; carry it over if this file is regenerated) */
+const covSmall = n => cov(n).replace("library/covers/", "library/covers-400/");
+/* Both widths, and the browser picks. The sizes are the widest a cover is drawn:
+   about 133px on a desktop and three across on a phone, where the page is also
+   shown at 85%. Only a wide phone layout or a zoomed-in page needs the 560px. */
+const covSet = n => `src="${covSmall(n)}" srcset="${covSmall(n)} 400w, ${cov(n)} 560w" sizes="(max-width: 40rem) 130px, (max-width: 46rem) 222px, 133px"`;
 /* the 3D standing render, as the shelf draws it. cov() is the flat front;
    the Listening Room wants the object, not the artwork. */
 const cov3d = n => basePath() + "covers/" + pad2(n) + ".jpg";
@@ -655,7 +664,7 @@ function zoomOverlay(){
       </figure>
     </div>
     <div class="zoom-strip">
-      ${rows.map(x=>`<img src="${cov(x.n)}" alt="${esc(x.t)}" loading="lazy"
+      ${rows.map(x=>`<img src="${covSmall(x.n)}" alt="${esc(x.t)}" loading="lazy"
                           data-zoom="${x.n}" aria-current="${x.n===zoomN}">`).join("")}
     </div>
     <button class="zoom-nav rot-r" type="button" data-zoomstep="-1" aria-label="Previous cover">${DICON.caret}</button>
@@ -774,7 +783,7 @@ ${seriesPanel()}
           <button class="bcard" type="button" data-rec="${b.n}" aria-current="${b.n===cur}">
             <span class="bcard-cov">
               <span class="bcard-plate">
-                <img src="${cov(b.n)}" alt="" loading="lazy">
+                <img ${covSet(b.n)} alt="" loading="lazy">
                 <span class="bcard-zoom" role="button" tabindex="0" data-zoom="${b.n}"
                       title="Enlarge cover" aria-label="Enlarge cover">${DICON.expand}</span>
               </span>
@@ -1646,7 +1655,7 @@ function mobile(){
       ${rows.map(b=>`
         <button class="mcard" type="button" data-sheet="${b.n}" aria-current="${b.n===cur}">
           <span class="mcard-plate">
-            <img src="${cov(b.n)}" alt="" loading="lazy">
+            <img ${covSet(b.n)} alt="" loading="lazy">
             <span class="bcard-zoom" role="button" tabindex="0" data-zoom="${b.n}"
                   title="Enlarge cover" aria-label="Enlarge cover">${DICON.expand}</span>
           </span>
@@ -2084,6 +2093,15 @@ try{
   ROOT.addEventListener("error", function (e) {
     const img = e.target;
     if (!img || img.tagName !== "IMG" || img.dataset.rlTried) return;
+    /* A small cover that is missing: ask for the 560px one. srcset goes too, or
+       it would win over the new src. rlTried stays unset, so if the 560px file
+       is missing as well, the list above still has its turn. */
+    const small = img.getAttribute("src") || "";
+    if (small.includes("library/covers-400/")) {
+      img.removeAttribute("srcset");
+      img.src = small.replace("library/covers-400/", "library/covers/");
+      return;
+    }
     for (const [pat, to] of COVER_FALLBACK) {
       if (pat.test(img.getAttribute("src") || "")) {
         img.dataset.rlTried = "1";
