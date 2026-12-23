@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 89 · last updated 2026-12-22 08:16 PST — Pick a mood: No. 126's note names the books that continue it, Nos. 129 and 130
+   Version 90 · last updated 2026-12-23 05:01 PST — the opening page's pictures (scenes, shelf, stage, All Covers) wait until that page is actually on show, so none of them download behind the Library (whenPageShows)
+   Before: Version 89 · last updated 2026-12-22 08:16 PST — Pick a mood: No. 126's note names the books that continue it, Nos. 129 and 130
    Before: Version 88 · 2026-12-21 21:37 PST — Start a series: The Mother Tongue's minimal noir painting (series-mothertongue-row-6)
    Before: Version 87 · last updated 2026-12-21 20:03 PST — Start a series: The Mother Tongue's painting, cleaned up and upscaled (series-mothertongue-row-5)
    Before: Version 86 · last updated 2026-12-21 19:35 PST — Start a series: The Mother Tongue's new painting (series-mothertongue-row-3)
@@ -71,6 +72,7 @@
   var canHover  = window.matchMedia("(hover: hover)").matches;
   var easel     = document.getElementById("easelImg");
   var easelSet  = document.getElementById("easelSet");
+  var easelWants = "";       /* the cover the stage is waiting for */
   var feature   = document.getElementById("feature");
   var ftMeta    = document.getElementById("ftMeta");
   var ftText    = document.getElementById("ftText");
@@ -184,6 +186,38 @@
     return url ? url.replace(/\.(jpe?g|png)$/i, ".webp") : url;
   }
 
+  /* The Roya Library opens over this page and covers it completely, but the
+     browser cannot tell: a lazy picture near the top of a covered page still
+     downloads and still sits in memory. So every picture loadArt() hands out
+     waits here until this page is the one on show. The Library marks <body>
+     with .rl-on for as long as it is open. Without that mark once the page is
+     ready (the Library switched off, or its file failed to load), or as soon
+     as the mark goes, everything waiting is asked for at once, and
+     loading="lazy" takes over from there. */
+  var whenPageShows = (function () {
+    var waiting = [], showing = false;
+
+    function check() {
+      if (showing || document.body.classList.contains("rl-on")) return;
+      showing = true;
+      watch.disconnect();
+      waiting.forEach(function (fn) { fn(); });
+      waiting = [];
+    }
+
+    /* The Library's own script runs after this one, so the first look has
+       to wait until every script on the page has had its turn. */
+    var watch = new MutationObserver(check);
+    function begin() {
+      watch.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+      check();
+    }
+    if (document.readyState === "complete") begin();
+    else document.addEventListener("DOMContentLoaded", begin);
+
+    return function (fn) { if (showing) fn(); else waiting.push(fn); };
+  })();
+
   function loadArt(img, original, lastResort) {
     if (!img || !original) return;
 
@@ -205,7 +239,7 @@
       img.dataset.artDone = "1";
       img.remove();
     });
-    img.src = stamped(chain[0]);
+    whenPageShows(function () { img.src = stamped(chain[0]); });
   }
 
   /* The folder index.html is served from, with a trailing slash. At
@@ -458,7 +492,13 @@
     easel.alt = s.title + " — cover";
     easelCaption = num + " \u00b7 " + s.title;
     var stampedCover = stamped(cover);
-    if (easel.getAttribute("src") !== stampedCover) easel.src = stampedCover;
+    /* A shared link sets the stage behind the Library; its cover waits with
+       the rest, and only the last one asked for is ever fetched. */
+    easelWants = stampedCover;
+    whenPageShows(function () {
+      if (easelWants !== stampedCover) return;
+      if (easel.getAttribute("src") !== stampedCover) easel.src = stampedCover;
+    });
 
     feature.classList.add("show");
     stageToTop();
@@ -491,6 +531,7 @@
        Out came to be illustrating Thursday Nights. showFeature turns
        it back on, so this only has to hide it. */
     easel.style.display = "none";
+    easelWants = "";
     easel.removeAttribute("src");
 
     /* Built fresh each time, so a group can hold any number of books.
@@ -509,7 +550,7 @@
       var im = document.createElement("img");
       im.alt = "";
       im.addEventListener("error", function () { im.remove(); });
-      im.src = stamped(coverFor(n));
+      whenPageShows(function () { im.src = stamped(coverFor(n)); });
       easelSet.append(im);
     });
 
@@ -1427,7 +1468,10 @@
       frame.className = "gcard-frame";
 
       var img = document.createElement("img");
-      img.src = coverSrc;
+      /* Held back like the rest (see whenPageShows). lazy alone is not
+         enough here: on a reload the browser fetched all of these, some
+         34 MB, for a gallery nobody had opened. */
+      whenPageShows(function () { img.src = coverSrc; });
       img.alt = s.title + " — cover";
       img.loading = "lazy";
       img.addEventListener("error", function () { card.classList.add("no-art"); });
@@ -4052,7 +4096,9 @@
     if (!book) return;
 
     var pairSrc = pairCoverFor(bookNum);
-    var plainSrc = cover.getAttribute("src") || coverFor(bookNum);
+    /* The picture itself may still be waiting (see whenPageShows), so its
+       address is worked out the way loadArt will. */
+    var plainSrc = cover.getAttribute("src") || stamped(webpTwin(coverFor(bookNum)));
     var caption = bookNum + " · " + book.title;
 
     /* Create magnifying glass icon */

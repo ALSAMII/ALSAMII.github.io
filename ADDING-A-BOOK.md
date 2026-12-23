@@ -1,4 +1,5 @@
-<!-- Version 6 · last updated 2026-12-22 20:35 PST — the Library grid's 400px covers (library/covers-400/), made by optimize-art.py in step 2b.
+<!-- Version 7 · last updated 2026-12-23 04:57 PST — step 6: index.html no longer preloads two pictures, so three ?v= numbers sit near the top, not five.
+     Version 6 · 2026-12-22 20:35 PST — the Library grid's 400px covers (library/covers-400/), made by optimize-art.py in step 2b.
      Version 5 · 2026-12-11 10:11 PST — books for adult readers (§2c): adult: and fa:, the 18+ mark and the cover seal, the reader text and read-along on Backblaze (never in the repo), READ_V; check-book's adult checks; HOSTING.md.
      Version 4 · 2026-12-01 18:05 PST — the synopsis standard (title meaning, theme, setup, open close; 70–80 words).
      Version 3 · 2026-11-30 06:30 PST — brought up to date at 124 books: the cover files spelled out
@@ -647,12 +648,12 @@ arithmetic, which is closer to the limit than it looks.
 
 ## 6. Raise the cache-buster
 
-In `index.html`, **thirty-two** places end in `?v=` and a number
-(2026-12-11). Six of them are the shared set; the other twenty-six are
-separate and lag deliberately — five near the top for the share and
-preloaded images, and twenty-one for the modules under `assets/` (abhead,
-bookmeta, dlsave, intro, libbar, lrseries, lrstage, navicons, overrides,
-pdfs, reccard, recpill). The shared six, as they stood on 2026-11-30:
+In `index.html`, **thirty-four** places end in `?v=` and a number
+(2026-12-23). Six of them are the shared set; the other twenty-eight are
+separate and lag deliberately — three near the top for the share
+image, and twenty-five for the modules under `assets/` (abhead, bookdock,
+bookmeta, dlsave, intro, libbar, libfeat, lift, lrseries, lrstage, navicons,
+overrides, pdfs, reccard, recpill). The shared six, as they stood on 2026-11-30:
 
 ```html
 <link rel="stylesheet" href="style.css?v=733">
@@ -683,9 +684,8 @@ the old cover goes on being served** out of the reader's own cache until
 this number moves. That is the single most common way a cover update
 appears to do nothing.
 
-**The five near the top lag, deliberately.** They only move when the
-Roya promo image or one of the two preloaded paintings is itself
-replaced, which is rare — `og:image` currently sits hundreds behind the
+**The three near the top lag, deliberately.** They only move when the
+Roya promo image is itself replaced, which is rare — `og:image` currently sits hundreds behind the
 rest, and that is correct, not an oversight. The module stamps move only
 when their own file changes, and each must equal the "Served as …?v=N"
 line in that file's header.

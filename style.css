@@ -1,6 +1,7 @@
 /* ============================================================
    CHEW Z — Short Fiction
-   Version 94 · last updated 2026-12-21 11:20 PST — the series paintings' full-screen view: no padding in the browser's full screen, and a quarter-turned picture on an upright phone so it fills the screen in landscape
+   Version 95 · last updated 2026-12-23 04:51 PST — the backdrop photo is not fetched while the Library covers it
+   Before: Version 94 · last updated 2026-12-21 11:20 PST — the series paintings' full-screen view: no padding in the browser's full screen, and a quarter-turned picture on an upright phone so it fills the screen in landscape
    Before: Version 93 · last updated 2026-12-20 06:40 PST — reader: a little air before each Persian stanza and its English (No. 129's lullaby)
    Before: Version 92 · 2026-12-17 08:34 PST — the enlarged view's column rules (v88, v90, v91) taken out: the compact filmstrip in assets/libfeat/libfeat.css v4 replaces them; v89's edge fade stays
    Before: Version 91 · 2026-12-17 07:13 PST — enlarged view: larger covers in the column (9rem), with a ripple under the pointer
@@ -188,6 +189,14 @@ html[data-scene="1"] .atmosphere {
   background-size: 100% 100%, 100% 100%, cover;
   background-position: center center, center center, center 45%;
 }
+
+/* Not while the Library is up. It covers this layer edge to edge, and the
+   browser would still fetch the photo and hold it in memory. .rl-boot is the
+   moment before the Library opens, .rl-on the time it is open; without
+   either, the rules above apply and the photo loads. The extra element in
+   each selector is what outranks the scene rules, in either theme. */
+html.rl-boot body .atmosphere,
+html body.rl-on .atmosphere { background-image: none; }
 
 
 /* Gradient light: a cold glow upper-centre, a warm candle

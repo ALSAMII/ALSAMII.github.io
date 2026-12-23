@@ -1,4 +1,5 @@
-<!-- Version 4 · last updated 2026-12-11 10:11 PST — 125 books, 36 narrations, 17 series; books for adult readers (adult:, fa:, the 18+ mark, their text and read-along on Backblaze); HOSTING.md, the guide to moving the site off GitHub or Backblaze; the gate's new baseline (14).
+<!-- Version 5 · last updated 2026-12-23 04:57 PST — Cache-busting: index.html no longer preloads two pictures, so three ?v= numbers sit near the top, not five.
+     Before: Version 4 · 2026-12-11 10:11 PST — 125 books, 36 narrations, 17 series; books for adult readers (adult:, fa:, the 18+ mark, their text and read-along on Backblaze); HOSTING.md, the guide to moving the site off GitHub or Backblaze; the gate's new baseline (14).
      Before: Version 3 · 2026-11-30 06:20 PST — brought up to date: 124 books, 35 narrations, two albums (23 songs),
      the Listen stage, the outside modules in assets/, the twenty-one ?v= stamps, and the old-index.html trap.
      Before: Version 2 · 2026-11-11 19:50 PST — the book PDFs moved to Backblaze B2 (roya-audio/pdfs/), beside the narrations and songs.
@@ -501,13 +502,13 @@ reword them by hand and update `SCALE` in both scripts.
 
 ## Cache-busting
 
-**Thirty-two** places in `index.html` end in `?v=` and a number
-(counted 2026-12-11). Five near the top are the share and preloaded
-images; twenty-one belong to the modules under `assets/` (abhead, bookmeta,
-intro, libbar, lrseries, lrstage, navicons, reccard and recpill — a
-stylesheet and a script each — plus `assets/overrides/`,
-`assets/pdfs/pdfs.js` and `assets/dlsave/dlsave.js`, one file each); all
-twenty-six are separate and lag deliberately.
+**Thirty-four** places in `index.html` end in `?v=` and a number
+(counted 2026-12-23). Three near the top are the share image;
+twenty-five belong to the modules under `assets/` (abhead, bookmeta,
+intro, libbar, libfeat, lrseries, lrstage, navicons, reccard and recpill — a
+stylesheet and a script each — plus `assets/bookdock/`, `assets/lift/`,
+`assets/overrides/`, `assets/pdfs/pdfs.js` and `assets/dlsave/dlsave.js`,
+one file each); all twenty-eight are separate and lag deliberately.
 The six that matter are the two main stylesheets and the four main
 scripts:
 
@@ -516,8 +517,6 @@ near the top                      (these lag deliberately)
   og:image                    assets/og-roya.png?v=
   og:image:secure_url         assets/og-roya.png?v=
   twitter:image               assets/og-roya.png?v=
-  preload                     assets/bg/bg-path.webp?v=
-  preload                     assets/start-06.webp?v=
 the shared six                    (these move together, always)
   style.css?v=
   library/roya-library.css?v=
@@ -540,7 +539,7 @@ number. **Replace a cover without raising the stamp and the old cover
 goes on being served**, out of the reader's own cache, with nothing to
 tell either of you.
 
-The five near the top only move when those specific images are replaced,
+The three near the top only move when the share image is replaced,
 which is rare — don't be surprised to see `og:image` sitting hundreds
 behind the rest. That is normal.
 
