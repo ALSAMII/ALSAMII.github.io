@@ -1,4 +1,5 @@
-/* Version 506 · last updated 2026-12-23 20:08 PST — series: Hungry Ghosts retired at ChewZ's ruling; Nos. 125, 127, 128 are standalones (The Mother Tongue keeps 126, 129, 130)
+/* Version 507 · last updated 2026-12-23 22:40 PST — No. 130's narration: audio (130.mp3 on Backblaze), runtime 827, words 157,900 matching its rebuilt reader text
+   Before: Version 506 · last updated 2026-12-23 20:08 PST — series: Hungry Ghosts retired at ChewZ's ruling; Nos. 125, 127, 128 are standalones (The Mother Tongue keeps 126, 129, 130)
    Before: Version 505 · last updated 2026-12-22 15:55 PST — word counts matched to the books' own text (Nos. 14, 16, 18, 22, 35, 49, 56, 80, 85, 88); No. 128 runtime 403
    Before: Version 504 · 2026-12-22 10:20 PST — No. 129's narration now opens with the title, synopsis and author's note: runtime 966
    Before: Version 503 · 2026-12-22 09:41 PST — No. 129's narration: audio (129.mp3 on Backblaze) and runtime 962
@@ -1766,12 +1767,20 @@ const STORIES = [
     /* A sequel: the Library's feature row says "Follows No. 129"
        (assets/libfeat). */
     follows: 129,
-    words: "156,000 words",
+    words: "157,900 words",
     hook: "He wrote everything down. He never knew who was listening",
     door: "Dose",
     room: "The Full Moon at Haad Rin \u2014 a beach in the Gulf of Thailand where twenty thousand strangers dance until the sun comes up, and a builder of fifty-five goes looking for one want that nobody wrote for him",
     key: "The Site Diary \u2014 a builder\u2019s sheets in a square hand, the day\u2019s pours and deliveries on the left-hand page and on the right what he actually did, sewn into the back of a painting of a laughing monk",
     notes: [2, 3, 3],
+    /* Narration (2026-12-23): 13 h 47 min, mp3 48 kbps mono 24 kHz with chapter
+       marks; the 18-second adult intro, then the title, number, byline, adult
+       line, synopsis and author's note, then the book to the epilogue; no
+       glossary. Persian, Thai and Turkish words are spoken in English (the
+       page keeps them). Its read-along, read/130.sync.json, is on Backblaze
+       beside read/130.json, rebuilt from the same text. */
+    audio: "https://f005.backblazeb2.com/file/roya-audio/130.mp3",
+    runtime: 827,
     synopsis: "The title is the first line of a Rumi poem every Persian knows: I am the slave of the moon. The moon hides in his wife\u2019s name, Mahn\u0101z. This is a story about whether a man can want anything nobody wrote for him. At fifty-five Behruz leaves Tehran with one suitcase, for the taverns of Istanbul and a full moon on a Thai beach, and writes all of it down. Nine years later the diary comes home to his widow. The sequel to No. 129, The House Was Always Hungry."
   }
 ];
