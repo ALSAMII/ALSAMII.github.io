@@ -1,7 +1,10 @@
 /* ══════════════════ THE LIBRARY'S CONTROL BAR ══════════════════
-   Version 8 · last updated 2026-12-22 14:56 PST — the count becomes the Library's title, above the
+   Version 9 · last updated 2026-12-23 20:35 PST — no Series menu on a desktop (the rail is the list); on a
+   phone the Series button stands out (three covers fanned, "All series"), its list shows each series as a fan
+   of covers with "N books", Stand alone second, and Sort offers Newest and Shortest
+   Served as assets/libbar/libbar.js?v=9 — keep the two numbers equal.
+   Before: Version 8 · 2026-12-22 14:56 PST — the count becomes the Library's title, above the
    line; the search sits in the bar under Series, desktop and phone (no more magnifier)
-   Served as assets/libbar/libbar.js?v=8 — keep the two numbers equal.
    Before: Version 7 · 2026-12-22 11:08 PST — the search stays in the rail on a desktop; a magnifier on a phone
    Before: Version 6 · 2026-11-06 04:30 PST
 
@@ -76,11 +79,14 @@
     return "newest";
   }
 
-  function sortPills() {
+  function sortPills(phone) {
     var wrap = el("span", "lr-sorts lb-sorts");
     wrap.appendChild(el("span", "lr-sortlab", "Sort"));
     var on = currentSort();
-    SORTS.forEach(function (s) {
+    /* Version 9: a phone offers Newest and Shortest only — Number is
+       Newest read backwards, and its room goes to the Series button. It
+       still shows while it is the sort in use, so it can be switched off. */
+    SORTS.filter(function (s) { return !phone || s[0] !== "number" || on === "number"; }).forEach(function (s) {
       var b = el("button", "lr-sort" + (s[0] === on ? " is-on" : ""), s[1]);
       b.type = "button";
       b.setAttribute("data-sortpick", s[0]);         /* the library's own handler */
@@ -129,6 +135,45 @@
     return box;
   }
 
+  /* Version 9: three covers of a series, fanned, for the phone's series
+     list and its button. The books come from stories.js (TRILOGIES and
+     STORIES are page-wide), newest first; "all" is the whole catalogue and
+     "Standalone" the books in no series. Small 400px covers, lazily. */
+  function booksFor(key) {
+    var all = (typeof STORIES !== "undefined" ? STORIES : []).map(function (b) { return b.num; });
+    var tri = typeof TRILOGIES !== "undefined" ? TRILOGIES : [];
+    var nums;
+    if (key === "all") nums = all;
+    else if (key === "Standalone") {
+      var inS = {};
+      tri.forEach(function (t) { t.books.forEach(function (n) { inS[n] = 1; }); });
+      nums = all.filter(function (n) { return !inS[n]; });
+    } else {
+      var t = tri.filter(function (t) { return t.title === key || t.title.split(" \u00b7 ")[0] === key; })[0];
+      nums = t ? t.books.slice() : [];
+    }
+    return nums.sort(function (a, b) { return b - a; }).slice(0, 3);
+  }
+  function fan(key) {
+    var f = el("span", "lbf-fan");
+    f.setAttribute("aria-hidden", "true");
+    booksFor(key).forEach(function (n) {
+      var im = el("img");
+      im.alt = ""; im.loading = "lazy"; im.decoding = "async";
+      im.src = "library/covers-400/" + (n < 10 ? "0" + n : n) + ".webp";
+      f.appendChild(im);
+    });
+    return f;
+  }
+  /* the button shows the series' rail name; back to its key */
+  function keyFor(name) {
+    if (!name || name === "All" || name === "All series") return "all";
+    if (/^stand\s*alone$/i.test(name)) return "Standalone";
+    var tri = typeof TRILOGIES !== "undefined" ? TRILOGIES : [];
+    var t = tri.filter(function (t) { return t.title === name || t.title.indexOf(name) === 0; })[0];
+    return t ? t.title.split(" \u00b7 ")[0] : "all";
+  }
+
   /* phone: the library's own picker, relabelled "All" with SERIES beside it */
   function phoneSeries(pickbox) {
     var box = el("span", "lrs lb-series");
@@ -145,7 +190,36 @@
       }
     }
     var list = pickbox.querySelector(".pick-list");
-    if (list) list.classList.add("lrs-list");
+    if (list) {
+      list.classList.add("lrs-list", "lbf-list");
+      /* Stand alone second, under All series, as in the desktop rail */
+      var solo = list.querySelector('[data-filter="Standalone"]');
+      var all = list.querySelector('[data-filter="all"]');
+      if (solo && all && all.nextElementSibling !== solo) all.after(solo);
+      [].forEach.call(list.querySelectorAll("[data-filter]"), function (o) {
+        if (o.querySelector(".lbf-fan")) return;
+        var key = o.getAttribute("data-filter");
+        var ct = o.querySelector("i");
+        var n = ct ? ct.textContent.trim() : "";
+        var nm = o.querySelector("span");
+        if (nm && n) {
+          nm.classList.add("lbf-nm");
+          nm.appendChild(el("small", null, n + (n === "1" ? " book" : " books")));
+        }
+        if (ct) ct.remove();
+        o.insertBefore(fan(key), o.firstChild);
+      });
+    }
+    if (btn) {
+      btn.classList.add("lbf-btn");
+      var label = btn.querySelector("span");
+      if (label && (label.textContent === "All" || !label.textContent)) label.textContent = "All series";
+      if (label && label.textContent === "Standalone") label.textContent = "Stand alone";
+      if (!btn.querySelector(".lbf-fan")) {
+        var shown = label ? label.textContent.trim() : "All series";
+        btn.insertBefore(fan(keyFor(shown)), btn.firstChild);
+      }
+    }
     box.appendChild(pickbox);
     return box;
   }
@@ -194,10 +268,10 @@
     if (phone) {
       var pb = ROOT.querySelector(".mob-ctrl .pickbox");
       if (pb) ctrls.appendChild(phoneSeries(pb));
-    } else {
-      ctrls.appendChild(deskSeries());
     }
-    ctrls.appendChild(sortPills());
+    /* Version 9: no Series menu on a desktop. The rail beside the Library
+       is the same list, always open, and the menu's list spread over it. */
+    ctrls.appendChild(sortPills(phone));
 
     var tog = ROOT.querySelector(phone ? ".mob-ctrl .viewtog" : ".main-bar .viewtog");
     if (tog) { tog.classList.add("lb-view"); (phone && srow ? srow : ctrls).appendChild(tog); }
@@ -271,7 +345,7 @@
 
   function rebuild() {
     var old = ROOT.querySelector(".lb-series");
-    if (!old || ROOT.querySelector(".mob-ctrl")) return;
+    if (!old || ROOT.querySelector(".mob-ctrl") || !old.querySelector("[data-lbpick]")) return;
     old.replaceWith(deskSeries());
   }
 

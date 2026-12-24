@@ -1,8 +1,10 @@
 /* ══════════════════ THE LIBRARY'S CONTROL BAR ══════════════════
-   Version 10 · last updated 2026-12-02 03:46 PST — phone: two lines, not
+   Version 11 · last updated 2026-12-23 20:35 PST — phone: the Series button stands out (gold, three
+   covers fanned, "All series"); its list shows each series as a fan of covers with "N books"
+   Served as assets/libbar/libbar.css?v=11 — keep the two numbers equal.
+   Before: Version 10 · 2026-12-02 03:46 PST — phone: two lines, not
    three — the search sits beside the count, and Series and Sort share
    the line under it in slightly smaller type, so more of the covers show
-   Served as assets/libbar/libbar.css?v=10 — keep the two numbers equal.
    Before: Version 9 · 2026-11-27 10:00 EST — phone: the search beside
    Series, Sort on a line of its own
 
@@ -182,3 +184,67 @@
 /* the light page, if it is ever switched back on */
 :root[data-lt="light-off"] #royaLibrary .lb-search input { border-color: rgba(138,101,36,.34); color: #1d1710; }
 :root[data-lt="light-off"] #royaLibrary .lb-bar { border-bottom-color: rgba(138,101,36,.3); }
+
+/* ── Version 11: the phone's Series button and list (libbar.js v9) ──
+   The button is the bar's one gold-lit control: three covers of the chosen
+   series fanned at its left, then "All series" or the series' name. SERIES
+   beside it is no longer needed, so it goes. The list under it is a card of
+   rows, each a fan of that series' newest three covers, its name, and
+   "N books" under the name; the chosen row lit gold at its left edge. */
+@media (max-width: 46rem) {
+  html #royaLibrary#royaLibrary .lb-series .lrs-lab { display: none; }
+  html #royaLibrary#royaLibrary .lb-bar .lb-series .lbf-btn {
+    gap: .55rem; padding: .3rem .85rem .3rem .45rem;
+    border: 1px solid #e2b862; background: rgba(226,184,98,.1);
+    color: #f0d79a; font-size: .68rem; letter-spacing: .14em;
+    box-shadow: 0 0 0 3px rgba(226,184,98,.08); }
+  html #royaLibrary#royaLibrary .lb-bar .lb-series .lbf-btn svg { color: #f0d79a; stroke: #f0d79a; flex: none; }
+  html #royaLibrary#royaLibrary .lbf-btn .lbf-fan { width: 1.85rem; height: 1.55rem; }
+  html #royaLibrary#royaLibrary .lbf-btn .lbf-fan img { width: 1.05rem; height: 1.55rem; }
+  html #royaLibrary#royaLibrary .lbf-btn .lbf-fan img:nth-child(2) { left: .4rem; }
+  html #royaLibrary#royaLibrary .lbf-btn .lbf-fan img:nth-child(3) { left: .8rem; }
+
+  html #royaLibrary#royaLibrary .lb-series .lbf-list {
+    position: absolute; left: 0; right: auto; top: calc(100% + .45rem);
+    width: min(26rem, calc(100vw - 2rem)); box-sizing: border-box; max-height: min(62vh, 34rem); overflow-y: auto; overscroll-behavior: contain;
+    padding: .4rem; border: 1px solid rgba(200,174,120,.45); border-radius: 1rem;
+    background: #0d0a07; box-shadow: 0 1.2rem 3rem rgba(0,0,0,.75); }
+  html #royaLibrary#royaLibrary .lb-series .lbf-list > [data-filter] {
+    display: flex; align-items: center; gap: .9rem; width: 100%;
+    padding: .55rem .7rem; border: 0; border-radius: .6rem; background: none; text-align: left; }
+  html #royaLibrary#royaLibrary .lb-series .lbf-list > [data-filter][aria-selected="true"] {
+    background: linear-gradient(90deg, rgba(201,162,92,.22), rgba(201,162,92,.04));
+    box-shadow: inset 3px 0 0 #e2b862; }
+  html #royaLibrary#royaLibrary .lbf-nm {
+    flex: 1; min-width: 0; font-family: var(--book, "Cormorant Garamond", serif);
+    font-size: 1.02rem; line-height: 1.2; color: #eee3cd; letter-spacing: .01em; text-transform: none; }
+  html #royaLibrary#royaLibrary [aria-selected="true"] .lbf-nm { color: #f3d892; }
+  html #royaLibrary#royaLibrary .lbf-nm small {
+    display: block; margin-top: .15rem; font-family: Jost, sans-serif; font-size: .6rem;
+    font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: #a99a7a; }
+  html #royaLibrary#royaLibrary .lbf-list .lbf-fan { flex: none; width: 3.1rem; height: 2.6rem; }
+  html #royaLibrary#royaLibrary .lbf-btn .lbf-fan { flex: none; }
+  html #royaLibrary#royaLibrary .lbf-btn > span:not(.lbf-fan) { flex: 0 1 auto; }
+}
+/* the fan itself, wherever it is */
+#royaLibrary .lbf-fan { position: relative; flex: none; display: inline-block; }
+#royaLibrary .lbf-fan img {
+  position: absolute; top: 0; left: 0; width: 1.75rem; height: 2.6rem;
+  object-fit: cover; border-radius: 2px; border: 1px solid rgba(0,0,0,.6);
+  box-shadow: 0 2px 6px rgba(0,0,0,.6); }
+#royaLibrary .lbf-fan img:nth-child(1) { transform: rotate(-7deg); z-index: 1; }
+#royaLibrary .lbf-fan img:nth-child(2) { left: .65rem; z-index: 2; }
+#royaLibrary .lbf-fan img:nth-child(3) { left: 1.3rem; transform: rotate(7deg); z-index: 3; }
+/* the light theme: the same card in paper and ink */
+@media (max-width: 46rem) {
+  html:root[data-lt="light-off"] #royaLibrary#royaLibrary .lb-series .lbf-list {
+    background: #f6efe0; border-color: rgba(96,76,42,.4); box-shadow: 0 1rem 2.4rem rgba(40,28,10,.25); }
+  html:root[data-lt="light-off"] #royaLibrary#royaLibrary .lbf-nm { color: #1d1710; }
+  html:root[data-lt="light-off"] #royaLibrary#royaLibrary [aria-selected="true"] .lbf-nm { color: #6b4a14; }
+  html:root[data-lt="light-off"] #royaLibrary#royaLibrary .lbf-nm small { color: #7a6a4c; }
+  html:root[data-lt="light-off"] #royaLibrary#royaLibrary .lb-series .lbf-list > [data-filter][aria-selected="true"] {
+    background: linear-gradient(90deg, rgba(138,101,36,.2), rgba(138,101,36,.03)); box-shadow: inset 3px 0 0 #8a6524; }
+  html:root[data-lt="light-off"] #royaLibrary#royaLibrary .lb-bar .lb-series .lbf-btn {
+    border-color: #8a6524; background: rgba(138,101,36,.1); color: #5a3e10; box-shadow: none; }
+  html:root[data-lt="light-off"] #royaLibrary#royaLibrary .lb-bar .lb-series .lbf-btn svg { color: #5a3e10; stroke: #5a3e10; }
+}
