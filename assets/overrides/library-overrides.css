@@ -1,7 +1,10 @@
 /* ══════════════ OVERRIDES FOR THE GENERATED LIBRARY STYLESHEET ══════════════
-   Version 19 · last updated 2026-12-23 22:18 PST — the Listen page, phone and desktop: the Enlarge mark
+   Version 20 · last updated 2026-12-24 06:10 PST — the Listen box (Listen here / Download) restyled like the
+   18+ pop-up: centred, a round headphone seal, plain gold-edged card, Listen here filled gold, Download
+   outlined; each choice a mark and two lines at most
+   Served as assets/overrides/library-overrides.css?v=20 — keep the two equal.
+   Before: Version 19 · 2026-12-23 22:18 PST — the Listen page, phone and desktop: the Enlarge mark
    moves to the picture's top-left corner
-   Served as assets/overrides/library-overrides.css?v=19 — keep the two equal.
    Before: Version 18 · 2026-12-23 22:15 PST — the Listen page on a desktop: the same faint square
    Enlarge mark at the picture's top-right corner, in place of the magnifier
    Before: Version 17 · 2026-12-23 22:08 PST — the Listen page on a phone: the full-size button is the
@@ -556,3 +559,61 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-acts:not(:has(.is-listen)) .b
   html #royaLibrary#royaLibrary .lst-zoomslot .lr-zoom:hover,
   html #royaLibrary#royaLibrary .lst-zoomslot .lr-zoom:focus-visible{opacity:1;color:var(--ochre,#c7943d);border-color:var(--ochre,#c7943d)}
 }
+
+
+/* ══════════════ THE LISTEN BOX, IN THE 18+ POP-UP'S DRESS (v20) ══════════════
+   The box a Listen control opens (roya-library.js listenPanel) wears the same
+   parts as the adult-readers gate (assets/bookmeta .bm-gate-card): a plain
+   card with a thin gold edge and a soft corner, centred, a round gold seal,
+   small gold capitals, a large serif title, then the two choices as the
+   gate's two buttons: Listen here filled gold, Download outlined. Each choice
+   carries its mark and a description held to two lines. The Persian title
+   under the English keeps its own font (assets/bookmeta). */
+html #royaLibrary#royaLibrary .lsn-box{width:min(28.5rem,92vw); padding:2.1rem 1.7rem 1.6rem;
+  background:#14100c; border:1px solid rgba(216,166,95,.55); border-image:none; border-radius:6px;
+  text-align:center; box-shadow:0 24px 60px rgba(0,0,0,.6)}
+html #royaLibrary#royaLibrary .lsn-seal{display:inline-grid; place-items:center; width:3.2rem; height:3.2rem;
+  border-radius:50%; border:1.5px solid #d8a65f; color:#d8a65f}
+html #royaLibrary#royaLibrary .lsn-seal svg{width:1.45rem; height:1.45rem; fill:none; stroke:currentColor; stroke-width:1.5}
+html #royaLibrary#royaLibrary .lsn-eyebrow{justify-content:center; margin:1rem 0 .4rem; color:#d8a65f}
+html #royaLibrary#royaLibrary .lsn-eyebrow i{font-size:.72rem; letter-spacing:.2em}
+html #royaLibrary#royaLibrary .lsn-t{font-family:"Cormorant Garamond",var(--book),serif; font-size:1.85rem; color:#e4dcc9}
+html #royaLibrary#royaLibrary .lsn-t .bm-fa{margin-left:auto; margin-right:auto}
+html #royaLibrary#royaLibrary .lsn-sub{margin:.55rem 0 1.4rem; font-size:.66rem; letter-spacing:.2em; color:#9c9280}
+html #royaLibrary#royaLibrary .lsn-opt{display:flex; align-items:center; gap:.95rem; margin:0 0 .65rem;
+  padding:.85rem 1.1rem; text-align:left; border-radius:3px; transition:background .15s, border-color .15s}
+html #royaLibrary#royaLibrary .lsn-opt:last-child{margin-bottom:0}
+html #royaLibrary#royaLibrary .lsn-opt-ic{flex:none; display:grid; place-items:center; width:1.5rem}
+html #royaLibrary#royaLibrary .lsn-opt-ic svg{width:1.35rem; height:1.35rem}
+html #royaLibrary#royaLibrary .lsn-opt-tx{flex:1; min-width:0}
+html #royaLibrary#royaLibrary .lsn-opt-t{font-size:.74rem; letter-spacing:.16em}
+html #royaLibrary#royaLibrary .lsn-opt-d{margin-top:.3rem; font-size:1rem; line-height:1.35; opacity:1}
+html #royaLibrary#royaLibrary .lsn-opt.is-play{background:#9c7d52; border:1px solid #9c7d52}
+html #royaLibrary#royaLibrary .lsn-opt.is-play .lsn-opt-ic svg{fill:#17110a}
+html #royaLibrary#royaLibrary .lsn-opt.is-play .lsn-opt-t{color:#17110a}
+html #royaLibrary#royaLibrary .lsn-opt.is-play .lsn-opt-d{color:rgba(23,17,10,.8)}
+html #royaLibrary#royaLibrary .lsn-opt.is-play:hover,
+html #royaLibrary#royaLibrary .lsn-opt.is-play:focus-visible{background:#ad8d60; border-color:#ad8d60}
+html #royaLibrary#royaLibrary .lsn-opt.is-play:hover .lsn-opt-t{color:#17110a}
+html #royaLibrary#royaLibrary .lsn-opt.is-dl{background:none; border:1px solid rgba(216,208,192,.13)}
+html #royaLibrary#royaLibrary .lsn-opt.is-dl .lsn-opt-ic svg{fill:none; stroke:#d8a65f; stroke-width:1.6}
+html #royaLibrary#royaLibrary .lsn-opt.is-dl .lsn-opt-t{color:#e4dcc9}
+html #royaLibrary#royaLibrary .lsn-opt.is-dl .lsn-opt-d{color:#9c9280}
+html #royaLibrary#royaLibrary .lsn-opt.is-dl:hover,
+html #royaLibrary#royaLibrary .lsn-opt.is-dl:focus-visible{background:rgba(216,166,95,.06); border-color:rgba(216,166,95,.55)}
+html #royaLibrary#royaLibrary .lsn-opt.is-dl:hover .lsn-opt-t{color:#f0c47e}
+/* the paper look (lights on), as the gate does it */
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-box{background:#f4efe3; border-color:rgba(138,101,36,.45);
+  box-shadow:0 24px 60px rgba(0,0,0,.25)}
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-seal,
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-eyebrow{color:#8a6524; border-color:#8a6524}
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-t{color:#1d1710}
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-sub{color:#6f5220}
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-play{background:#8a6a3e; border-color:#8a6a3e}
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-play .lsn-opt-ic svg{fill:#fff}
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-play .lsn-opt-t{color:#fff}
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-play .lsn-opt-d{color:rgba(255,255,255,.85)}
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-dl{border-color:rgba(96,76,42,.3)}
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-dl .lsn-opt-t{color:#1d1710}
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-dl .lsn-opt-d{color:#5e4718}
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-dl .lsn-opt-ic svg{stroke:#8a6524}
