@@ -1,8 +1,8 @@
 /* ══════════════════ THE INTRODUCTION ══════════════════
-   Version 7 · last updated 2026-12-20 10:28 PST — all four films re-shot on the site as it is now; the About film
-   gains its adults-only part (2:23)
-   Before: Version 6 · 2026-11-06 05:20 PST
-   Served as assets/intro/intro.js?v=7 — keep the two numbers equal.
+   Version 8 · last updated 2026-12-24 14:25 PST — all four films new (v3 / v5): narrated in Chew Z's own
+   voice, filmed without the Browse by series sidebar; About 2:14, Library 1:06, Listen 1:00, Songs 0:24
+   Before: Version 7 · 2026-12-20 10:28 PST — all four films re-shot; the About film gains its adults-only part (2:23)
+   Served as assets/intro/intro.js?v=8 — keep the two numbers equal.
 
    A small link in the About panel, between the opening paragraph and the
    one that counts the stories. Clicking it opens the film full screen,
@@ -43,7 +43,7 @@
      and counts against the Pages bandwidth on every view.             */
 
   var FILM = {
-    src:      "https://f005.backblazeb2.com/file/roya-audio/chewz-intro-v4.mp4",   /* 2026-12 cut */
+    src:      "https://f005.backblazeb2.com/file/roya-audio/chewz-intro-v5.mp4",   /* 2026-12-24 cut, own voice */
     /* The film's own end card — the crest, CHEWZFICTION.COM and the line
        under it, held still from 66s to the last frame — rather than a
        cover render. Its ground is lifted to a true #000 so the panel
@@ -56,7 +56,7 @@
     poster:   "assets/intro/intro-poster-v3.webp",     /* the 2026-11 cut's end card */
     captions: "",                                  /* a .vtt here turns captions on */
     head:     "How to find your way around",
-    meta:     "02:23"                         /* the 2026-12 cut runs 2:22.8 */
+    meta:     "02:14"                         /* the 2026-12-24 cut runs 2:14.2 */
   };
 
   /* ─────────────── the three section clips (2026-11) ───────────────
@@ -67,12 +67,12 @@
      clip, and as with the full film a changed still needs a new filename. */
   var B2 = "https://f005.backblazeb2.com/file/roya-audio/";
   var CLIPS = {
-    library: { src: B2 + "How%20the%20Library%20works%20v2.mp4", poster: "assets/intro/intro-poster-library-v2.webp",
-               head: "How the Library works",        meta: "00:31", captions: "" },
-    listen:  { src: B2 + "How%20the%20Listening%20Room%20works%20v2.mp4",  poster: "assets/intro/intro-poster-listen-v2.webp",
-               head: "How the Listening Room works", meta: "00:18", captions: "" },
-    songs:   { src: B2 + "How%20the%20songs%20work%20v2.mp4",   poster: "assets/intro/intro-poster-songs-v2.webp",
-               head: "How the songs work",           meta: "00:20", captions: "" }
+    library: { src: B2 + "How%20the%20Library%20works%20v3.mp4", poster: "assets/intro/intro-poster-library-v3.webp",
+               head: "How the Library works",        meta: "01:06", captions: "" },
+    listen:  { src: B2 + "How%20the%20Listening%20Room%20works%20v3.mp4",  poster: "assets/intro/intro-poster-listen-v3.webp",
+               head: "How the Listening Room works", meta: "01:00", captions: "" },
+    songs:   { src: B2 + "How%20the%20songs%20work%20v3.mp4",   poster: "assets/intro/intro-poster-songs-v3.webp",
+               head: "How the songs work",           meta: "00:24", captions: "" }
   };
 
   /* ─────────────────────────────── the copy ───────────────────────── */
