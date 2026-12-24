@@ -1,7 +1,12 @@
 /* ══════════════════ THE LIBRARY'S CONTROL BAR ══════════════════
-   Version 12 · last updated 2026-12-23 21:31 PST — phone: one line (libbar.js v10) — Series, Newest,
+   Version 14 · last updated 2026-12-23 21:41 PST — phone: the search no longer zooms the page when
+   tapped (19px type: the page is drawn at 0.85, and an iPhone zooms on anything under 16px on screen);
+   a search that finds nothing says so (lb-empty)
+   Served as assets/libbar/libbar.css?v=14 — keep the two numbers equal.
+   Before: Version 13 · 2026-12-23 21:37 PST — desktop: the search on the Sort line, filling the
+   space up to grid/list (libbar.js v11)
+   Before: Version 12 · 2026-12-23 21:31 PST — phone: one line (libbar.js v10) — Series, Newest,
    Shortest, a round magnifier and one grid/list button; the magnifier opens the search across the line
-   Served as assets/libbar/libbar.css?v=12 — keep the two numbers equal.
    Before: Version 11 · 2026-12-23 20:35 PST — phone: the Series button stands out (gold, three
    covers fanned, "All series"); its list shows each series as a fan of covers with "N books"
    Before: Version 10 · 2026-12-02 03:46 PST — phone: two lines, not
@@ -270,7 +275,7 @@
     display: flex; align-items: center; justify-content: center; }
   html #royaLibrary#royaLibrary .lb-one .lb-search input {
     position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; padding: 0; border: 0;
-    font-size: 16px; cursor: pointer; }
+    font-size: 19px; cursor: pointer; }
   html #royaLibrary#royaLibrary .lb-one .lb-search svg {
     position: static; transform: none; width: .95rem; height: .95rem; pointer-events: none; }
   html #royaLibrary#royaLibrary .lb-one .lb-search .side-clear { display: none; }
@@ -287,10 +292,33 @@
   html #royaLibrary#royaLibrary .lb-one.lb-searching .lb-search input {
     position: static; opacity: 1; height: 100%; width: 100%; cursor: text;
     background: transparent; color: var(--bone, #ddd2bf);
-    font-family: var(--book, "EB Garamond", Georgia, serif); font-size: 16px; padding: 0 2.2em 0 1em; }
+    font-family: var(--book, "EB Garamond", Georgia, serif); font-size: 19px; padding: 0 2.2em 0 1em; }
   html #royaLibrary#royaLibrary .lb-one.lb-searching .lb-search svg {
     position: absolute; right: .85em; top: 50%; transform: translateY(-50%); }
   html #royaLibrary#royaLibrary .lb-one.lb-searching .lb-sclose {
     display: block; order: 2; flex: none; background: none; border: 0; color: #c7943d;
     font-size: 1.05rem; padding: .3rem .1rem .3rem .4rem; cursor: pointer; }
 }
+
+/* ── Version 13: a desktop's one line ──
+     SORT (Newest)(Number)(Shortest)  [ Search titles…                    🔍 ] | ▦ ☰
+   The search leaves its own line and stretches across the space that sat
+   empty between the sort pills and grid/list. */
+@media (min-width: 46.01rem) {
+  html #royaLibrary#royaLibrary .lb-ctrls { flex-wrap: nowrap; }
+  html #royaLibrary#royaLibrary .lb-ctrls .lb-search {
+    flex: 1 1 auto; width: auto; max-width: none; min-width: 12rem; margin: 0 0 0 .6rem; }
+  html #royaLibrary#royaLibrary .lb-ctrls .lb-view { margin-left: 0; flex: none; }
+}
+
+/* ── Version 14: a search that finds nothing ── */
+#royaLibrary .lb-empty {
+  margin: 2.2rem auto 3rem; max-width: 26rem; padding: 0 1.2rem; text-align: center; }
+#royaLibrary .lb-empty p {
+  margin: 0; font-family: var(--book, "EB Garamond", Georgia, serif); font-size: 1.15rem;
+  line-height: 1.45; color: #ddd2bf; }
+#royaLibrary .lb-empty p + p { margin-top: .4rem; font-style: italic; font-size: 1rem; color: #a99a7a; }
+#royaLibrary .lb-empty button {
+  margin-top: 1.1rem; padding: .62rem 1.3rem .55rem; border: 1px solid #b99555; border-radius: 99px;
+  background: none; color: #e2c27e; cursor: pointer;
+  font: 500 .66rem/1 Jost, sans-serif; letter-spacing: .2em; text-transform: uppercase; }

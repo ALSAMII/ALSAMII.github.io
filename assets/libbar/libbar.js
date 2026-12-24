@@ -1,7 +1,11 @@
 /* ══════════════════ THE LIBRARY'S CONTROL BAR ══════════════════
-   Version 10 · last updated 2026-12-23 21:31 PST — phone: one line — Series, Newest, Shortest, a round
+   Version 12 · last updated 2026-12-23 21:41 PST — typing in the search is smooth: the Library redraws
+   once you pause (about a quarter second), not on every letter; a search that finds nothing says so
+   Served as assets/libbar/libbar.js?v=12 — keep the two numbers equal.
+   Before: Version 11 · 2026-12-23 21:37 PST — desktop: the search moves up onto the Sort line,
+   stretched to fill the space between the sort pills and grid/list
+   Before: Version 10 · 2026-12-23 21:31 PST — phone: one line — Series, Newest, Shortest, a round
    magnifier that opens the search across the line, and grid/list
-   Served as assets/libbar/libbar.js?v=10 — keep the two numbers equal.
    Before: Version 9 · 2026-12-23 20:35 PST — no Series menu on a desktop (the rail is the list); on a
    phone the Series button stands out (three covers fanned, "All series"), its list shows each series as a fan
    of covers with "N books", Stand alone second, and Sort offers Newest and Shortest
@@ -267,7 +271,8 @@
       /* Version 10: a phone has one line, so the search goes there as a round
          magnifier (see "the phone's magnifier" below); a desktop keeps its own
          line under Sort */
-      if (!phone) { srow = el("div", "lb-srow"); srow.appendChild(sbox); }
+      /* Version 11: a desktop has it on the Sort line too, stretched between
+         the sort pills and grid/list (ChewZ, 2026-12-23) */
     }
 
     if (phone) {
@@ -278,6 +283,7 @@
        is the same list, always open, and the menu's list spread over it. */
     ctrls.appendChild(sortPills(phone));
 
+    if (!phone && sbox) ctrls.appendChild(sbox);
     if (phone && sbox) {
       ctrls.appendChild(sbox);
       var x = el("button", "lb-sclose", "\u2715");
@@ -300,6 +306,19 @@
     if (head) { head.after(lede); if (after !== lede) lede.after(after); }
     lede.before(title);
     after.after(bar);
+    /* Version 12: a search that finds nothing says so, instead of leaving the
+       page blank under the bar */
+    var q = search ? search.value.trim() : "";
+    if (n === 0 && q) {
+      var em = el("div", "lb-empty");
+      em.setAttribute("role", "status");
+      em.appendChild(el("p", null, "No story matches \u201c" + q + "\u201d."));
+      em.appendChild(el("p", null, "Try a title, a series, or a number from 1 to " + ((typeof STORIES !== "undefined" && STORIES.length) || 130) + "."));
+      var cb = el("button", "lb-eclear", "Clear the search");
+      cb.type = "button"; cb.setAttribute("data-clear", "1");
+      em.appendChild(cb);
+      bar.after(em);
+    }
     ROOT.classList.add("lb-on");
     measure();
 
@@ -339,6 +358,35 @@
   /* belt and braces where ResizeObserver is missing: check on scroll too */
   if (!ro) ROOT.addEventListener("scroll", setTop, { passive: true });
 
+  /* ── typing (Version 12) ──
+     The Library redraws its whole page for every change to the search, and
+     that redraw throws the box away and builds a new one, which on an iPhone
+     stutters the keyboard and resets its word suggestions after every letter.
+     So the letters are held here: the Library hears about them once typing
+     pauses for a quarter of a second (or at once when the box is emptied, or
+     on Return). Capture phase, so this runs before the Library's own handler. */
+  var typeTimer = null;
+  function sendSearch() {
+    typeTimer = null;
+    var f = document.getElementById("libSearch");
+    if (!f) return;
+    var ev = new Event("input", { bubbles: true });
+    ev.lbSent = true;
+    f.dispatchEvent(ev);
+  }
+  document.addEventListener("input", function (e) {
+    if (!e.target || e.target.id !== "libSearch" || e.lbSent) return;
+    e.stopImmediatePropagation();
+    clearTimeout(typeTimer);
+    if (!e.target.value) { sendSearch(); return; }
+    typeTimer = setTimeout(sendSearch, 260);
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target && e.target.id === "libSearch" && typeTimer) {
+      clearTimeout(typeTimer); sendSearch();
+    }
+  }, true);
+
   /* ── the phone's magnifier (Version 10, ChewZ's option 1) ──
      Closed, the search is a round magnifier at the end of the one line; the
      input is still there, invisible over it, so a tap lands in the field and
@@ -374,7 +422,8 @@
     var b = barNow(); if (b) b.classList.remove("lb-searching");
     if (s) {
       s.blur();                     /* first, so the redraw does not hand focus back */
-      if (s.value) { s.value = ""; s.dispatchEvent(new Event("input", { bubbles: true })); }
+      clearTimeout(typeTimer); typeTimer = null;
+      if (s.value) { s.value = ""; sendSearch(); }
     }
     searching = false;
     b = barNow(); if (b) b.classList.remove("lb-searching");
