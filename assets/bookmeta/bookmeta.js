@@ -1,5 +1,6 @@
 /* ══════════════ BOOK MARKS: PERSIAN TITLES AND ADULT BOOKS ══════════════
-   Version 8 · last updated 2026-12-24 12:58 PST — READ_V 5 → 6: No. 130's reader text gains Rumi's ghazal after the author's note, and its read-along follows the author's reading of it
+   Version 9 · last updated 2026-12-24 13:14 PST — no 18+ mark or Persian title inside a book's own text in the reader (No. 130's poem showed "18+" after "the slave of the moon")
+   Before: Version 8 · 2026-12-24 12:58 PST — READ_V 5 → 6: No. 130's reader text gains Rumi's ghazal after the author's note, and its read-along follows the author's reading of it
    Before: Version 7 · 2026-12-24 10:04 PST — READ_V 4 → 5: the read-alongs of Nos. 126 to 130 replaced (the author's openings)
    Before: Version 6 · 2026-12-23 22:40 PST
    Before: Version 5 · 2026-12-15 19:35 PST — a book's Japanese title (ja:, No. 127's 入れ墨) set like the Persian
@@ -99,7 +100,7 @@
       var v = n.nodeValue;
       if (!v || v.length > 200) continue;
       var el = n.parentElement;
-      if (!el || el.dataset.bm || SKIP.test(el.tagName) || el.closest(".bm-gate, .bm-fa, .bm-18")) continue;
+      if (!el || el.dataset.bm || SKIP.test(el.tagName) || el.closest(".bm-gate, .bm-fa, .bm-18, .reader-page")) continue;
       var s = byTitle[norm(v)];
       if (s) { whole.push([el, s]); continue; }
       /* a line that carries the title among other things:
