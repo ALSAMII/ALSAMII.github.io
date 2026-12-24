@@ -1,6 +1,7 @@
 /* ════════════════════════════════════════════════════════════════
    songs.js — the recordings catalogue
-   Version 25 · last updated 2026-12-03 13:07 PST — آروم همین‌جاست: new dusk-to-dawn description; The Pure Tree and Still swap places (3 and 4)
+   Version 26 · last updated 2026-12-24 14:59 PST — آروم همین‌جاست: new first song 03-09 غیرِ قَمَر (from No. 130, 4:47), the rest move down one; album 9 songs, 44:54; Dusk gains the moon
+   Before: Version 25 · 2026-12-03 13:07 PST — آروم همین‌جاست: new dusk-to-dawn description; The Pure Tree and Still swap places (3 and 4)
    Before: Version 24 · 2026-12-03 12:57 PST — Minister of Calm: original order with Right Where We Are last; new three-act description; the sound on its own line (`sound`)
    Before: Version 23 · 2026-12-03 12:52 PST — Minister of Calm: new titles, original track order kept
    Before: Version 22 · 2026-12-03 12:52 PST — Minister of Calm: songs retitled and reordered
@@ -58,10 +59,10 @@ const ALBUMS = [
     en: "Calm Is Right Here",
     fa: true,
     order: 2,
-    songs: 8,
-    dur: 2407,                       /* 40:07 */
+    songs: 9,
+    dur: 2694,                       /* 44:54 */
     released: "2026-11",
-    syn: "The title means calm is right here, even on the darkest night. The songs move from dusk to dawn in three parts. Dusk: everything the earth is asked to keep, a grief, a war, a schoolgirl's shoe. Midnight: holding on, to a glance, to a lover, to a song made from what was lost. Dawn: speaking up, because whatever is said out loud is remembered."
+    syn: "The title means calm is right here, even on the darkest night. The songs move from dusk to dawn in three parts. Dusk: the moon coming up, and everything the earth is asked to keep, a grief, a war, a schoolgirl's shoe. Midnight: holding on, to a glance, to a lover, to a song made from what was lost. Dawn: speaking up, because whatever is said out loud is remembered."
   }
 ];
 
@@ -153,52 +154,58 @@ const SONGS = [
 
   /* ─── Album 3 · آروم همین‌جاست ───────────────────────────────── */
 
-  { cat: "03-06", album: 3, track: 1, title: "غم بقیه، خاک من", fa: true,
+  { cat: "03-09", album: 3, track: 1, title: "غیرِ قَمَر", fa: true,
+    translit: "Gheyr-e ghamar", en: "Nothing but the Moon", dur: 287,
+    from: 130,
+    audio: "https://f005.backblazeb2.com/file/roya-audio/songs/03-09.mp3",
+    note: "It opens on the line every Persian knows, from Rumi: I am the slave of the moon; speak of nothing but the moon. From No. 130, Slave of the Moon: at fifty-five, Behruz leaves Tehran for the taverns of Istanbul and a full moon on a Thai beach, looking for one thing to want that nobody wrote for him, and writes all of it down. The moon was hiding in his wife\u2019s name all along, Mahn\u0101z. The song takes Rumi at his word and speaks of nothing else." },
+
+  { cat: "03-06", album: 3, track: 2, title: "غم بقیه، خاک من", fa: true,
     translit: "Gham-e baghiye, khak-e man", en: "Everyone Else's Grief, My Earth", dur: 270,
     from: 12,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/03-06.mp3",
     lyric: "songs/03-06.json",
     note: "A dervish's turn: left foot on the earth, head to the right, one hand taking from the sky and the other giving to the ground. Everyone else's grief passes through the dancer into the soil — all but one, which stays, and turns with them." },
 
-  { cat: "03-08", album: 3, track: 2, title: "لعنت به این جنگ", fa: true,
+  { cat: "03-08", album: 3, track: 3, title: "لعنت به این جنگ", fa: true,
     translit: "La'nat be in jang", en: "Damn This War", dur: 290,
     from: 26,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/03-08.mp3",
     lyric: "songs/03-08.json",
     note: "Born out of No. 26 and the gassed marshes of 1984, but it's about every war: twenty-year-olds handed to old men who never fight, spent on a crooked line for the comfort of the wealthy, and left as a name on an empty stone. Forty years on, with Iran under bombs again, nothing has changed, and in the last verse the curse turns on the boy who went without asking why." },
 
-  { cat: "03-05", album: 3, track: 4, title: "هنوز", fa: true,
+  { cat: "03-05", album: 3, track: 5, title: "هنوز", fa: true,
     translit: "Hanooz", en: "Still", dur: 284,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/03-05.mp3",
     lyric: "songs/03-05.json",
     note: "A glance, a second longer than it needed to be, a warmer hello, two chairs and a table between. Nothing happened, and it is still happening." },
 
-  { cat: "03-07", album: 3, track: 3, title: "درختِ پاک", fa: true,
+  { cat: "03-07", album: 3, track: 4, title: "درختِ پاک", fa: true,
     translit: "Derakht-e pak", en: "The Pure Tree", dur: 300,
     from: 120,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/03-07.mp3",
     lyric: "songs/03-07.json",
     note: "A morning in Minab like a thousand others: a schoolbag, a red apple, a plait coming loose, a hand let go at the school gate with “come home soon.” Then the bombs fell on the school. A mother runs back the same nine minutes and knows her daughter by one shoe. The school was named for the Goodly Tree, root in the earth and branches in the sky, and a root has no hands to reach with." },
 
-  { cat: "03-01", album: 3, track: 5, title: "آروم همین‌جاست", fa: true,
+  { cat: "03-01", album: 3, track: 6, title: "آروم همین‌جاست", fa: true,
     translit: "Aroom hamin-jast", en: "Calm Is Right Here", dur: 359,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/03-01.mp3",
     lyric: "songs/03-01.json",
     note: "The city is a map drawn wrong, every alley a door promising calm, and behind none of them a home. He drew the map himself, and he's the dragon on it too — the calm turns out to be in the breath he was holding." },
 
-  { cat: "03-02", album: 3, track: 6, title: "بسوزونم", fa: true,
+  { cat: "03-02", album: 3, track: 7, title: "بسوزونم", fa: true,
     translit: "Besoozoonam", en: "Let Me Burn", dur: 359,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/03-02.mp3",
     lyric: "songs/03-02.json",
     note: "It opens where Rumi opens, with the reed cut from the reed bed, crying because it was cut. Being pulled out of the soil and planted in the wind, and a voice that only becomes a voice through the separation that made it." },
 
-  { cat: "03-03", album: 3, track: 7, title: "تا شب تموم نشه", fa: true,
+  { cat: "03-03", album: 3, track: 8, title: "تا شب تموم نشه", fa: true,
     translit: "Ta shab tamoom nashe", en: "Don't Let the Night End", dur: 306,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/03-03.mp3",
     lyric: "songs/03-03.json",
     note: "Two people asking the night not to finish, looking for somewhere the day can't reach and nobody's hand can find them. The most straightforwardly romantic song in the catalogue, and the most frightened underneath." },
 
-  { cat: "03-04", album: 3, track: 8, title: "ساکت نباش", fa: true,
+  { cat: "03-04", album: 3, track: 9, title: "ساکت نباش", fa: true,
     translit: "Saket nabash", en: "Don't Be Silent", dur: 239,
     from: 78,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/03-04.mp3",
