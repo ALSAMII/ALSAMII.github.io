@@ -1,6 +1,9 @@
 /* ══════════════════ THE LISTENING ROOM'S SERIES FILTER ══════════════════
-   Version 2 · last updated 2026-10-18 19:05 PDT
-   Served as assets/lrseries/lrseries.js?v=2 — keep the two numbers equal.
+   Version 3 · last updated 2026-12-23 22:25 PST — the Library's look: a gold Series button with three
+   covers fanned, a list of fanned covers with "N books", or "2 of 3 books" where a series is only
+   partly read aloud; Stand alone second
+   Served as assets/lrseries/lrseries.js?v=3 — keep the two numbers equal.
+   Before: Version 2 · 2026-10-18 19:05 PDT
 
    A quiet dropdown on the Listening Room's control bar, beside Sort:
 
@@ -69,20 +72,43 @@
       if (!t || !t.title || !Array.isArray(t.books)) return;
       var nums = t.books.filter(function (n) { return heard[n]; });
       t.books.forEach(function (n) { owner[n] = t.title; });
-      if (nums.length) runs.push({ key: t.title, label: t.title, nums: nums });
+      if (nums.length) runs.push({ key: t.title, label: t.title.split(" \u00b7 ")[0], nums: nums, of: t.books.length });
     });
   }
 
   var solo = Object.keys(heard).map(Number).filter(function (n) { return !owner[n]; });
-  var total = Object.keys(heard).length;
+  var soloOf = STORIES.filter(function (b) { return b && !owner[b.num]; }).length;
+  var allNums = Object.keys(heard).map(Number);
+  var total = allNums.length;
 
   /* Nothing to filter by. One series, or none, and the control would be a
      dropdown with a single destination — so it simply never appears. */
   if (runs.length < 2) return;
 
-  var OPTS = [{ key: ALL, label: "All recordings", n: total }]
-    .concat(runs.map(function (r) { return { key: r.key, label: r.label, n: r.nums.length }; }));
-  if (solo.length) OPTS.push({ key: SOLO, label: "Stand alone", n: solo.length });
+  /* Version 3: All, then Stand alone, then the series — the Library's order.
+     The series run newest first, as the Library's list does.
+     Each carries the recorded books (for its fan of covers) and how many
+     books the set has in all, so a series only partly read aloud says so:
+     "2 of 3 books". */
+  var OPTS = [{ key: ALL, label: "All recordings", n: total, nums: allNums, of: 0 }];
+  if (solo.length) OPTS.push({ key: SOLO, label: "Stand alone", n: solo.length, nums: solo, of: soloOf });
+  OPTS = OPTS.concat(runs.slice().reverse().map(function (r) { return { key: r.key, label: r.label, n: r.nums.length, nums: r.nums, of: r.of }; }));
+
+  function subFor(o) {
+    if (o.key === ALL) return o.n + (o.n === 1 ? " recording" : " recordings");
+    if (o.of && o.n < o.of) return o.n + " of " + o.of + " books";
+    return o.n + (o.n === 1 ? " book" : " books");
+  }
+  function optFor(key) {
+    for (var i = 0; i < OPTS.length; i++) if (OPTS[i].key === key) return OPTS[i];
+    return OPTS[0];
+  }
+  /* three covers of the set, newest first, fanned — as the Library's list */
+  function fanHtml(nums) {
+    return '<span class="lbf-fan" aria-hidden="true">' + nums.slice().sort(function (a, b) { return b - a; }).slice(0, 3)
+      .map(function (n) { return '<img src="library/covers-400/' + (n < 10 ? "0" + n : n) + '.webp" alt="" loading="lazy" decoding="async">'; })
+      .join("") + "</span>";
+  }
 
   function wanted(num) {
     if (sel === ALL)  return true;
@@ -123,22 +149,22 @@
 
     var btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "pick-btn lrs-btn";
+    btn.className = "pick-btn lrs-btn lbf-btn";
     btn.setAttribute("data-lrpick", "1");
     btn.setAttribute("aria-expanded", String(open));
     btn.setAttribute("aria-haspopup", "listbox");
-    btn.innerHTML = "<span>" + esc(sel === ALL ? "All" : labelFor(sel)) + "</span>" + CARET;
+    btn.innerHTML = fanHtml(optFor(sel).nums) + "<span>" + esc(sel === ALL ? "All series" : labelFor(sel)) + "</span>" + CARET;
     pick.appendChild(btn);
 
     if (open) {
       var list = document.createElement("div");
-      list.className = "pick-list lrs-list";
+      list.className = "pick-list lrs-list lbf-list";
       list.setAttribute("role", "listbox");
       list.setAttribute("aria-label", "Filter the recordings by series");
       list.innerHTML = OPTS.map(function (o) {
         return '<button type="button" role="option" data-lrseries="' + esc(o.key) + '"' +
                ' aria-selected="' + (sel === o.key) + '">' +
-               "<span>" + esc(o.label) + "</span><i>" + o.n + "</i></button>";
+               fanHtml(o.nums) + '<span class="lbf-nm">' + esc(o.label) + "<small>" + esc(subFor(o)) + "</small></span></button>";
       }).join("");
       pick.appendChild(list);
     }

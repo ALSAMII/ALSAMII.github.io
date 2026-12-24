@@ -1,6 +1,8 @@
 /* ══════════════════ THE LISTENING ROOM'S SERIES FILTER ══════════════════
-   Version 5 · last updated 2026-11-02 23:10 PST
-   Served as assets/lrseries/lrseries.css?v=5 — keep the two numbers equal.
+   Version 6 · last updated 2026-12-23 22:25 PST — the Library's look (lrseries.js v3): gold button with
+   fanned covers, SERIES label gone; the list as rows of fanned covers with "N books" / "2 of 3 books"
+   Served as assets/lrseries/lrseries.css?v=6 — keep the two numbers equal.
+   Before: Version 5 · 2026-11-02 23:10 PST
 
    This file is deliberately small. The control is built out of the Library's
    OWN picker classes — .pickbox, .pick-btn, .pick-list — which are already
@@ -207,3 +209,60 @@
 @media (prefers-reduced-motion: reduce) {
   #royaLibrary .lrs-btn { transition: none }
 }
+
+/* ── Version 6: the Library's look, every width ──
+   The same gold button as the Library's phone bar (assets/libbar v11+): three
+   covers of the chosen set fanned at its left, then "All series" or the name.
+   SERIES beside it goes, as in the Library. The list is a dark card of rows:
+   a fan of covers, the name, and under it "N books" — or "2 of 3 books" when
+   only part of a series is read aloud. */
+html #royaLibrary#royaLibrary .lr-bar.lr-hasfilter .lrs-lab { display: none }
+html #royaLibrary#royaLibrary .lr-bar.lr-hasfilter .lrs-btn.lbf-btn {
+  display: inline-flex; align-items: center; gap: .5rem; max-width: 15rem;
+  padding: .28rem .8rem .28rem .4rem; min-height: 0;
+  border: 1px solid #e2b862; border-radius: 99px; background: rgba(226,184,98,.1);
+  color: #f0d79a; font-size: .68rem; letter-spacing: .14em;
+  box-shadow: 0 0 0 3px rgba(226,184,98,.08); }
+html #royaLibrary#royaLibrary .lrs-btn.lbf-btn > span:not(.lbf-fan) {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html #royaLibrary#royaLibrary .lrs-btn.lbf-btn svg { flex: none; stroke: #f0d79a; color: #f0d79a; }
+html #royaLibrary#royaLibrary .lrs-btn.lbf-btn .lbf-fan { width: 1.85rem; height: 1.55rem; }
+html #royaLibrary#royaLibrary .lrs-btn.lbf-btn .lbf-fan img { width: 1.05rem; height: 1.55rem; }
+html #royaLibrary#royaLibrary .lrs-btn.lbf-btn .lbf-fan img:nth-child(2) { left: .4rem; }
+html #royaLibrary#royaLibrary .lrs-btn.lbf-btn .lbf-fan img:nth-child(3) { left: .8rem; }
+
+html #royaLibrary#royaLibrary .lrs-list.lbf-list {
+  width: min(24rem, calc(100vw - 2rem)); max-width: none; box-sizing: border-box;
+  max-height: min(62vh, 34rem); overflow-y: auto; overscroll-behavior: contain;
+  padding: .4rem; border: 1px solid rgba(200,174,120,.45); border-radius: 1rem;
+  background: #0d0a07; box-shadow: 0 1.2rem 3rem rgba(0,0,0,.75); }
+html #royaLibrary#royaLibrary .lrs-list.lbf-list > [data-lrseries] {
+  display: flex; align-items: center; gap: .9rem; width: 100%;
+  padding: .55rem .7rem; border: 0; border-radius: .6rem; background: none; text-align: left; }
+html #royaLibrary#royaLibrary .lrs-list.lbf-list > [data-lrseries] + [data-lrseries] { border-top: 0; }
+html #royaLibrary#royaLibrary .lrs-list.lbf-list > [data-lrseries]:hover { background: rgba(201,162,92,.1); }
+html #royaLibrary#royaLibrary .lrs-list.lbf-list > [data-lrseries][aria-selected="true"] {
+  background: linear-gradient(90deg, rgba(201,162,92,.22), rgba(201,162,92,.04));
+  box-shadow: inset 3px 0 0 #e2b862; }
+html #royaLibrary#royaLibrary .lrs-list .lbf-nm {
+  flex: 1 1 0; min-width: 0; white-space: normal; font-family: var(--book, "Cormorant Garamond", serif);
+  font-size: 1.02rem; line-height: 1.2; color: #eee3cd; letter-spacing: .01em; text-transform: none; }
+html #royaLibrary#royaLibrary .lrs-list [aria-selected="true"] .lbf-nm { color: #f3d892; }
+html #royaLibrary#royaLibrary .lrs-list .lbf-nm small {
+  display: block; margin-top: .15rem; font-family: Jost, sans-serif; font-size: .6rem;
+  font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: #a99a7a; }
+html #royaLibrary#royaLibrary .lrs-list .lbf-fan { flex: none; width: 3.1rem; height: 2.6rem; }
+/* the phone: the list is the bar's full width (pinned to its edges above) */
+@media (max-width: 820px) {
+  html #royaLibrary#royaLibrary .lrs-list.lbf-list { width: auto; }
+  html #royaLibrary#royaLibrary .lr-bar.lr-hasfilter .lrs-btn.lbf-btn { max-width: 9.5rem; font-size: .62rem; letter-spacing: .1em; gap: .4rem; padding-right: .6rem; }
+}
+/* the fan, as the Library's (repeated here so this file stands alone) */
+#royaLibrary .lbf-fan { position: relative; flex: none; display: inline-block; }
+#royaLibrary .lbf-fan img {
+  position: absolute; top: 0; left: 0; width: 1.75rem; height: 2.6rem;
+  object-fit: cover; border-radius: 2px; border: 1px solid rgba(0,0,0,.6);
+  box-shadow: 0 2px 6px rgba(0,0,0,.6); }
+#royaLibrary .lbf-fan img:nth-child(1) { transform: rotate(-7deg); z-index: 1; }
+#royaLibrary .lbf-fan img:nth-child(2) { left: .65rem; z-index: 2; }
+#royaLibrary .lbf-fan img:nth-child(3) { left: 1.3rem; transform: rotate(7deg); z-index: 3; }
