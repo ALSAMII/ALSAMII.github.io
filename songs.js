@@ -1,6 +1,7 @@
 /* ════════════════════════════════════════════════════════════════
    songs.js — the recordings catalogue
-   Version 26 · last updated 2026-12-24 14:59 PST — آروم همین‌جاست: new first song 03-09 غیرِ قَمَر (from No. 130, 4:47), the rest move down one; album 9 songs, 44:54; Dusk gains the moon
+   Version 27 · last updated 2026-12-24 15:11 PST — 03-09 غیرِ قَمَر gets its lyric sheet (songs/03-09.json)
+   Before: Version 26 · 2026-12-24 14:59 PST — آروم همین‌جاست: new first song 03-09 غیرِ قَمَر (from No. 130, 4:47), the rest move down one; album 9 songs, 44:54; Dusk gains the moon
    Before: Version 25 · 2026-12-03 13:07 PST — آروم همین‌جاست: new dusk-to-dawn description; The Pure Tree and Still swap places (3 and 4)
    Before: Version 24 · 2026-12-03 12:57 PST — Minister of Calm: original order with Right Where We Are last; new three-act description; the sound on its own line (`sound`)
    Before: Version 23 · 2026-12-03 12:52 PST — Minister of Calm: new titles, original track order kept
@@ -158,6 +159,7 @@ const SONGS = [
     translit: "Gheyr-e ghamar", en: "Nothing but the Moon", dur: 287,
     from: 130,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/03-09.mp3",
+    lyric: "songs/03-09.json",
     note: "It opens on the line every Persian knows, from Rumi: I am the slave of the moon; speak of nothing but the moon. From No. 130, Slave of the Moon: at fifty-five, Behruz leaves Tehran for the taverns of Istanbul and a full moon on a Thai beach, looking for one thing to want that nobody wrote for him, and writes all of it down. The moon was hiding in his wife\u2019s name all along, Mahn\u0101z. The song takes Rumi at his word and speaks of nothing else." },
 
   { cat: "03-06", album: 3, track: 2, title: "غم بقیه، خاک من", fa: true,
