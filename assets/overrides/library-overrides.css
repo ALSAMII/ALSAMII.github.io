@@ -1,8 +1,17 @@
 /* ══════════════ OVERRIDES FOR THE GENERATED LIBRARY STYLESHEET ══════════════
-   Version 12 · last updated 2026-12-23 14:38 PST — the Listen page: no dots under the strip; the strip as small front covers; four lines of synopsis on a phone; Listen as a slimmer gold pill, the colour of Read the story
+   Version 17 · last updated 2026-12-23 22:08 PST — the Listen page on a phone: the full-size button is the
+   Library card's faint square Enlarge mark, at the picture's top-right corner
+   Served as assets/overrides/library-overrides.css?v=17 — keep the two equal.
+   Before: Version 16 · 2026-12-23 22:05 PST — the full-size button beside the picture, above Listen
+   Before: Version 15 · 2026-12-23 21:56 PST — the Listen page on a phone: Share replaces Read instead
+   beside the picture, and the picture runs to the left edge, larger
+   Before: Version 14 · 2026-12-23 21:51 PST — the Listen pill beside the picture a little smaller
+   Before: Version 13 · 2026-12-23 21:49 PST — the Listen page on a phone: Listen, the running time and
+   Read instead stacked in the dark beside the book picture, so the strip of covers sits higher
+   (served as ?v=13) — keep the two equal.
+   Before: Version 12 · last updated 2026-12-23 14:38 PST — the Listen page: no dots under the strip; the strip as small front covers; four lines of synopsis on a phone; Listen as a slimmer gold pill, the colour of Read the story
    Before: Version 11 · last updated 2026-12-22 14:56 PST — the Library: the count as a title above the line,
    and the search under Series (the phone magnifier of Version 9 is gone)
-   Served as assets/overrides/library-overrides.css?v=11 — keep the two equal.
    Before: Version 10 · 2026-12-22 12:34 PST — About: the small lines under Library, Listen and
    Albums at the size of the lines under Door, Room and Key
    Before: Version 9 · 2026-12-22 11:36 PST — the About introduction as a wordmark band with the
@@ -467,4 +476,63 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-acts:not(:has(.is-listen)) .b
 }
 @media (max-width:46rem){
   #royaLibrary#royaLibrary .lst-info .lr-syn{-webkit-line-clamp:4;line-clamp:4}
+}
+
+/* ══════════════ THE LISTEN PAGE: LISTEN BESIDE THE PICTURE (Version 13, 2026-12-23) ══════════════
+   ChewZ's idea. On a phone the picture moves to the left and Listen, the running
+   time under it and Read instead under that stand in the dark to its right, so
+   the line they had under the synopsis is gone and the strip of covers rises.
+     [ front · back picture ⤢]  (LISTEN)
+                                 3H 08M
+                                 Share
+     52 · Samba
+     synopsis…
+   .lst-info and .lr-acts become display:contents, so the title, the synopsis
+   and the three controls are laid straight onto .lst-top's grid; lrstage.js
+   still fills .lst-info exactly as before. */
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .lst-top{
+    grid-template-columns:minmax(0,1fr) 5.3rem;column-gap:.25rem;row-gap:.35rem;align-items:center}
+  /* Version 15: the picture runs out to the screen's left edge (the gutter
+     there was dark vignette anyway), so the two books are as large as the
+     room beside Listen allows */
+  /* Version 16: the stage's own box steps aside (display:contents), so the
+     picture and the full-size button sit on the grid separately */
+  html #royaLibrary#royaLibrary .lst-hero{display:contents}
+  html #royaLibrary#royaLibrary .lst-rail{grid-column:1;grid-row:1;min-width:0;
+    margin:0 0 0 calc(-1 * var(--lst-gut, .8rem))}
+  /* Version 17: the Library card's Enlarge mark — a small square, two arrows
+     pointing out — at the picture's top-right corner, faint until touched */
+  html #royaLibrary#royaLibrary .lst-zoomslot{grid-column:1;grid-row:1;justify-self:end;align-self:start;
+    position:relative;width:1.5rem;height:1.5rem;margin:.45rem .45rem 0 0;z-index:2}
+  html #royaLibrary#royaLibrary .lst-zoomslot .lr-zoom{position:absolute;inset:0;top:0;left:0;right:auto;
+    width:1.5rem;height:1.5rem;border-radius:0;display:grid;place-items:center;
+    color:var(--bone,#e9dfc9);background:rgba(8,7,5,.72);border:1px solid rgba(233,223,201,.46);
+    opacity:.55;-webkit-backdrop-filter:none;backdrop-filter:none}
+  html #royaLibrary#royaLibrary .lst-zoomslot .lr-zoom svg{display:none}
+  html #royaLibrary#royaLibrary .lst-zoomslot .lr-zoom::before{content:"";width:.8rem;height:.8rem;background:currentColor;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.6 5.6h4.8v4.8M10.4 18.4H5.6v-4.8M18.4 5.6l-6 6M5.6 18.4l6-6'/%3E%3C/svg%3E") center/contain no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.6 5.6h4.8v4.8M10.4 18.4H5.6v-4.8M18.4 5.6l-6 6M5.6 18.4l6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+  html #royaLibrary#royaLibrary .lst-zoomslot .lr-zoom:hover,
+  html #royaLibrary#royaLibrary .lst-zoomslot .lr-zoom:active{opacity:1;color:var(--ochre,#c7943d);border-color:var(--ochre,#c7943d)}
+  html #royaLibrary#royaLibrary .lst-info,
+  html #royaLibrary#royaLibrary .lst-info .lr-acts,
+  html #royaLibrary#royaLibrary .lst-info .lst-head{display:contents}
+  html #royaLibrary#royaLibrary .lst-info > *,
+  html #royaLibrary#royaLibrary .lst-info .lr-t{grid-column:1 / -1}
+  html #royaLibrary#royaLibrary .lst-info .lr-t{margin-top:.25rem}
+  /* Version 15: Read instead is gone (the title still opens the book);
+     Share takes its place under the running time */
+  html #royaLibrary#royaLibrary .lst-info .lr-read{display:none}
+  html #royaLibrary#royaLibrary .lst-info .lr-lsn,
+  html #royaLibrary#royaLibrary .lst-info .lst-sharetxt{grid-column:2;grid-row:1;justify-self:center;margin:0}
+  html #royaLibrary#royaLibrary .lst-info .lr-lsn{
+    flex-direction:column;align-items:center;gap:.55rem;align-self:center;
+    font-size:.6875rem;transform:translateY(-1.1rem)}
+  html #royaLibrary#royaLibrary .lst-info .lr-listen{font-size:.6rem;padding:.34rem .75rem;letter-spacing:.16em}
+  html #royaLibrary#royaLibrary .lst-info .lr-listen svg{width:.9em;height:.9em}
+  html #royaLibrary#royaLibrary .lst-info .lr-run{white-space:nowrap}
+  html #royaLibrary#royaLibrary .lst-info .lst-sharetxt{align-self:center;transform:translateY(2.6rem);
+    font-size:.95rem;white-space:nowrap}
+  html #royaLibrary#royaLibrary .lst-info .lst-sharetxt[data-said]::after{left:auto;right:0}
 }
