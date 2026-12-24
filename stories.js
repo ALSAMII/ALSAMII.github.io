@@ -1,4 +1,5 @@
-/* Version 507 · last updated 2026-12-23 22:40 PST — No. 130's narration: audio (130.mp3 on Backblaze), runtime 827, words 157,900 matching its rebuilt reader text
+/* Version 508 · last updated 2026-12-24 10:04 PST — Nos. 126 to 130: new recordings with the author's own opening (126-v3, 127-v2, 128-v2, 129-v2, 130-v2) and their runtimes
+   Before: Version 507 · last updated 2026-12-23 22:40 PST — No. 130's narration: audio (130.mp3 on Backblaze), runtime 827, words 157,900 matching its rebuilt reader text
    Before: Version 506 · last updated 2026-12-23 20:08 PST — series: Hungry Ghosts retired at ChewZ's ruling; Nos. 125, 127, 128 are standalones (The Mother Tongue keeps 126, 129, 130)
    Before: Version 505 · last updated 2026-12-22 15:55 PST — word counts matched to the books' own text (Nos. 14, 16, 18, 22, 35, 49, 56, 80, 85, 88); No. 128 runtime 403
    Before: Version 504 · 2026-12-22 10:20 PST — No. 129's narration now opens with the title, synopsis and author's note: runtime 966
@@ -1688,7 +1689,8 @@ const STORIES = [
     room: "The Flat in Tehran \u2014 two o\u2019clock on a summer afternoon, the city\u2019s power shared out and gone, the cooler dead and the rooms gone silent, and across the hall a door standing open that has no reason to stay open",
     key: "The Afternoon Sleep \u2014 the hour after lunch when a Tehran household lies down and nobody speaks, when nothing is said in the house and everything in it can be heard",
     notes: [3, 3, 2],
-    audio: "https://f005.backblazeb2.com/file/roya-audio/126-v2.mp3",
+    /* 126-v3.mp3 (2026-12-24): the opening (title, synopsis, note) is now read by the author; the book follows in its earlier recording. */
+    audio: "https://f005.backblazeb2.com/file/roya-audio/126-v3.mp3",
     runtime: 378,
     synopsis: "The house of the title has two languages: the one its family speaks, and a second that uses the same words, which nobody teaches and no one ever names aloud. Every home carries one, and so does every life. This is a story about the oldest rule a family keeps without saying it. S\u0101m\u0101n is eighteen, twelve days from the army, when he hears his mother speak it. Two winters later he comes home heavier and quieter, to a summer of power cuts and a house where the second language no longer whispers, until his mother turns her mouth to his ear and tells him not to be shy. The first book; it continues in No. 129, The House Was Always Hungry, and No. 130, Slave of the Moon."
   },
@@ -1709,7 +1711,8 @@ const STORIES = [
     /* Narrated with ElevenLabs from an edited audio script (2026-12-16):
        the explicit passages are left out of the recording, so the
        read-along lights only what is read aloud. */
-    audio: "https://f005.backblazeb2.com/file/roya-audio/127.mp3",
+    /* 127-v2.mp3 (2026-12-24): the opening (title, synopsis, note) is now read by the author; the book follows in its earlier recording. */
+    audio: "https://f005.backblazeb2.com/file/roya-audio/127-v2.mp3",
     runtime: 317,
     synopsis: "Irezumi is Japanese for ink put in: once the black ring branded on a thief\u2019s arm, later the art people chose, paid for and hid under their clothes for life. Naomi Hart, fourteen months a widow, walks into a Los Angeles studio with no sign and asks Reza Tavakoli to copy her husband\u2019s back piece onto her own skin, line for line. Two hundred hours under one lamp. The needle learns her, and she learns what she wants. The eyes go in last."
   },
@@ -1727,7 +1730,8 @@ const STORIES = [
     /* Narrated with ElevenLabs from an edited audio script (2026-12-19):
        an 18-second intro before the first words; the read-along lights
        only what is read aloud. */
-    audio: "https://f005.backblazeb2.com/file/roya-audio/128.mp3",
+    /* 128-v2.mp3 (2026-12-24): the opening (title, synopsis, note) is now read by the author; the book follows in its earlier recording. */
+    audio: "https://f005.backblazeb2.com/file/roya-audio/128-v2.mp3",
     runtime: 403,
     synopsis: "The title is what a mother says over a silver baby cup: you were enough the day you were born, before you won or lost a single thing. Daniel Sohrabi lost everything one decision at a time \u2014 four restaurants, the house, the name \u2014 and now shapes bread through the night in a Van Nuys bakery, writing three small things in a notebook before he sleeps. Then his twin calls. Arash never failed, and he is raising thirty floors of dark glass on the lot where Daniel\u2019s first restaurant stood. All Daniel has to do is want something again."
   },
@@ -1752,7 +1756,8 @@ const STORIES = [
        synopsis and author's note (added the same day), then the book to the
        Afterword; no glossary. Its read-along, read/129.sync.json, is on
        Backblaze beside read/129.json. */
-    audio: "https://f005.backblazeb2.com/file/roya-audio/129.mp3",
+    /* 129-v2.mp3 (2026-12-24): the opening (title, synopsis, note) is now read by the author; the book follows in its earlier recording. */
+    audio: "https://f005.backblazeb2.com/file/roya-audio/129-v2.mp3",
     runtime: 966,
     synopsis: "The title is the first line of a manuscript a widow keeps in a hatbox: the house was always hungry. It has swallowed a marriage, a boyhood and nine years of her silence. This is a story about who writes the lives we believe we chose. S\u0101m\u0101n comes home from Montreal for his father\u2019s fortieth day, with his French wife, Claire. His mother has been counting the days by the wheat on the windowsill. She has waited a long time. The sequel to No. 126, The House Had Two Languages."
   },
@@ -1779,8 +1784,9 @@ const STORIES = [
        glossary. Persian, Thai and Turkish words are spoken in English (the
        page keeps them). Its read-along, read/130.sync.json, is on Backblaze
        beside read/130.json, rebuilt from the same text. */
-    audio: "https://f005.backblazeb2.com/file/roya-audio/130.mp3",
-    runtime: 827,
+    /* 130-v2.mp3 (2026-12-24): the opening (title, synopsis, note) is now read by the author; the book follows in its earlier recording. */
+    audio: "https://f005.backblazeb2.com/file/roya-audio/130-v2.mp3",
+    runtime: 829,
     synopsis: "The title is the first line of a Rumi poem every Persian knows: I am the slave of the moon. The moon hides in his wife\u2019s name, Mahn\u0101z. This is a story about whether a man can want anything nobody wrote for him. At fifty-five Behruz leaves Tehran with one suitcase, for the taverns of Istanbul and a full moon on a Thai beach, and writes all of it down. Nine years later the diary comes home to his widow. The sequel to No. 129, The House Was Always Hungry."
   }
 ];
