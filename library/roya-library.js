@@ -1,5 +1,6 @@
 /* Roya Library — the section that replaces All Covers.
-   Version 154 · last updated 2026-12-22 20:35 PST — the grid, the rows and the enlarged view's strip load 400px covers from library/covers-400/, with the 560px file for anything drawn larger (hand edit; carry it over if this file is regenerated)
+   Version 155 · last updated 2026-12-24 06:09 PST — the Listen box restyled like the 18+ pop-up: a round headphone seal, centred heading, Listen here as the filled gold choice and Download as the outlined one, each with a mark and a two-line description; Download shows the file's size (hand edit; carry it over if this file is regenerated)
+   Before: Version 154 · 2026-12-22 20:35 PST — the grid, the rows and the enlarged view's strip load 400px covers from library/covers-400/, with the 560px file for anything drawn larger (hand edit; carry it over if this file is regenerated)
    Before: Version 153 · 2026-12-22 16:48 PST — on a desktop the selected book is scrolled fully into view, clear of the sticky bar, after stepping or opening a shared link (hand edit; carry it over if this file is regenerated)
    Before: Version 152 · 2026-12-22 16:25 PST — on a desktop the Library opens at its top: the first draw no longer scrolls to the remembered book (hand edit; carry it over if this file is regenerated)
    Before: Version 151 · 2026-12-22 08:16 PST — SERIES_SYN: The Mother Tongue gains one sentence for No. 130, Behruz's diary (hand edit; carry forward)
@@ -694,28 +695,59 @@ function listenPanel(){
   const src = String(b.audio || "");
   const file = /^(https?:)?\/\//i.test(src) ? src
              : basePath() + src.replace(/^\/+/, "");
+  lsnSize(b.n, file);
+  const kept = LSN_SIZE[b.n] ? `${LSN_SIZE[b.n]} \u00b7 yours to keep, offline`
+                             : `Yours to keep, offline`;
   return `
   <div class="lsn" data-listenback="1">
     <div class="lsn-box" role="dialog" aria-modal="true" aria-label="Listen to ${esc(b.t)}">
       <button class="lsn-x" type="button" data-listenclose="1" aria-label="Close">${DICON.close}</button>
-      <span class="lsn-eyebrow">${DICON.listen}<i>Narrated</i></span>
+      <span class="lsn-seal" aria-hidden="true">${DICON.listen}</span>
+      <span class="lsn-eyebrow"><i>Narrated</i></span>
       <h3 class="lsn-t">${esc(b.t)}</h3>
       <p class="lsn-sub">No. ${pad(b.n)} \u00b7 ${esc(sName(b))}</p>
-      <button class="lsn-opt" type="button" data-listenplay="${b.n}">
-        <span class="lsn-opt-t">Listen here</span>
-        <span class="lsn-opt-d">${b.synced === false
-          ? `The book opens with the recording playing, and you can read along
-             at your own pace.`
-          : `The book opens and reads along \u2014 the sentence being spoken
-             lights up as it goes.`}</span>
+      <button class="lsn-opt is-play" type="button" data-listenplay="${b.n}">
+        <span class="lsn-opt-ic" aria-hidden="true">${LSN_ICON.play}</span>
+        <span class="lsn-opt-tx">
+          <span class="lsn-opt-t">Listen here</span>
+          <span class="lsn-opt-d">${b.synced === false
+            ? `The book opens playing; read along at your own pace.`
+            : `The page reads along, each sentence lit as it is spoken.`}</span>
+        </span>
       </button>
       <a class="lsn-opt is-dl" href="${file}" download data-listendl="${b.n}">
-        <span class="lsn-opt-t">Download the recording</span>
-        <span class="lsn-opt-d">Keep the audio file \u2014 yours to play anywhere,
-          offline, in whatever you listen with.</span>
+        <span class="lsn-opt-ic" aria-hidden="true">${LSN_ICON.dl}</span>
+        <span class="lsn-opt-tx">
+          <span class="lsn-opt-t">Download</span>
+          <span class="lsn-opt-d" data-lsnsize="${b.n}">${kept}</span>
+        </span>
       </a>
     </div>
   </div>`;
+}
+
+/* The Listen box's two marks, drawn in the box's own line weight. */
+const LSN_ICON = {
+  play:'<svg viewBox="0 0 24 24"><path d="M8.5 5.8v12.4L18.6 12z"/></svg>',
+  dl:'<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>'
+};
+
+/* The size of a recording, for the Download line. Asked of the file host
+   once per book with a HEAD request (Backblaze lets chewzfiction.com read
+   its headers), kept for the visit, and written into the open box when it
+   arrives. If the host does not answer, the line simply says "Yours to keep,
+   offline" without a size. */
+const LSN_SIZE = {}, LSN_ASKED = {};
+function lsnSize(n, file){
+  if (LSN_SIZE[n] || LSN_ASKED[n] || !file || typeof fetch !== "function") return;
+  LSN_ASKED[n] = 1;
+  fetch(file, {method:"HEAD", cache:"force-cache"}).then(r=>{
+    const len = +(r.ok && r.headers.get("content-length")) || 0;
+    if (!len) return;
+    LSN_SIZE[n] = len >= 1e9 ? (len/1e9).toFixed(1) + " GB" : Math.round(len/1e6) + " MB";
+    const el = document.querySelector('#royaLibrary [data-lsnsize="' + n + '"]');
+    if (el) el.textContent = LSN_SIZE[n] + " \u00b7 yours to keep, offline";
+  }).catch(()=>{});
 }
 
 /* The record panel — the desktop half of what a card opens. Two columns,
