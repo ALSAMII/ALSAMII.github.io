@@ -1,5 +1,6 @@
 /* ══════════════ BOOK MARKS: PERSIAN TITLES AND ADULT BOOKS ══════════════
-   Version 7 · last updated 2026-12-24 10:04 PST — READ_V 4 → 5: the read-alongs of Nos. 126 to 130 replaced (the author's openings)
+   Version 8 · last updated 2026-12-24 12:58 PST — READ_V 5 → 6: No. 130's reader text gains Rumi's ghazal after the author's note, and its read-along follows the author's reading of it
+   Before: Version 7 · 2026-12-24 10:04 PST — READ_V 4 → 5: the read-alongs of Nos. 126 to 130 replaced (the author's openings)
    Before: Version 6 · 2026-12-23 22:40 PST
    Before: Version 5 · 2026-12-15 19:35 PST — a book's Japanese title (ja:, No. 127's 入れ墨) set like the Persian
    Before: Version 4 · 2026-12-11 17:44 PST — READ_V 2 → 3: No. 126's reader text and read-along replaced (text version 81, re-voiced recording)
@@ -56,7 +57,7 @@
                         .map(function (s) { return String(s.num).padStart(2, "0"); });
 
   var READ_BASE = "https://f005.backblazeb2.com/file/roya-audio/read/";
-  var READ_V = "5";                          /* raise when a text is replaced */
+  var READ_V = "6";                          /* raise when a text is replaced */
 
   function norm(t) { return String(t || "").replace(/\s+/g, " ").trim().toLowerCase(); }
   var SKIP = /^(SCRIPT|STYLE|OPTION|TITLE|TEXTAREA|INPUT|SELECT|NOSCRIPT|META)$/;
