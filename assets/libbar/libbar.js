@@ -1,8 +1,10 @@
 /* ══════════════════ THE LIBRARY'S CONTROL BAR ══════════════════
-   Version 9 · last updated 2026-12-23 20:35 PST — no Series menu on a desktop (the rail is the list); on a
+   Version 10 · last updated 2026-12-23 21:31 PST — phone: one line — Series, Newest, Shortest, a round
+   magnifier that opens the search across the line, and grid/list
+   Served as assets/libbar/libbar.js?v=10 — keep the two numbers equal.
+   Before: Version 9 · 2026-12-23 20:35 PST — no Series menu on a desktop (the rail is the list); on a
    phone the Series button stands out (three covers fanned, "All series"), its list shows each series as a fan
    of covers with "N books", Stand alone second, and Sort offers Newest and Shortest
-   Served as assets/libbar/libbar.js?v=9 — keep the two numbers equal.
    Before: Version 8 · 2026-12-22 14:56 PST — the count becomes the Library's title, above the
    line; the search sits in the bar under Series, desktop and phone (no more magnifier)
    Before: Version 7 · 2026-12-22 11:08 PST — the search stays in the rail on a desktop; a magnifier on a phone
@@ -262,7 +264,10 @@
       var lab = sbox.previousElementSibling;
       if (lab && lab.classList.contains("side-lab")) lab.classList.add("lb-hidelab");
       sbox.classList.add("lb-search");
-      srow = el("div", "lb-srow"); srow.appendChild(sbox);
+      /* Version 10: a phone has one line, so the search goes there as a round
+         magnifier (see "the phone's magnifier" below); a desktop keeps its own
+         line under Sort */
+      if (!phone) { srow = el("div", "lb-srow"); srow.appendChild(sbox); }
     }
 
     if (phone) {
@@ -273,8 +278,17 @@
        is the same list, always open, and the menu's list spread over it. */
     ctrls.appendChild(sortPills(phone));
 
+    if (phone && sbox) {
+      ctrls.appendChild(sbox);
+      var x = el("button", "lb-sclose", "\u2715");
+      x.type = "button"; x.setAttribute("aria-label", "Close the search");
+      ctrls.appendChild(x);
+      if (searching || (search && search.value)) bar.classList.add("lb-searching");
+    }
+
     var tog = ROOT.querySelector(phone ? ".mob-ctrl .viewtog" : ".main-bar .viewtog");
-    if (tog) { tog.classList.add("lb-view"); (phone && srow ? srow : ctrls).appendChild(tog); }
+    if (tog) { tog.classList.add("lb-view"); ctrls.appendChild(tog); }
+    if (phone) bar.classList.add("lb-one");
 
     bar.appendChild(ctrls);
     if (srow) bar.appendChild(srow);
@@ -324,6 +338,47 @@
   window.addEventListener("resize", measure);
   /* belt and braces where ResizeObserver is missing: check on scroll too */
   if (!ro) ROOT.addEventListener("scroll", setTop, { passive: true });
+
+  /* ── the phone's magnifier (Version 10, ChewZ's option 1) ──
+     Closed, the search is a round magnifier at the end of the one line; the
+     input is still there, invisible over it, so a tap lands in the field and
+     the keyboard opens at once. Focus opens it across the line (lb-searching),
+     with a ✕ that empties and closes it; leaving it empty closes it. A search
+     with words in it stays open. "searching" is kept here because the library
+     redraws the bar on every keystroke. (Brought back from Version 7.) */
+  var searching = false;
+  var closingUntil = 0;   /* the library re-focuses the field after the redraw an emptied search causes */
+  function barNow() { return ROOT.querySelector(".lb-bar"); }
+  document.addEventListener("focusin", function (e) {
+    if (!e.target || e.target.id !== "libSearch") return;
+    if (Date.now() < closingUntil) { e.target.blur(); return; }
+    var b = barNow();
+    if (!b || !b.classList.contains("lb-one")) return;
+    searching = true; b.classList.add("lb-searching");
+  });
+  document.addEventListener("focusout", function (e) {
+    if (e.target && e.target.id === "libSearch" && !e.target.value) {
+      setTimeout(function () {
+        if (document.activeElement && document.activeElement.id === "libSearch") return;
+        searching = false; var b = barNow(); if (b) b.classList.remove("lb-searching");
+      }, 150);
+    }
+  });
+  document.addEventListener("click", function (e) {
+    var x = e.target.closest && e.target.closest(".lb-sclose");
+    if (!x) return;
+    e.preventDefault();
+    var s = document.getElementById("libSearch");
+    closingUntil = Date.now() + 600;
+    searching = false;
+    var b = barNow(); if (b) b.classList.remove("lb-searching");
+    if (s) {
+      s.blur();                     /* first, so the redraw does not hand focus back */
+      if (s.value) { s.value = ""; s.dispatchEvent(new Event("input", { bubbles: true })); }
+    }
+    searching = false;
+    b = barNow(); if (b) b.classList.remove("lb-searching");
+  });
 
   function run() {
     if (busy) return;

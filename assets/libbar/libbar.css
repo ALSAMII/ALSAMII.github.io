@@ -1,7 +1,9 @@
 /* ══════════════════ THE LIBRARY'S CONTROL BAR ══════════════════
-   Version 11 · last updated 2026-12-23 20:35 PST — phone: the Series button stands out (gold, three
+   Version 12 · last updated 2026-12-23 21:31 PST — phone: one line (libbar.js v10) — Series, Newest,
+   Shortest, a round magnifier and one grid/list button; the magnifier opens the search across the line
+   Served as assets/libbar/libbar.css?v=12 — keep the two numbers equal.
+   Before: Version 11 · 2026-12-23 20:35 PST — phone: the Series button stands out (gold, three
    covers fanned, "All series"); its list shows each series as a fan of covers with "N books"
-   Served as assets/libbar/libbar.css?v=11 — keep the two numbers equal.
    Before: Version 10 · 2026-12-02 03:46 PST — phone: two lines, not
    three — the search sits beside the count, and Series and Sort share
    the line under it in slightly smaller type, so more of the covers show
@@ -247,4 +249,48 @@
   html:root[data-lt="light-off"] #royaLibrary#royaLibrary .lb-bar .lb-series .lbf-btn {
     border-color: #8a6524; background: rgba(138,101,36,.1); color: #5a3e10; box-shadow: none; }
   html:root[data-lt="light-off"] #royaLibrary#royaLibrary .lb-bar .lb-series .lbf-btn svg { color: #5a3e10; stroke: #5a3e10; }
+}
+
+/* ── Version 12: the phone's one line (ChewZ's option 1) ──
+     [▤ ALL SERIES ▾]  (NEWEST)(SHORTEST)        (🔍) ☰
+   SORT's label goes (the two pills say what they are); grid/list shows only
+   the view you are not in, as one button, so the line fits a small iPhone.
+   A long series name shortens with "…". Tapping the magnifier opens the
+   search across the whole line with a ✕; the rest comes back when it closes. */
+@media (max-width: 46rem) {
+  html #royaLibrary#royaLibrary .lb-bar.lb-one { flex-wrap: nowrap; gap: .4rem; }
+  html #royaLibrary#royaLibrary .lb-one .lb-series { order: 1; flex: 0 1 auto; min-width: 0; }
+  html #royaLibrary#royaLibrary .lb-one .lb-sorts { order: 2; flex: none; margin-left: 0; gap: .3rem; }
+  html #royaLibrary#royaLibrary .lb-one .lb-sorts .lr-sortlab { display: none; }
+  html #royaLibrary#royaLibrary .lb-one .lr-sort { padding: .74em .7em .52em; letter-spacing: .08em; }
+  html #royaLibrary#royaLibrary .lb-one .lb-series .lbf-btn { padding-right: .6rem; gap: .4rem; letter-spacing: .1em; }
+  html #royaLibrary#royaLibrary .lb-one .lb-search {
+    order: 3; flex: none; position: relative; margin: 0 0 0 auto;
+    width: 2.2rem; height: 2.2rem; border: 1px solid rgba(199,148,61,.42); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; }
+  html #royaLibrary#royaLibrary .lb-one .lb-search input {
+    position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; padding: 0; border: 0;
+    font-size: 16px; cursor: pointer; }
+  html #royaLibrary#royaLibrary .lb-one .lb-search svg {
+    position: static; transform: none; width: .95rem; height: .95rem; pointer-events: none; }
+  html #royaLibrary#royaLibrary .lb-one .lb-search .side-clear { display: none; }
+  html #royaLibrary#royaLibrary .lb-one .lb-view { order: 4; flex: none; margin: 0; }
+  html #royaLibrary#royaLibrary .lb-one .lb-view [aria-pressed="true"] { display: none; }
+  html #royaLibrary#royaLibrary .lb-one .lb-sclose { display: none; }
+
+  /* open */
+  html #royaLibrary#royaLibrary .lb-one.lb-searching .lb-series,
+  html #royaLibrary#royaLibrary .lb-one.lb-searching .lb-sorts,
+  html #royaLibrary#royaLibrary .lb-one.lb-searching .lb-view { display: none !important; }
+  html #royaLibrary#royaLibrary .lb-one.lb-searching .lb-search {
+    order: 1; flex: 1 1 0; width: auto; height: 2.3rem; margin: 0; border-radius: 99px; justify-content: flex-start; }
+  html #royaLibrary#royaLibrary .lb-one.lb-searching .lb-search input {
+    position: static; opacity: 1; height: 100%; width: 100%; cursor: text;
+    background: transparent; color: var(--bone, #ddd2bf);
+    font-family: var(--book, "EB Garamond", Georgia, serif); font-size: 16px; padding: 0 2.2em 0 1em; }
+  html #royaLibrary#royaLibrary .lb-one.lb-searching .lb-search svg {
+    position: absolute; right: .85em; top: 50%; transform: translateY(-50%); }
+  html #royaLibrary#royaLibrary .lb-one.lb-searching .lb-sclose {
+    display: block; order: 2; flex: none; background: none; border: 0; color: #c7943d;
+    font-size: 1.05rem; padding: .3rem .1rem .3rem .4rem; cursor: pointer; }
 }
