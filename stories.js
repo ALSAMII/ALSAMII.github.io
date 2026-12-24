@@ -1,4 +1,5 @@
-/* Version 505 · last updated 2026-12-22 15:55 PST — word counts matched to the books' own text (Nos. 14, 16, 18, 22, 35, 49, 56, 80, 85, 88); No. 128 runtime 403
+/* Version 506 · last updated 2026-12-23 20:08 PST — series: Hungry Ghosts retired at ChewZ's ruling; Nos. 125, 127, 128 are standalones (The Mother Tongue keeps 126, 129, 130)
+   Before: Version 505 · last updated 2026-12-22 15:55 PST — word counts matched to the books' own text (Nos. 14, 16, 18, 22, 35, 49, 56, 80, 85, 88); No. 128 runtime 403
    Before: Version 504 · 2026-12-22 10:20 PST — No. 129's narration now opens with the title, synopsis and author's note: runtime 966
    Before: Version 503 · 2026-12-22 09:41 PST — No. 129's narration: audio (129.mp3 on Backblaze) and runtime 962
    Before: Version 502 · 2026-12-22 08:16 PST — No. 130 Slave of the Moon (adult, fa:, follows: 129) joins The Mother Tongue; No. 126's synopsis names the books that continue it
@@ -2082,19 +2083,6 @@ const TRILOGIES = [
     books: [102, 110, 111],
     numbered: false,
     synopsis: "Three disasters, three elements, and the same voice running under all of them. Each book takes something that really happened and stands close enough to watch ordinary people inside it: a fire declared out on New Year\u2019s morning that was still alive in the roots, in the hills above Los Angeles; a town on Maui burning while the people who got out of it stood in the sea for nine hours; an earthquake that took a thousand-year-old city of mud and more than thirty thousand people in about twelve seconds.\n\nAnd in the gaps between the chapters, the thing it happened on speaks. Fire, then water, then the earth itself \u2014 patient, unhurried, and talking to someone.\n\nThe title is the argument. We say the earth is angry, or cruel, or that it is punishing us, because something that kills on that scale ought to have meant it. It did not mean it. It has been doing this since long before there was anyone to be sorry to, and it will go on doing it, and it owes nobody an account of itself. What is left, once the apology is taken away, is the people: what they build, who they go back for, and what they say to each other in the dark."
-  },
-
-  /* Hungry Ghosts. In the old Buddhist telling a hungry ghost has a belly
-     as wide as a valley and a throat as thin as a needle: it wants without
-     end and can swallow nothing. Books for adult readers. Three books in
-     Los Angeles that stand alone (2026-12-21): 125, 127, 128. 126 and 129,
-     one family in one Tehran flat, moved to The Mother Tongue below.
-     Numbered (the default), so each card says "Hungry Ghosts \u00b7 N of 3". */
-  {
-    title: "Hungry Ghosts",
-    label: "",
-    books: [125, 127, 128],
-    synopsis: "A hungry ghost, in the old Buddhist telling, has a belly as wide as a valley and a throat as thin as a needle: it wants without end and can swallow nothing. Once a year families leave a bowl of rice out for it, not to fill it, which nothing can, but so it is not forgotten. These books find that ghost in the living: the want no amount can fill, and the moment it is really asking for. Pain, seduction, pleasure and grief hold us to the moment we are in, even as we are taught to hide them. For adult readers."
   },
 
   /* The Mother Tongue (2026-12-21, ChewZ's name; it is also the title of
