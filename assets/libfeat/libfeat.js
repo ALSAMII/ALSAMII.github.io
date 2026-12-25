@@ -1,5 +1,6 @@
 /* ══════════════════ THE LIBRARY'S FEATURE ROW (Option D) ══════════════════
-   Version 11 · last updated 2026-12-20 07:02 PST — the first book a sequel follows says "Book 1 of N" (No. 126)
+   Version 12 · last updated 2026-12-24 18:31 PST — the enlarged view steps from cover to cover without a black frame: the next and previous pictures are fetched ahead, and a new picture fades in over the one it replaces (zoomSmooth, at the end)
+   Before: Version 11 · 2026-12-20 07:02 PST — the first book a sequel follows says "Book 1 of N" (No. 126)
    Before: Version 10 · 2026-12-20 06:59 PST — a sequel's small line ends "Follows No. NN" (follows: in stories.js)
    Before: Version 9 · 2026-12-17 18:16 PST — the feature row says New only on the whole catalogue, not with a series picked
    Before: Version 8 · 2026-12-17 12:19 PST — the filmstrip starts at the arrows (no half-width gap at the ends); no fade over an end cover; the strip only picks a book by resting away from its ends
@@ -10,7 +11,7 @@
    Before: Version 3 · 2026-12-17 07:59 PST — Read the story carries a text arrow, as Start the series does
    Before: Version 2 · 2026-12-17 07:13 PST — the enlarged view's cover column ripples under the pointer (stripRipple, at the end)
    Before: Version 1 · 2026-12-17 07:09 PST — the feature row
-   Served as assets/libfeat/libfeat.js?v=11 — keep the two numbers equal.
+   Served as assets/libfeat/libfeat.js?v=12 — keep the two numbers equal.
 
    In the cards view the first book of the list stands on its own above the
    wall: its cover, a small line (New · No. · reading time · series), the
@@ -413,4 +414,57 @@
   vv.addEventListener("resize", soon);
   vv.addEventListener("scroll", soon);
   window.addEventListener("orientationchange", function () { setTimeout(soon, 250); });
+}());
+
+/* ── zoomSmooth (Version 12) ──
+   The enlarged view is redrawn whole on every step, so the big front-and-back
+   picture was a new <img> each time, black until its file arrived — on a
+   phone, a second or so of black between two covers. Two things stop that:
+   the pictures either side of the one on show (two each way, in the order of
+   the strip) are fetched ahead, so a step usually finds its file waiting;
+   and when it does not, the plate keeps the previous picture painted behind
+   the new one, which fades in over it once it has loaded. */
+(function zoomSmooth() {
+  "use strict";
+  var ROOT = document.getElementById("royaLibrary");
+  if (!ROOT) return;
+  var last = "", warm = {};
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+  function pairOf(src, n) { return src.replace(/\/pairs\/\d+\.webp/, "/pairs/" + pad2(n) + ".webp"); }
+  function ahead(z, src) {
+    var ims = [].slice.call(z.querySelectorAll(".zoom-strip img[data-zoom]"));
+    var i = ims.findIndex(function (im) { return im.getAttribute("aria-current") === "true"; });
+    if (i < 0) return;
+    [-1, 1, -2, 2].forEach(function (d) {
+      var im = ims[(i + d + ims.length) % ims.length];
+      if (!im) return;
+      var u = pairOf(src, +im.dataset.zoom);
+      if (warm[u]) return;
+      var pre = new Image(); pre.decoding = "async"; pre.src = u; warm[u] = pre;
+    });
+  }
+  function check() {
+    var z = ROOT.querySelector(".zoom.is-full");
+    if (!z) { last = ""; return; }
+    var img = z.querySelector(".zoom-plate img");
+    if (!img) return;
+    var src = img.currentSrc || img.src;
+    if (img.dataset.smDone === src) return;
+    img.dataset.smDone = src;
+    if (last && last !== src && !(img.complete && img.naturalWidth)) {
+      var plate = img.closest(".zoom-plate");
+      plate.style.backgroundImage = 'url("' + last + '")';
+      plate.classList.add("sm-under");
+      img.classList.add("sm-wait");
+      var done = function () {
+        img.classList.remove("sm-wait");
+        setTimeout(function () { plate.style.backgroundImage = ""; plate.classList.remove("sm-under"); }, 320);
+      };
+      img.addEventListener("load", done, { once: true });
+      img.addEventListener("error", done, { once: true });
+    }
+    last = src;
+    ahead(z, src);
+  }
+  new MutationObserver(check).observe(ROOT, { childList: true, subtree: true });
 }());

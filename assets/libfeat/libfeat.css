@@ -1,5 +1,6 @@
 /* ══════════════════ THE LIBRARY'S FEATURE ROW AND CLEAN WALL (Option D) ══════════════════
-   Version 11 · last updated 2026-12-23 13:20 PST — the enlarged cover: the two step arrows move beside the picture, a little larger, wherever it leaves a side margin (a phone held upright, any window 3:2 or wider); no scroll bar flickering at the edge while a cover is open
+   Version 12 · last updated 2026-12-24 18:31 PST — the enlarged cover: a new picture fades in over the last one instead of after a black frame
+   Before: Version 11 · 2026-12-23 13:20 PST — the enlarged cover: the two step arrows move beside the picture, a little larger, wherever it leaves a side margin (a phone held upright, any window 3:2 or wider); no scroll bar flickering at the edge while a cover is open
    Before: Version 10 · last updated 2026-12-20 07:05 PST — more space between the English and Persian titles (.75em, was .4em); re-stamped because index.html asked for ?v=9 before v9 was uploaded
    Before: Version 9 · 2026-12-20 06:57 PST — a little air between the English title and the Persian one; the line under the title balanced, so no word is left alone
    Before: Version 8 · 2026-12-19 22:45 PST — Read the story and Listen smaller (most of all on a phone), so the row breathes
@@ -307,3 +308,10 @@ html #royaLibrary#royaLibrary .zoom.is-full .rl-mag{ bottom: calc(var(--fs-h) + 
    behind it nudged. Its place is kept: closing the cover returns to it. */
 html #royaLibrary#royaLibrary:has(.zoom.is-full){ overflow: hidden !important; scrollbar-width: none; }
 html #royaLibrary#royaLibrary:has(.zoom.is-full)::-webkit-scrollbar{ display: none; }
+
+/* ── Version 12: no black frame between two covers in the enlarged view ──
+   While a new picture is still arriving, the plate shows the last one behind
+   it (libfeat.js, zoomSmooth); the new one fades in over it. */
+#royaLibrary .zoom.is-full .zoom-plate.sm-under{background-position:center;background-size:contain;background-repeat:no-repeat}
+#royaLibrary .zoom.is-full .zoom-plate img{transition:opacity .28s ease}
+#royaLibrary .zoom.is-full .zoom-plate img.sm-wait{opacity:0}
