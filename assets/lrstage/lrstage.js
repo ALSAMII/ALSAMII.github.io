@@ -1,9 +1,13 @@
 /* ══════════════════ THE LISTENING ROOM: STAGE AND STRIP ══════════════════
-   Version 5 · last updated 2026-12-16 15:01 PST — the strip's captions take the title without the
+   Version 8 · last updated 2026-12-24 18:31 PST — no black stage between two books on a phone: the pictures either side of the one on show are fetched ahead, and a picture still arriving fades in
+   Before: Version 7 · 2026-12-24 18:25 PST — the Listen pill outlined in gold, the time after a dot (ChewZ's option D)
+   Before: Version 6 · 2026-12-24 18:21 PST — the running time moves inside the Listen pill
+   (LISTEN · 13H 49M), so it reads as Listen's and nothing stands between Listen and Song
+   Before: Version 5 · 2026-12-16 15:01 PST — the strip's captions take the title without the
    18+ seal or the Persian/Japanese line bookmeta adds (No. 127 showed "18+入れ墨" twice)
    Before: Version 4 · 2026-11-26 07:30 PST — Share is a word beside the title,
    no longer an icon on the cover; the header's foot measured for the bar
-   Served as assets/lrstage/lrstage.js?v=5 — keep the two numbers equal.
+   Served as assets/lrstage/lrstage.js?v=8 — keep the two numbers equal.
 
    The Listening Room used to be a column of rows: a standing 3D cover on the
    left, the words on the right, one book under another. This turns it into
@@ -195,6 +199,18 @@
         var el = row.querySelector(q);
         if (el) info.appendChild(el.cloneNode(true));
       });
+      /* Version 6: the running time inside the Listen pill, after a dot */
+      var lb = info.querySelector(".lr-listen"), run = info.querySelector(".lr-run");
+      if (lb && run) {
+        var sep = document.createElement("span");
+        sep.className = "lr-pill-sep";
+        sep.setAttribute("aria-hidden", "true");
+        sep.textContent = "\u00b7";
+        run.className = "lr-pill-run";
+        lb.appendChild(sep);
+        lb.appendChild(run);
+        lb.classList.add("has-run");
+      }
       var slot = st.querySelector(".lst-zoomslot");
       slot.innerHTML = "";
       var z = row.querySelector(".lr-zoom");
@@ -225,11 +241,34 @@
     if (next.disabled !== (i === nums.length - 1)) next.disabled = i === nums.length - 1;
 
     dots(st);
+    warmNear(st, i);
 
     if (instant) {
       var rail = st.querySelector(".lst-rail");
       var slide = rail.children[i];
       if (slide) rail.scrollLeft = slide.offsetLeft;
+    }
+  }
+
+  /* Version 8: the stage's pictures were lazy past the third, so a swipe to
+     the fourth found nothing loaded and showed black until it came. The two
+     either side of the one on show now load at once; one still on its way
+     fades in when it lands. */
+  function warmNear(st, i) {
+    var ims = st.querySelectorAll(".lst-rail .lst-slide img");
+    for (var k = i - 2; k <= i + 2; k++) {
+      var im = ims[k];
+      if (!im) continue;
+      if (im.getAttribute("loading") === "lazy") im.removeAttribute("loading");
+      if (!im.dataset.smw) {
+        im.dataset.smw = "1";
+        if (!(im.complete && im.naturalWidth)) {
+          im.classList.add("lst-wait");
+          var done = function () { this.classList.remove("lst-wait"); };
+          im.addEventListener("load", done, { once: true });
+          im.addEventListener("error", done, { once: true });
+        }
+      }
     }
   }
 

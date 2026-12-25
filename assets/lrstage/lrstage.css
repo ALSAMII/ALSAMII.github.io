@@ -1,9 +1,15 @@
 /* ══════════════════ THE LISTENING ROOM: STAGE AND STRIP ══════════════════
-   Version 8 · last updated 2026-12-16 15:01 PST — the strip's pictures all on one line, whatever
+   Version 12 · last updated 2026-12-24 18:31 PST — the Listen pill's time a little smaller again, centred under the word LISTEN on a phone; stage pictures fade in as they arrive
+   Before: Version 11 · 2026-12-24 18:27 PST — the running time inside the Listen pill a step smaller
+   Before: Version 10 · 2026-12-24 18:25 PST — the Listen pill outlined in gold and a little smaller: ( LISTEN · 13H 49M );
+   on a phone LISTEN over the time
+   Before: Version 9 · 2026-12-24 18:21 PST — the running time inside the Listen pill:
+   LISTEN | 13H 49M on one line on a desktop; on a phone LISTEN over the time, in one pill
+   Before: Version 8 · 2026-12-16 15:01 PST — the strip's pictures all on one line, whatever
    the caption under them holds
    Before: Version 7 · 2026-11-26 07:30 PST — the Recordings bar locks under the
    header instead of sliding over it; Share is a gold word beside the title
-   Served as assets/lrstage/lrstage.css?v=8. Goes with lrstage.js; see that
+   Served as assets/lrstage/lrstage.css?v=12. Goes with lrstage.js; see that
    file for what this is. Every selector is scoped to #royaLibrary and named
    .lst-something, except where it sets the library's own row parts
    (.lr-syn, .lr-acts, .lr-read) inside the stage — and only inside it.
@@ -216,3 +222,36 @@
 }
 :root[data-lt="light-off"] #royaLibrary .lst-arw:hover { background: #f3ead6; border-color: #8a6524 }
 :root[data-lt="light-off"] #royaLibrary .lst-rail:focus-visible { box-shadow: 0 0 0 1px #8a6524 }
+
+/* ── Version 9: the Listen pill, outlined (ChewZ's option D) ──
+   A quiet gold edge, the running time inside it after a dot:
+   ( 🎧 LISTEN · 13H 49M ). The Song pill beside it is drawn the same size
+   (assets/booksong). On a phone the time drops under LISTEN, and Song is a
+   pill of the same width and height under it. */
+html #royaLibrary#royaLibrary .lst-info .lr-listen.has-run{display:inline-flex;align-items:center;gap:.5em;
+  background:transparent;border:1px solid #b99555;color:#f0d79a;box-shadow:none;
+  font-size:.6rem;padding:.24rem .72rem;line-height:1.2}
+html #royaLibrary#royaLibrary .lst-info .lr-listen.has-run b{color:#f0d79a;font-weight:600}
+html #royaLibrary#royaLibrary .lst-info .lr-listen.has-run svg{color:#f0d79a;stroke:#f0d79a;width:1.05em;height:1.05em}
+html #royaLibrary#royaLibrary .lst-info .lr-listen.has-run:hover,
+html #royaLibrary#royaLibrary .lst-info .lr-listen.has-run:focus-visible{background:rgba(185,149,85,.14);border-color:#c9a565}
+html #royaLibrary#royaLibrary .lst-info .lr-pill-sep{color:#7d6a48;flex:none}
+html #royaLibrary#royaLibrary .lst-info .lr-pill-run{font:inherit;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:#c9ad78;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.8em}
+html #royaLibrary#royaLibrary .lst-info .lr-pill-run .lr-u{font-style:normal;margin-left:-.1em}
+@media (min-width:46.01rem){
+  html #royaLibrary#royaLibrary .lst-info .lr-listen.has-run{font-size:.66rem;padding:.26rem .8rem}
+}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .lst-info .lr-listen.has-run{display:inline-grid;grid-template-columns:auto auto;
+    align-items:center;justify-content:center;column-gap:.4em;row-gap:.16rem;
+    width:5rem;min-height:2.31rem;box-sizing:border-box;border-radius:.75rem;padding:.36rem .4rem .32rem;font-size:.56rem;letter-spacing:.16em}
+  html #royaLibrary#royaLibrary .lst-info .lr-listen.has-run > svg{grid-column:1;grid-row:1}
+  html #royaLibrary#royaLibrary .lst-info .lr-listen.has-run > b{grid-column:2;grid-row:1}
+  html #royaLibrary#royaLibrary .lst-info .lr-listen.has-run > .lr-pill-run{grid-column:2;grid-row:2;justify-self:center;letter-spacing:.1em}
+  html #royaLibrary#royaLibrary .lst-info .lr-pill-sep{display:none}
+}
+
+/* Version 12: a stage picture still on its way fades in when it lands */
+#royaLibrary .lst-slide img{transition:opacity .3s ease}
+#royaLibrary .lst-slide img.lst-wait{opacity:0}
