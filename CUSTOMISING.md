@@ -1,4 +1,5 @@
-<!-- Version 5 · last updated 2026-12-11 10:11 PST — a book's own Persian title (fa:) and the adult-book marks (the 18+ seal, the question) in assets/bookmeta; Publishing points at HOSTING.md.
+<!-- Version 6 · last updated 2026-12-24 18:40 PST — the modules beside the Library brought up to date: booksong (the Song pill), libfeat (the New feature row; smooth stepping in the enlarged cover), sleep (timer and speed), navicons, and the four introduction films.
+     Version 5 · 2026-12-11 10:11 PST — a book's own Persian title (fa:) and the adult-book marks (the 18+ seal, the question) in assets/bookmeta; Publishing points at HOSTING.md.
      Version 4 · 2026-12-01 18:00 PST — the cover wall noted under the modules.
      Version 3 · 2026-11-30 07:00 PST — brought up to date at 124 books and 16 series: the modules
      beside the Library, the two Pick-a-mood lists now differing in all three groups, four recommended series in the
@@ -963,10 +964,14 @@ as it was drawn.
 
 | module | what it does |
 |---|---|
-| `assets/intro/` | the introduction film's link in About, and its full-screen player |
+| `assets/intro/` | the four introduction films' slim pills (About, Library, Listen, Songs), their stills and the full-screen player; the films are on Backblaze and `intro.js` names them |
+| `assets/booksong/` | a **Song** pill beside Listen on any book a song comes from (`from:` in `songs.js`): the Library card, the phone sheet, About's Pick a mood rows and the Listen stage |
+| `assets/libfeat/` | the Library's feature row (the first book, marked New on the whole catalogue) and the enlarged cover view's strip; the pictures either side of the one on show are fetched ahead, so stepping never shows black |
+| `assets/navicons/` | the section menu as icon tiles; on a desktop each tile is at least as wide as its name and caption |
+| `assets/sleep/` | the narration bar's sleep timer and playback speed |
 | `assets/libbar/` | the Library's control bar: count, search, series, sort, grid/list. On a phone the search sits beside Series on one line |
 | `assets/lrseries/` | the series filter on the Listen bar |
-| `assets/lrstage/` | Listen as a stage and a strip: one book large (its pair render), every recording in a strip beneath; Share beside the title hands out the book's listen page |
+| `assets/lrstage/` | Listen as a stage and a strip: one book large (its pair render), every recording in a strip beneath; the outlined Listen pill carries the running time; Share beside the title hands out the book's listen page; the books either side are fetched ahead so a swipe never shows black |
 | `assets/overrides/library-overrides.css` | CSS overrides for `library/roya-library.css`, loaded last so it wins. Since v3 (2026-12-01) it also makes the Library's cards view a **cover wall**: covers only, three across on a phone and as many as fit on a desktop (six at 1440px), with *No. 124* in italic between two gold rules under each. A tap opens the record as before; the Rows view is untouched. Delete that one block to bring the old cards back |
 | `assets/pdfs/pdfs.js` | every PDF link pointed at Backblaze, including the ones the Library builds itself |
 

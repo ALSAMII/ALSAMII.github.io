@@ -1,4 +1,5 @@
-<!-- Version 7 · last updated 2026-12-23 04:57 PST — step 6: index.html no longer preloads two pictures, so three ?v= numbers sit near the top, not five.
+<!-- Version 8 · last updated 2026-12-24 18:40 PST — counts at 130 books; adult books are Nos. 125–130 (Hungry Ghosts retired as a series); a song written from a book gives it a Song pill with no step here.
+     Version 7 · 2026-12-23 04:57 PST — step 6: index.html no longer preloads two pictures, so three ?v= numbers sit near the top, not five.
      Version 6 · 2026-12-22 20:35 PST — the Library grid's 400px covers (library/covers-400/), made by optimize-art.py in step 2b.
      Version 5 · 2026-12-11 10:11 PST — books for adult readers (§2c): adult: and fa:, the 18+ mark and the cover seal, the reader text and read-along on Backblaze (never in the repo), READ_V; check-book's adult checks; HOSTING.md.
      Version 4 · 2026-12-01 18:05 PST — the synopsis standard (title meaning, theme, setup, open close; 70–80 words).
@@ -57,7 +58,7 @@ all — they say "Over a hundred", which stays true to 199. Step 3 checks
 that rather than rewriting it. See "The shelf count" in
 [README.md](README.md).
 
-Everything after this is the same steps, explained. There are 125 books
+Everything after this is the same steps, explained. There are 130 books
 as this is written; the two lettered steps are the ones most often
 skipped.
 
@@ -151,7 +152,7 @@ both should exist; but the `.jpg` is the one that must be present, and
 the `.webp` is made from it by `optimize-art.py` (see step 2b). If your
 artwork is a PNG, convert it first.
 
-**800 × 1200, JPEG.** All 125 covers are that size, a few hundred KB
+**800 × 1200, JPEG.** All 130 covers are that size, a few hundred KB
 each. Anything much heavier is worth re-saving.
 
 **Keep the PDF small** — the house format asks for under 5 MB, and most
@@ -406,6 +407,11 @@ synopsis length matters for how well the artwork crops on a phone.
 
 ---
 
+**A song written from the book** needs nothing here. Give the song
+`from: NN` in `songs.js` ([ADDING-A-SONG.md](ADDING-A-SONG.md)) and the
+book's card, its Pick a mood row and its Listen stage gain a Song pill by
+themselves (`assets/booksong/`).
+
 ## 2b. Make the webp twins
 
 ```
@@ -437,7 +443,7 @@ Skipping this step isn't fatal; it just quietly costs every visitor a
 
 ## 2c. If the book is for adult readers
 
-**Since No. 126 (HUNGRY GHOSTS).** A book with explicit sexual content
+**Nos. 125–130.** A book with explicit sexual content
 goes up like any other, with four differences. All of them run through
 one module, `assets/bookmeta/`, and nothing else in the code knows about
 them.

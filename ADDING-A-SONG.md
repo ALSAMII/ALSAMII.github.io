@@ -1,4 +1,5 @@
-<!-- Version 3 · last updated 2026-12-11 10:11 PST — points at HOSTING.md for moving the songs off Backblaze.
+<!-- Version 4 · last updated 2026-12-24 18:40 PST — two albums, 24 songs (آروم همین‌جاست now 9, with 03-09 غیرِ قَمَر first); the Song pill a `from:` song puts on its book everywhere (assets/booksong); ask for the lyrics when they are missing; a song added at the head of an album; counts corrected.
+     Before: Version 3 · 2026-12-11 10:11 PST — points at HOSTING.md for moving the songs off Backblaze.
      Version 2 · 2026-11-30 06:40 PST — brought up to date: two albums, 23 songs; `from:` (Inspired by)
      documented; reordering an album; the album artwork files written out here (3D record with an edge fade, the 2D
      sleeve for the square and the share card); the phone lyric sheet; Persian title sizing; the old-file trap.
@@ -7,7 +8,7 @@
 
 Everything that has to happen when a recording joins the Record Room
 (the **Songs** view), in order. Today there are two albums: 01 *Minister
-of Calm* (15 songs) and 03 *آروم همین‌جاست* (8). The fuller house standard
+of Calm* (15 songs) and 03 *آروم همین‌جاست* (9). The fuller house standard
 for the sleeve itself is `roya-recordings-format.md`, which lives with the
 production notes; the files the site needs are listed here, under
 *Album artwork*.
@@ -142,9 +143,19 @@ Match the house layout: a `mark` for each section (`Intro`, `Verse 1`,
 `Chorus`, `Bridge`, `Outro` …), the sung lines under it, no blank
 entries, and no production directions.
 
+**Ask for the lyrics.** The words come from the writer. If a song
+arrives without them, ask before it goes out; if it
+must go out first, say so plainly, and add the sheet as soon as the words
+arrive (03-09 went out a few hours ahead of its sheet).
+
 **A song may ship without a sheet.** The player shows a stated empty
-state and still plays. Omit the `lyric` field rather than pointing at a
-file that is not there.
+state ("No lyric sheet for this one yet") and still plays. Omit the
+`lyric` field rather than pointing at a file that is not there.
+
+**Lyrics sent as a PDF.** The text a PDF gives back for Persian is
+usually scrambled; read the lines off the page itself. In a right-to-left
+paragraph a trailing "…" is drawn at the line's left edge: store it at
+the end of the line, where it is read.
 
 ## 4. Add it to songs.js
 
@@ -189,8 +200,16 @@ and the row — number, play, title, length — reads left-to-right.
 nothing else. The lyric page prints *Inspired by Roya No. 35 — The
 Weight of Her* under the note and links it to that book's card; the
 title and address are read from `stories.js`, so they follow the book if
-it is ever renamed. Eleven of the twenty-three carry it; a song with no
+it is ever renamed. Twelve of the twenty-four carry it; a song with no
 book behind it simply leaves it out.
+
+**And the book gets a Song pill, with nothing else to do.**
+`assets/booksong/` reads every `from:` in `songs.js` and puts a **Song**
+button beside that book's Listen button wherever it appears: the Library
+card and the phone sheet, About's Pick a mood rows, and the Listen stage
+(an outlined pill the size of Listen). Pressing it plays the song in the
+bar at the foot of the page without leaving the book. If two songs name
+the same book, the first in `songs.js` is the one it plays.
 
 (The older form, `book: 119` with `bookSlug:
 "119-the-light-is-yours-to-take"`, is for a song taken straight out of a
@@ -216,6 +235,13 @@ with no gaps or repeats, and move the entries in the array to match.
 Then raise the stamp (step 6) and rebuild the song share pages (step 7),
 because each page names its track.
 
+### A song at the head of an album
+
+A new first song (03-09 joined آروم همین‌جاست as track 1) takes `track: 1`,
+and every other song on the album moves down one: change their `track`
+numbers, never their `cat`. Put the new entry first in that album's block
+of the array, then update `songs`, `dur` and `syn` as above.
+
 ### Not yet recorded
 
 `SONGS_PENDING` at the foot of `songs.js` holds written songs that have
@@ -232,7 +258,7 @@ or download. A shared album opens on the album.
 node build-song-shares.js
 ```
 
-Writes every page, album and song — 25 today. Run it after `songs.js` is
+Writes every page, album and song — 26 today (24 songs, 2 albums). Run it after `songs.js` is
 updated and after the stamp is raised, because **the og:image url
 carries the stamp** — see the note below. The share picture is the
 album's `albums/card/AA.jpg`, the 2D record on black.
@@ -337,7 +363,8 @@ come from them, and the page never asks for anything else:
 - [ ] Every share link's `og:image` returns 200 **with the current stamp on it**.
 - [ ] `#album-AA` and `#song-AA-TT` both open the right thing **from a cold load**, not just from inside the site.
 - [ ] Rendered at 1440 and 393: no broken requests, no horizontal scroll.
-- [ ] *Inspired by* links to the right book.
+- [ ] *Inspired by* links to the right book, and that book shows the Song pill (card, About, Listen).
+- [ ] The lyric sheet is there, or the writer knows it is not yet.
 - [ ] The dock survives a view change.
 
 ## Up next (the queue)
@@ -408,5 +435,5 @@ because both navs are rebuilt on every view change. The guard is the
 stands down by itself.
 
 **The audio is never in the repository.** GitHub Pages caps a single file
-at 100 MB and is not a media host. Twenty-three songs at 192 kbps are
-about 165 MB, and they belong on B2.
+at 100 MB and is not a media host. Twenty-four songs at 192 kbps are
+about 170 MB, and they belong on B2.

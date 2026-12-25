@@ -1,4 +1,4 @@
-<!-- Version 1 · last updated 2026-12-11 10:11 PST — new: where every file lives, every line tied to a host, and how to move the site off GitHub Pages or Backblaze without losing anything. -->
+<!-- Version 2 · last updated 2026-12-24 18:40 PST — the four introduction films (new names per re-cut), 41 narrations, lyric sheets and the home-screen app noted. Before: Version 1 · 2026-12-11 10:11 PST — new: where every file lives, every line tied to a host, and how to move the site off GitHub Pages or Backblaze without losing anything. -->
 # Hosting, and how to move it
 
 This page exists so the site can leave GitHub, or Backblaze, on a bad day
@@ -29,7 +29,8 @@ serves the folder.
 | **Narrations** (`NN.mp3`, `NN-v2.mp3`) | `roya-audio`, bucket root | whole address in each book's `audio:` in `stories.js` |
 | **Songs** (`songs/AA-TT.mp3`) | `roya-audio`, folder `songs/` | whole address in each song's `audio:` in `songs.js` |
 | **Adult books' reader text and read-along** (`read/NN.json`, `read/NN.sync.json` for books with `adult: true`) | `roya-audio`, folder `read/`, **never** in the repo | `READ_BASE` in `assets/bookmeta/bookmeta.js` |
-| The intro film and its sound | `roya-audio`, bucket root | `src` and `B2` in `assets/intro/intro.js` |
+| The four introduction films (`chewz-intro-vN.mp4`, `How the Library works vN.mp4`, `How the Listening Room works vN.mp4`, `How the songs work vN.mp4`) | `roya-audio`, bucket root; each re-cut under a new name | `src` and `B2` in `assets/intro/intro.js` |
+| The home-screen app (`manifest.webmanifest`, `assets/app/`) | the repo | relative paths; it is the live site, so it moves with it |
 | The domain `chewzfiction.com` (and `chewzroya.com`, which redirects to it) | Porkbun | DNS records, plus `CNAME` in the repo for GitHub Pages |
 | Masters: manuscripts, full-quality PDFs, cover art, the uncompressed recordings, the canon documents | your Mac, `~/Desktop/Claude Exchange/Out/` | not on the site |
 
@@ -50,7 +51,7 @@ sure nothing was missed; this list was made that way on 2026-12-11 10:11.
 
 | File | What to change |
 |---|---|
-| `stories.js` | every `audio:` (36 books). Find and replace the prefix |
+| `stories.js` | every `audio:` (41 books). Find and replace the prefix |
 | `songs.js` | every `audio:` (every song). Same |
 | `assets/pdfs/pdfs.js` | `var BASE`. Then raise `V` and the file's `?v=` in `index.html` |
 | `assets/bookmeta/bookmeta.js` | `var READ_BASE`. Then raise `READ_V`, the header and the file's `?v=` in `index.html` |

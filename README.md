@@ -1,4 +1,5 @@
-<!-- Version 5 · last updated 2026-12-23 04:57 PST — Cache-busting: index.html no longer preloads two pictures, so three ?v= numbers sit near the top, not five.
+<!-- Version 6 · last updated 2026-12-24 18:40 PST — brought up to date: 130 books, 41 narrations, 17 series, two albums (24 songs); the Song pill on a book a song comes from (assets/booksong); the Listen stage's outlined Listen and Song pills; the four introduction films; the home-screen app; the modules added since (booksong, libfeat, sleep, bookdock, lift, app); thirty-eight ?v= stamps.
+     Before: Version 5 · 2026-12-23 04:57 PST — Cache-busting: index.html no longer preloads two pictures, so three ?v= numbers sit near the top, not five.
      Before: Version 4 · 2026-12-11 10:11 PST — 125 books, 36 narrations, 17 series; books for adult readers (adult:, fa:, the 18+ mark, their text and read-along on Backblaze); HOSTING.md, the guide to moving the site off GitHub or Backblaze; the gate's new baseline (14).
      Before: Version 3 · 2026-11-30 06:20 PST — brought up to date: 124 books, 35 narrations, two albums (23 songs),
      the Listen stage, the outside modules in assets/, the twenty-one ?v= stamps, and the old-index.html trap.
@@ -6,7 +7,7 @@
      Before: Updated 2026-10-31 20:20 PDT — 119 books; the Record Room (3 albums, 17 songs); the Roya Library is the landing view; narrations and songs on Backblaze B2 -->
 # Chew Z — Short Fiction
 
-**125 dark noir novellas, free to read, under the Roya Publication
+**130 dark noir novellas, free to read, under the Roya Publication
 imprint — and, under Songs, two albums of songs written beside
 them. Live at <https://www.chewzfiction.com>.**
 
@@ -20,11 +21,11 @@ The site opens on the **Roya Library**, which has five views:
 
 | | |
 |---|---|
-| **About** | the imprint's own page: the lede, the Door/Room/Key glossary, **Pick a mood** (nine books under Noir, Transgressive and Plausible), **Start here** (six series as full-bleed rows), and every series listed |
-| **Library** | the shelf — all 125 covers, filterable by series and by door, sortable, searchable |
-| **Listen** | the 36 books that have a narration, as a stage and a strip: one book large, every recording in a strip beneath it |
+| **About** | the imprint's own page: the lede, the Door/Room/Key glossary, **Pick a mood** (nine books under Noir, Transgressive and Plausible, each with Listen and Song pills where it has them), **Start a series** (the recommended series as full-bleed rows), and **All series**, every series listed at the foot |
+| **Library** | the shelf — all 130 covers, the newest marked New in a feature row at the top, filterable by series and by door, sortable, searchable |
+| **Listen** | the 41 books that have a narration, as a stage and a strip: one book large, every recording in a strip beneath it. Beside the book, an outlined gold **Listen** pill that carries the running time (`LISTEN · 13H 49M`), and a matching **Song** pill when a song was written from the book. Pressing Listen asks *Listen here* or *Download* |
 | **Notes** | the author's notes behind the stories |
-| **Songs** | the Record Room: *Minister of Calm* (15 songs) and *آروم همین‌جاست* (8), each song with its lyric sheet. See [ADDING-A-SONG.md](ADDING-A-SONG.md) |
+| **Songs** | the Record Room: *Minister of Calm* (15 songs) and *آروم همین‌جاست* (9), each song with its lyric sheet. See [ADDING-A-SONG.md](ADDING-A-SONG.md) |
 
 Opening a book gives its cover, synopsis, door, room, key and three
 dials, with three ways in: **Read** (the text, in the browser, which
@@ -33,6 +34,23 @@ that shows the right cover when pasted). A magnifying glass on any
 cover opens the **cover window**: the front-and-back render full size,
 with a shelf of every other cover beside it, and the picture zooms —
 wheel, pinch, drag, double-click, or the buttons — without leaving.
+
+**A Song pill follows a song.** A song in `songs.js` with `from: N` puts a
+**Song** button on book N wherever its Listen button is — the Library card,
+the phone sheet, About's Pick a mood rows and the Listen stage — playing the
+song in the bar at the foot of the page. Nothing per book to set: the module
+is `assets/booksong/`.
+
+**Four short introduction films** open from the slim pill at the top of
+About (the whole site), the Library, Listen and Songs. The films themselves
+are on Backblaze; `assets/intro/intro.js` names them. A re-cut gets a new
+name (`chewz-intro-v7.mp4`, `How the Library works v5.mp4`), never an upload
+over the old one.
+
+**The site installs as an app.** On a phone, *Add to Home Screen* gives
+**Roya** (`manifest.webmanifest`, icons in `assets/app/`). It is the live
+site in its own window, so every upload reaches it on its next open;
+there is nothing separate to publish.
 
 Two themes: dark by default, light behind the moon in the header. The
 light theme is dormant and not currently reachable from the page.
@@ -174,15 +192,13 @@ page, the feed, the sitemap, every required field, that `door` is one
 of the four, that `room` and `key` carry their em dash, and that the
 numbers still run in order.
 
-A clean new book reports **0 failures**. The catalogue as a whole
-currently sits at **14 failures** (2026-12-11), of two kinds: nine
-books whose card shows a reading time a minute or so off their own
-text — a known backlog, not a regression — and five narrations sent
-without `Content-Disposition` (Nos. 4, 106, 117, 119 and 126), so their
-Download button plays instead of saving. `bash upload-audio.sh --fix 4 106 126`
-mends three of them; 117 and 119 are `-v2` files and need the `b2`
-command in ADDING-AUDIO.md, *Audio is NOT cache-busted*. Compare against that figure
-rather than against zero, and make sure your change does not add to it.
+A clean new book reports **0 failures**, and so does the whole
+catalogue: **130 books, 0 failures** (2026-12-24, run where Backblaze
+can be reached). The nine reading times that were a minute off and the
+five narrations without `Content-Disposition` have all been mended. Keep
+it at zero. The warnings left (193) are the ones described below — the
+working-copy PDFs, read files that open on the title, and four
+read-alongs a minute shorter than `runtime` — and say nothing is broken.
 
 **Run it where Backblaze can be reached** (a Codespace). From a machine
 that cannot reach the bucket, every PDF and narration check comes back as
@@ -222,11 +238,13 @@ covers/NN.webp        its twin, asked for first. Made by optimize-art.py
 covers/thumb/NN.webp  360x540 of the same standing render — the shelf rows
                       and the cover shelf. Made by hand
 library/covers/NN.webp 560x840 FLAT front (page 1 of the PDF) — THE BOOK CARD
+library/covers-400/NN.webp 400x600 of the same, for the grid. optimize-art.py
 covers/pairs/NN.{jpg,webp}  1536x1024 front-and-back render — the cover window
                       and the Listen stage
 assets/               backdrops, series plates, the Roya mark, icons, and
                       the scene paintings (start-NN.webp)
-assets/intro/         the introduction film's link and player     } each a
+assets/intro/         the four introduction films' links, player    } each a
+                      and stills (the films are on Backblaze)       }
 assets/libbar/        the Library's control bar                     } small
 assets/lrseries/      the Listen view's series filter               } module
 assets/lrstage/       the Listen view as a stage and a strip        } with its
@@ -235,6 +253,14 @@ assets/abhead/        the About page's "where to find / how they work"
 assets/navicons/      the section menu as icon tiles
 assets/reccard/       the book card (Reading Room style)
 assets/recpill/       on a phone, the player folded into a pill
+assets/booksong/      the Song pill on a book a song comes from
+assets/libfeat/       the Library's New feature row; the enlarged
+                      cover view's strip, and its smooth stepping
+assets/sleep/         the narration bar's sleep timer and speed
+assets/bookdock/      the book's player bar (one stylesheet)
+assets/lift/          lifted shadows (one stylesheet)
+assets/app/           the home-screen app's icons; manifest.webmanifest
+                      at the root names them
 assets/audio/         empty and gitignored — the narrations are NOT here
 library/              the Roya Library: its two code files and its pictures
 read/NN.json          the novella as text, for reading on the site
@@ -352,7 +378,7 @@ which is what had started deploys timing out.
 
 ## Books for adult readers
 
-**From No. 126, HUNGRY GHOSTS.** A book with explicit content is marked
+**Nos. 125–130.** A book with explicit content is marked
 `adult: true` in `stories.js`, and three things follow from that one field,
 all in the module `assets/bookmeta/` (two lines in `index.html`; delete them
 and the site is as it was):
@@ -469,7 +495,7 @@ sentence being spoken.
 the public `roya-audio` bucket, and must be served as `audio/mpeg` —
 GitHub Releases was tried and serves everything as
 `application/octet-stream`, which Safari refuses. See
-[ADDING-AUDIO.md](ADDING-AUDIO.md). 36 books are narrated, about 88
+[ADDING-AUDIO.md](ADDING-AUDIO.md). 41 books are narrated, about 134
 hours, and each has its own share page, `share/listen-NN-slug.html`,
 which opens Listen with that book on the stage.
 `read/01.sync.json` is still published for a book 1 narration that was
@@ -484,7 +510,7 @@ figure follows, in one of two ways:
 
 *Counted as the page runs* — from the length of `STORIES`, so they can
 never disagree with the catalogue: the shelf's "showing N of N", the
-order menu's gloss, and in the Library the rail's `125 STORIES`, the
+order menu's gloss, and in the Library the rail's `130 STORIES`, the
 collection heading, the footer and the About note.
 
 *Not counted at all, on purpose* — the three `description` / `og:` /
@@ -502,13 +528,14 @@ reword them by hand and update `SCALE` in both scripts.
 
 ## Cache-busting
 
-**Thirty-four** places in `index.html` end in `?v=` and a number
-(counted 2026-12-23). Three near the top are the share image;
-twenty-five belong to the modules under `assets/` (abhead, bookmeta,
-intro, libbar, libfeat, lrseries, lrstage, navicons, reccard and recpill — a
-stylesheet and a script each — plus `assets/bookdock/`, `assets/lift/`,
-`assets/overrides/`, `assets/pdfs/pdfs.js` and `assets/dlsave/dlsave.js`,
-one file each); all twenty-eight are separate and lag deliberately.
+**Thirty-eight** places in `index.html` end in `?v=` and a number
+(counted 2026-12-24). Three near the top are the share image;
+twenty-nine belong to the modules under `assets/` (abhead, bookmeta,
+booksong, intro, libbar, libfeat, lrseries, lrstage, navicons, reccard,
+recpill and sleep — a stylesheet and a script each — plus
+`assets/bookdock/`, `assets/lift/`, `assets/overrides/`,
+`assets/pdfs/pdfs.js` and `assets/dlsave/dlsave.js`, one file each); all
+thirty-two are separate and lag deliberately.
 The six that matter are the two main stylesheets and the four main
 scripts:
 

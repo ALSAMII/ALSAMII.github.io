@@ -1,4 +1,5 @@
-<!-- Version 6 · last updated 2026-12-16 14:39 PST — Nos. 125 and 127 narrated with ElevenLabs from an edited audio script, the read-along carried from the script to the book (see "Narrated from an edited script"); 38 narrated books.
+<!-- Version 7 · last updated 2026-12-24 18:40 PST — forty-one narrations, about 134 h (Nos. 128–130 added; Nos. 125–130 for adult readers; 126–130 open in Chew Z's own voice); the Listen stage's outlined Listen pill with the time inside, and the Song pill; the re-cut file names.
+     Before: Version 6 · 2026-12-16 14:39 PST — Nos. 125 and 127 narrated with ElevenLabs from an edited audio script, the read-along carried from the script to the book (see "Narrated from an edited script"); 38 narrated books.
      Version 5 · 2026-12-11 10:11 PST — books for adult readers: recorded locally, the 18-second adult intro, the read-along built from the recording's own timings, the mp3 at 48 kbps, the reader files on Backblaze (roya-audio/read/), the question before play; 36 narrated books; five recordings missing Content-Disposition; HOSTING.md.
      Version 4 · 2026-11-30 06:50 PST — 35 narrated books listed; the Listen stage described; the
      grep guard's expected counts corrected (35 / 37); re-cut recordings as NN-v2.mp3; check-book run from a Codespace.
@@ -76,7 +77,9 @@ four at once:
   straight at the file.
 - **The Read view** — the play bar, if the sync file is there.
 - **The Listen view** — the book joins the stage and strip: its pair
-  render large on the stage, its synopsis, **Listen** with the runtime,
+  render large on the stage, its synopsis, an outlined **Listen** pill with
+  the running time inside it (`LISTEN · 13H 49M`; on a phone the time sits
+  under the word), a matching **Song** pill if a song comes from the book,
   *Read instead*, and **Share**, which hands out
   `share/listen-NN-slug.html`. Every narrated book is in the strip
   beneath, newest first by default, with a series filter.
@@ -152,26 +155,26 @@ catalogue with no argument.
 
 ## Which books are narrated
 
-As of 2026-12-16, thirty-eight books carry `audio`, about **97 h** in all,
+As of 2026-12-24, forty-one books carry `audio`, about **134 h** in all,
 and every one has its sync file:
 
 **2**, **4**, **5**, **6**, **7**, **8**, **9**, **11**, **12**, **13**,
 **19**, **22**, **26**, **31**, **35**, **40**, **48**, **52**, **68**,
 **70**, **75**, **77**, **78**, **79**, **82**, **87**, **89**, **91**,
-**102**, **106**, **107**, **108**, **113**, **117**, **119**, **125**, **126** and **127**.
+**102**, **106**, **107**, **108**, **113**, **117**, **119**, **125**, **126**, **127**,
+**128**, **129** and **130**.
 
-No. 126 is a book for adult readers: its sync file is on Backblaze, not
-in `read/`. See *Books for adult readers* below.
+Nos. 125–130 are books for adult readers: their sync files are on
+Backblaze, not in `read/`. Nos. 126–130 open in Chew Z's own voice (the
+synopsis, then a note from the author) before the narration. See *Books for adult readers* below.
 
-**⚠ Five recordings are missing `Content-Disposition` today**
-(2026-12-11): Nos. **4, 106, 117, 119 and 126**, so their Download button
-plays the book instead of saving it. `bash upload-audio.sh --fix 4 106 126`
-mends three in place. 117 and 119 point at `NN-v2.mp3`, which `--fix`
-does not name; mend those with `b2 file update` or re-upload them with the
-command in *Audio is NOT cache-busted*, then run `node check-book.js` to
-confirm.
+**Every recording sends `Content-Disposition`** (checked 2026-12-24 with
+`node check-book.js`: no failures), so every Download button saves the
+file. A new upload must too — `bash upload-audio.sh NN` sets it; a file
+put up any other way is mended in place with `bash upload-audio.sh --fix NN`.
 
-Nos. 117 and 119 point at `NN-v2.mp3` — re-cuts, uploaded under a new
+Nos. 117, 119 and 127–130 point at `NN-v2.mp3`, and No. 126 at
+`126-v3.mp3` — re-cuts, uploaded under a new
 name rather than over the old file (see *Audio is NOT cache-busted*).
 
 Book 1 is the odd one out: `read/01.sync.json` is still published, but
@@ -216,7 +219,7 @@ first word is not.
 
 ## Books for adult readers
 
-**From No. 126 (HUNGRY GHOSTS).** A book marked `adult: true` in
+**Nos. 125–130.** A book marked `adult: true` in
 `stories.js` is narrated, hosted and read along to differently in five
 ways. The site side is here; the recording standard (voice, sound,
 pronunciation, the opening) is `roya-adult-audiobook-canon.md`, which

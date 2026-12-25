@@ -1,4 +1,4 @@
-<!-- Version 1 · last updated 2026-12-22 15:30 PST — first house rules for Claude Code -->
+<!-- Version 2 · last updated 2026-12-24 18:40 PST — Hungry Ghosts retired (125, 127, 128 stand alone); songs: the Song pill follows `from:`, ask for the lyrics; the introduction films; the home-screen app; phone facts (85% scale, the page under the Library). Before: Version 1 · 2026-12-22 15:30 PST — first house rules for Claude Code -->
 
 # House rules for chewzfiction.com
 
@@ -53,6 +53,7 @@ goes live. Read this file before every task.
 - **Never change series membership** unless asked. Fixed facts:
   - Unguarded Hours is books 31–34 only. No. 35 stands alone.
   - The Mother Tongue is 126, 129, 130.
+  - Hungry Ghosts is retired. Nos. 125, 127 and 128 stand alone.
 
 ## 3. Cache-busting (the most common cause of "it didn't work")
 
@@ -114,7 +115,36 @@ goes live. Read this file before every task.
   Every synopsis is user-facing copy, so get approval first.
 - **Flag Persian text in images for a native-speaker check.**
 
-## 6. Before you open the pull request
+## 6. Songs, films and the app
+
+- **Follow `ADDING-A-SONG.md` step by step.** A song with `from: N` puts a
+  Song pill on book N everywhere its Listen button is (`assets/booksong/`).
+  Nothing per book is needed.
+- **No lyrics, no guessing.** If a new song arrives without its lyrics,
+  ask for them before publishing, and say plainly if it is going out
+  without a sheet.
+- **The four introduction films live on Backblaze**, at the bucket root.
+  A re-cut gets a new name (`chewz-intro-vN.mp4`, `How the Library works
+  vN.mp4`), `assets/intro/intro.js` points at it, and its running time on
+  the pill is updated there too. Never upload over an old film.
+- **The home-screen app "Roya" is the live site.** It needs nothing of its
+  own; every upload reaches it on its next open.
+
+## 7. Phone facts learned the hard way
+
+- **The page is shown at 85%** (`initial-scale=0.85`), so an iPhone lays
+  it out about 460px wide, not 390. Test at that width too.
+- **The old page still sits under the Library**, about 30,000px tall. While
+  the Library is open it is cut to one screen
+  (`assets/overrides/library-overrides.css`, Version 21), or an iPhone
+  scrolls it and shows a stray scroll bar. Keep that rule.
+- **Listen and Notes each fit one screen on a phone.** Check both after
+  any change that touches them.
+- **Big pictures that step (the Listen stage, the enlarged cover) are
+  fetched ahead**, two each way, so a step never shows black. Keep that
+  when changing either.
+
+## 8. Before you open the pull request
 
 1. Serve the site locally (`python3 -m http.server 8765`) and look at every
    page you touched:
