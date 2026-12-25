@@ -1,4 +1,5 @@
-<!-- Version 4 · last updated 2026-12-24 18:40 PST — two albums, 24 songs (آروم همین‌جاست now 9, with 03-09 غیرِ قَمَر first); the Song pill a `from:` song puts on its book everywhere (assets/booksong); ask for the lyrics when they are missing; a song added at the head of an album; counts corrected.
+<!-- Version 5 · last updated 2026-12-24 21:46 PST — 21 songs: 01-16 Body Keeps the Score joined Minister of Calm as track 3, then four songs were taken off it (now 12); how to take a song off an album.
+     Before: Version 4 · 2026-12-24 18:40 PST — two albums, 24 songs (آروم همین‌جاست now 9, with 03-09 غیرِ قَمَر first); the Song pill a `from:` song puts on its book everywhere (assets/booksong); ask for the lyrics when they are missing; a song added at the head of an album; counts corrected.
      Before: Version 3 · 2026-12-11 10:11 PST — points at HOSTING.md for moving the songs off Backblaze.
      Version 2 · 2026-11-30 06:40 PST — brought up to date: two albums, 23 songs; `from:` (Inspired by)
      documented; reordering an album; the album artwork files written out here (3D record with an edge fade, the 2D
@@ -8,7 +9,7 @@
 
 Everything that has to happen when a recording joins the Record Room
 (the **Songs** view), in order. Today there are two albums: 01 *Minister
-of Calm* (15 songs) and 03 *آروم همین‌جاست* (9). The fuller house standard
+of Calm* (12 songs) and 03 *آروم همین‌جاست* (9). The fuller house standard
 for the sleeve itself is `roya-recordings-format.md`, which lives with the
 production notes; the files the site needs are listed here, under
 *Album artwork*.
@@ -200,7 +201,7 @@ and the row — number, play, title, length — reads left-to-right.
 nothing else. The lyric page prints *Inspired by Roya No. 35 — The
 Weight of Her* under the note and links it to that book's card; the
 title and address are read from `stories.js`, so they follow the book if
-it is ever renamed. Twelve of the twenty-four carry it; a song with no
+it is ever renamed. Twelve of the twenty-one carry it; a song with no
 book behind it simply leaves it out.
 
 **And the book gets a Song pill, with nothing else to do.**
@@ -238,9 +239,22 @@ because each page names its track.
 ### A song at the head of an album
 
 A new first song (03-09 joined آروم همین‌جاست as track 1) takes `track: 1`,
-and every other song on the album moves down one: change their `track`
+and every other song on the album moves down one (01-16 went in the same
+way as Minister of Calm's track 3, and the songs from 3 on moved down): change their `track`
 numbers, never their `cat`. Put the new entry first in that album's block
 of the array, then update `songs`, `dur` and `syn` as above.
+
+### Taking a song off an album
+
+Delete its entry from `songs.js`, renumber the album's `track`s so they
+run 1, 2, 3 … with no gap, and lower the album's `songs` and `dur` to
+match. Never reuse its catalogue number. Its mp3 on Backblaze and its
+lyric sheet can stay where they are; nothing links to them any more.
+Then rebuild the share pages and the sitemap, and delete the song's own
+page from `share/` on GitHub: `build-song-shares.js` writes pages but
+never removes one, so an old link would still open a page for a song
+that is gone. (Four Minister of Calm songs went this way on 2026-12-24:
+01-02, 01-04, 01-07 and 01-10.)
 
 ### Not yet recorded
 
@@ -258,7 +272,7 @@ or download. A shared album opens on the album.
 node build-song-shares.js
 ```
 
-Writes every page, album and song — 26 today (24 songs, 2 albums). Run it after `songs.js` is
+Writes every page, album and song — 23 today (21 songs, 2 albums). Run it after `songs.js` is
 updated and after the stamp is raised, because **the og:image url
 carries the stamp** — see the note below. The share picture is the
 album's `albums/card/AA.jpg`, the 2D record on black.
@@ -435,5 +449,5 @@ because both navs are rebuilt on every view change. The guard is the
 stands down by itself.
 
 **The audio is never in the repository.** GitHub Pages caps a single file
-at 100 MB and is not a media host. Twenty-four songs at 192 kbps are
-about 170 MB, and they belong on B2.
+at 100 MB and is not a media host. Twenty-one songs at 192 kbps are
+about 150 MB, and they belong on B2.

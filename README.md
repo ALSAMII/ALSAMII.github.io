@@ -1,4 +1,5 @@
-<!-- Version 7 · last updated 2026-12-24 21:33 PST — Minister of Calm at 16 songs (01-16 Body Keeps the Score, track 3).
+<!-- Version 8 · last updated 2026-12-24 21:46 PST — Minister of Calm at 12 songs (four taken off the album).
+     Before: Version 7 · 2026-12-24 21:33 PST — Minister of Calm at 16 songs (01-16 Body Keeps the Score, track 3).
      Before: Version 6 · 2026-12-24 18:40 PST — brought up to date: 130 books, 41 narrations, 17 series, two albums (24 songs); the Song pill on a book a song comes from (assets/booksong); the Listen stage's outlined Listen and Song pills; the four introduction films; the home-screen app; the modules added since (booksong, libfeat, sleep, bookdock, lift, app); thirty-eight ?v= stamps.
      Before: Version 5 · 2026-12-23 04:57 PST — Cache-busting: index.html no longer preloads two pictures, so three ?v= numbers sit near the top, not five.
      Before: Version 4 · 2026-12-11 10:11 PST — 125 books, 36 narrations, 17 series; books for adult readers (adult:, fa:, the 18+ mark, their text and read-along on Backblaze); HOSTING.md, the guide to moving the site off GitHub or Backblaze; the gate's new baseline (14).
@@ -26,7 +27,7 @@ The site opens on the **Roya Library**, which has five views:
 | **Library** | the shelf — all 130 covers, the newest marked New in a feature row at the top, filterable by series and by door, sortable, searchable |
 | **Listen** | the 41 books that have a narration, as a stage and a strip: one book large, every recording in a strip beneath it. Beside the book, an outlined gold **Listen** pill that carries the running time (`LISTEN · 13H 49M`), and a matching **Song** pill when a song was written from the book. Pressing Listen asks *Listen here* or *Download* |
 | **Notes** | the author's notes behind the stories |
-| **Songs** | the Record Room: *Minister of Calm* (16 songs) and *آروم همین‌جاست* (9), each song with its lyric sheet. See [ADDING-A-SONG.md](ADDING-A-SONG.md) |
+| **Songs** | the Record Room: *Minister of Calm* (12 songs) and *آروم همین‌جاست* (9), each song with its lyric sheet. See [ADDING-A-SONG.md](ADDING-A-SONG.md) |
 
 Opening a book gives its cover, synopsis, door, room, key and three
 dials, with three ways in: **Read** (the text, in the browser, which

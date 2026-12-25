@@ -1,6 +1,7 @@
 /* ════════════════════════════════════════════════════════════════
    songs.js — the recordings catalogue
-   Version 28 · last updated 2026-12-24 21:33 PST — Minister of Calm: new song 01-16 Body Keeps the Score (5:15) as track 3, after Hold, Hold, Hold; the rest from track 3 move down one; album 16 songs
+   Version 29 · last updated 2026-12-24 21:46 PST — Minister of Calm: four songs taken off the album (01-02 Lean Into the Drift, 01-04 Right Where We Are, 01-07 Everybody Here Is Somewhere Else, 01-10 Teach Me How to Stay); 12 songs, 58:38; the rest renumbered 1-12. Their catalogue numbers are not reused.
+   Before: Version 28 · last updated 2026-12-24 21:33 PST — Minister of Calm: new song 01-16 Body Keeps the Score (5:15) as track 3, after Hold, Hold, Hold; the rest from track 3 move down one; album 16 songs
    Before: Version 27 · 2026-12-24 15:11 PST — 03-09 غیرِ قَمَر gets its lyric sheet (songs/03-09.json)
    Before: Version 26 · 2026-12-24 14:59 PST — آروم همین‌جاست: new first song 03-09 غیرِ قَمَر (from No. 130, 4:47), the rest move down one; album 9 songs, 44:54; Dusk gains the moon
    Before: Version 25 · 2026-12-03 13:07 PST — آروم همین‌جاست: new dusk-to-dawn description; The Pure Tree and Still swap places (3 and 4)
@@ -14,6 +15,10 @@
    down, to be re-recorded onto the other albums. Album number 2 and
    catalogue numbers 02-01 / 02-02 are not reused: old files still
    sit at those paths.
+
+   Four Minister of Calm songs were taken off the album on 2026-12-24:
+   01-02, 01-04, 01-07 and 01-10. Those numbers are not reused either;
+   their recordings and lyric sheets are left where they were.
 
    Hand-edited, like stories.js. Nothing generates this file.
    The house standard for everything in it is roya-recordings-format.md.
@@ -47,8 +52,8 @@ const ALBUMS = [
     /* Where it sits on the shelf. Separate from `num` on purpose:
        the number is an identity, the order is a presentation. */
     order: 1,
-    songs: 16,
-    dur: 4804,                       /* 80:04 — the sum of its songs */
+    songs: 12,
+    dur: 3518,                       /* 58:38 — the sum of its songs */
     released: "2026-11",
     syn: "The title imagines a minister whose only job is to hand out calm, an office nobody holds, so every song goes looking for it. Each title is one piece of a puzzle in three acts. The wound: what drives us out of ourselves. The running: the far places we chase quiet to. The staying: the plain, daily moments where it was waiting the whole time. The last piece is the answer: right where we are.",
     /* the sound, shown on its own line under the album title */
@@ -106,54 +111,34 @@ const SONGS = [
     lyric: "songs/01-01.json",
     note: "A petition, sung as a chant, for a public office that doesn't exist: someone whose actual job is to lower the temperature. It isn't anti-authority so much as exhausted by it — “I don't wanna shoot the man who's flying the plane, but I'm tired of the rules that keep changing the lane.”" },
 
-  { cat: "01-07", album: 1, track: 7, title: "Everybody Here Is Somewhere Else", dur: 359,
-    audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-07.mp3",
-    lyric: "songs/01-07.json",
-    note: "An island child steps off the plane into a bright city where everybody is running from the clock. Full tables and slow evenings traded for a place where everyone has arrived and nobody is present." },
-
-  { cat: "01-03", album: 1, track: 8, title: "Here Be No Dragons", dur: 359,
+  { cat: "01-03", album: 1, track: 7, title: "Here Be No Dragons", dur: 359,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-03.mp3",
     lyric: "songs/01-03.json",
     note: "Mapmakers drew monsters where the known world stopped. The narrator goes to that edge and finds nothing there to fear — the terror was the clenched fist, not what was past it." },
 
-  { cat: "01-02", album: 1, track: 9, title: "Lean Into the Drift", dur: 359,
-    audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-02.mp3",
-    lyric: "songs/01-02.json",
-    note: "Control fails at altitude and the choice is to fight the drift or move with it. Letting go of the wheel turns out to be the only thing that keeps you going." },
-
-  { cat: "01-06", album: 1, track: 10, title: "Let It Be Strange", dur: 299,
+  { cat: "01-06", album: 1, track: 8, title: "Let It Be Strange", dur: 299,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-06.mp3",
     lyric: "songs/01-06.json",
     note: "He spent half a life trying to hold the whole ocean in one hand and measure the plan. Every lock he picked only showed him how little he knew — so he stops counting and lets it glow." },
 
-  { cat: "01-08", album: 1, track: 11, title: "Tap Once", dur: 269,
+  { cat: "01-08", album: 1, track: 9, title: "Tap Once", dur: 269,
     from: 118,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-08.mp3",
     lyric: "songs/01-08.json",
     note: "Washing someone's hair, waiting for a tap on the pipes, asking to be fought with the way they used to fight. A vigil at a bedside, told entirely in small physical requests rather than grief." },
 
-  { cat: "01-05", album: 1, track: 12, title: "No Shortcut to Quiet", dur: 299,
+  { cat: "01-05", album: 1, track: 10, title: "No Shortcut to Quiet", dur: 299,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-05.mp3",
     lyric: "songs/01-05.json",
     note: "Every door calls your name and promises the same quiet; only one of them is telling the truth. He walks through all of them to find the quiet was already there before he started." },
 
-  { cat: "01-09", album: 1, track: 13, title: "Warm Enough to Drown In", dur: 257,
+  { cat: "01-09", album: 1, track: 11, title: "Warm Enough to Drown In", dur: 257,
     from: 117,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-09.mp3",
     lyric: "songs/01-09.json",
     note: "The warm room where nothing hurts and a mother laughs from a kitchen that burned down years ago. It's the inside of going under, and the last thing it says is “hold me up”." },
 
-  { cat: "01-04", album: 1, track: 16, title: "Right Where We Are", dur: 329,
-    audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-04.mp3",
-    lyric: "songs/01-04.json",
-    note: "A lifetime of horizons, a hundred rooms with nothing on the walls, and the discovery that the thing being chased is standing next to you. The one straightforwardly tender song on the record." },
-
-  { cat: "01-10", album: 1, track: 14, title: "Teach Me How to Stay", dur: 239,
-    audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-10.mp3",
-    lyric: "songs/01-10.json",
-    note: "Two strangers at a petrol station, each wearing a look the other recognises because they wore it last week. Neither wants to go back and neither wants to run alone." },
-
-  { cat: "01-11", album: 1, track: 15, title: "The Little Red Shoe", dur: 269,
+  { cat: "01-11", album: 1, track: 12, title: "The Little Red Shoe", dur: 269,
     from: 121,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-11.mp3",
     lyric: "songs/01-11.json",
