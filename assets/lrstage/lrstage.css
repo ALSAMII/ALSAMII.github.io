@@ -1,5 +1,7 @@
 /* ══════════════════ THE LISTENING ROOM: STAGE AND STRIP ══════════════════
-   Version 12 · last updated 2026-12-24 18:31 PST — the Listen pill's time a little smaller again, centred under the word LISTEN on a phone; stage pictures fade in as they arrive
+   Version 13 · last updated 2026-12-24 18:55 PST — the Listen pill becomes a tile (ChewZ's option D): the headphones on top,
+   LISTEN, then the running time, on a faint gold ground; desktop and phone
+   Before: Version 12 · 2026-12-24 18:31 PST — the Listen pill's time a little smaller again, centred under the word LISTEN on a phone; stage pictures fade in as they arrive
    Before: Version 11 · 2026-12-24 18:27 PST — the running time inside the Listen pill a step smaller
    Before: Version 10 · 2026-12-24 18:25 PST — the Listen pill outlined in gold and a little smaller: ( LISTEN · 13H 49M );
    on a phone LISTEN over the time
@@ -9,7 +11,7 @@
    the caption under them holds
    Before: Version 7 · 2026-11-26 07:30 PST — the Recordings bar locks under the
    header instead of sliding over it; Share is a gold word beside the title
-   Served as assets/lrstage/lrstage.css?v=12. Goes with lrstage.js; see that
+   Served as assets/lrstage/lrstage.css?v=13. Goes with lrstage.js; see that
    file for what this is. Every selector is scoped to #royaLibrary and named
    .lst-something, except where it sets the library's own row parts
    (.lr-syn, .lr-acts, .lr-read) inside the stage — and only inside it.
@@ -255,3 +257,21 @@ html #royaLibrary#royaLibrary .lst-info .lr-pill-run .lr-u{font-style:normal;mar
 /* Version 12: a stage picture still on its way fades in when it lands */
 #royaLibrary .lst-slide img{transition:opacity .3s ease}
 #royaLibrary .lst-slide img.lst-wait{opacity:0}
+
+/* ── Version 13: Listen as a tile (option D) ──
+   ┌─────────┐   the headphones, LISTEN, and under it the running time,
+   │   🎧    │   inside one gold-edged tile on a faint gold ground. Song
+   │ LISTEN  │   (assets/booksong) is a tile of the same size beside it on a
+   │ 13H 49M │   desktop and under it on a phone. */
+html #royaLibrary#royaLibrary .lst-info .lr-listen.has-run{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:6.6rem;box-sizing:border-box;min-height:0;font-size:.7rem;padding:.55rem 0;border-radius:.8rem;gap:.22rem;
+  background:rgba(185,149,85,.08);border:1px solid #b99555}
+html #royaLibrary#royaLibrary .lst-info .lr-listen.has-run svg{width:1.4em;height:1.4em}
+html #royaLibrary#royaLibrary .lst-info .lr-listen.has-run > .lr-pill-run{font-size:.78em}
+html #royaLibrary#royaLibrary .lst-info .lr-pill-sep{display:none}
+html #royaLibrary#royaLibrary .lst-info .lr-lsn{align-items:stretch}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .lst-info .lr-listen.has-run{display:flex;width:6rem;font-size:.7rem;padding:.55rem 0;row-gap:.2rem}
+  html #royaLibrary#royaLibrary .lst-info .lr-listen.has-run > .lr-pill-run{grid-column:auto;justify-self:auto}
+  html #royaLibrary#royaLibrary .lst .lst-top{grid-template-columns:minmax(0,1fr) 6.4rem}
+}
