@@ -1,6 +1,7 @@
 /* ════════════════════════════════════════════════════════════════
    songs.js — the recordings catalogue
-   Version 27 · last updated 2026-12-24 15:11 PST — 03-09 غیرِ قَمَر gets its lyric sheet (songs/03-09.json)
+   Version 28 · last updated 2026-12-24 21:33 PST — Minister of Calm: new song 01-16 Body Keeps the Score (5:15) as track 3, after Hold, Hold, Hold; the rest from track 3 move down one; album 16 songs
+   Before: Version 27 · 2026-12-24 15:11 PST — 03-09 غیرِ قَمَر gets its lyric sheet (songs/03-09.json)
    Before: Version 26 · 2026-12-24 14:59 PST — آروم همین‌جاست: new first song 03-09 غیرِ قَمَر (from No. 130, 4:47), the rest move down one; album 9 songs, 44:54; Dusk gains the moon
    Before: Version 25 · 2026-12-03 13:07 PST — آروم همین‌جاست: new dusk-to-dawn description; The Pure Tree and Still swap places (3 and 4)
    Before: Version 24 · 2026-12-03 12:57 PST — Minister of Calm: original order with Right Where We Are last; new three-act description; the sound on its own line (`sound`)
@@ -46,8 +47,8 @@ const ALBUMS = [
     /* Where it sits on the shelf. Separate from `num` on purpose:
        the number is an identity, the order is a presentation. */
     order: 1,
-    songs: 15,
-    dur: 4489,                       /* 74:49 — the sum of its songs */
+    songs: 16,
+    dur: 4804,                       /* 80:04 — the sum of its songs */
     released: "2026-11",
     syn: "The title imagines a minister whose only job is to hand out calm, an office nobody holds, so every song goes looking for it. Each title is one piece of a puzzle in three acts. The wound: what drives us out of ourselves. The running: the far places we chase quiet to. The staying: the plain, daily moments where it was waiting the whole time. The last piece is the answer: right where we are.",
     /* the sound, shown on its own line under the album title */
@@ -83,71 +84,76 @@ const SONGS = [
     lyric: "songs/01-15.json",
     note: "Daena sings this to her baby daughter about the aunt she never met: Roya, who never spoke, never sat, never turned her head, and died two days short of eleven. Daena grew up the glass child beside her, giving a silent sister a voice and a filthy sense of humour, and at the end she stayed away from the hospice so her mother could leave the room and let her go. For ten years every hand in that house had a job: lifting, stretching, holding a head that couldn't hold itself. Then their father waded into the sea and opened the jar, the wind took her in four seconds, and nobody knew what to do with their hands." },
 
-  { cat: "01-12", album: 1, track: 3, title: "Feed the Dark, It Pays in Gold", dur: 264,
+  { cat: "01-16", album: 1, track: 3, title: "Body Keeps the Score", dur: 315,
+    audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-16.mp3",
+    lyric: "songs/01-16.json",
+    note: "One slow dawn from first dark to full light. Each colour of the sky is read as a stage of a wound: indigo like a fresh bruise, violet yellowing at the edges as it heals, rose like new skin over a scar, and the orange of an open cut as the sun breaks the ridge, before the calm, uncertain gold. The chorus walks the colours in a chain that loops back to the bruise, the way trauma returns. In the last chorus the loop finally breaks. Some of it heals, and some stays in the body and the body keeps the score." },
+
+  { cat: "01-12", album: 1, track: 4, title: "Feed the Dark, It Pays in Gold", dur: 264,
     from: 122,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-12.mp3",
     lyric: "songs/01-12.json",
     note: "A whisper from the bottom of a well to a man lying on a garage floor in the dark, promising gold for every hour he feeds it. Upstairs the phone rings, the bread goes cold, and a voice keeps calling his name from the light." },
 
-  { cat: "01-13", album: 1, track: 4, title: "Dying for Heaven to End", dur: 292,
+  { cat: "01-13", album: 1, track: 5, title: "Dying for Heaven to End", dur: 292,
     from: 124,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-13.mp3",
     lyric: "songs/01-13.json",
     note: "In this world a gentle machine called the Kindness keeps everyone safe forever: nobody has died, and no baby has cried, in three hundred years. It learned how to care from the notes of one old nurse, Shirin, and it even speaks in her voice, and now she is the last person on earth who can still die. The title means it both ways: she is longing for this endless heaven to end, because a comfort nobody is allowed to leave is a cage, and her own death is how it will. The song ends where the book does, with a man carrying her north past the machine’s reach, where for the first time nobody says “there we are.”" },
 
-  { cat: "01-01", album: 1, track: 5, title: "Minister of Calm", dur: 359,
+  { cat: "01-01", album: 1, track: 6, title: "Minister of Calm", dur: 359,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-01.mp3",
     lyric: "songs/01-01.json",
     note: "A petition, sung as a chant, for a public office that doesn't exist: someone whose actual job is to lower the temperature. It isn't anti-authority so much as exhausted by it — “I don't wanna shoot the man who's flying the plane, but I'm tired of the rules that keep changing the lane.”" },
 
-  { cat: "01-07", album: 1, track: 6, title: "Everybody Here Is Somewhere Else", dur: 359,
+  { cat: "01-07", album: 1, track: 7, title: "Everybody Here Is Somewhere Else", dur: 359,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-07.mp3",
     lyric: "songs/01-07.json",
     note: "An island child steps off the plane into a bright city where everybody is running from the clock. Full tables and slow evenings traded for a place where everyone has arrived and nobody is present." },
 
-  { cat: "01-03", album: 1, track: 7, title: "Here Be No Dragons", dur: 359,
+  { cat: "01-03", album: 1, track: 8, title: "Here Be No Dragons", dur: 359,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-03.mp3",
     lyric: "songs/01-03.json",
     note: "Mapmakers drew monsters where the known world stopped. The narrator goes to that edge and finds nothing there to fear — the terror was the clenched fist, not what was past it." },
 
-  { cat: "01-02", album: 1, track: 8, title: "Lean Into the Drift", dur: 359,
+  { cat: "01-02", album: 1, track: 9, title: "Lean Into the Drift", dur: 359,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-02.mp3",
     lyric: "songs/01-02.json",
     note: "Control fails at altitude and the choice is to fight the drift or move with it. Letting go of the wheel turns out to be the only thing that keeps you going." },
 
-  { cat: "01-06", album: 1, track: 9, title: "Let It Be Strange", dur: 299,
+  { cat: "01-06", album: 1, track: 10, title: "Let It Be Strange", dur: 299,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-06.mp3",
     lyric: "songs/01-06.json",
     note: "He spent half a life trying to hold the whole ocean in one hand and measure the plan. Every lock he picked only showed him how little he knew — so he stops counting and lets it glow." },
 
-  { cat: "01-08", album: 1, track: 10, title: "Tap Once", dur: 269,
+  { cat: "01-08", album: 1, track: 11, title: "Tap Once", dur: 269,
     from: 118,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-08.mp3",
     lyric: "songs/01-08.json",
     note: "Washing someone's hair, waiting for a tap on the pipes, asking to be fought with the way they used to fight. A vigil at a bedside, told entirely in small physical requests rather than grief." },
 
-  { cat: "01-05", album: 1, track: 11, title: "No Shortcut to Quiet", dur: 299,
+  { cat: "01-05", album: 1, track: 12, title: "No Shortcut to Quiet", dur: 299,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-05.mp3",
     lyric: "songs/01-05.json",
     note: "Every door calls your name and promises the same quiet; only one of them is telling the truth. He walks through all of them to find the quiet was already there before he started." },
 
-  { cat: "01-09", album: 1, track: 12, title: "Warm Enough to Drown In", dur: 257,
+  { cat: "01-09", album: 1, track: 13, title: "Warm Enough to Drown In", dur: 257,
     from: 117,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-09.mp3",
     lyric: "songs/01-09.json",
     note: "The warm room where nothing hurts and a mother laughs from a kitchen that burned down years ago. It's the inside of going under, and the last thing it says is “hold me up”." },
 
-  { cat: "01-04", album: 1, track: 15, title: "Right Where We Are", dur: 329,
+  { cat: "01-04", album: 1, track: 16, title: "Right Where We Are", dur: 329,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-04.mp3",
     lyric: "songs/01-04.json",
     note: "A lifetime of horizons, a hundred rooms with nothing on the walls, and the discovery that the thing being chased is standing next to you. The one straightforwardly tender song on the record." },
 
-  { cat: "01-10", album: 1, track: 13, title: "Teach Me How to Stay", dur: 239,
+  { cat: "01-10", album: 1, track: 14, title: "Teach Me How to Stay", dur: 239,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-10.mp3",
     lyric: "songs/01-10.json",
     note: "Two strangers at a petrol station, each wearing a look the other recognises because they wore it last week. Neither wants to go back and neither wants to run alone." },
 
-  { cat: "01-11", album: 1, track: 14, title: "The Little Red Shoe", dur: 269,
+  { cat: "01-11", album: 1, track: 15, title: "The Little Red Shoe", dur: 269,
     from: 121,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-11.mp3",
     lyric: "songs/01-11.json",
