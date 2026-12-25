@@ -1,6 +1,7 @@
 /* ════════════════════════════════════════════════════════════════
    songs.js — the recordings catalogue
-   Version 29 · last updated 2026-12-24 21:46 PST — Minister of Calm: four songs taken off the album (01-02 Lean Into the Drift, 01-04 Right Where We Are, 01-07 Everybody Here Is Somewhere Else, 01-10 Teach Me How to Stay); 12 songs, 58:38; the rest renumbered 1-12. Their catalogue numbers are not reused.
+   Version 30 · last updated 2026-12-25 05:12 PST — both albums' stories set to one shape: a line about the cover (cover:), then about 55 words — what the title means, then its three parts; Minister of Calm's no longer ends on a song it has dropped
+   Before: Version 29 · last updated 2026-12-24 21:46 PST — Minister of Calm: four songs taken off the album (01-02 Lean Into the Drift, 01-04 Right Where We Are, 01-07 Everybody Here Is Somewhere Else, 01-10 Teach Me How to Stay); 12 songs, 58:38; the rest renumbered 1-12. Their catalogue numbers are not reused.
    Before: Version 28 · last updated 2026-12-24 21:33 PST — Minister of Calm: new song 01-16 Body Keeps the Score (5:15) as track 3, after Hold, Hold, Hold; the rest from track 3 move down one; album 16 songs
    Before: Version 27 · 2026-12-24 15:11 PST — 03-09 غیرِ قَمَر gets its lyric sheet (songs/03-09.json)
    Before: Version 26 · 2026-12-24 14:59 PST — آروم همین‌جاست: new first song 03-09 غیرِ قَمَر (from No. 130, 4:47), the rest move down one; album 9 songs, 44:54; Dusk gains the moon
@@ -55,7 +56,11 @@ const ALBUMS = [
     songs: 12,
     dur: 3518,                       /* 58:38 — the sum of its songs */
     released: "2026-11",
-    syn: "The title imagines a minister whose only job is to hand out calm, an office nobody holds, so every song goes looking for it. Each title is one piece of a puzzle in three acts. The wound: what drives us out of ourselves. The running: the far places we chase quiet to. The staying: the plain, daily moments where it was waiting the whole time. The last piece is the answer: right where we are.",
+    /* The panel opens with a line about the cover, then the story at
+       about 55 words, the same shape on every album: what the title
+       means, then its three parts. */
+    cover: "On the cover, a head drawn as an open birdcage: the birds have flown, and one yellow bird has stayed.",
+    syn: "The title imagines a minister whose only job is to hand out calm, an office nobody holds, so every song goes looking for it, in three acts. The wound: what drives us out of ourselves. The running: the far places we chase quiet to. The staying: the plain, daily moments where it was waiting all along.",
     /* the sound, shown on its own line under the album title */
     sound: "Dark reggae underneath, downtempo house over it"
   },
@@ -69,7 +74,8 @@ const ALBUMS = [
     songs: 9,
     dur: 2694,                       /* 44:54 */
     released: "2026-11",
-    syn: "The title means calm is right here, even on the darkest night. The songs move from dusk to dawn in three parts. Dusk: the moon coming up, and everything the earth is asked to keep, a grief, a war, a schoolgirl's shoe. Midnight: holding on, to a glance, to a lover, to a song made from what was lost. Dawn: speaking up, because whatever is said out loud is remembered."
+    cover: "On the cover, a dervish whirls in pencil, a violet knot of light turning at his heart.",
+    syn: "The title means calm is right here, even on the darkest night. The songs move from dusk to dawn in three parts. Dusk: the moon coming up, and everything the earth is asked to keep. Midnight: holding on, to a glance, to a lover, to a song. Dawn: speaking up, because what is said out loud is remembered."
   }
 ];
 

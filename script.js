@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 92 · last updated 2026-12-23 09:24 PST — window.recordRoom.play(cat): a song played in the bar at the foot of the page without opening Songs (for assets/booksong)
+   Version 93 · last updated 2026-12-25 05:12 PST — Songs: the album in the middle of the shelf opens full screen when pressed, in landscape on a phone (the series paintings' full-screen view, window.royaFullPicture); each album's panel opens with a line about its cover (a.cover); a Persian song shows its transliteration beside its meaning
+   Before: Version 92 · last updated 2026-12-23 09:24 PST — window.recordRoom.play(cat): a song played in the bar at the foot of the page without opening Songs (for assets/booksong)
    Before: Version 91 · last updated 2026-12-23 06:34 PST — the narration bar shows hours and minutes only (16:06 / 0:25), no seconds (fmtHM)
    Before: Version 90 · last updated 2026-12-23 05:01 PST — the opening page's pictures (scenes, shelf, stage, All Covers) wait until that page is actually on show, so none of them download behind the Library (whenPageShows)
    Before: Version 89 · last updated 2026-12-22 08:16 PST — Pick a mood: No. 126's note names the books that continue it, Nos. 129 and 130
@@ -3411,6 +3412,8 @@
         x.focus();
         goBig(o);
       }
+      /* Version 93: the Songs shelf opens its album covers the same way. */
+      window.royaFullPicture = show;
 
       /* ── wiring, bound once ─────────────────────────────────────── */
 
@@ -5613,7 +5616,11 @@
       b.append(cap);
       b.append(el("span", "rec-item-sub", a._songs.length + " songs · " + hm(a.dur)));
 
-      b.addEventListener("click", function () { pickAlbum(a.num); });
+      /* Version 93: pressing the album already in the middle opens it full
+         screen; pressing one either side brings it to the middle. */
+      b.addEventListener("click", function () {
+        if (a === curAlbum) openZoom(); else pickAlbum(a.num);
+      });
       b.addEventListener("keydown", function (e) {
         var i = SHELF.indexOf(a);
         if (e.key === "ArrowRight") { pickAlbum(SHELF[(i + 1) % SHELF.length].num); e.preventDefault(); }
@@ -5755,6 +5762,8 @@
     }
     /* the sound of the record, its own line under the title (Version 68) */
     if (a.sound) left.append(el("p", "rec-pane-translit rec-pane-sound", a.sound));
+    /* Version 93: every album's story opens with a line about its cover */
+    if (a.cover) left.append(el("p", "rec-pane-cover", a.cover));
     left.append(synopsis(a.syn));
     /* who did what — the words are Chew Z's, the recordings were made
        with Suno. Said plainly on every album, under the synopsis. */
@@ -5837,7 +5846,13 @@
     var sub = s.book ? ("No. " + s.book) : (s.en || "");
     if (sub) {
       var sm = el("small");
-      if (s.book && s.bookSlug) sm.append(bookLink(s.bookSlug, sub)); else sm.textContent = sub;
+      if (s.book && s.bookSlug) sm.append(bookLink(s.bookSlug, sub));
+      else if (s.fa && s.translit && s.en) {
+        /* Version 93: a Persian title's sound, then its meaning */
+        sm.classList.add("rec-trk-sub2");
+        sm.append(el("i", "rec-trk-tr", s.translit), el("span", "rec-trk-en", s.en));
+      }
+      else sm.textContent = sub;
       t.append(sm);
     }
     li.append(t);
@@ -6396,6 +6411,14 @@
   /* ── the album cover, full size ─────────────────────────────── */
   var zoomBox = document.getElementById("recZoom");
   function openZoom() {
+    /* Version 93: on a phone the cover opens the way the series paintings
+       do — the whole screen, turned to landscape where the browser allows
+       it, otherwise the picture itself a quarter turn so it fills an
+       upright phone. */
+    if (window.royaFullPicture && window.matchMedia("(max-width: 46rem)").matches) {
+      var onImg = shelf && shelf.querySelector('[aria-selected="true"] img');
+      if (onImg) { window.royaFullPicture(onImg, document.getElementById("recZoomBtn")); return; }
+    }
     if (!zoomBox || !curAlbum) return;
     var img = document.getElementById("recZoomImg"), cap = document.getElementById("recZoomCap");
     /* the 3-D render itself — the full 1536 × 1024 hero, not the flat face */
