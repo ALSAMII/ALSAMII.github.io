@@ -1,8 +1,12 @@
 /* ══════════════ OVERRIDES FOR THE GENERATED LIBRARY STYLESHEET ══════════════
-   Version 21 · last updated 2026-12-24 18:15 PST — phone: Newest and Shortest as tall as the Series
+   Version 22 · last updated 2026-12-25 05:12 PST — Songs: each album's story opens with an italic line about its cover;
+   Persian album and song titles set in Gulzar (nastaliq), with the song's sound and meaning under it;
+   phone: the Songs page shows everything down to Play album without scrolling; the player bar's Lyrics
+   pill no longer runs over the song's title
+   Served as assets/overrides/library-overrides.css?v=22 — keep the two equal.
+   Before: Version 21 · 2026-12-24 18:15 PST — phone: Newest and Shortest as tall as the Series
    button (Library and Listen); Author's Notes set a little closer so it fits one screen; the page
    behind the Library can no longer be scrolled (no stray scroll bar on the Listen page)
-   Served as assets/overrides/library-overrides.css?v=21 — keep the two equal.
    Before: Version 20 · 2026-12-24 06:10 PST — the Listen box (Listen here / Download) restyled like the
    18+ pop-up: centred, a round headphone seal, plain gold-edged card, Listen here filled gold, Download
    outlined; each choice a mark and two lines at most
@@ -644,4 +648,47 @@ body.rl-on > .frame{height:100%;overflow:hidden}
   html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--long:first-child{line-height:1.42;margin-bottom:.8rem}
   html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--short{margin-top:1rem;margin-bottom:1rem;padding-top:.7rem;padding-bottom:.7rem}
   html #royaLibrary#royaLibrary .ab-sig{margin-top:.9rem}
+}
+
+
+/* ══════════════ VERSION 22 (2026-12-25) ══════════════ */
+/* Songs — each album's story in one shape: an italic line about the cover,
+   then the story, a step smaller and closer set (songs.js: cover:, syn:) */
+html #royaLibrary#royaLibrary .rec-pane-cover{font-family:var(--serif);font-style:italic;color:var(--ember-lit);
+  font-size:1.04rem;line-height:1.5;margin:.75rem 0 .4rem;max-width:36rem}
+html #royaLibrary#royaLibrary .rec-pane-syn{font-size:.98rem;line-height:1.62;margin-top:.25rem;max-width:62ch}
+
+/* Persian titles in Gulzar, the nastaliq the album cover is lettered in.
+   Nastaliq needs a tall line: its letters climb and drop well past the
+   Latin ones. Under a Persian song, its sound in italic, then its meaning. */
+html #royaLibrary#royaLibrary .rec-pane-ttl.fa{font-family:"Gulzar","Noto Nastaliq Urdu",serif;font-size:2.05rem;
+  line-height:1.8;font-weight:400;letter-spacing:0;margin-bottom:-.15rem}
+html #royaLibrary#royaLibrary .rec-trk-t.fa .rec-trk-name{font-family:"Gulzar","Noto Nastaliq Urdu",serif;font-size:1.35em;
+  line-height:1.75;font-weight:400;letter-spacing:0}
+html #royaLibrary#royaLibrary .rec-trk-t.fa small.rec-trk-sub2{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .6rem;margin-top:.1rem}
+html #royaLibrary#royaLibrary .rec-trk-sub2 .rec-trk-tr{font-family:var(--serif);font-style:italic;text-transform:none;
+  letter-spacing:.01em;font-size:1.3em;color:var(--ember-lit)}
+html #royaLibrary#royaLibrary .rec-trk-sub2 .rec-trk-en{color:var(--faded)}
+html #royaLibrary#royaLibrary .rec-dock-ttl.fa,html #royaLibrary#royaLibrary .rpill-ttl.fa{font-family:"Gulzar","Noto Nastaliq Urdu",serif;font-weight:400}
+
+@media (max-width:46rem){
+  /* the whole first view of Songs, down to Play album, on one screen */
+  html #royaLibrary#royaLibrary .rec-head{margin-bottom:.7rem;padding-top:0}
+  html #royaLibrary#royaLibrary .rec-lede{font-size:1.06rem;line-height:1.36;margin-bottom:.45rem}
+  html #royaLibrary#royaLibrary .rec-lede.rec-lede-2{font-size:.84rem;line-height:1.45;margin-bottom:0}
+  html #royaLibrary#royaLibrary .rvi.rvi-sec{margin-top:.5rem;margin-bottom:.35rem}
+  html #royaLibrary#royaLibrary .rec-item{width:76vw}
+  html #royaLibrary#royaLibrary .rec-reel{padding-top:.3rem;padding-bottom:.2rem}
+  html #royaLibrary#royaLibrary .rec-pane{padding-top:.7rem}
+  html #royaLibrary#royaLibrary .rec-pane-head{margin-bottom:.8rem}
+  html #royaLibrary#royaLibrary .rec-pane-cover{font-size:.98rem;margin:.45rem 0 .25rem}
+  html #royaLibrary#royaLibrary .rec-pane-syn{font-size:.93rem;line-height:1.55}
+  html #royaLibrary#royaLibrary .rec-pane-credit{margin-top:.5rem}
+  html #royaLibrary#royaLibrary .rec-pane-ttl.fa{font-size:1.8rem;line-height:1.6}
+  html #royaLibrary#royaLibrary .rec-trk-t.fa .rec-trk-name{font-size:1.28em}
+
+  /* the full player bar: the Lyrics pill keeps its own width, so the
+     title gives way (with its …) instead of running under the pill */
+  html body #recDock .rec-dock-lyr{flex:0 0 auto;width:auto;min-width:max-content;padding:.3rem .65rem .3rem .55rem}
+  html body #recDock .rec-dock-ttl{min-width:0}
 }
