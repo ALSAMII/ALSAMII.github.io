@@ -1,7 +1,10 @@
 /* ══════════════ THE SONG FOR A BOOK ══════════════
-   Version 2 · last updated 2026-12-23 09:44 PST — the Song pill also beside Listen on About's Pick a door rows (.ab-row)
+   Version 5 · last updated 2026-12-24 18:25 PST — the Listening Room's Song pill drawn like the outlined Listen pill (css)
+   Before: Version 4 · 2026-12-24 18:21 PST — the Listening Room: the Song pill after the Listen pill, which now carries the running time
+   Before: Version 3 · 2026-12-24 18:15 PST — the Song pill also beside Listen on the Listening Room's book (.lst-info)
+   Before: Version 2 · 2026-12-23 09:44 PST — the Song pill also beside Listen on About's Pick a door rows (.ab-row)
    Before: Version 1 · 2026-12-23 09:24 PST — new: a Song button on a book's page, for the books a song was written from
-   Served as assets/booksong/booksong.js?v=2 — keep the two numbers equal.
+   Served as assets/booksong/booksong.js?v=5 — keep the two numbers equal.
 
    WHAT. On a book's page in the Library (the desktop card, .rec, and the
    phone sheet, .sheet) a "Song" button sits right after Listen, drawn like it,
@@ -91,6 +94,24 @@
       p.setAttribute("aria-label", "Play the song for this book: " + songName(s));
       p.innerHTML = NOTE + "<b>Song</b>";
       if (lsn) lsn.after(p); else time.appendChild(p);
+    });
+    /* The Listening Room: the book on show gets a Song pill beside its
+       Listen pill. The stage swaps books without redrawing this row, so a
+       pill left from the previous book is taken off first. */
+    LIB.querySelectorAll(".lst-info .lr-lsn").forEach(function (lsn) {
+      var listen = lsn.querySelector(".lr-listen[data-listen]");
+      var have = lsn.querySelector(".bs-song");
+      var s = listen && SONG_FOR[Number(listen.dataset.listen)];
+      if (have && (!s || have.dataset.song !== s.cat)) { have.remove(); have = null; }
+      if (!s || have) return;
+      var p = document.createElement("button");
+      p.type = "button";
+      p.className = "ab-lsn lr-song bs-song";
+      p.dataset.song = s.cat;
+      p.title = "Play the song for this book: " + songName(s);
+      p.setAttribute("aria-label", "Play the song for this book: " + songName(s));
+      p.innerHTML = NOTE + "<b>Song</b>";
+      listen.after(p);
     });
     paintStates();
   }

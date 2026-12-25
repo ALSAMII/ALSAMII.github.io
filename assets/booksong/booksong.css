@@ -1,7 +1,10 @@
 /* ══════════════ THE SONG FOR A BOOK ══════════════
-   Version 2 · last updated 2026-12-23 09:44 PST — the Song pill on About's Pick a door rows
+   Version 5 · last updated 2026-12-24 18:25 PST — the Listening Room's Song pill the same outlined gold pill as Listen, the same size
+   Before: Version 4 · 2026-12-24 18:21 PST — the Listening Room: Song after the Listen pill (which carries the running time)
+   Before: Version 3 · 2026-12-24 18:15 PST — the Song pill beside Listen on the Listening Room's book
+   Before: Version 2 · 2026-12-23 09:44 PST — the Song pill on About's Pick a door rows
    Before: Version 1 · 2026-12-23 09:24 PST — new: the Song button on a book's page
-   Served as assets/booksong/booksong.css?v=2 — keep the two numbers equal.
+   Served as assets/booksong/booksong.css?v=5 — keep the two numbers equal.
    The button is an ordinary .bcard-act, so it already looks like PDF and
    Share; this only lights it while its song is playing. */
 
@@ -45,3 +48,26 @@ html[data-theme="light"] #royaLibrary#royaLibrary .bs-song.is-playing {
 /* About · Pick a door: the Song pill sits beside the Listen pill */
 html #royaLibrary .ab-time .ab-lsn.bs-song { margin-left: 0.5rem; }
 html #royaLibrary .ab-time .ab-lsn-rule + .ab-lsn.bs-song { margin-left: 0; }
+
+/* The Listening Room: the Song pill beside the Listen pill, drawn the
+   same: the same outlined gold edge, face and size (lrstage.css v9). On a
+   phone it matches the Listen pill's width and height under it, with Share
+   below the two. */
+html #royaLibrary#royaLibrary .lst-info .lr-song {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  background: transparent; border: 1px solid #b99555; color: #f0d79a;
+  padding: .24rem .72rem; font-size: .6rem; line-height: 1.2; box-shadow: none;
+  text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
+html #royaLibrary#royaLibrary .lst-info .lr-song b { color: inherit; font-weight: 600; }
+html #royaLibrary#royaLibrary .lst-info .lr-song svg { width: 1.05em; height: 1.05em; stroke: currentColor; flex: none; }
+html #royaLibrary#royaLibrary .lst-info .lr-song:hover,
+html #royaLibrary#royaLibrary .lst-info .lr-song:focus-visible { background: rgba(185,149,85,.14); border-color: #c9a565; }
+@media (min-width: 46.01rem) {
+  html #royaLibrary#royaLibrary .lst-info .lr-song { font-size: .66rem; padding: .26rem .8rem; margin-left: .2em; }
+}
+@media (max-width: 46rem) {
+  html #royaLibrary#royaLibrary .lst-info .lr-song { width: 5rem; min-height: 2.31rem; box-sizing: border-box; border-radius: .75rem;
+    font-size: .56rem; letter-spacing: .16em; padding: .36rem .4rem .32rem; }
+  html #royaLibrary#royaLibrary .lst-info .lr-lsn:has(.lr-song) { gap: .45rem; transform: translateY(-1.7rem); }
+  html #royaLibrary#royaLibrary .lst-info:has(.lr-song) .lst-sharetxt { transform: translateY(3.3rem); }
+}
