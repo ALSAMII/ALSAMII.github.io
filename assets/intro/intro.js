@@ -1,10 +1,13 @@
 /* ══════════════════ THE INTRODUCTION ══════════════════
-   Version 9 · last updated 2026-12-24 15:29 PST — all four films back in the original style (v6 / v4):
+   Version 10 · last updated 2026-12-24 16:11 PST — About and Library re-cut (v7 / v5), Listen re-framed (v5):
+   About explains the page headers and Door, Room and Key, takes the moods slower, scrolls the series briefly,
+   and opens Nos. 130 to 125 full screen; no "covers or a list"; About 3:18, Library 0:37, Listen 0:36
+   Before: Version 9 · 2026-12-24 15:29 PST — all four films back in the original style (v6 / v4):
    the original narrator, the sidebar in view, no rings; with the new parts (moods, series list, the
    new card, the Listen card, the 18+ part, the songs); About 2:47, Library 0:35, Listen 0:36, Songs 0:17
    Before: Version 8 · 2026-12-24 14:25 PST — all four films new (v3 / v5) in Chew Z's own voice
    Before: Version 7 · 2026-12-20 10:28 PST — all four films re-shot; the About film gains its adults-only part (2:23)
-   Served as assets/intro/intro.js?v=9 — keep the two numbers equal.
+   Served as assets/intro/intro.js?v=10 — keep the two numbers equal.
 
    A small link in the About panel, between the opening paragraph and the
    one that counts the stories. Clicking it opens the film full screen,
@@ -45,7 +48,7 @@
      and counts against the Pages bandwidth on every view.             */
 
   var FILM = {
-    src:      "https://f005.backblazeb2.com/file/roya-audio/chewz-intro-v6.mp4",   /* 2026-12-24 v4-script cut, original voice */
+    src:      "https://f005.backblazeb2.com/file/roya-audio/chewz-intro-v7.mp4",   /* 2026-12-24 cut: headers, Door/Room/Key, 130–125 covers */
     /* The film's own end card — the crest, CHEWZFICTION.COM and the line
        under it, held still from 66s to the last frame — rather than a
        cover render. Its ground is lifted to a true #000 so the panel
@@ -58,7 +61,7 @@
     poster:   "assets/intro/intro-poster-v4.webp",     /* the v6 cut's end card */
     captions: "",                                  /* a .vtt here turns captions on */
     head:     "How to find your way around",
-    meta:     "02:47"                         /* the 2026-12-24 v6 cut runs 2:46.8 */
+    meta:     "03:18"                         /* the 2026-12-24 v7 cut runs 3:18.2 */
   };
 
   /* ─────────────── the three section clips (2026-11) ───────────────
@@ -69,9 +72,9 @@
      clip, and as with the full film a changed still needs a new filename. */
   var B2 = "https://f005.backblazeb2.com/file/roya-audio/";
   var CLIPS = {
-    library: { src: B2 + "How%20the%20Library%20works%20v4.mp4", poster: "assets/intro/intro-poster-library-v4.webp",
-               head: "How the Library works",        meta: "00:35", captions: "" },
-    listen:  { src: B2 + "How%20the%20Listening%20Room%20works%20v4.mp4",  poster: "assets/intro/intro-poster-listen-v4.webp",
+    library: { src: B2 + "How%20the%20Library%20works%20v5.mp4", poster: "assets/intro/intro-poster-library-v4.webp",
+               head: "How the Library works",        meta: "00:37", captions: "" },
+    listen:  { src: B2 + "How%20the%20Listening%20Room%20works%20v5.mp4",  poster: "assets/intro/intro-poster-listen-v4.webp",
                head: "How the Listening Room works", meta: "00:36", captions: "" },
     songs:   { src: B2 + "How%20the%20songs%20work%20v4.mp4",   poster: "assets/intro/intro-poster-songs-v4.webp",
                head: "How the songs work",           meta: "00:17", captions: "" }
