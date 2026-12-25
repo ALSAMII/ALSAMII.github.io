@@ -1,8 +1,11 @@
 /* ══════════════ OVERRIDES FOR THE GENERATED LIBRARY STYLESHEET ══════════════
-   Version 20 · last updated 2026-12-24 06:10 PST — the Listen box (Listen here / Download) restyled like the
+   Version 21 · last updated 2026-12-24 18:15 PST — phone: Newest and Shortest as tall as the Series
+   button (Library and Listen); Author's Notes set a little closer so it fits one screen; the page
+   behind the Library can no longer be scrolled (no stray scroll bar on the Listen page)
+   Served as assets/overrides/library-overrides.css?v=21 — keep the two equal.
+   Before: Version 20 · 2026-12-24 06:10 PST — the Listen box (Listen here / Download) restyled like the
    18+ pop-up: centred, a round headphone seal, plain gold-edged card, Listen here filled gold, Download
    outlined; each choice a mark and two lines at most
-   Served as assets/overrides/library-overrides.css?v=20 — keep the two equal.
    Before: Version 19 · 2026-12-23 22:18 PST — the Listen page, phone and desktop: the Enlarge mark
    moves to the picture's top-left corner
    Before: Version 18 · 2026-12-23 22:15 PST — the Listen page on a desktop: the same faint square
@@ -617,3 +620,28 @@ html #royaLibrary#royaLibrary .lsn-opt.is-dl:hover .lsn-opt-t{color:#f0c47e}
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-dl .lsn-opt-t{color:#1d1710}
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-dl .lsn-opt-d{color:#5e4718}
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-dl .lsn-opt-ic svg{stroke:#8a6524}
+
+
+/* ══════════════ VERSION 21 (2026-12-24) ══════════════ */
+/* The old page still sits under the Library, 30,000px tall. body is
+   overflow:hidden, but an iPhone scrolls it anyway when a swipe on a page that
+   has nothing more to show (the Listen page) passes through — and draws that
+   page's scroll bar. While the Library is open the page underneath is cut to
+   one screen, so there is nothing to scroll. */
+html:has(> body.rl-on){overflow:hidden;height:100%}
+body.rl-on{height:100%}
+body.rl-on > .frame{height:100%;overflow:hidden}
+
+@media (max-width:46rem){
+  /* Newest and Shortest the height of the gold Series button beside them */
+  html #royaLibrary#royaLibrary .lr-sorts .lr-sort{box-sizing:border-box;min-height:2.23rem;
+    display:inline-flex;align-items:center;justify-content:center}
+  html #royaLibrary#royaLibrary .lb-sorts .lr-sort{min-height:2.275rem}
+
+  /* Author's Notes on one screen: the lines a little closer, and less air
+     round the two pulled quotes and the signature */
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--long{line-height:1.55;margin-bottom:.7rem}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--long:first-child{line-height:1.42;margin-bottom:.8rem}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--short{margin-top:1rem;margin-bottom:1rem;padding-top:.7rem;padding-bottom:.7rem}
+  html #royaLibrary#royaLibrary .ab-sig{margin-top:.9rem}
+}
