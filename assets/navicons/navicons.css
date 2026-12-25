@@ -1,7 +1,9 @@
 /* ══════════════════ THE SECTION MENU — "ICON TILES" ══════════════════
-   Version 6 · last updated 2026-12-03 12:28 PST — desktop: the section
-   names a step larger again (1.25rem -> 1.4rem); phone unchanged
-   Served as assets/navicons/navicons.css?v=6 — keep the two numbers equal.
+   Version 7 · last updated 2026-12-24 18:15 PST — desktop: each tile as wide as its
+   words, so a caption ("Music from Roya", "World of Roya") never runs past
+   its gold tile; phone: the captions a step larger while the header is folded
+   Served as assets/navicons/navicons.css?v=7 — keep the two numbers equal.
+   Before: Version 6 · 2026-12-03 12:28 PST — desktop: the section names a step larger again (1.25rem -> 1.4rem)
    Before: Version 5 · 2026-12-02 18:19 (another step larger); Version 4 · 07:01 (a step larger); Version 3 · 04:47 (Marcellus, title case, original sizes);
    Version 2 · 04:28 (DM Sans, smaller); Version 1 · 04:24 PST
    See navicons.js for what this module is. Everything here applies only
@@ -65,3 +67,20 @@
 
 /* ── v6: desktop names a step larger again; the phone keeps v5's sizes ── */
 #royaLibrary nav.dnav.ni-on b{ font-size:1.4rem; }
+
+/* ── v7: desktop — a tile never narrower than its own name and caption. The
+   links share the bar equally (flex: 1 1 0), and at that share a long caption
+   ran out past the right edge of the open section's gold tile. ── */
+#royaLibrary nav.dnav.ni-on button:not(.side-tog){ flex:1 1 auto; min-width:min-content;
+  grid-template-columns:auto max-content; }
+#royaLibrary nav.dnav.ni-on i{ white-space:nowrap; }
+/* ── v7: phone — while the header is folded on scroll (data-mcond), the
+   captions under the names were 2.15vw; a step larger, still one line ── */
+:root[data-mcond="1"] #royaLibrary nav.mob-nav.ni-on button i{ font-size:clamp(.625rem, 2.5vw, .875rem); }
+/* the tiles now keep their full width, so on narrower desktops the gaps
+   between them give way first, then the tiles' own side padding */
+@media (max-width:1300px){ #royaLibrary nav.dnav.ni-on{ --dgap:1.1rem; } }
+@media (max-width:1150px){ #royaLibrary nav.dnav.ni-on{ --dgap:.35rem; padding-left:.8rem; padding-right:.8rem; }
+  #royaLibrary nav.dnav.ni-on button:not(.side-tog){ padding-left:.6rem; padding-right:.6rem; column-gap:.55rem; } }
+@media (max-width:1050px){ #royaLibrary nav.dnav.ni-on b{ font-size:1.15rem; } }
+@media (min-width:981px) and (max-width:1010px){ #royaLibrary nav.dnav.ni-on b{ font-size:1.05rem; } #royaLibrary nav.dnav.ni-on button:not(.side-tog){ padding-left:.45rem; padding-right:.45rem; } }
