@@ -1,5 +1,6 @@
 /* ══════════════ BOOK MARKS: PERSIAN TITLES AND ADULT BOOKS ══════════════
-   Version 18 · last updated 2026-12-23 15:44 PST — the Listen choice box (Narrated · Listen here / Download): more room between the English title and the Persian under it, so the Persian's tall strokes no longer touch the English letters
+   Version 19 · last updated 2026-12-24 19:20 PST — the 18+ mark as a maroon seal with a pale number (ChewZ's option 2)
+   Before: Version 18 · 2026-12-23 15:44 PST — the Listen choice box (Narrated · Listen here / Download): more room between the English title and the Persian under it, so the Persian's tall strokes no longer touch the English letters
    Before: Version 17 · last updated 2026-12-15 19:35 PST — a Japanese title (No. 127's 入れ墨) in the Persian title's place, size and colour, in a brush face
    Before: Version 16 · 2026-12-14 19:42 PST — Pick a mood: No. 78's Persian title in the same face and style as No. 126's
    Before: Version 15 · 2026-12-14 16:04 PST — Pick a mood: every book's italic line under its title; No. 126's phone painting the height of its text
@@ -17,7 +18,7 @@
    Before: Version 3 · 2026-12-11 17:39 PST — phone: No. 126's scene in Pick a mood moved right, so Sāmān stands clear of the text
    Before: Version 2 · 2026-12-11 17:20 PST — in the About picks, the Persian title sits beside the English on the same line
    Before: Version 1 · 2026-12-09 21:43 PST — new, with No. 126
-   Served as assets/bookmeta/bookmeta.css?v=17 — keep the two numbers equal.
+   Served as assets/bookmeta/bookmeta.css?v=19 — keep the two numbers equal.
    See bookmeta.js. Colours come from the site's own tokens, so both themes
    follow; the few fixed values are set again for light at the end. */
 
@@ -126,10 +127,10 @@ html #royaLibrary#royaLibrary .ab-row .ab-gl{ display: block; margin-left: 0; ma
 .bm-18{
   display: inline-flex; align-items: center; justify-content: center;
   margin-left: 0.55em; padding: 0.28em 0.42em 0.24em;
-  border: 1px solid var(--ember-soft); border-radius: 999px;
+  border: 1px solid #7a2a2f; border-radius: 999px; background: #5a1a1f;
   font-family: var(--sans); font-size: max(0.5em, 10px); font-weight: 600; font-style: normal;
   line-height: 1; letter-spacing: 0.06em; text-transform: none;
-  color: var(--ember);
+  color: #f0d2cc;
   vertical-align: 0.2em; white-space: nowrap;
 }
 
