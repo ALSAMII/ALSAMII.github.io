@@ -1,11 +1,12 @@
 /* ══════════════ THE SONG FOR A BOOK ══════════════
-   Version 6 · last updated 2026-12-24 18:55 PST — the Listening Room's Song as a tile the size of the Listen tile (option D)
+   Version 7 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black
+   Before: Version 6 · last updated 2026-12-24 18:55 PST — the Listening Room's Song as a tile the size of the Listen tile (option D)
    Before: Version 5 · 2026-12-24 18:25 PST — the Listening Room's Song pill the same outlined gold pill as Listen, the same size
    Before: Version 4 · 2026-12-24 18:21 PST — the Listening Room: Song after the Listen pill (which carries the running time)
    Before: Version 3 · 2026-12-24 18:15 PST — the Song pill beside Listen on the Listening Room's book
    Before: Version 2 · 2026-12-23 09:44 PST — the Song pill on About's Pick a door rows
    Before: Version 1 · 2026-12-23 09:24 PST — new: the Song button on a book's page
-   Served as assets/booksong/booksong.css?v=6 — keep the two numbers equal.
+   Served as assets/booksong/booksong.css?v=7 — keep the two numbers equal.
    The button is an ordinary .bcard-act, so it already looks like PDF and
    Share; this only lights it while its song is playing. */
 
@@ -56,13 +57,13 @@ html #royaLibrary .ab-time .ab-lsn-rule + .ab-lsn.bs-song { margin-left: 0; }
    below the two. */
 html #royaLibrary#royaLibrary .lst-info .lr-song {
   display: inline-flex; align-items: center; justify-content: center; gap: .5em;
-  background: transparent; border: 1px solid #b99555; color: #f0d79a;
+  background: transparent; border: 1px solid var(--h3,#b99555); color: var(--h4,#f0d79a);
   padding: .24rem .72rem; font-size: .6rem; line-height: 1.2; box-shadow: none;
   text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
 html #royaLibrary#royaLibrary .lst-info .lr-song b { color: inherit; font-weight: 600; }
 html #royaLibrary#royaLibrary .lst-info .lr-song svg { width: 1.05em; height: 1.05em; stroke: currentColor; flex: none; }
 html #royaLibrary#royaLibrary .lst-info .lr-song:hover,
-html #royaLibrary#royaLibrary .lst-info .lr-song:focus-visible { background: rgba(185,149,85,.14); border-color: #c9a565; }
+html #royaLibrary#royaLibrary .lst-info .lr-song:focus-visible { background: rgba(var(--g3,185,149,85),.14); border-color: var(--h3,#c9a565); }
 @media (min-width: 46.01rem) {
   html #royaLibrary#royaLibrary .lst-info .lr-song { font-size: .66rem; padding: .26rem .8rem; margin-left: .2em; }
 }
