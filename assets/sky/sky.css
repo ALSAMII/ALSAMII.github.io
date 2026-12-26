@@ -1,5 +1,7 @@
 /* ============================================================
-   Version 26 · last updated 2026-12-26 07:57 PST — phone Listening Room: Listen and Song stacked (icon, word, running time) so they fit beside the picture; phone Notes fit on one screen; Songs intro film nearer the line above
+   Version 28 · last updated 2026-12-26 09:17 PST — Songs, Persian album: the English name beside the Persian one (phone), and each song's English meaning beside its Persian title
+   Before: Version 27 · last updated 2026-12-26 09:12 PST — phone Notes: type larger, filling the screen down to the music player
+   Before: Version 26 · last updated 2026-12-26 07:57 PST — phone Listening Room: Listen and Song stacked (icon, word, running time) so they fit beside the picture; phone Notes fit on one screen; Songs intro film nearer the line above
    Before: Version 25 · last updated 2026-12-26 07:46 PST — Songs: English song titles in spaced capitals (list, sound bar and phone pill), numbers 01, 02…; Persian titles a little smaller
    Before: Version 24 · last updated 2026-12-26 07:38 PST — Songs: opening line centred, more room above the Dark reggae line and the introduction film
    Before: Version 23 · last updated 2026-12-26 07:30 PST — Door / Room / Key and the mood headings: explanations as a solid pop-up card with a pointer, above everything, open only on hover or tap
@@ -43,7 +45,7 @@
    file out and every colour falls back to the old gold.
      g1/h1  the main accent        g2/h2  the warm accent (candlelight)
      g3/h3  the muted accent       g4/h4  the light accent (titles, hover)
-   Served as assets/sky/sky.css?v=26
+   Served as assets/sky/sky.css?v=28
    ============================================================ */
 
 /* ── the palette: bands, borders, text; a light and a muted step ── */
@@ -1156,12 +1158,29 @@ html body #recPill .rpill-ttl.fa{font-size:1.02rem!important}
   html #royaLibrary#royaLibrary .lst-info .lst-sharetxt{transform:translateY(4.2rem)!important;font-size:.95rem!important}
 }
 
-/* v30 — phone Notes: the whole note fits on one screen, opening line to
-   signature — slightly smaller type, tighter spacing, lighter rules */
+/* v30 — phone Notes: the whole note on one screen, opening line to
+   signature, the type as large as the screen allows above the music player */
 @media (max-width:46rem){
-  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note{font-size:.93rem!important;line-height:1.42!important;margin:0 0 .5rem!important;letter-spacing:.005em!important}
-  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--long:first-child{font-size:1.08rem!important;line-height:1.3!important;margin-bottom:.6rem!important}
-  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--short{font-size:1.12rem!important;line-height:1.3!important;margin:.15rem 0 .5rem!important;padding:.4rem 0!important}
-  html #royaLibrary#royaLibrary .ab-sig{font-size:1.2rem!important;margin-top:.2rem!important;line-height:1.2!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note{font-size:1.02rem!important;line-height:1.43!important;margin:0 0 .58rem!important;letter-spacing:.005em!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--long:first-child{font-size:1.2rem!important;line-height:1.3!important;margin-bottom:.7rem!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--short{font-size:1.24rem!important;line-height:1.3!important;margin:.2rem 0 .58rem!important;padding:.45rem 0!important}
+  html #royaLibrary#royaLibrary .ab-sig{font-size:1.35rem!important;margin-top:.25rem!important;line-height:1.2!important}
   html #royaLibrary#royaLibrary .mob-sec:has(.ab-notes-flow){padding-top:.6rem!important;padding-bottom:.4rem!important}
 }
+
+
+/* v31 — Songs, Persian album: "Calm Is Right Here · Persian" on the same line
+   as the Persian name, not under it */
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary div:has(> .rec-pane-ttl.fa + .rec-pane-translit){display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;column-gap:1rem!important}
+  html #royaLibrary#royaLibrary div:has(> .rec-pane-ttl.fa + .rec-pane-translit) > *{flex:0 0 100%}
+  html #royaLibrary#royaLibrary div:has(> .rec-pane-ttl.fa + .rec-pane-translit) > :is(.rec-pane-ttl,.rec-pane-translit){flex:0 1 auto!important;margin-bottom:0!important}
+  html #royaLibrary#royaLibrary .rec-pane-ttl.fa + .rec-pane-translit{margin-top:0!important;position:relative;top:-.2em}
+  html #royaLibrary#royaLibrary div:has(> .rec-pane-ttl.fa + .rec-pane-translit) > .rec-pane-cover{margin-top:.5rem!important}
+}
+/* … and in the Persian album's list, each song's English meaning beside its
+   Persian title rather than under it (desktop and phone) */
+html #royaLibrary#royaLibrary .rec-trk-t.fa{display:flex!important;flex-wrap:wrap!important;align-items:center!important;column-gap:.85rem!important;row-gap:.15rem!important}
+html #royaLibrary#royaLibrary .rec-trk-t.fa > .rec-trk-name{order:1}
+html #royaLibrary#royaLibrary .rec-trk-t.fa > .rec-trk-sub2{order:2;display:inline-block!important;margin:0!important;position:relative;top:.08em}
+html #royaLibrary#royaLibrary .rec-trk-t.fa > .rec-trk-ly{order:3}
