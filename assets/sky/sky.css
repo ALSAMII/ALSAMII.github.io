@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 5 · last updated 2026-12-25 18:22 PST — the open tab's box only a hint: a faint fill and a soft border in its section's colour
+   Version 6 · last updated 2026-12-25 19:29 PST — desktop: the page at 90% so more fits on a screen (the reader keeps its full size), the tabs nearer the sky, the book and series explanations a touch larger; the Library and Listening Room lettering in white and grey
+   Before: Version 5 · last updated 2026-12-25 18:22 PST — the open tab's box only a hint: a faint fill and a soft border in its section's colour
    Before: Version 4 · last updated 2026-12-25 18:20 PST — the Los Angeles dawn (dawn-la.webp: stars, downtown on the far horizon, the coast and Santa Monica Pier, the sun) above the tabs on desktop and phone; the open tab plainly boxed in its section's colour
    Before: Version 3 · last updated 2026-12-25 18:15 PST — the open tab's box in its own section's colour; About's
    three doors simplified to marks on the black parted by fading hairlines; more air under the crest
@@ -22,7 +23,7 @@
    file out and every colour falls back to the old gold.
      g1/h1  the main accent        g2/h2  the warm accent (candlelight)
      g3/h3  the muted accent       g4/h4  the light accent (titles, hover)
-   Served as assets/sky/sky.css?v=3
+   Served as assets/sky/sky.css?v=6
    ============================================================ */
 
 /* ── the palette: bands, borders, text; a light and a muted step ── */
@@ -635,3 +636,54 @@ html #royaLibrary#royaLibrary nav [data-view][aria-current="true"]{
   background:radial-gradient(ellipse 90% 100% at 50% 50%,rgba(var(--tk),.10),rgba(var(--tk),.04) 72%,rgba(var(--tk),0))!important;
   border:1px solid rgba(var(--tk),.30)!important;
   box-shadow:0 0 22px 8px rgba(0,0,0,.30)!important}
+
+/* ══ v10 (desktop only): the whole page a little smaller, so more of it
+   fits on one screen; the tabs closer to the sky; the book and series
+   explanations a touch larger; the Library and Listening Room's
+   lettering in white and grey, the stage colour kept for the icons ══ */
+@media (min-width:46.01rem){
+  html{font-size:90%}
+  /* the book itself, open in the reader, keeps its full size */
+  html:has(#reader.show){font-size:100%}
+}
+@media (min-width:46.01rem){
+  /* the tabs a little nearer the sky */
+  html #royaLibrary#royaLibrary .main{padding-top:.25rem!important}
+  html #royaLibrary#royaLibrary nav.dnav{padding-top:1.5rem!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  /* the book explanations under Pick a mood, and the series explanations
+     under Recommended series: a touch larger (the page itself is at 90%) */
+  html #royaLibrary#royaLibrary .ab-syn{font-size:1.36rem!important}
+  html #royaLibrary#royaLibrary .rs-syn{font-size:1.28rem!important}
+  /* the Listening Room's and the book card's explanations stay their size */
+  html #royaLibrary#royaLibrary .lr-syn{font-size:1.2rem!important}
+  html #royaLibrary#royaLibrary .rec-syn{font-size:1.16rem!important}
+}
+
+/* the Library and the Listening Room: lettering in white and grey,
+   not the stage's purple (the icons and the buttons keep it) */
+:is(html[data-sky="library"],html[data-sky="listening"]) #royaLibrary#royaLibrary :is(
+  .bcard-no,.bcard-no b,.mcard-no,.mcard-no b,.rvi-kicker,.rl-feat-k,.bm-fa,.rec-line,.dial-n,.hint b,
+  .main-foot,.main-foot span,.story-time,.story-series,.story-acts .num,
+  .series-cycle-num,.series-cycle-book,.t-title,.t-en,.t-fa,.t-label,.guide-term,
+  .guide-term span,.guide-about b,.series-heading,.start-cat,.start-cat-name,
+  .series-start-num,.start-title-fa,.lr-n,.lr-dot){color:#A29C91!important}
+:is(html[data-sky="library"],html[data-sky="listening"]) #royaLibrary#royaLibrary :is(
+  .rvi-head,.rl-feat-listen,.lr-bar .pick-btn,.lr-bar .pick-btn span,
+  .lb-bar .pick-btn,.lb-bar .pick-btn span){color:#E6E0D4!important}
+:is(html[data-sky="library"],html[data-sky="listening"]) #royaLibrary#royaLibrary :is(.bcard-no,.mcard-no)::before,
+:is(html[data-sky="library"],html[data-sky="listening"]) #royaLibrary#royaLibrary :is(.bcard-no,.mcard-no)::after{
+  background-color:rgba(230,224,212,.16)!important;border-color:rgba(230,224,212,.16)!important}
+/* the filter bars: plain grey outlines, white when chosen */
+:is(html[data-sky="library"],html[data-sky="listening"]) #royaLibrary#royaLibrary :is(
+  .lr-sort,.lr-sorts button,.pick-btn.lrs-btn,#libSearch,.rvi-link,.main-foot){
+  border-color:rgba(230,224,212,.16)!important}
+:is(html[data-sky="library"],html[data-sky="listening"]) #royaLibrary#royaLibrary :is(.lr-sort,.lr-sorts button){color:#A29C91!important}
+:is(html[data-sky="library"],html[data-sky="listening"]) #royaLibrary#royaLibrary :is(
+  .lr-sort.is-on,.lr-sorts button[aria-pressed="true"],.lr-sort[aria-pressed="true"]){
+  color:#F3EEE5!important;border-color:rgba(230,224,212,.42)!important;background:rgba(230,224,212,.06)!important}
+:is(html[data-sky="library"],html[data-sky="listening"]) #royaLibrary#royaLibrary .pick-btn.lrs-btn{background:transparent!important}
+:is(html[data-sky="library"],html[data-sky="listening"]) #royaLibrary#royaLibrary .pick-btn.lrs-btn svg,
+:is(html[data-sky="library"],html[data-sky="listening"]) #royaLibrary#royaLibrary .pick-btn.lrs-btn svg *{color:#A29C91!important;stroke:#A29C91!important}
+:is(html[data-sky="library"],html[data-sky="listening"]) #royaLibrary#royaLibrary .viewtog button{color:#6F6B65!important}
+:is(html[data-sky="library"],html[data-sky="listening"]) #royaLibrary#royaLibrary .viewtog button:is([aria-pressed="true"],.is-on,[aria-current="true"]){color:#E6E0D4!important}
+:is(html[data-sky="library"],html[data-sky="listening"]) #royaLibrary#royaLibrary .hint{border-color:rgba(230,224,212,.2)!important}
