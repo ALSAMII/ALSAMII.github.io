@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 12 · last updated 2026-12-25 20:23 PST — Door / Room / Key: names in white, lines under them in grey; only the icons keep their colours
+   Version 13 · last updated 2026-12-25 20:43 PST — soft cards: each recommended book and each recommended series in a faint rounded card that fades into the black
+   Before: Version 12 · last updated 2026-12-25 20:23 PST — Door / Room / Key: names in white, lines under them in grey; only the icons keep their colours
    Before: Version 11 · last updated 2026-12-25 20:19 PST — About's recommended books and series in white and grey; larger Listen / Song pills and reading time; Start the series a slim gold-outlined pill
    Before: Version 10 · last updated 2026-12-25 20:16 PST — About: more room around the introduction film's bar (desktop), no rule under "130 stories"; Read the story in the same white as Listen
    Before: Version 9 · last updated 2026-12-25 20:08 PST — phone: the Roya emblem a little larger while the header is folded on scroll
@@ -29,7 +30,7 @@
    file out and every colour falls back to the old gold.
      g1/h1  the main accent        g2/h2  the warm accent (candlelight)
      g3/h3  the muted accent       g4/h4  the light accent (titles, hover)
-   Served as assets/sky/sky.css?v=12
+   Served as assets/sky/sky.css?v=13
    ============================================================ */
 
 /* ── the palette: bands, borders, text; a light and a muted step ── */
@@ -772,3 +773,39 @@ html #royaLibrary#royaLibrary .rs-cta:focus-visible{background:rgba(197,164,120,
    lines under them in grey; only the icons keep their colours ══ */
 html #royaLibrary#royaLibrary .ab-terms .ab-t{color:#E6E0D4!important;border-bottom-color:rgba(230,224,212,.18)!important}
 html #royaLibrary#royaLibrary .ab-terms .ab-d{color:#A29C91!important}
+
+/* ══ v17: soft cards — each recommended book (Pick a mood) and each
+   recommended series in its own faint rounded card. The card's edge and
+   its wash fade out into the black towards the right, and a soft black
+   shadow round it, so it melts into the page instead of boxing it in.
+   The titles a step larger and brighter than the words under them. ══ */
+html #royaLibrary#royaLibrary :is(.ab-row,.rs-row){position:relative;border-radius:16px!important;overflow:hidden;
+  background:linear-gradient(100deg,rgba(230,224,212,.04),rgba(230,224,212,.016) 55%,rgba(230,224,212,0) 92%)!important;
+  border:0!important;box-shadow:0 0 34px 6px rgba(0,0,0,.55)!important}
+html #royaLibrary#royaLibrary :is(.ab-row,.rs-row)::before{content:""!important;display:block!important;position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(100deg,rgba(230,224,212,.17),rgba(230,224,212,.07) 45%,rgba(230,224,212,0) 88%)!important;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;z-index:2;
+  width:auto!important;height:auto!important;opacity:1!important;transform:none!important}
+html #royaLibrary#royaLibrary .ab-row::after{display:none!important}
+/* the books */
+html #royaLibrary#royaLibrary .ab-row{padding:1.3rem 1.6rem 1.4rem!important;margin:0 0 .9rem!important}
+html #royaLibrary#royaLibrary .ab-row + .ab-row{border-top:0!important}
+html #royaLibrary#royaLibrary .ab-gh{margin-top:2.2rem!important;margin-bottom:1rem!important}
+html #royaLibrary#royaLibrary .ab-name{color:#F3EEE5!important;font-size:1.75rem!important}
+html #royaLibrary#royaLibrary .ab-syn{color:#C9C2B6!important}
+/* the series: the picture keeps the card's rounded left edge */
+html #royaLibrary#royaLibrary .rs-rows{gap:1.2rem!important}
+html #royaLibrary#royaLibrary .rs-plate{border-radius:16px 0 0 16px;overflow:hidden}
+html #royaLibrary#royaLibrary .rs-en{font-size:1.75rem!important}
+@media (min-width:46.01rem){
+  html #royaLibrary#royaLibrary .rs-body{padding:1.8rem 2.2rem!important}
+}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .ab-row{padding:1.1rem 1.15rem 1.2rem!important}
+  html #royaLibrary#royaLibrary .ab-name{font-size:1.5rem!important}
+  html #royaLibrary#royaLibrary .rs-plate{border-radius:16px 16px 0 0}
+  html #royaLibrary#royaLibrary .rs-body{padding:1.2rem 1.2rem 1.4rem!important}
+  html #royaLibrary#royaLibrary .rs-row{background:linear-gradient(180deg,rgba(230,224,212,.04),rgba(230,224,212,.016) 55%,rgba(230,224,212,0) 95%)!important}
+  html #royaLibrary#royaLibrary .rs-row::before{background:linear-gradient(180deg,rgba(230,224,212,.17),rgba(230,224,212,.07) 45%,rgba(230,224,212,0) 92%)!important}
+}
