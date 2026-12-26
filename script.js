@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 93 · last updated 2026-12-25 05:12 PST — Songs: the album in the middle of the shelf opens full screen when pressed, in landscape on a phone (the series paintings' full-screen view, window.royaFullPicture); each album's panel opens with a line about its cover (a.cover); a Persian song shows its transliteration beside its meaning
+   Version 94 · last updated 2026-12-25 17:30 PST — Recommended: No. 126's note ends "Book one of the Mother Tongue series."; Songs: under each album the sound line and the Lyrics by Chew Z credit are gone (the top of the page says both); a Persian song shows its English meaning only, no transliteration
+   Before: Version 93 · last updated 2026-12-25 05:12 PST — Songs: the album in the middle of the shelf opens full screen when pressed, in landscape on a phone (the series paintings' full-screen view, window.royaFullPicture); each album's panel opens with a line about its cover (a.cover); a Persian song shows its transliteration beside its meaning
    Before: Version 92 · last updated 2026-12-23 09:24 PST — window.recordRoom.play(cat): a song played in the bar at the foot of the page without opening Songs (for assets/booksong)
    Before: Version 91 · last updated 2026-12-23 06:34 PST — the narration bar shows hours and minutes only (16:06 / 0:25), no seconds (fmtHM)
    Before: Version 90 · last updated 2026-12-23 05:01 PST — the opening page's pictures (scenes, shelf, stage, All Covers) wait until that page is actually on show, so none of them download behind the Library (whenPageShows)
@@ -2958,7 +2959,7 @@
             "that uses the same words to mean something else. At eighteen, " +
             "S\u0101m\u0101n hears his mother speak it through a bedroom door. Two " +
             "winters later, in a summer of afternoon power cuts, she stops whispering it. " +
-            "The first book; it continues in No. 129, The House Was Always Hungry, and No. 130, Slave of the Moon.",
+            "Book one of the Mother Tongue series.",
           warn: "Adult fiction \u00b7 18+ \u00b7 explicit sexual content." }
       ];
 
@@ -5760,14 +5761,13 @@
       tr.append(el("span", "rec-pane-lang", " · Persian"));
       left.append(tr);
     }
-    /* the sound of the record, its own line under the title (Version 68) */
-    if (a.sound) left.append(el("p", "rec-pane-translit rec-pane-sound", a.sound));
+    /* Version 94: the sound of the record is no longer repeated here — the
+       top of the Songs page already says it (it was "rec-pane-sound") */
     /* Version 93: every album's story opens with a line about its cover */
     if (a.cover) left.append(el("p", "rec-pane-cover", a.cover));
     left.append(synopsis(a.syn));
-    /* who did what — the words are Chew Z's, the recordings were made
-       with Suno. Said plainly on every album, under the synopsis. */
-    left.append(el("p", "rec-pane-credit", "Lyrics by Chew Z \u00b7 produced with Suno"));
+    /* Version 94: the credit (Lyrics by Chew Z · produced with Suno) is said
+       once, at the top of the Songs page, and not again under each album */
     head.append(left);
 
     var acts = el("div", "rec-pane-acts");
@@ -5850,7 +5850,8 @@
       else if (s.fa && s.translit && s.en) {
         /* Version 93: a Persian title's sound, then its meaning */
         sm.classList.add("rec-trk-sub2");
-        sm.append(el("i", "rec-trk-tr", s.translit), el("span", "rec-trk-en", s.en));
+        /* Version 94: the English meaning only, no transliteration */
+        sm.append(el("span", "rec-trk-en", s.en));
       }
       else sm.textContent = sub;
       t.append(sm);

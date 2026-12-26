@@ -1,6 +1,7 @@
 /* ============================================================
    CHEW Z — Short Fiction
-   Version 95 · last updated 2026-12-23 04:51 PST — the backdrop photo is not fetched while the Library covers it
+   Version 96 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black
+   Before: Version 95 · last updated 2026-12-23 04:51 PST — the backdrop photo is not fetched while the Library covers it
    Before: Version 94 · last updated 2026-12-21 11:20 PST — the series paintings' full-screen view: no padding in the browser's full screen, and a quarter-turned picture on an upright phone so it fills the screen in landscape
    Before: Version 93 · last updated 2026-12-20 06:40 PST — reader: a little air before each Persian stanza and its English (No. 129's lullaby)
    Before: Version 92 · 2026-12-17 08:34 PST — the enlarged view's column rules (v88, v90, v91) taken out: the compact filmstrip in assets/libfeat/libfeat.css v4 replaces them; v89's edge fade stays
@@ -27,15 +28,15 @@
   /* Colours ------------------------------------------------ */
   /* page base. Black, to agree with the Roya Library's ground — the section
      fades in over this, and a warm field behind it showed as a flash on open.
-     Was #0b0907. */
+     Was #07070d. */
   --night:      #000000;
   --parchment:  #e4dcc9;                    /* main text */
   --faded:      #9c9280;                    /* secondary text */
-  --ember:      #d8a65f;                    /* candlelight accent */
-  --ember-soft: rgba(216, 166, 95, 0.55);
+  --ember:      var(--h2,#d8a65f);                    /* candlelight accent */
+  --ember-soft: rgba(var(--g2,216,166,95), 0.55);
 
-  --ember-dim:  #b8964f;                    /* nav at rest — gold, held back */
-  --ember-lit:  #f0c47e;                    /* nav under the cursor */
+  --ember-dim:  var(--h1,#b8964f);                    /* nav at rest — gold, held back */
+  --ember-lit:  var(--h4,#f0c47e);                    /* nav under the cursor */
 
   /* Share, and only share. Verdigris — aged copper, cool against the
      gold, so the one control that hands a book to someone else is
@@ -48,18 +49,18 @@
   /* Surfaces and light. Everything that was a hard-coded near-black
      lives here, so the light theme can restate it in one place rather
      than being chased through the file. */
-  --sunk:       #070504;                    /* under the page — gallery, seams */
-  --raised:     #14100c;                    /* menus standing above it */
-  --field:      rgba(11, 9, 7, 0.55);       /* inputs and buttons */
-  --veil:       rgba(7, 5, 4, 0.93);        /* the gallery's own ground */
-  --shade:      rgba(7, 5, 4, 0.66);        /* pooled behind stage text */
-  --shade-deep: rgba(7, 5, 4, 0.82);        /* the same, on a phone */
-  --halo:       rgba(5, 4, 3, 0.85);        /* text shadow over artwork */
+  --sunk:       #040409;                    /* under the page — gallery, seams */
+  --raised:     #0c0c14;                    /* menus standing above it */
+  --field:      rgba(7,7,13, 0.55);       /* inputs and buttons */
+  --veil:       rgba(4,4,9, 0.93);        /* the gallery's own ground */
+  --shade:      rgba(4,4,9, 0.66);        /* pooled behind stage text */
+  --shade-deep: rgba(4,4,9, 0.82);        /* the same, on a phone */
+  --halo:       rgba(3,3,7, 0.85);        /* text shadow over artwork */
   --cast:       rgba(0, 0, 0, 0.62);        /* what a cover drops */
   --cast-deep:  rgba(0, 0, 0, 0.75);
   --scene-fade: 0.58;                       /* start-card artwork */
   --grain:      0.05;
-  --seam-mid:   rgba(11, 9, 7, 0.5);        /* page dissolving into the toolbar */
+  --seam-mid:   rgba(7,7,13, 0.5);        /* page dissolving into the toolbar */
 
   /* Type --------------------------------------------------- */
   --serif: "Cormorant Garamond", "Times New Roman", serif;
@@ -144,7 +145,7 @@ body {
      bright centre and the stage text sits directly over it, so the
      scene is knocked back here rather than left to the vignette
      alone. Raise the alpha to fade the picture further. */
-  --scrim: linear-gradient(rgba(11, 9, 7, 0.46), rgba(11, 9, 7, 0.46));
+  --scrim: linear-gradient(rgba(7,7,13, 0.46), rgba(7,7,13, 0.46));
 
   /* Default scene — also the floor if the head script never runs. */
   background-image: var(--edge-fade), var(--scrim),
@@ -207,9 +208,9 @@ html body.rl-on .atmosphere { background-image: none; }
     radial-gradient(38rem 26rem at 62% 18%,
       rgba(140, 150, 140, 0.14), transparent 70%),
     radial-gradient(26rem 20rem at 82% 72%,
-      rgba(212, 150, 70, 0.16), transparent 70%),
+      rgba(var(--g1,212,150,70), 0.16), transparent 70%),
     radial-gradient(120% 90% at 50% 45%,
-      rgba(11, 9, 7, 0.44), rgba(11, 9, 7, 0.85) 82%);
+      rgba(7,7,13, 0.44), rgba(7,7,13, 0.85) 82%);
 }
 
 /* Film grain */
@@ -357,7 +358,7 @@ html body.rl-on .atmosphere { background-image: none; }
   width: 130%;
   height: 88%;
   background: radial-gradient(closest-side,
-    rgba(232, 178, 74, 0.22), rgba(232, 178, 74, 0.08) 55%, transparent 100%);
+    rgba(var(--g4,232,178,74), 0.22), rgba(var(--g4,232,178,74), 0.08) 55%, transparent 100%);
   pointer-events: none;
 }
 
@@ -470,7 +471,7 @@ html body.rl-on .atmosphere { background-image: none; }
 .masthead nav a:hover,
 .masthead nav .linklike:hover {
   color: var(--ember-lit);
-  text-shadow: 0 0 26px rgba(216, 166, 95, 0.6);
+  text-shadow: 0 0 26px rgba(var(--g2,216,166,95), 0.6);
   transform: scale(1.09);
 }
 
@@ -771,7 +772,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
 }
 .combo-opt + .combo-opt { border-top: 1px solid var(--hairline); }
 .combo-opt:hover,
-.combo-opt.is-active { background: rgba(216, 166, 95, 0.09); }
+.combo-opt.is-active { background: rgba(var(--g2,216,166,95), 0.09); }
 
 /* Every menu's entries wrap. In the Key menu the meaning also gets its
    own lines rather than being clamped to two. */
@@ -799,7 +800,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
 .filter-reset:hover:not(:disabled) {
   color: var(--ember);
   border-color: var(--ember);
-  box-shadow: 0 0 22px rgba(216, 166, 95, 0.28);
+  box-shadow: 0 0 22px rgba(var(--g2,216,166,95), 0.28);
 }
 .filter-reset:disabled { opacity: 0.35; cursor: default; }
 .filter-reset:not(:disabled) { color: var(--ember); border-color: var(--ember-soft); }
@@ -1054,7 +1055,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
   justify-content: center;
   width: 1.5rem;
   height: 1.5rem;
-  background: rgba(11, 9, 7, 0.55);
+  background: rgba(7,7,13, 0.55);
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
   border: 1px solid rgba(233, 223, 201, 0.35);
@@ -1069,7 +1070,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
 
 .row-zoom:hover,
 .row-zoom:focus-visible {
-  background: rgba(11, 9, 7, 0.8);
+  background: rgba(7,7,13, 0.8);
   border-color: var(--ember-soft);
 }
 
@@ -1169,7 +1170,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
   text-transform: none;
   color: var(--ember);
   opacity: 0.8;
-  text-shadow: 0 1px 12px rgba(5, 4, 3, 0.9);
+  text-shadow: 0 1px 12px rgba(3,3,7, 0.9);
   transition: opacity 0.25s ease, color 0.25s ease;
 }
 
@@ -1446,7 +1447,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
   font-size: clamp(1.25rem, 1.8vw, 1.5rem);
   line-height: 1.75;
   color: var(--parchment);
-  text-shadow: 0 1px 22px rgba(5, 4, 3, 0.85);
+  text-shadow: 0 1px 22px rgba(3,3,7, 0.85);
   margin: 0 0 1.75rem;
 }
 
@@ -1532,7 +1533,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
      and at this size the panel wants air rather than weight. If it reads
      washy over the artwork on your screen, 400 is already loaded. */
   font-weight: 300;
-  text-shadow: 0 1px 22px rgba(5, 4, 3, 0.85);
+  text-shadow: 0 1px 22px rgba(3,3,7, 0.85);
   /* Smaller than the 1.375rem this was, and deliberately: Spectral's
      lowercase stands taller in the same point size, so the letters
      measure larger on the page while the number goes down. The extra
@@ -1604,7 +1605,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
      numbers, the titles and the reading times. */
   color: var(--parchment);
   text-wrap: pretty;
-  text-shadow: 0 1px 14px rgba(5, 4, 3, 0.9);
+  text-shadow: 0 1px 14px rgba(3,3,7, 0.9);
 }
 
 /* The narrowest phones: the indent stays, so the line still starts
@@ -2239,7 +2240,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
   font-feature-settings: "lnum" 1;
   color: var(--ember);
   opacity: 0.8;
-  text-shadow: 0 1px 12px rgba(5, 4, 3, 0.9);
+  text-shadow: 0 1px 12px rgba(3,3,7, 0.9);
 }
 
 .start-title {
@@ -2258,7 +2259,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
   font-size: clamp(1rem, 4.6vw, 1.625rem);
   letter-spacing: 0.02em;
   color: var(--ember);
-  text-shadow: 0 1px 14px rgba(5, 4, 3, 0.9);
+  text-shadow: 0 1px 14px rgba(3,3,7, 0.9);
 }
 
 /* The number, the separator and the name are one line or nothing. The
@@ -2325,10 +2326,10 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
      lit artwork rather than against the card. Four stops rather than
      one — a tight dark edge to hold the letterforms, then three widening
      washes to sink the ground behind them. */
-  text-shadow: 0 1px 3px rgba(5, 4, 3, 0.98),
-               0 1px 14px rgba(5, 4, 3, 0.95),
-               0 0 26px rgba(5, 4, 3, 0.9),
-               0 0 46px rgba(5, 4, 3, 0.75);
+  text-shadow: 0 1px 3px rgba(3,3,7, 0.98),
+               0 1px 14px rgba(3,3,7, 0.95),
+               0 0 26px rgba(3,3,7, 0.9),
+               0 0 46px rgba(3,3,7, 0.75);
 }
 .start-gloss::before {
   content: "\00b7";
@@ -2383,7 +2384,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
   color: var(--ember);
   opacity: 0.7;
   white-space: nowrap;
-  text-shadow: 0 1px 10px rgba(5, 4, 3, 0.9);
+  text-shadow: 0 1px 10px rgba(3,3,7, 0.9);
 }
 
 /* The measure .start-body used to impose, restated here now that the
@@ -2402,8 +2403,8 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
   line-height: 1.48;
   color: var(--faded);
   text-wrap: pretty;
-  text-shadow: 0 1px 14px rgba(5, 4, 3, 0.95),
-               0 0 24px rgba(5, 4, 3, 0.8);
+  text-shadow: 0 1px 14px rgba(3,3,7, 0.95),
+               0 0 24px rgba(3,3,7, 0.8);
 }
 .start-row:hover .start-note { color: var(--parchment); }
 
@@ -2786,7 +2787,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
   line-height: 1.4;
   white-space: nowrap;
   color: var(--parchment);
-  text-shadow: 0 1px 22px rgba(5, 4, 3, 0.85);
+  text-shadow: 0 1px 22px rgba(3,3,7, 0.85);
   text-wrap: pretty;
 }
 
@@ -2801,7 +2802,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
   font-family: var(--display);
   font-style: italic;
   font-weight: 300;
-  text-shadow: 0 1px 22px rgba(5, 4, 3, 0.7);
+  text-shadow: 0 1px 22px rgba(3,3,7, 0.7);
   font-size: clamp(1rem, 1.7vw, 1.125rem);
   line-height: 1.8;
   letter-spacing: 0;
@@ -2905,12 +2906,12 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
   min-width: 1.5rem;
   height: 1px;
   background: linear-gradient(to right,
-    transparent, rgba(216, 166, 95, 0.45) 22%, rgba(216, 166, 95, 0.45));
+    transparent, rgba(var(--g2,216,166,95), 0.45) 22%, rgba(var(--g2,216,166,95), 0.45));
 }
 
 .sh-rule:last-child {
   background: linear-gradient(to left,
-    transparent, rgba(216, 166, 95, 0.45) 22%, rgba(216, 166, 95, 0.45));
+    transparent, rgba(var(--g2,216,166,95), 0.45) 22%, rgba(var(--g2,216,166,95), 0.45));
 }
 
 .sh-rule::after {
@@ -3641,7 +3642,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
      against the picture rather than resting above it. A positive value
      now, so there is real air between the two. */
   margin-bottom: 1.1rem;
-  text-shadow: 0 2px 16px rgba(5, 4, 3, 0.95), 0 0 44px rgba(5, 4, 3, 0.85);
+  text-shadow: 0 2px 16px rgba(3,3,7, 0.95), 0 0 44px rgba(3,3,7, 0.85);
 }
 
 /* Set at the size of the English it stands beside, not two steps under
@@ -3984,7 +3985,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
   color: var(--ember);
   opacity: 0.8;
   white-space: nowrap;
-  text-shadow: 0 1px 12px rgba(5, 4, 3, 0.9);
+  text-shadow: 0 1px 12px rgba(3,3,7, 0.9);
 }
 
 /* The separator belongs to the title, not the number, so an empty
@@ -4049,7 +4050,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
      splitting mid-phrase, since .start-head (above) no longer forbids
      the break before it. */
   margin-left: 0.6rem;
-  text-shadow: 0 1px 14px rgba(5, 4, 3, 0.9);
+  text-shadow: 0 1px 14px rgba(3,3,7, 0.9);
 }
 
 /* For a card whose Farsi title reads better introducing the English
@@ -4099,7 +4100,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
   height: 1px;
   margin: 0.55rem 0 0.6rem;
   background: linear-gradient(to right,
-    rgba(214, 178, 118, 0.26), rgba(214, 178, 118, 0.26) 70%, transparent);
+    rgba(var(--g4,214,178,118), 0.26), rgba(var(--g4,214,178,118), 0.26) 70%, transparent);
 }
 
 .series-orn::after {
@@ -4240,13 +4241,13 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, transparent 30%, rgba(216, 166, 95, 0.1) 100%);
+  background: radial-gradient(circle at center, transparent 30%, rgba(var(--g2,216,166,95), 0.1) 100%);
   pointer-events: none;
   border-radius: 4px;
 }
 
 .series-start-cover:hover::after {
-  background: radial-gradient(circle at center, transparent 20%, rgba(216, 166, 95, 0.25) 100%);
+  background: radial-gradient(circle at center, transparent 20%, rgba(var(--g2,216,166,95), 0.25) 100%);
 }
 
 .series-zoom {
@@ -4259,7 +4260,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
   justify-content: center;
   width: 1.5rem;
   height: 1.5rem;
-  background: rgba(11, 9, 7, 0.55);
+  background: rgba(7,7,13, 0.55);
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
   border: 1px solid rgba(233, 223, 201, 0.35);
@@ -4280,7 +4281,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
 
 .series-zoom:hover,
 .series-zoom:focus-visible {
-  background: rgba(11, 9, 7, 0.8);
+  background: rgba(7,7,13, 0.8);
   border-color: var(--ember-soft);
 }
 
@@ -4836,7 +4837,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
 
   /* The seam at the very bottom of the screen.
 
-     Safari fills its toolbar with the page's theme-color, #0b0907. The
+     Safari fills its toolbar with the page's theme-color, #07070d. The
      last row of page pixels above it is still showing a lit forest, so
      two tones meet with nothing in between and the join reads as a
      line. This dissolves the photograph into that same colour over the
@@ -5280,14 +5281,14 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
    of paint at this width. */
 .note-box {
   height: 0.4rem;
-  border: 1px solid rgba(216, 166, 95, 0.3);
+  border: 1px solid rgba(var(--g2,216,166,95), 0.3);
   border-radius: 0;
   background: none;
 }
 
 .note-box.is-lit {
-  background: rgba(216, 166, 95, 0.62);
-  border-color: rgba(216, 166, 95, 0.62);
+  background: rgba(var(--g2,216,166,95), 0.62);
+  border-color: rgba(var(--g2,216,166,95), 0.62);
 }
 
 .note-word {
@@ -5859,7 +5860,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(closest-side,
-      var(--shade) 30%, rgba(7, 5, 4, 0) 100%);
+      var(--shade) 30%, rgba(4,4,9, 0) 100%);
 }
 
 .feature-text { position: relative; }
@@ -5878,7 +5879,7 @@ body:has(#panel-about.is-active):not(:has(#feature.show))
     z-index: -1;
     pointer-events: none;
     background: radial-gradient(closest-side,
-        var(--shade-deep) 42%, rgba(7, 5, 4, 0) 100%);
+        var(--shade-deep) 42%, rgba(4,4,9, 0) 100%);
   }
 
   .story.open .synopsis,
@@ -6210,7 +6211,7 @@ body.gallery-on .to-top { display: none; }
   color: var(--t-quiet, #a2988a);
 }
 .reader-restart svg { width: 1.3rem; height: 1.3rem; }
-.reader-restart:hover, .reader-restart:focus-visible { color: var(--gold-lt, #e3c88e); }
+.reader-restart:hover, .reader-restart:focus-visible { color: var(--gold-lt, var(--h4,#e3c88e)); }
 
 .reader-audio-track {
   flex: 1 1 auto;
@@ -6413,7 +6414,7 @@ body.gallery-on .to-top { display: none; }
 .rf-pill[hidden] { display: none; }
 .rf-pill svg { width: 1rem; height: 1rem; transition: transform 0.2s ease; }
 .rf-pill.rf-up svg { transform: rotate(180deg); }
-.rf-pill:hover, .rf-pill:focus-visible { color: var(--gold-lt, #e3c88e); border-color: var(--ember); }
+.rf-pill:hover, .rf-pill:focus-visible { color: var(--gold-lt, var(--h4,#e3c88e)); border-color: var(--ember); }
 @keyframes rfIn { from { opacity: 0; transform: translate(-50%, 0.5rem); } to { opacity: 1; transform: translateX(-50%); } }
 
 /* The Chapters list: every heading in the book, under the bar, with the
@@ -6609,7 +6610,7 @@ body.gallery-on { overflow: hidden; }
   height: 1.5rem;
   pointer-events: none;
   background: linear-gradient(to bottom,
-    rgba(7, 5, 4, 0.92), rgba(7, 5, 4, 0));
+    rgba(4,4,9, 0.92), rgba(4,4,9, 0));
 }
 
 .gallery-close {
@@ -6705,7 +6706,7 @@ body.gallery-on { overflow: hidden; }
   justify-content: center;
   width: 2.1rem;
   height: 2.1rem;
-  background: rgba(11, 9, 7, 0.55);
+  background: rgba(7,7,13, 0.55);
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
   border: 1px solid rgba(233, 223, 201, 0.35);
@@ -6722,7 +6723,7 @@ body.gallery-on { overflow: hidden; }
 
 .gcard-zoom:hover,
 .gcard-zoom:focus-visible {
-  background: rgba(11, 9, 7, 0.8);
+  background: rgba(7,7,13, 0.8);
   border-color: var(--ember-soft);
 }
 
@@ -7178,8 +7179,8 @@ body.gallery-on { overflow: hidden; }
     width: 1px;
     background: linear-gradient(to bottom,
       transparent 0,
-      rgba(216, 166, 95, 0.17) 10%,
-      rgba(216, 166, 95, 0.17) 90%,
+      rgba(var(--g2,216,166,95), 0.17) 10%,
+      rgba(var(--g2,216,166,95), 0.17) 90%,
       transparent 100%);
     pointer-events: none;
     z-index: 1;
@@ -7410,8 +7411,8 @@ body.gallery-on { overflow: hidden; }
     bottom: 0;
     height: 1px;
     background: linear-gradient(to right,
-      rgba(216, 166, 95, 0.17) 0,
-      rgba(216, 166, 95, 0.17) 88%,
+      rgba(var(--g2,216,166,95), 0.17) 0,
+      rgba(var(--g2,216,166,95), 0.17) 88%,
       transparent 100%);
     pointer-events: none;
   }
@@ -7479,7 +7480,7 @@ body.gallery-on { overflow: hidden; }
   .masthead nav a:hover,
   .masthead nav .linklike:hover {
     transform: none;
-    text-shadow: 0 0 30px rgba(216, 166, 95, 0.75);
+    text-shadow: 0 0 30px rgba(var(--g2,216,166,95), 0.75);
   }
 
   .masthead nav a:hover .nav-ico,
@@ -7557,7 +7558,7 @@ body.gallery-on { overflow: hidden; }
     content: "";
     align-self: stretch;
     width: 1px;
-    background: rgba(216, 166, 95, 0.22);
+    background: rgba(var(--g2,216,166,95), 0.22);
   }
 
   /* --- The room --------------------------------------------
@@ -7812,7 +7813,7 @@ html[data-theme="light-off"] {
   --faded:      #4a5054;                    /* secondary text */
 
   /* Gold, taken down until it holds its own against white. The dark
-     theme's #d8a65f is a candle flame; on paper it needs to be the
+     theme's var(--h2,#d8a65f) is a candle flame; on paper it needs to be the
      metal instead. */
   --ember:      #7a5a17;
   --ember-soft: rgba(122, 90, 23, 0.55);
@@ -7913,7 +7914,7 @@ html[data-theme="light-off"] .start-heading {
 }
 
 /* ---- Noir / Transgressive / Plausible, on paper ----
-   The tint behind the three category headings is rgba(22,18,14,.92) —
+   The tint behind the three category headings is rgba(14,14,22,.92) —
    near-opaque ink, drawn to lift the names off the artwork of the row
    below, which on the dark theme is the only thing they have to stand
    against. On paper there is no artwork reaching up behind them and
@@ -8796,7 +8797,7 @@ html[data-theme="light-off"] .t-banner img {
        plates (Noir, Transgressive, Plausible).
 
        (a) On the LIGHT theme the tint is removed. It is
-       rgba(22,18,14,.92) — near-opaque ink, drawn so the names lift
+       rgba(14,14,22,.92) — near-opaque ink, drawn so the names lift
        off the artwork of the row below, which on the dark theme is
        the only ground they have. On paper nothing reaches up behind
        them, so the plate was simply a dark bar across a white page,
@@ -9271,7 +9272,7 @@ html[data-theme="light-off"] .t-banner img {
      is 0 and everything meets the frame's gutter together, which is the
      site's own convention. */
   padding: 0.9rem var(--text-edge);
-  background: rgba(22, 18, 14, 0.92);
+  background: rgba(14,14,22, 0.92);
   font-size: 1rem;
   letter-spacing: normal;
   color: var(--ember);
@@ -9531,7 +9532,7 @@ html #royaLibrary .mcard[data-rl-on][aria-current="true"]{border-color:var(--gol
     padding: 2.5rem .4rem;
     overflow-x: hidden;
     overflow-y: auto;
-    background: linear-gradient(to left, rgba(5,4,3,.94) 0, rgba(5,4,3,.72) 62%, transparent 100%);
+    background: linear-gradient(to left, rgba(3,3,7,.94) 0, rgba(3,3,7,.72) 62%, transparent 100%);
   }
   html #royaLibrary#royaLibrary .zoom-strip img {
     width: 100%;
@@ -9621,7 +9622,7 @@ html #royaLibrary .mcard[data-rl-on][aria-current="true"]{border-color:var(--gol
     right: calc((var(--rl-strip) - 1.7rem) / 2);
     /* the shelf scrolls UNDER these, so the translucent back the generated
        sheet gives them would show a cover through the glyph */
-    background: rgba(5,4,3,.95);
+    background: rgba(3,3,7,.95);
   }
   html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav svg { width: .8rem; height: .8rem }
   html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav.rot-r { top: .45rem }
@@ -9646,7 +9647,7 @@ html #royaLibrary .mcard[data-rl-on][aria-current="true"]{border-color:var(--gol
 
 /* ── The enlarged pair melts into the black (2026-12-17, at ChewZ's asking) ──
    A soft fade on all four edges, so the render's lit wall and shelf do not
-   stop at a hard line against the #050403 of the overlay. Two masks
+   stop at a hard line against the #030307 of the overlay. Two masks
    intersected: the sides over 6% of the width, top and bottom over 7% of the
    height. Phone and desktop alike. Lifted while the picture is magnified, when
    the edges are cropped by the plate anyway and a fade would only dim what the
@@ -9873,14 +9874,14 @@ html #royaLibrary#royaLibrary .rl-mag{
   position:absolute; z-index:4; left:.75rem; bottom:.75rem;
   display:flex; align-items:center; gap:.45rem;
   padding:.3rem .45rem;
-  background:rgba(5,4,3,.82);
-  border:1px solid rgba(199,148,61,.42);
+  background:rgba(3,3,7,.82);
+  border:1px solid rgba(var(--g1,199,148,61),.42);
   border-radius:2px;
 }
 html #royaLibrary#royaLibrary .rl-mag-b{
   width:1.65rem; height:1.65rem; display:grid; place-items:center;
   font-family:var(--book); font-size:1.125rem; line-height:1;
-  color:var(--bone); background:none; border:1px solid rgba(199,148,61,.42);
+  color:var(--bone); background:none; border:1px solid rgba(var(--g1,199,148,61),.42);
   border-radius:2px; cursor:pointer; padding:0;
   transition:color .16s, border-color .16s;
 }
@@ -9941,7 +9942,7 @@ html #royaLibrary .rs-rows{
    room. */
 /* No card ground and no border, at ChewZ's asking. The row sits on the
    page itself: .lib, .rl-home and body are all rgb(0,0,0), measured, and
-   the handset lays rgba(11,9,6,.44) over that, which comes out #050403.
+   the handset lays rgba(7,7,13,.44) over that, which comes out #030307.
    So the plates are cut with their own edges faded to black — baked into
    the files rather than laid over them in CSS, which is what makes the
    blend exact and, as it happens, what lets the densest of them compress
@@ -9998,9 +9999,9 @@ html #royaLibrary .rs-title{ margin:0 0 .5rem }
 
    gap for the film strip, which is the one device that stacks. */
 html #royaLibrary .rs-dev{
-  --sv-mark:rgba(199,148,61,.6); --sv-hi:#e9d3a2;
-  --sv-soft:rgba(199,148,61,.45); --sv-faint:rgba(199,148,61,.32);
-  --sv-rule:rgba(199,148,61,.28);
+  --sv-mark:rgba(var(--g1,199,148,61),.6); --sv-hi:var(--h4,#e9d3a2);
+  --sv-soft:rgba(var(--g1,199,148,61),.45); --sv-faint:rgba(var(--g1,199,148,61),.32);
+  --sv-rule:rgba(var(--g1,199,148,61),.28);
   margin:0 0 1.0625rem; width:100%; min-width:0;
   display:flex; flex-direction:column; justify-content:center;
 }
@@ -10077,7 +10078,7 @@ html #royaLibrary .rs-ded img{
 html #royaLibrary .rs-ded-veil{
   position:absolute; inset:0;
   background:radial-gradient(ellipse at 50% 50%,
-    rgba(5,4,3,.82) 0%, rgba(5,4,3,.58) 48%, rgba(5,4,3,.28) 100%);
+    rgba(3,3,7,.82) 0%, rgba(3,3,7,.58) 48%, rgba(3,3,7,.28) 100%);
 }
 html #royaLibrary .rs-ded-in{
   position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
@@ -10176,7 +10177,7 @@ html #royaLibrary .ab-go-link{
   color:var(--t-num);
   background:none;
   border:0;
-  border-bottom:1px solid rgba(215,161,74,.5);
+  border-bottom:1px solid rgba(var(--g1,215,161,74),.5);
   padding:0 0 .06em;
   cursor:pointer;
   transition:color .16s, border-color .16s;
@@ -10218,7 +10219,7 @@ html #royaLibrary#royaLibrary .rs-max{
   width:1.9rem; height:1.9rem; display:grid; place-items:center;
   padding:0; cursor:pointer;
   color:var(--bone, #e9dfc9);
-  background:rgba(5,4,3,.58);
+  background:rgba(3,3,7,.58);
   border:1px solid rgba(233,223,201,.4);
   border-radius:2px;
   opacity:.34; transition:opacity .16s ease, color .16s ease, border-color .16s ease;
@@ -10229,10 +10230,10 @@ html #royaLibrary#royaLibrary .rs-max:hover,
 html #royaLibrary#royaLibrary .rs-max:focus-visible{ opacity:1 }
 html #royaLibrary#royaLibrary .rs-max:hover,
 html #royaLibrary#royaLibrary .rs-max:focus-visible{
-  color:var(--ochre, #c7943d); border-color:var(--ochre, #c7943d);
-  background:rgba(5,4,3,.82);
+  color:var(--ochre, var(--h1,#c7943d)); border-color:var(--ochre, var(--h1,#c7943d));
+  background:rgba(3,3,7,.82);
 }
-html #royaLibrary#royaLibrary .rs-max:focus-visible{ outline:1px solid var(--ochre, #c7943d); outline-offset:2px }
+html #royaLibrary#royaLibrary .rs-max:focus-visible{ outline:1px solid var(--ochre, var(--h1,#c7943d)); outline-offset:2px }
 
 /* ── the screen it opens ──
    Appended to <body>, not to the section, so nothing the Library sets on
@@ -10253,7 +10254,7 @@ html #royaLibrary#royaLibrary .rs-max:focus-visible{ outline:1px solid var(--och
      A definite track is what max-height:100% can resolve against. */
   grid-template-rows:minmax(0, 1fr); grid-template-columns:minmax(0, 1fr);
   padding:clamp(.75rem, 3vw, 2.5rem);
-  background:rgba(3,2,2,.97);
+  background:rgba(2,2,6,.97);
   overscroll-behavior:contain;
   animation:rs-full-in .16s ease-out;
 }
@@ -10271,13 +10272,13 @@ html #royaLibrary#royaLibrary .rs-max:focus-visible{ outline:1px solid var(--och
   width:2.4rem; height:2.4rem; display:grid; place-items:center;
   padding:0; cursor:pointer;
   color:#e9dfc9;
-  background:rgba(5,4,3,.72);
+  background:rgba(3,3,7,.72);
   border:1px solid rgba(233,223,201,.4);
   border-radius:2px;
 }
 .rs-full-x svg{ width:1rem; height:1rem; display:block }
-.rs-full-x:hover{ color:#c7943d; border-color:#c7943d; background:rgba(5,4,3,.9) }
-.rs-full-x:focus-visible{ outline:1px solid #c7943d; outline-offset:2px }
+.rs-full-x:hover{ color:var(--h1,#c7943d); border-color:var(--h1,#c7943d); background:rgba(3,3,7,.9) }
+.rs-full-x:focus-visible{ outline:1px solid var(--h1,#c7943d); outline-offset:2px }
 
 /* The page behind must not scroll under the picture. */
 html.rs-full-open, html.rs-full-open body{ overflow:hidden }
@@ -10410,16 +10411,16 @@ html #royaLibrary#royaLibrary .ab-dial-t .hint{
 
 html #royaLibrary#royaLibrary .ab-dial-t{
   position:relative; display:inline-block; cursor:help;
-  border-bottom:1px dotted rgba(199,148,61,.5);
+  border-bottom:1px dotted rgba(var(--g1,199,148,61),.5);
   padding-bottom:.04em;
   transition:border-color .16s, color .16s;
 }
 html #royaLibrary#royaLibrary .ab-dial-t:hover,
 html #royaLibrary#royaLibrary .ab-dial-t:focus-visible{
-  border-bottom-color:var(--ochre, #c7943d);
+  border-bottom-color:var(--ochre, var(--h1,#c7943d));
 }
 html #royaLibrary#royaLibrary .ab-dial-t:focus-visible{
-  outline:1px solid var(--ochre, #c7943d); outline-offset:4px;
+  outline:1px solid var(--ochre, var(--h1,#c7943d)); outline-offset:4px;
 }
 /* The generated sheet names its triggers one by one — .ab-t, .keyed-l,
    .dial-n — so this one has to be named too. */
@@ -10436,7 +10437,7 @@ html #royaLibrary#royaLibrary .hint .hint-lead{
 html #royaLibrary#royaLibrary .hint .hint-scale{
   display:flex; flex-wrap:wrap; gap:.3rem 1.1rem;
   margin-top:.6rem; padding-top:.55rem;
-  border-top:1px solid rgba(199,148,61,.26);
+  border-top:1px solid rgba(var(--g1,199,148,61),.26);
 }
 html #royaLibrary#royaLibrary .hint .hint-step{
   display:flex; align-items:baseline; gap:.4rem; min-width:0;
@@ -10447,7 +10448,7 @@ html #royaLibrary#royaLibrary .hint .hint-step{
 html #royaLibrary#royaLibrary .hint .hint-step i{
   flex:0 0 auto; font-style:normal; font-weight:600;
   font-size:.625rem; letter-spacing:.1em;
-  color:var(--ochre, #c7943d);
+  color:var(--ochre, var(--h1,#c7943d));
   font-variant-numeric:tabular-nums;
 }
 
@@ -10697,7 +10698,7 @@ html:root[data-mcond="1"] #royaLibrary#royaLibrary .mob-reach svg{ width:1rem; h
 .letter[hidden]{ display:none }
 .letter-scrim{
   position:absolute; inset:0;
-  background:rgba(3,2,2,.78);
+  background:rgba(2,2,6,.78);
   opacity:0; transition:opacity .3s ease;
 }
 .letter.is-open .letter-scrim{ opacity:1 }
@@ -10707,11 +10708,11 @@ body.letter-on{ overflow:hidden }
   position:relative; width:100%; max-width:34rem;
   max-height:calc(100dvh - 1rem); max-height:calc(100vh - 1rem);
   overflow-y:auto; -webkit-overflow-scrolling:touch;
-  color:#2a2217;
+  color:#1a1a28;
   background-color:#e6dcc4;
   background-image:
     radial-gradient(ellipse at 20% 0%, rgba(255,250,236,.55), transparent 55%),
-    radial-gradient(ellipse at 100% 100%, rgba(120,92,48,.14), transparent 60%),
+    radial-gradient(ellipse at 100% 100%, rgba(var(--g3,120,92,48),.14), transparent 60%),
     repeating-linear-gradient(0deg, rgba(60,44,20,.028) 0 1px, transparent 1px 3px);
   border:1px solid rgba(60,44,20,.22);
   border-bottom:0;
@@ -10748,7 +10749,7 @@ body.letter-on{ overflow:hidden }
   cursor:pointer; transition:color .2s, border-color .2s;
 }
 .letter-x svg{ width:.85rem; height:.85rem }
-.letter-x:hover, .letter-x:focus-visible{ color:#2a2217; border-color:#2a2217 }
+.letter-x:hover, .letter-x:focus-visible{ color:#1a1a28; border-color:#1a1a28 }
 
 /* the ears, cut from the one plate the repo carries — the same crop the
    Library's phone header uses — inked down for paper */
@@ -10762,11 +10763,11 @@ body.letter-on{ overflow:hidden }
   margin:0; text-align:center;
   font-family:var(--display); font-weight:300; font-style:italic;
   font-size:clamp(1.35rem, 4.6vw, 1.7rem); letter-spacing:.01em; line-height:1.15;
-  color:#2a2217;
+  color:#1a1a28;
 }
 .letter-rule{
   width:5.5rem; margin:.75rem auto 1.1rem; border:0;
-  border-top:1px solid rgba(158,118,52,.9);
+  border-top:1px solid rgba(var(--g3,158,118,52),.9);
 }
 
 .letter-line{
@@ -10777,12 +10778,12 @@ body.letter-on{ overflow:hidden }
 .letter-line input, .letter-body textarea{
   --fs:1rem; --lh:1.45;
   width:100%; min-width:0; padding:.25rem 0; margin:0;
-  font-family:var(--serif-read); font-size:var(--fs); line-height:var(--lh); color:#2a2217;
+  font-family:var(--serif-read); font-size:var(--fs); line-height:var(--lh); color:#1a1a28;
   background:transparent; border:0; outline:0; border-radius:0;
   -webkit-appearance:none; appearance:none;
 }
 .letter-line input::placeholder, .letter-body textarea::placeholder{ color:#9e8f73; opacity:1; font-style:italic }
-.letter-line:focus-within{ border-bottom-color:rgba(158,118,52,.9) }
+.letter-line:focus-within{ border-bottom-color:rgba(var(--g3,158,118,52),.9) }
 
 .letter-body{ display:block; margin-top:.9rem }
 .letter-body textarea{
@@ -10820,14 +10821,14 @@ body.letter-on{ overflow:hidden }
 .letter-send{
   padding:.7rem 1.4rem; cursor:pointer;
   font-size:.6875rem; letter-spacing:.3em; text-indent:.3em;
-  color:#f1e9d6; background:#2a2217;
-  border:1px solid #2a2217; border-radius:2px;
+  color:#f1e9d6; background:#1a1a28;
+  border:1px solid #1a1a28; border-radius:2px;
   transition:background .2s, color .2s, box-shadow .2s;
 }
 .letter-send:hover, .letter-send:focus-visible{
-  background:#9e7634; border-color:#9e7634; box-shadow:0 8px 22px rgba(60,44,20,.3);
+  background:var(--h3,#9e7634); border-color:var(--h3,#9e7634); box-shadow:0 8px 22px rgba(60,44,20,.3);
 }
-.letter-send:focus-visible{ outline:1px solid #2a2217; outline-offset:3px }
+.letter-send:focus-visible{ outline:1px solid #1a1a28; outline-offset:3px }
 .letter-hint{
   font-family:var(--serif); font-style:italic; font-size:.9rem; color:#8a7250;
 }
@@ -10878,7 +10879,7 @@ body.letter-on{ overflow:hidden }
 .letter-wax{
   position:absolute; left:50%; top:3.3rem; width:1.9rem; height:1.9rem;
   margin:-.95rem 0 0 -.95rem; border-radius:50%;
-  background:radial-gradient(circle at 38% 34%, #d9ab62, #a46f2a 58%, #7d521a);
+  background:radial-gradient(circle at 38% 34%, var(--h2,#d9ab62), var(--h3,#a46f2a) 58%, #7d521a);
   box-shadow:0 2px 6px rgba(60,44,20,.45), inset 0 0 0 .3rem rgba(255,235,190,.08);
   transform:scale(0);
   animation:letter-wax .32s cubic-bezier(.2,1.4,.4,1) 1s both;
@@ -10898,20 +10899,20 @@ body.letter-on{ overflow:hidden }
 
 .letter-done{
   margin:0 auto; max-width:24rem;
-  font-family:var(--display); font-weight:300; font-size:1.2rem; line-height:1.35; color:#2a2217;
+  font-family:var(--display); font-weight:300; font-size:1.2rem; line-height:1.35; color:#1a1a28;
 }
 .letter-done i{ display:block; margin-top:.5rem; font-family:var(--serif); font-size:.95rem; color:#6b5a3c }
 .letter-again{
   margin-top:1.4rem; padding:.6rem 1.2rem; cursor:pointer;
   font-size:.625rem; letter-spacing:.28em; text-indent:.28em;
-  color:#2a2217; background:transparent; border:1px solid rgba(42,34,23,.5); border-radius:2px;
+  color:#1a1a28; background:transparent; border:1px solid rgba(26,26,40,.5); border-radius:2px;
   transition:border-color .2s, background .2s;
 }
-.letter-again:hover, .letter-again:focus-visible{ border-color:#2a2217; background:rgba(42,34,23,.06) }
+.letter-again:hover, .letter-again:focus-visible{ border-color:#1a1a28; background:rgba(26,26,40,.06) }
 
 /* On paper the page behind is light; the scrim goes a little deeper so
    the sheet still reads as lifted off it. */
-html[data-theme="light-off"] .letter-scrim{ background:rgba(20,16,10,.62) }
+html[data-theme="light-off"] .letter-scrim{ background:rgba(12,12,20,.62) }
 
 /* ══ The phone lockup: the mark alone ════════════════════════════
    CHEW Z no longer sits beside the ears in the phone bar. The
@@ -11070,14 +11071,14 @@ html #royaLibrary#royaLibrary .mob-name{ display:none }
 .rec-h1, #royaLibrary .rec-h1{
   font-family: "Cormorant Garamond", "EB Garamond", Georgia, serif; font-weight: 400;
   font-size: clamp(2.4rem, 5.2vw, 3.9rem); line-height: 1.05; letter-spacing: 0.01em;
-  margin: 0 0 1.1rem; color: #e3c88e; text-wrap: balance;
+  margin: 0 0 1.1rem; color: var(--h4,#e3c88e); text-wrap: balance;
 }
 .rec-lede, #royaLibrary .rec-lede{
   font-family: "EB Garamond", Georgia, "Times New Roman", serif; font-weight: 400;
   font-size: 1.5rem; line-height: 1.48;
   color: var(--bone, #ddd2bf); margin: 0 auto 0.9rem; max-width: 78ch; text-wrap: pretty;
 }
-.rec-lede em, #royaLibrary .rec-lede em{ font-style: italic; color: #e3c88e; }
+.rec-lede em, #royaLibrary .rec-lede em{ font-style: italic; color: var(--h4,#e3c88e); }
 .rec-lede-2, #royaLibrary .rec-lede-2{
   font-family: "Spectral", "EB Garamond", Georgia, serif; font-weight: 300; font-style: normal;
   font-size: 1.1rem; line-height: 1.5; color: var(--faded); max-width: 66ch; margin-bottom: 0;
@@ -11158,7 +11159,7 @@ body.rec-on .to-top { display: none !important; }
   opacity: 0; transition: opacity 0.3s ease;
   /* restated at this specificity because the Library's own button
      reset (#royaLibrary button) otherwise strips the disc and the ring */
-  background: rgba(11, 9, 7, 0.3); border: 1px solid rgba(233, 223, 201, 0.22);
+  background: rgba(7,7,13, 0.3); border: 1px solid rgba(233, 223, 201, 0.22);
   border-radius: 50%; color: var(--parchment);
 }
 /* present but quiet; it comes up under the cursor */
@@ -11184,7 +11185,7 @@ body.rec-on .to-top { display: none !important; }
   
   content: ""; position: absolute; left: 50%; top: 8%; width: 46rem; height: 70%;
   transform: translateX(-50%); pointer-events: none;
-  background: radial-gradient(ellipse at 50% 55%, rgba(216,166,95,0.13), transparent 62%);
+  background: radial-gradient(ellipse at 50% 55%, rgba(var(--g2,216,166,95),0.13), transparent 62%);
 }
 .rec-shelf, #royaLibrary .rec-shelf{
   display: flex; align-items: flex-end; gap: 1.4rem; width: max-content;
@@ -11205,7 +11206,7 @@ body.rec-on .to-top { display: none !important; }
   opacity: 1; transform: scale(1); filter: none;
 }
 .rec-item[aria-selected="true"] .rec-item-art img, #royaLibrary .rec-item[aria-selected="true"] .rec-item-art img{
-  filter: drop-shadow(0 18px 30px rgba(0,0,0,0.6)) drop-shadow(0 0 34px rgba(216,166,95,0.14));
+  filter: drop-shadow(0 18px 30px rgba(0,0,0,0.6)) drop-shadow(0 0 34px rgba(var(--g2,216,166,95),0.14));
 }
 .rec-item:focus-visible, #royaLibrary .rec-item:focus-visible{ outline: 2px solid var(--ember-lit); outline-offset: 6px; }
 .rec-item-art, #royaLibrary .rec-item-art{ display: block; width: 100%; aspect-ratio: 3 / 2; }
@@ -11322,14 +11323,14 @@ body.rec-on .to-top { display: none !important; }
   position: relative; display: inline-block;
   font-family: var(--sans); font-size: 0.56rem; font-weight: 500; letter-spacing: 0.2em;
   text-transform: uppercase; line-height: 1; color: var(--ember);
-  border: 1px solid rgba(216, 166, 95, 0.45); border-radius: 2px;
+  border: 1px solid rgba(var(--g2,216,166,95), 0.45); border-radius: 2px;
   padding: 0.22rem 0.24rem 0.16rem 0.32rem;
   transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 /* a fingertip-sized press area around a small tag */
 .rec-trk-ly::after, #royaLibrary .rec-trk-ly::after{ content: ""; position: absolute; inset: -0.7rem -0.45rem; }
 .rec-trk-ly:hover, #royaLibrary .rec-trk-ly:hover, .rec-trk.on .rec-trk-ly, #royaLibrary .rec-trk.on .rec-trk-ly{
-  color: var(--ember-lit); border-color: var(--ember-soft); background-color: rgba(216, 166, 95, 0.08);
+  color: var(--ember-lit); border-color: var(--ember-soft); background-color: rgba(var(--g2,216,166,95), 0.08);
 }
 .rec-trk-sh, .rec-trk-dl, .rec-trk-add, #royaLibrary .rec-trk-sh, #royaLibrary .rec-trk-dl, #royaLibrary .rec-trk-add{
   appearance: none; background: none; border: 0; padding: 0.2rem; cursor: pointer;
@@ -11346,7 +11347,7 @@ body.rec-on .to-top { display: none !important; }
   color: var(--parchment); transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 .rec-trk-add:hover, #royaLibrary .rec-trk-add:hover{ border-color: var(--ember-soft); }
-.rec-trk-add.queued, #royaLibrary .rec-trk-add.queued{ border-color: var(--ember-soft); background: rgba(216, 166, 95, 0.08); }
+.rec-trk-add.queued, #royaLibrary .rec-trk-add.queued{ border-color: var(--ember-soft); background: rgba(var(--g2,216,166,95), 0.08); }
 .rec-trk-add svg, #royaLibrary .rec-trk-add svg{ width: 15px; height: 15px; }
 .rec-trk-sh, #royaLibrary .rec-trk-sh{ width: 2.2rem; height: 2.2rem; padding: 0; }
 .rec-trk-sh svg, #royaLibrary .rec-trk-sh svg{ width: 16px; height: 16px; }
@@ -11419,7 +11420,7 @@ body.rec-on .to-top { display: none !important; }
 /* ── Up next ─────────────────────────────────────────────── */
 .rec-dock-q, #royaLibrary .rec-dock-q{ position: relative; }
 .rec-dock-q.has, #royaLibrary .rec-dock-q.has{ border-color: var(--ember-soft); color: var(--ember); }
-.rec-dock-q[aria-expanded="true"], #royaLibrary .rec-dock-q[aria-expanded="true"]{ background: rgba(216, 166, 95, 0.12); border-color: var(--ember); color: var(--ember-lit); }
+.rec-dock-q[aria-expanded="true"], #royaLibrary .rec-dock-q[aria-expanded="true"]{ background: rgba(var(--g2,216,166,95), 0.12); border-color: var(--ember); color: var(--ember-lit); }
 .rec-q-n, #royaLibrary .rec-q-n{
   position: absolute; top: -0.3rem; right: -0.3rem; min-width: 1rem; height: 1rem; padding: 0 0.28rem;
   border-radius: 0.5rem; background: var(--ember); color: var(--night);
@@ -11446,7 +11447,7 @@ body.rec-on .to-top { display: none !important; }
 .rec-mode svg, #royaLibrary .rec-mode svg{ width: 12px; height: 12px; }
 .rec-mode span, #royaLibrary .rec-mode span{ font: inherit; letter-spacing: inherit; color: inherit; }
 .rec-mode:hover, #royaLibrary .rec-mode:hover{ color: var(--ember-lit); border-color: var(--ember-soft); }
-.rec-mode.on, #royaLibrary .rec-mode.on{ color: var(--ember); border-color: var(--ember-soft); background: rgba(216, 166, 95, 0.08); }
+.rec-mode.on, #royaLibrary .rec-mode.on{ color: var(--ember); border-color: var(--ember-soft); background: rgba(var(--g2,216,166,95), 0.08); }
 .rec-mode-1, #royaLibrary .rec-mode-1{ font-size: 0.5rem; margin-left: -0.15rem; font-style: normal; }
 .rec-q-head b, #royaLibrary .rec-q-head b{ font-family: var(--sans); font-weight: 600; font-size: 0.62rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ember); }
 .rec-q-head span, #royaLibrary .rec-q-head span{ font-family: var(--sans); font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--faded); }
@@ -11493,12 +11494,12 @@ body.rec-on .to-top { display: none !important; }
   flex: none; margin-right: 0.6rem; gap: 0.35rem; border-radius: 999px;
   padding: 0.32rem 0.7rem 0.32rem 0.58rem; font-size: 0.55rem;
   border-color: var(--ember-soft); color: var(--ember);
-  background: rgba(216, 166, 95, 0.08); letter-spacing: 0.2em;
+  background: rgba(var(--g2,216,166,95), 0.08); letter-spacing: 0.2em;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .rec-dock-lyr svg, #royaLibrary .rec-dock-lyr svg{ width: 11px; height: 11px; }
 .rec-dock-lyr:hover, #royaLibrary .rec-dock-lyr:hover{
-  background: rgba(216, 166, 95, 0.18); border-color: var(--ember); color: var(--ember-lit);
+  background: rgba(var(--g2,216,166,95), 0.18); border-color: var(--ember); color: var(--ember-lit);
 }
 .rec-tbtn[data-act="fwd"] svg, #royaLibrary .rec-tbtn[data-act="fwd"] svg{ width: 18px; height: 18px; }
 .rec-tbtn svg, #royaLibrary .rec-tbtn svg{ width: 12px; height: 12px; }
@@ -11866,7 +11867,7 @@ html #royaLibrary .mob-sec .ab-notes-flow .ab-note--long:first-child{
     content: ""; position: absolute; inset: -0.75rem -0.4rem; }
   .rec-dock-lyr:hover, #royaLibrary .rec-dock-lyr:hover,
   .rec-dock-lyr:active, #royaLibrary .rec-dock-lyr:active{
-    background: rgba(216, 166, 95, 0.12); }
+    background: rgba(var(--g2,216,166,95), 0.12); }
 }
 
 /* ── the Songs introduction on a phone: margin to margin ──
@@ -11934,10 +11935,10 @@ html #royaLibrary .mob-sec .ab-notes-flow .ab-note--long:first-child{
   height: 2.6rem; padding: 0 1.15rem; gap: 0.5rem; justify-content: center;
   border-radius: 999px; font-family: "DM Sans", var(--sans); font-weight: 500;
   font-size: 0.84rem; letter-spacing: 0; text-transform: none;
-  background: rgba(216, 166, 95, 0.16); border: 1px solid rgba(216, 166, 95, 0.5); color: var(--ember-lit);
+  background: rgba(var(--g2,216,166,95), 0.16); border: 1px solid rgba(var(--g2,216,166,95), 0.5); color: var(--ember-lit);
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
-.rec-btn:hover, #royaLibrary .rec-btn:hover{ background: rgba(216, 166, 95, 0.26); border-color: var(--ember-soft); color: var(--ember-lit); }
+.rec-btn:hover, #royaLibrary .rec-btn:hover{ background: rgba(var(--g2,216,166,95), 0.26); border-color: var(--ember-soft); color: var(--ember-lit); }
 .rec-btn.ghost, #royaLibrary .rec-btn.ghost{ background: rgba(255, 255, 255, 0.04); border-color: rgba(239, 230, 214, 0.16); color: var(--parchment); }
 .rec-btn.ghost:hover, #royaLibrary .rec-btn.ghost:hover{ background: rgba(255, 255, 255, 0.07); border-color: var(--ember-soft); color: var(--ember-lit); }
 .rec-btn svg, #royaLibrary .rec-btn svg{ width: 15px; height: 15px; }
@@ -12016,12 +12017,12 @@ body:not(.rec-dock-on) .rec-th-body, body:not(.rec-dock-on) #royaLibrary .rec-th
 html #royaLibrary .rs-cta{
   gap:.75em; min-height:2.9rem; padding:0 1.6rem;
   font-size:.72rem; letter-spacing:.18em;
-  color:#17110a; background:#9c7d52; border:1px solid #9c7d52; border-radius:3px;
+  color:#0e0e17; background:var(--h3,#9c7d52); border:1px solid var(--h3,#9c7d52); border-radius:3px;
   transition:background-color .2s, border-color .2s;
 }
 html #royaLibrary .rs-cta span{ transition:transform .2s }
 html #royaLibrary .rs-cta:hover,
-html #royaLibrary .rs-cta:focus-visible{ color:#17110a; background:#ad8d60; border-color:#ad8d60 }
+html #royaLibrary .rs-cta:focus-visible{ color:#0e0e17; background:var(--h3,#ad8d60); border-color:var(--h3,#ad8d60) }
 html #royaLibrary .rs-cta:hover span{ transform:translateX(3px) }
 @media (prefers-reduced-motion: reduce){ html #royaLibrary .rs-cta span{ transition:none } }
 /* a little narrower (21:41): less side padding on desktop; on a phone it no
