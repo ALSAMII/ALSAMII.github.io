@@ -1,5 +1,8 @@
 /* ============================================================
-   Version 8 · last updated 2026-12-25 20:04 PST — desktop Songs: each album's title with Play album and Share beside it, the cover line under it, the album's story running wider
+   Version 11 · last updated 2026-12-25 20:19 PST — About's recommended books and series in white and grey; larger Listen / Song pills and reading time; Start the series a slim gold-outlined pill
+   Before: Version 10 · last updated 2026-12-25 20:16 PST — About: more room around the introduction film's bar (desktop), no rule under "130 stories"; Read the story in the same white as Listen
+   Before: Version 9 · last updated 2026-12-25 20:08 PST — phone: the Roya emblem a little larger while the header is folded on scroll
+   Before: Version 8 · last updated 2026-12-25 20:04 PST — desktop Songs: each album's title with Play album and Share beside it, the cover line under it, the album's story running wider
    Before: Version 7 · last updated 2026-12-25 19:45 PST — desktop About tighter: less space between its parts, shorter rows in Pick a mood and Start a series, the series pictures a little narrower
    Before: Version 6 · last updated 2026-12-25 19:29 PST — desktop: the page at 90% so more fits on a screen (the reader keeps its full size), the tabs nearer the sky, the book and series explanations a touch larger; the Library and Listening Room lettering in white and grey
    Before: Version 5 · last updated 2026-12-25 18:22 PST — the open tab's box only a hint: a faint fill and a soft border in its section's colour
@@ -25,7 +28,7 @@
    file out and every colour falls back to the old gold.
      g1/h1  the main accent        g2/h2  the warm accent (candlelight)
      g3/h3  the muted accent       g4/h4  the light accent (titles, hover)
-   Served as assets/sky/sky.css?v=8
+   Served as assets/sky/sky.css?v=11
    ============================================================ */
 
 /* ── the palette: bands, borders, text; a light and a muted step ── */
@@ -726,3 +729,40 @@ html #royaLibrary#royaLibrary nav [data-view][aria-current="true"]{
   html #royaLibrary#royaLibrary .rec-pane-translit + .rec-pane-cover{margin-top:.35rem!important}
   html #royaLibrary#royaLibrary .rec-pane-syn{max-width:min(100%,76rem)!important}
 }
+
+/* ══ v13 (phone): while the header is folded on scroll, the Roya emblem
+   stays a little larger (it was 1.95rem / 1.63rem) ══ */
+html:root[data-mcond="1"] #royaLibrary#royaLibrary .mob-word{height:2.45rem!important}
+html:root[data-mcond="1"] #royaLibrary#royaLibrary .mob-ears{height:2.05rem!important}
+
+/* ══ v14: About — breathing room around the introduction film's bar
+   (desktop), no rule under "130 stories"; Read the story lettered in the
+   same white as Listen ══ */
+@media (min-width:46.01rem){
+  html #royaLibrary#royaLibrary .abt > .rvi{margin-top:1.8rem!important;margin-bottom:2.4rem!important}
+}
+html #royaLibrary#royaLibrary .abt .abp-side::after{display:none!important}
+html #royaLibrary#royaLibrary :is(.rl-feat-read,.bcard-read),
+html #royaLibrary#royaLibrary :is(.rl-feat-read,.bcard-read) *{color:#E6E0D4!important}
+
+/* ══ v15: About's recommended books and series — lettering in white and
+   grey instead of the stage's blue-violet; larger Listen / Song pills and
+   reading time; Start the series as a slim pill in dawn gold ══ */
+html #royaLibrary#royaLibrary :is(.ab-head b,.ab-dot,.ab-name .bm-fa,.ab-sc,.rs-eyebrow,.rs-fa){color:#A29C91!important}
+html #royaLibrary#royaLibrary :is(.ab-gh-t h3,.ab-dial-t,.rs-en,.rs-title button,.ab-mark b){color:#E6E0D4!important}
+html #royaLibrary#royaLibrary .rs-meta{color:#A29C91!important}
+/* the reading time, a step larger, in grey */
+html #royaLibrary#royaLibrary .ab-time{color:#A29C91!important;font-size:.72rem!important;
+  display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .5rem}
+html #royaLibrary#royaLibrary .ab-time .ab-lsn-rule{border-color:rgba(230,224,212,.2)!important;color:rgba(230,224,212,.2)!important}
+/* Listen / Song pills, a size up */
+html #royaLibrary#royaLibrary .ab-time .ab-lsn{font-size:.7rem!important;padding:.32rem .85rem .28rem .8rem!important;
+  border-color:rgba(230,224,212,.24)!important;color:#E6E0D4!important;background:rgba(230,224,212,.04)!important}
+html #royaLibrary#royaLibrary .ab-time .ab-lsn svg{width:.85rem!important;height:.85rem!important}
+/* Start the series: a slim, rounded pill outlined in dawn gold */
+html #royaLibrary#royaLibrary .rs-cta{background:transparent!important;border:1px solid rgba(197,164,120,.55)!important;
+  border-radius:999px!important;color:#EDE3CF!important;padding:.62rem 1.45rem .58rem!important;
+  transition:background-color .25s ease,border-color .25s ease,color .25s ease}
+html #royaLibrary#royaLibrary .rs-cta *{color:#C5A478!important}
+html #royaLibrary#royaLibrary .rs-cta:hover,
+html #royaLibrary#royaLibrary .rs-cta:focus-visible{background:rgba(197,164,120,.10)!important;border-color:rgba(197,164,120,.85)!important;color:#F6EFE3!important}
