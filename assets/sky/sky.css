@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 25 · last updated 2026-12-26 07:46 PST — Songs: English song titles in spaced capitals (list, sound bar and phone pill), numbers 01, 02…; Persian titles a little smaller
+   Version 26 · last updated 2026-12-26 07:57 PST — phone Listening Room: Listen and Song stacked (icon, word, running time) so they fit beside the picture; phone Notes fit on one screen; Songs intro film nearer the line above
+   Before: Version 25 · last updated 2026-12-26 07:46 PST — Songs: English song titles in spaced capitals (list, sound bar and phone pill), numbers 01, 02…; Persian titles a little smaller
    Before: Version 24 · last updated 2026-12-26 07:38 PST — Songs: opening line centred, more room above the Dark reggae line and the introduction film
    Before: Version 23 · last updated 2026-12-26 07:30 PST — Door / Room / Key and the mood headings: explanations as a solid pop-up card with a pointer, above everything, open only on hover or tap
    Before: Version 22 · last updated 2026-12-26 07:20 PST — desktop: Listening Room book title and explanation larger; every line in Notes larger
@@ -42,7 +43,7 @@
    file out and every colour falls back to the old gold.
      g1/h1  the main accent        g2/h2  the warm accent (candlelight)
      g3/h3  the muted accent       g4/h4  the light accent (titles, hover)
-   Served as assets/sky/sky.css?v=25
+   Served as assets/sky/sky.css?v=26
    ============================================================ */
 
 /* ── the palette: bands, borders, text; a light and a muted step ── */
@@ -1112,10 +1113,10 @@ html #royaLibrary#royaLibrary .ab-t .hint{top:calc(100% + .9rem)!important}
 html #royaLibrary#royaLibrary .rec-head .rec-lede{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
 html #royaLibrary#royaLibrary .rec-head .rec-lede:not(.rec-lede-2){margin-bottom:1.25rem!important}
 html #royaLibrary#royaLibrary .rec-head .rec-lede-2{margin-bottom:0!important}
-html #royaLibrary#royaLibrary .rec-head > .rvi-sec{margin-top:2.2rem!important}
+html #royaLibrary#royaLibrary .rec-head > .rvi-sec{margin-top:1.15rem!important}
 @media (max-width:46rem){
   html #royaLibrary#royaLibrary .rec-head .rec-lede:not(.rec-lede-2){margin-bottom:1rem!important}
-  html #royaLibrary#royaLibrary .rec-head > .rvi-sec{margin-top:1.7rem!important}
+  html #royaLibrary#royaLibrary .rec-head > .rvi-sec{margin-top:1rem!important}
 }
 
 /* v28 — Songs: English song titles in spaced capitals (Jost), in the album
@@ -1139,3 +1140,28 @@ html body #recDock .rec-dock-ttl.fa,html #royaLibrary#royaLibrary .rec-dock-ttl.
 /* the phone's round sound bar (#recPill) follows suit */
 html body #recPill .rpill-ttl:not(.fa){font-family:Jost,"DM Sans",sans-serif!important;font-weight:400!important;text-transform:uppercase!important;letter-spacing:.15em!important;font-size:.82rem!important;line-height:1.35!important}
 html body #recPill .rpill-ttl.fa{font-size:1.02rem!important}
+
+/* v29 — phone Listening Room: Listen and Song beside the picture, each one
+   stacked (icon, word, running time) so they fit the narrow column */
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .lst-info .lr-lsn{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
+    align-items:center!important;gap:1.15rem!important;width:100%!important;transform:translateY(-1.4rem)!important}
+  html #royaLibrary#royaLibrary .lst-info .ab-lsn:is(.lr-listen,.lr-song){flex-direction:column!important;padding:0!important;gap:.4rem!important;
+    border:0!important;text-align:center}
+  html #royaLibrary#royaLibrary .lst-info .ab-lsn:is(.lr-listen,.lr-song) svg{width:1.35rem!important;height:1.35rem!important}
+  html #royaLibrary#royaLibrary .lst-info .ab-lsn:is(.lr-listen,.lr-song) b{font-size:.64rem!important;letter-spacing:.18em!important;margin-right:-.18em!important}
+  html #royaLibrary#royaLibrary .lst-info .lr-listen .lr-pill-sep{display:none!important}
+  html #royaLibrary#royaLibrary .lst-info .lr-listen b.lr-pill-run{font-size:.6rem!important;font-weight:400!important;letter-spacing:.12em!important;color:#A29C91!important;margin-top:-.15rem!important}
+  html #royaLibrary#royaLibrary .lst-info .lr-listen b.lr-pill-run i{color:inherit!important}
+  html #royaLibrary#royaLibrary .lst-info .lst-sharetxt{transform:translateY(4.2rem)!important;font-size:.95rem!important}
+}
+
+/* v30 — phone Notes: the whole note fits on one screen, opening line to
+   signature — slightly smaller type, tighter spacing, lighter rules */
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note{font-size:.93rem!important;line-height:1.42!important;margin:0 0 .5rem!important;letter-spacing:.005em!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--long:first-child{font-size:1.08rem!important;line-height:1.3!important;margin-bottom:.6rem!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--short{font-size:1.12rem!important;line-height:1.3!important;margin:.15rem 0 .5rem!important;padding:.4rem 0!important}
+  html #royaLibrary#royaLibrary .ab-sig{font-size:1.2rem!important;margin-top:.2rem!important;line-height:1.2!important}
+  html #royaLibrary#royaLibrary .mob-sec:has(.ab-notes-flow){padding-top:.6rem!important;padding-bottom:.4rem!important}
+}
