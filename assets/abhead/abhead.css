@@ -1,5 +1,6 @@
 /* ══════════════ ABOUT — "THE STORIES" PANEL ══════════════
-   Version 9 · last updated 2026-12-03 06:46 PST — Door / Room / Key names in the buttons'
+   Version 10 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black
+   Before: Version 9 · last updated 2026-12-03 06:46 PST — Door / Room / Key names in the buttons'
    style (Marcellus, title case, light gold) and larger
    Before: Version 8 · 2026-12-02 21:40 PST — desktop: Library / Listen / Albums as one
    bronze band; phone: more space between the parts, button text a step larger.
@@ -12,7 +13,7 @@
    (chosen 2026-12-02), with its buttons framed as outlined pills, and on
    desktop spacing S2, centred columns; the other treatments
    (?abp=1,3,4) and spacings (?abs=1,3) are kept for previewing only
-   Served as assets/abhead/abhead.css?v=9 — keep the two numbers equal.
+   Served as assets/abhead/abhead.css?v=10 — keep the two numbers equal.
    Before: Version 3 · 14:58 PST — two parts, desktop a size larger;
    Version 2 · 14:25; Version 1 · 12:38 PST
    See abhead.js. Every rule keys on a class the script adds, so without
@@ -22,7 +23,7 @@
    candle gold, so it sits back into the black instead of glaring.
    ──────────────────────────────────────────────────────────────────── */
 #royaLibrary .ab-note.abh-done{ display:none; }
-#royaLibrary .abp{ --abp-gold:#a88350; --abp-gold-soft:rgba(168,131,80,.16); --abp-ink:#e9dcc4;
+#royaLibrary .abp{ --abp-gold:var(--h3,#a88350); --abp-gold-soft:rgba(var(--g3,168,131,80),.16); --abp-ink:#e9dcc4;
   margin:0 0 2.2rem; }
 #royaLibrary .abp-over{ display:block; font-family:var(--cond); font-weight:600; font-size:.8rem;
   letter-spacing:.24em; text-transform:uppercase; color:var(--ochre); margin:0 0 .9rem; }
@@ -42,14 +43,14 @@ html #royaLibrary#royaLibrary .ab-terms.abp-terms{ margin:0 0 1.5rem; }
   column-gap:.9rem; align-items:center; align-content:start; text-align:left; padding:0; }
 #royaLibrary .ab-terms.abp-terms .ab-ic{ grid-row:1 / 3; margin:0; width:2.2rem; height:2.2rem; color:var(--abp-gold); }
 #royaLibrary .ab-terms.abp-terms .ab-t{ justify-self:start; font-size:.92rem; color:var(--abp-gold);
-  border-bottom-color:rgba(168,131,80,.55); }
+  border-bottom-color:rgba(var(--g3,168,131,80),.55); }
 #royaLibrary .ab-terms.abp-terms .ab-d{ margin-top:.4rem; font-size:1.08rem; line-height:1.3; text-wrap:balance; }
 
 /* the three ways in */
 #royaLibrary .abp-ways{ display:flex; flex-wrap:wrap; gap:.6rem; }
 #royaLibrary .abp-go{ appearance:none; background:none; border:0; margin:0; font:inherit; cursor:pointer;
   display:inline-flex; align-items:center; gap:.65rem; padding:.55rem 1.2rem .55rem 1rem; border-radius:999px;
-  color:var(--gold-lt, #e3b56d); text-align:left; transition:background-color .2s ease, border-color .2s ease; }
+  color:var(--gold-lt, var(--h2,#e3b56d)); text-align:left; transition:background-color .2s ease, border-color .2s ease; }
 #royaLibrary .abp-go:focus-visible{ outline:1px solid var(--abp-gold); outline-offset:2px; }
 #royaLibrary .abp-ic{ width:1.1rem; height:1.1rem; fill:none; stroke:var(--abp-gold); stroke-width:1.4;
   stroke-linecap:round; stroke-linejoin:round; flex:none; }
@@ -58,38 +59,38 @@ html #royaLibrary#royaLibrary .ab-terms.abp-terms{ margin:0 0 1.5rem; }
 #royaLibrary .abp-note{ font-family:var(--book); font-size:.85rem; line-height:1.15; color:var(--dust, #a39a88); white-space:nowrap; }
 
 /* ── 1 · Soft panel: a warm tinted card, the 124 in a deeper tone ── */
-#royaLibrary .abp[data-v="1"] .abp-panel{ background:#14110c; border-radius:18px; overflow:hidden; }
-#royaLibrary .abp[data-v="1"] .abp-side{ background:#1a160f; padding:1.8rem 2.2rem; }
+#royaLibrary .abp[data-v="1"] .abp-panel{ background:#0c0c14; border-radius:18px; overflow:hidden; }
+#royaLibrary .abp[data-v="1"] .abp-side{ background:#10101a; padding:1.8rem 2.2rem; }
 #royaLibrary .abp[data-v="1"] .abp-main{ padding:1.6rem 2rem; }
 #royaLibrary .abp[data-v="1"] .abp-go{ background:var(--abp-gold-soft); }
-#royaLibrary .abp[data-v="1"] .abp-go:hover{ background:rgba(168,131,80,.26); }
+#royaLibrary .abp[data-v="1"] .abp-go:hover{ background:rgba(var(--g3,168,131,80),.26); }
 
 /* ── 2 · Candle glow: no box; a soft glow behind the 124; underlined links ── */
 #royaLibrary .abp[data-v="2"] .abp-panel{ gap:2.4rem; align-items:center; }
 #royaLibrary .abp[data-v="2"] .abp-side{ position:relative; width:9.5rem; height:9.5rem; }
 #royaLibrary .abp[data-v="2"] .abp-side::before{ content:""; position:absolute; inset:0; border-radius:50%; z-index:0;
-  background:radial-gradient(circle, rgba(168,131,80,.2), rgba(168,131,80,.05) 45%, transparent 70%); }
+  background:radial-gradient(circle, rgba(var(--g3,168,131,80),.2), rgba(var(--g3,168,131,80),.05) 45%, transparent 70%); }
 #royaLibrary .abp[data-v="2"] .abp-side > *{ position:relative; }
 /* the three ways in framed as outlined pills (the gold bar's buttons) */
-#royaLibrary .abp[data-v="2"] .abp-go{ border:1px solid rgba(168,131,80,.38); }
-#royaLibrary .abp[data-v="2"] .abp-go:hover{ background:rgba(168,131,80,.1); border-color:rgba(168,131,80,.6); }
+#royaLibrary .abp[data-v="2"] .abp-go{ border:1px solid rgba(var(--g3,168,131,80),.38); }
+#royaLibrary .abp[data-v="2"] .abp-go:hover{ background:rgba(var(--g3,168,131,80),.1); border-color:rgba(var(--g3,168,131,80),.6); }
 
 /* ── 3 · The gold bar: one bronze rule at the left, like the Introduction block ── */
-#royaLibrary .abp[data-v="3"] .abp-panel{ border-left:2px solid rgba(168,131,80,.75); padding:.3rem 0 .3rem 2rem;
+#royaLibrary .abp[data-v="3"] .abp-panel{ border-left:2px solid rgba(var(--g3,168,131,80),.75); padding:.3rem 0 .3rem 2rem;
   gap:0 2.4rem; align-items:start; }
 #royaLibrary .abp[data-v="3"] .abp-side{ align-items:flex-start; justify-content:flex-start; padding-top:.2rem; }
-#royaLibrary .abp[data-v="3"] .abp-go{ border:1px solid rgba(168,131,80,.38); }
-#royaLibrary .abp[data-v="3"] .abp-go:hover{ background:rgba(168,131,80,.1); border-color:rgba(168,131,80,.6); }
+#royaLibrary .abp[data-v="3"] .abp-go{ border:1px solid rgba(var(--g3,168,131,80),.38); }
+#royaLibrary .abp[data-v="3"] .abp-go:hover{ background:rgba(var(--g3,168,131,80),.1); border-color:rgba(var(--g3,168,131,80),.6); }
 
 /* ── 4 · Bronze tab: the 124 on a dark bronze tab beside a dark panel ── */
-#royaLibrary .abp[data-v="4"] .abp-panel{ background:#0d0b08; border-radius:16px; overflow:hidden;
-  box-shadow:inset 0 0 0 1px rgba(168,131,80,.2); }
-#royaLibrary .abp[data-v="4"] .abp-side{ background:linear-gradient(160deg,#4a3820,#2c2214); padding:1.7rem 2.1rem; }
+#royaLibrary .abp[data-v="4"] .abp-panel{ background:#08080e; border-radius:16px; overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(var(--g3,168,131,80),.2); }
+#royaLibrary .abp[data-v="4"] .abp-side{ background:linear-gradient(160deg,#4a3820,#1b1b29); padding:1.7rem 2.1rem; }
 #royaLibrary .abp[data-v="4"] .abp-num{ color:#efe2c8; }
 #royaLibrary .abp[data-v="4"] .abp-unit{ color:#c9a774; }
 #royaLibrary .abp[data-v="4"] .abp-main{ padding:1.5rem 2rem; }
-#royaLibrary .abp[data-v="4"] .abp-go{ background:rgba(168,131,80,.12); border:1px solid rgba(168,131,80,.38); }
-#royaLibrary .abp[data-v="4"] .abp-go:hover{ background:rgba(168,131,80,.22); }
+#royaLibrary .abp[data-v="4"] .abp-go{ background:rgba(var(--g3,168,131,80),.12); border:1px solid rgba(var(--g3,168,131,80),.38); }
+#royaLibrary .abp[data-v="4"] .abp-go:hover{ background:rgba(var(--g3,168,131,80),.22); }
 
 /* ── phone ── */
 @media (max-width: 46rem){
@@ -150,7 +151,7 @@ html #royaLibrary#royaLibrary .abp[data-s="2"] .ab-terms.abp-terms{ margin-botto
 #royaLibrary .abp[data-s="3"] .abp-panel{ gap:3.2rem; }
 #royaLibrary .abp[data-s="3"] .abp-line{ margin-bottom:1.8rem; }
 html #royaLibrary#royaLibrary .abp[data-s="3"] .ab-terms.abp-terms{ margin-bottom:1.6rem; padding-bottom:1.6rem;
-  border-bottom:1px solid rgba(168,131,80,.18); }
+  border-bottom:1px solid rgba(var(--g3,168,131,80),.18); }
 #royaLibrary .abp[data-s="3"] .abp-ways{ display:flex; justify-content:space-between; gap:1rem; }
 }
 @media (min-width: 46.01rem){
@@ -221,9 +222,9 @@ html #royaLibrary#royaLibrary .abp[data-s="3"] .ab-terms.abp-terms{ margin-botto
   line-height:1.25; color:var(--bone, #efe6d6); }
 #royaLibrary .abp[data-v] .abp-side::before{ display:none; }
 #royaLibrary .abp[data-v] .abp-side::after{ content:""; position:absolute; left:50%; bottom:1rem;
-  width:3.5rem; height:1px; margin-left:-1.75rem; background:rgba(168,131,80,.6); }
+  width:3.5rem; height:1px; margin-left:-1.75rem; background:rgba(var(--g3,168,131,80),.6); }
 #royaLibrary .abp .abp-num{ font-family:inherit; font-size:1.35em; font-style:italic; font-weight:600;
-  color:#d9b98a; line-height:1; margin-right:.12em; }
+  color:var(--h4,#d9b98a); line-height:1; margin-right:.12em; }
 #royaLibrary .abp .abp-run, #royaLibrary .abp[data-v] .abp-run{ display:inline; font-family:inherit;
   font-size:inherit; line-height:inherit; color:inherit; margin:0; max-width:none; text-align:inherit; }
 #royaLibrary .abp .abp-run-em{ font-style:italic; color:var(--dust, #a39a88); }
@@ -238,34 +239,34 @@ html #royaLibrary#royaLibrary .abp[data-s="3"] .ab-terms.abp-terms{ margin-botto
 @media (min-width: 46.01rem){
   /* W1 — one bronze-tinted band under the three parts, three equal segments */
   #royaLibrary .abp[data-w="1"] .abp-ways{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:2.6rem;
-    background:rgba(168,131,80,.09); border:1px solid rgba(168,131,80,.35); border-radius:16px; overflow:hidden; }
+    background:rgba(var(--g3,168,131,80),.09); border:1px solid rgba(var(--g3,168,131,80),.35); border-radius:16px; overflow:hidden; }
   #royaLibrary .abp[data-w="1"] .abp-go{ border:0; border-radius:0; justify-content:center; gap:1rem; padding:1.3rem 1rem; }
-  #royaLibrary .abp[data-w="1"] .abp-go + .abp-go{ border-left:1px solid rgba(168,131,80,.3); }
-  #royaLibrary .abp[data-w="1"] .abp-go:hover{ background:rgba(168,131,80,.16); }
-  #royaLibrary .abp[data-w="1"] .abp-ic{ width:1.6rem; height:1.6rem; stroke:#d9b98a; }
+  #royaLibrary .abp[data-w="1"] .abp-go + .abp-go{ border-left:1px solid rgba(var(--g3,168,131,80),.3); }
+  #royaLibrary .abp[data-w="1"] .abp-go:hover{ background:rgba(var(--g3,168,131,80),.16); }
+  #royaLibrary .abp[data-w="1"] .abp-ic{ width:1.6rem; height:1.6rem; stroke:var(--h4,#d9b98a); }
   #royaLibrary .abp[data-w="1"] .abp-lab{ font-size:1.35rem; }
   #royaLibrary .abp[data-w="1"] .abp-note{ font-size:.98rem; }
 
   /* W2 — three cards: a round bronze badge with the icon, name, note and an arrow */
   #royaLibrary .abp[data-w="2"] .abp-ways{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; margin-top:2.6rem; }
   #royaLibrary .abp[data-w="2"] .abp-go{ flex-direction:column; justify-content:center; gap:.7rem; padding:1.6rem 1rem 1.4rem;
-    border-radius:18px; border:1px solid rgba(168,131,80,.3); text-align:center;
-    background:linear-gradient(180deg,rgba(168,131,80,.14),rgba(168,131,80,.03)); transition:transform .2s ease, border-color .2s ease; }
-  #royaLibrary .abp[data-w="2"] .abp-go:hover{ transform:translateY(-3px); border-color:rgba(217,185,138,.6); }
+    border-radius:18px; border:1px solid rgba(var(--g3,168,131,80),.3); text-align:center;
+    background:linear-gradient(180deg,rgba(var(--g3,168,131,80),.14),rgba(var(--g3,168,131,80),.03)); transition:transform .2s ease, border-color .2s ease; }
+  #royaLibrary .abp[data-w="2"] .abp-go:hover{ transform:translateY(-3px); border-color:rgba(var(--g4,217,185,138),.6); }
   #royaLibrary .abp[data-w="2"] .abp-ic{ width:3.2rem; height:3.2rem; padding:.8rem; box-sizing:border-box; border-radius:50%;
-    background:rgba(168,131,80,.18); stroke:#e3c393; }
+    background:rgba(var(--g3,168,131,80),.18); stroke:#e3c393; }
   #royaLibrary .abp[data-w="2"] .abp-txt{ align-items:center; gap:.3rem; }
   #royaLibrary .abp[data-w="2"] .abp-lab{ font-size:1.4rem; }
-  #royaLibrary .abp[data-w="2"] .abp-lab::after{ content:" \2192"; color:#a88350; }
+  #royaLibrary .abp[data-w="2"] .abp-lab::after{ content:" \2192"; color:var(--h3,#a88350); }
   #royaLibrary .abp[data-w="2"] .abp-note{ font-size:1rem; }
 
   /* W3 — moved up: straight under the 124 sentence, solid honey pills, before Door / Room / Key */
   #royaLibrary .abp[data-w="3"] .abp-main{ display:flex; flex-direction:column; }
   #royaLibrary .abp[data-w="3"] .abp-ways{ order:-1; display:flex; justify-content:center; gap:1rem; margin:0 0 3rem; }
-  #royaLibrary .abp[data-w="3"] .abp-go{ background:#b8925a; border:0; color:#1a1208; padding:.75rem 1.6rem .75rem 1.3rem; gap:.75rem; }
+  #royaLibrary .abp[data-w="3"] .abp-go{ background:#b8925a; border:0; color:#10101a; padding:.75rem 1.6rem .75rem 1.3rem; gap:.75rem; }
   #royaLibrary .abp[data-w="3"] .abp-go:hover{ background:#c9a46b; }
-  #royaLibrary .abp[data-w="3"] .abp-ic{ stroke:#1a1208; width:1.25rem; height:1.25rem; }
-  #royaLibrary .abp[data-w="3"] .abp-lab{ color:#1a1208; font-size:1.2rem; }
+  #royaLibrary .abp[data-w="3"] .abp-ic{ stroke:#10101a; width:1.25rem; height:1.25rem; }
+  #royaLibrary .abp[data-w="3"] .abp-lab{ color:#10101a; font-size:1.2rem; }
   #royaLibrary .abp[data-w="3"] .abp-note{ color:#3a2a14; font-size:.9rem; }
   html #royaLibrary#royaLibrary .abp[data-w="3"] .ab-terms.abp-terms{ margin-bottom:0; }
 }
@@ -292,8 +293,8 @@ html #royaLibrary#royaLibrary .abp[data-s="3"] .ab-terms.abp-terms{ margin-botto
    stays: it still means "hover for the full explanation". ── */
 #royaLibrary .ab-terms.abp-terms .ab-t, #royaLibrary .mob-sec .ab-terms.abp-terms .ab-t{
   font-family:"Marcellus", Georgia, serif; font-weight:400; text-transform:none; letter-spacing:.03em;
-  font-size:1.45rem; line-height:1.15; color:var(--gold-lt, #e3b56d);
-  border-bottom-color:rgba(168,131,80,.45); padding-bottom:.12rem; }
+  font-size:1.45rem; line-height:1.15; color:var(--gold-lt, var(--h2,#e3b56d));
+  border-bottom-color:rgba(var(--g3,168,131,80),.45); padding-bottom:.12rem; }
 @media (max-width: 46rem){
   #royaLibrary .ab-terms.abp-terms .ab-t, #royaLibrary .mob-sec .ab-terms.abp-terms .ab-t{ font-size:1.12rem; letter-spacing:.02em; }
 }
