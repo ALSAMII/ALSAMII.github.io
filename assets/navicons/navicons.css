@@ -1,8 +1,9 @@
 /* ══════════════════ THE SECTION MENU — "ICON TILES" ══════════════════
-   Version 7 · last updated 2026-12-24 18:15 PST — desktop: each tile as wide as its
+   Version 8 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black
+   Before: Version 7 · last updated 2026-12-24 18:15 PST — desktop: each tile as wide as its
    words, so a caption ("Music from Roya", "World of Roya") never runs past
    its gold tile; phone: the captions a step larger while the header is folded
-   Served as assets/navicons/navicons.css?v=7 — keep the two numbers equal.
+   Served as assets/navicons/navicons.css?v=8 — keep the two numbers equal.
    Before: Version 6 · 2026-12-03 12:28 PST — desktop: the section names a step larger again (1.25rem -> 1.4rem)
    Before: Version 5 · 2026-12-02 18:19 (another step larger); Version 4 · 07:01 (a step larger); Version 3 · 04:47 (Marcellus, title case, original sizes);
    Version 2 · 04:28 (DM Sans, smaller); Version 1 · 04:24 PST
@@ -15,7 +16,7 @@
   stroke-linecap:round; stroke-linejoin:round; flex:none;
   transition:stroke .2s ease;}
 #royaLibrary nav.ni-on button[aria-current="true"] svg.ni,
-#royaLibrary nav.ni-on button:hover svg.ni{ stroke:var(--gold-lt, #f0c47e); }
+#royaLibrary nav.ni-on button:hover svg.ni{ stroke:var(--gold-lt, var(--h4,#f0c47e)); }
 
 /* ── desktop: icon at the left, name and caption beside it; no dividers;
    the open section sits on a soft gold tile instead of an underline ── */
@@ -26,7 +27,7 @@
 #royaLibrary nav.dnav.ni-on svg.ni{ grid-row:1 / 3; align-self:center; width:1.3rem; height:1.3rem; }
 #royaLibrary nav.dnav.ni-on button:not(.side-tog) + button:not(.side-tog)::before{ display:none; }
 #royaLibrary nav.dnav.ni-on button[aria-current="true"] b{ box-shadow:none; padding-bottom:0; }
-#royaLibrary nav.dnav.ni-on button[aria-current="true"]{ background:rgba(216,166,95,.09); }
+#royaLibrary nav.dnav.ni-on button[aria-current="true"]{ background:rgba(var(--g2,216,166,95),.09); }
 #royaLibrary nav.dnav.ni-on button:not([aria-current="true"]):hover{ background:rgba(255,255,255,.03); }
 
 /* ── phone: icon above the name, caption under it; no dividers; the open
@@ -42,7 +43,7 @@
 #royaLibrary nav.mob-nav.ni-on button > span{ display:none; }
 #royaLibrary nav.mob-nav.ni-on button i,
 #royaLibrary nav.mob-nav.ni-on button:not([aria-current="true"]) i{ margin-top:.22rem; }
-#royaLibrary nav.mob-nav.ni-on button[aria-current="true"]{ background:rgba(216,166,95,.09); }
+#royaLibrary nav.mob-nav.ni-on button[aria-current="true"]{ background:rgba(var(--g2,216,166,95),.09); }
 
 /* ── v3: the names in Marcellus — a soft, flared serif — in title case
    ("Library"), at the menu's original sizes. Marcellus has one weight. ── */
