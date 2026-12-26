@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 11 · last updated 2026-12-25 20:19 PST — About's recommended books and series in white and grey; larger Listen / Song pills and reading time; Start the series a slim gold-outlined pill
+   Version 12 · last updated 2026-12-25 20:23 PST — Door / Room / Key: names in white, lines under them in grey; only the icons keep their colours
+   Before: Version 11 · last updated 2026-12-25 20:19 PST — About's recommended books and series in white and grey; larger Listen / Song pills and reading time; Start the series a slim gold-outlined pill
    Before: Version 10 · last updated 2026-12-25 20:16 PST — About: more room around the introduction film's bar (desktop), no rule under "130 stories"; Read the story in the same white as Listen
    Before: Version 9 · last updated 2026-12-25 20:08 PST — phone: the Roya emblem a little larger while the header is folded on scroll
    Before: Version 8 · last updated 2026-12-25 20:04 PST — desktop Songs: each album's title with Play album and Share beside it, the cover line under it, the album's story running wider
@@ -28,7 +29,7 @@
    file out and every colour falls back to the old gold.
      g1/h1  the main accent        g2/h2  the warm accent (candlelight)
      g3/h3  the muted accent       g4/h4  the light accent (titles, hover)
-   Served as assets/sky/sky.css?v=11
+   Served as assets/sky/sky.css?v=12
    ============================================================ */
 
 /* ── the palette: bands, borders, text; a light and a muted step ── */
@@ -766,3 +767,8 @@ html #royaLibrary#royaLibrary .rs-cta{background:transparent!important;border:1p
 html #royaLibrary#royaLibrary .rs-cta *{color:#C5A478!important}
 html #royaLibrary#royaLibrary .rs-cta:hover,
 html #royaLibrary#royaLibrary .rs-cta:focus-visible{background:rgba(197,164,120,.10)!important;border-color:rgba(197,164,120,.85)!important;color:#F6EFE3!important}
+
+/* ══ v16: Door / Room / Key — one quiet scheme: the names in white, the
+   lines under them in grey; only the icons keep their colours ══ */
+html #royaLibrary#royaLibrary .ab-terms .ab-t{color:#E6E0D4!important;border-bottom-color:rgba(230,224,212,.18)!important}
+html #royaLibrary#royaLibrary .ab-terms .ab-d{color:#A29C91!important}
