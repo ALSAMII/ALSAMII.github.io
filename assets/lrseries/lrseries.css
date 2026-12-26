@@ -1,7 +1,8 @@
 /* ══════════════════ THE LISTENING ROOM'S SERIES FILTER ══════════════════
-   Version 6 · last updated 2026-12-23 22:25 PST — the Library's look (lrseries.js v3): gold button with
+   Version 7 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black
+   Before: Version 6 · last updated 2026-12-23 22:25 PST — the Library's look (lrseries.js v3): gold button with
    fanned covers, SERIES label gone; the list as rows of fanned covers with "N books" / "2 of 3 books"
-   Served as assets/lrseries/lrseries.css?v=6 — keep the two numbers equal.
+   Served as assets/lrseries/lrseries.css?v=7 — keep the two numbers equal.
    Before: Version 5 · 2026-11-02 23:10 PST
 
    This file is deliberately small. The control is built out of the Library's
@@ -100,8 +101,8 @@
 /* the selected series is the one piece of state on this row, so it is lit the
    way an engaged sort chip is lit, and by the same two values */
 #royaLibrary .lrs.is-set .lrs-btn {
-  border-color: #c8ae78;
-  background: #251c17;
+  border-color: var(--h4,#c8ae78);
+  background: #171723;
   color: var(--bone, #ddd2bf);
 }
 
@@ -220,12 +221,12 @@ html #royaLibrary#royaLibrary .lr-bar.lr-hasfilter .lrs-lab { display: none }
 html #royaLibrary#royaLibrary .lr-bar.lr-hasfilter .lrs-btn.lbf-btn {
   display: inline-flex; align-items: center; gap: .5rem; max-width: 15rem;
   padding: .28rem .8rem .28rem .4rem; min-height: 0;
-  border: 1px solid #e2b862; border-radius: 99px; background: rgba(226,184,98,.1);
-  color: #f0d79a; font-size: .68rem; letter-spacing: .14em;
-  box-shadow: 0 0 0 3px rgba(226,184,98,.08); }
+  border: 1px solid var(--h4,#e2b862); border-radius: 99px; background: rgba(var(--g4,226,184,98),.1);
+  color: var(--h4,#f0d79a); font-size: .68rem; letter-spacing: .14em;
+  box-shadow: 0 0 0 3px rgba(var(--g4,226,184,98),.08); }
 html #royaLibrary#royaLibrary .lrs-btn.lbf-btn > span:not(.lbf-fan) {
   min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-html #royaLibrary#royaLibrary .lrs-btn.lbf-btn svg { flex: none; stroke: #f0d79a; color: #f0d79a; }
+html #royaLibrary#royaLibrary .lrs-btn.lbf-btn svg { flex: none; stroke: var(--h4,#f0d79a); color: var(--h4,#f0d79a); }
 html #royaLibrary#royaLibrary .lrs-btn.lbf-btn .lbf-fan { width: 1.85rem; height: 1.55rem; }
 html #royaLibrary#royaLibrary .lrs-btn.lbf-btn .lbf-fan img { width: 1.05rem; height: 1.55rem; }
 html #royaLibrary#royaLibrary .lrs-btn.lbf-btn .lbf-fan img:nth-child(2) { left: .4rem; }
@@ -234,20 +235,20 @@ html #royaLibrary#royaLibrary .lrs-btn.lbf-btn .lbf-fan img:nth-child(3) { left:
 html #royaLibrary#royaLibrary .lrs-list.lbf-list {
   width: min(24rem, calc(100vw - 2rem)); max-width: none; box-sizing: border-box;
   max-height: min(62vh, 34rem); overflow-y: auto; overscroll-behavior: contain;
-  padding: .4rem; border: 1px solid rgba(200,174,120,.45); border-radius: 1rem;
-  background: #0d0a07; box-shadow: 0 1.2rem 3rem rgba(0,0,0,.75); }
+  padding: .4rem; border: 1px solid rgba(var(--g4,200,174,120),.45); border-radius: 1rem;
+  background: #08080e; box-shadow: 0 1.2rem 3rem rgba(0,0,0,.75); }
 html #royaLibrary#royaLibrary .lrs-list.lbf-list > [data-lrseries] {
   display: flex; align-items: center; gap: .9rem; width: 100%;
   padding: .55rem .7rem; border: 0; border-radius: .6rem; background: none; text-align: left; }
 html #royaLibrary#royaLibrary .lrs-list.lbf-list > [data-lrseries] + [data-lrseries] { border-top: 0; }
-html #royaLibrary#royaLibrary .lrs-list.lbf-list > [data-lrseries]:hover { background: rgba(201,162,92,.1); }
+html #royaLibrary#royaLibrary .lrs-list.lbf-list > [data-lrseries]:hover { background: rgba(var(--g1,201,162,92),.1); }
 html #royaLibrary#royaLibrary .lrs-list.lbf-list > [data-lrseries][aria-selected="true"] {
-  background: linear-gradient(90deg, rgba(201,162,92,.22), rgba(201,162,92,.04));
-  box-shadow: inset 3px 0 0 #e2b862; }
+  background: linear-gradient(90deg, rgba(var(--g1,201,162,92),.22), rgba(var(--g1,201,162,92),.04));
+  box-shadow: inset 3px 0 0 var(--h4,#e2b862); }
 html #royaLibrary#royaLibrary .lrs-list .lbf-nm {
   flex: 1 1 0; min-width: 0; white-space: normal; font-family: var(--book, "Cormorant Garamond", serif);
   font-size: 1.02rem; line-height: 1.2; color: #eee3cd; letter-spacing: .01em; text-transform: none; }
-html #royaLibrary#royaLibrary .lrs-list [aria-selected="true"] .lbf-nm { color: #f3d892; }
+html #royaLibrary#royaLibrary .lrs-list [aria-selected="true"] .lbf-nm { color: var(--h4,#f3d892); }
 html #royaLibrary#royaLibrary .lrs-list .lbf-nm small {
   display: block; margin-top: .15rem; font-family: Jost, sans-serif; font-size: .6rem;
   font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: #a99a7a; }
