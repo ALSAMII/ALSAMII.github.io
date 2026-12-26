@@ -1,5 +1,6 @@
 /* ══════════════ BOOK MARKS: PERSIAN TITLES AND ADULT BOOKS ══════════════
-   Version 19 · last updated 2026-12-24 19:20 PST — the 18+ mark as a maroon seal with a pale number (ChewZ's option 2)
+   Version 20 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black
+   Before: Version 19 · last updated 2026-12-24 19:20 PST — the 18+ mark as a maroon seal with a pale number (ChewZ's option 2)
    Before: Version 18 · 2026-12-23 15:44 PST — the Listen choice box (Narrated · Listen here / Download): more room between the English title and the Persian under it, so the Persian's tall strokes no longer touch the English letters
    Before: Version 17 · last updated 2026-12-15 19:35 PST — a Japanese title (No. 127's 入れ墨) in the Persian title's place, size and colour, in a brush face
    Before: Version 16 · 2026-12-14 19:42 PST — Pick a mood: No. 78's Persian title in the same face and style as No. 126's
@@ -18,7 +19,7 @@
    Before: Version 3 · 2026-12-11 17:39 PST — phone: No. 126's scene in Pick a mood moved right, so Sāmān stands clear of the text
    Before: Version 2 · 2026-12-11 17:20 PST — in the About picks, the Persian title sits beside the English on the same line
    Before: Version 1 · 2026-12-09 21:43 PST — new, with No. 126
-   Served as assets/bookmeta/bookmeta.css?v=19 — keep the two numbers equal.
+   Served as assets/bookmeta/bookmeta.css?v=20 — keep the two numbers equal.
    See bookmeta.js. Colours come from the site's own tokens, so both themes
    follow; the few fixed values are set again for light at the end. */
 
@@ -176,8 +177,8 @@ html #royaLibrary#royaLibrary .ab-row .ab-gl{ display: block; margin-left: 0; ma
   min-height: 2.75rem; padding: 0 1.2rem; border-radius: 3px; cursor: pointer;
   font: 600 0.74rem/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase;
 }
-.bm-gate-yes{ background: #9c7d52; border: 1px solid #9c7d52; color: #17110a; }
-.bm-gate-yes:hover, .bm-gate-yes:focus-visible{ background: #ad8d60; border-color: #ad8d60; }
+.bm-gate-yes{ background: var(--h3,#9c7d52); border: 1px solid var(--h3,#9c7d52); color: #0e0e17; }
+.bm-gate-yes:hover, .bm-gate-yes:focus-visible{ background: var(--h3,#ad8d60); border-color: var(--h3,#ad8d60); }
 .bm-gate-no{ background: none; border: 1px solid var(--hairline); color: var(--faded); }
 .bm-gate-no:hover, .bm-gate-no:focus-visible{ color: var(--parchment); border-color: var(--ember-soft); }
 @media (prefers-reduced-motion: reduce){ .bm-gate{ animation: none; } }
@@ -185,8 +186,8 @@ html #royaLibrary#royaLibrary .ab-row .ab-gl{ display: block; margin-left: 0; ma
 /* light theme */
 html[data-theme="light"] .bm-gate{ background: rgba(20, 23, 26, 0.55); }
 html[data-theme="light"] .bm-gate-card{ background: #f4f5f6; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25); }
-html[data-theme="light"] .bm-gate-yes{ background: #8a6a3e; border-color: #8a6a3e; color: #fff; }
-html[data-theme="light"] .bm-gate-yes:hover{ background: #7a5c33; border-color: #7a5c33; }
+html[data-theme="light"] .bm-gate-yes{ background: var(--h3,#8a6a3e); border-color: var(--h3,#8a6a3e); color: #fff; }
+html[data-theme="light"] .bm-gate-yes:hover{ background: var(--h3,#7a5c33); border-color: var(--h3,#7a5c33); }
 
 /* Pick a mood: the adult line under a synopsis, small italics on its own line */
 html #royaLibrary#royaLibrary .ab-row .ab-syn .ab-warn{
