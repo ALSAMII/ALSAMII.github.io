@@ -1,6 +1,7 @@
 /* ══════════════════ THE INTRODUCTION ══════════════════
-   Version 12 · last updated 2026-11-06 09:10 PST
-   Served as assets/intro/intro.css?v=12 — keep the two numbers equal.
+   Version 13 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black
+   Before: Version 12 · last updated 2026-11-06 09:10 PST
+   Served as assets/intro/intro.css?v=13 — keep the two numbers equal.
 
    WHY 8 WAS SKIPPED. Version 8 of this file was written but never uploaded,
    while the index.html that asked for ?v=8 did go up. For a day the address
@@ -28,7 +29,7 @@
 /* Built on the same shape as the mood headers (.ab-gh): a rule down the
    left, a large serif line, a quiet line under it. The heading is that
    header's own computed value rather than an approximation of it — 2rem,
-   weight 500, #e3c88e — so the card reads as another section of About
+   weight 500, var(--h4,#e3c88e) — so the card reads as another section of About
    instead of a widget dropped into it.
 
    The rule itself is NOT the mood headers' flat 2px border. See the
@@ -86,7 +87,7 @@
   top: 0;
   bottom: 0;
   width: 3px;
-  background-color: var(--paper-dust, #c8ae78);
+  background-color: var(--paper-dust, var(--h4,#c8ae78));
   mask: url("data:image/webp;base64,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") center center / 100% 100% no-repeat;
   opacity: 0.9;
   transition: opacity 0.18s ease;
@@ -97,7 +98,7 @@
 #royaLibrary .rvi-link:focus-visible .rvi-text::before { opacity: 1; }
 
 #royaLibrary .rvi-link:focus-visible {
-  outline: 2px solid var(--ember, #d8a65f);
+  outline: 2px solid var(--ember, var(--h2,#d8a65f));
   outline-offset: 4px;
 }
 
@@ -107,10 +108,10 @@
   font-size: 0.64rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--ember, #d8a65f);
+  color: var(--ember, var(--h2,#d8a65f));
 }
 
-/* The mood headers' own h3 is 2rem, weight 500, #e3c88e, line-height 1.1.
+/* The mood headers' own h3 is 2rem, weight 500, var(--h4,#e3c88e), line-height 1.1.
    This sits a step below it on purpose. The card is not a mood header —
    it is one item above them — and at 2rem the three lines were taller
    than the still needs to be, which is what made the block expensive. */
@@ -119,7 +120,7 @@
   font-size: 1.62rem;
   font-weight: 500;
   line-height: 1.12;
-  color: #e3c88e;
+  color: var(--h4,#e3c88e);
   margin-top: 0.5rem;
   text-wrap: balance;
 }
@@ -146,7 +147,7 @@
    bright cover render shouting; against this it only took the gold off
    the wordmark, so it goes.
 
-   The frame's own ground is rgb(8,1,0). The file shipped here is lifted
+   The frame's own ground is rgb(5,5,10). The file shipped here is lifted
    to a true #000 so the panel disappears into --night instead of drawing
    a faint rectangle on it — do that again for any replacement. */
 
@@ -195,7 +196,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(227, 200, 142, 0.78);
+  color: rgba(var(--g4,227,200,142), 0.78);
   transition: color 0.18s ease;
 }
 
@@ -205,19 +206,19 @@
   width: 1.95rem;
   height: 1.95rem;
   border-radius: 999px;
-  border: 1px solid rgba(216, 166, 95, 0.43);
+  border: 1px solid rgba(var(--g2,216,166,95), 0.43);
   background: none;
   transition: border-color 0.18s ease;
 }
 
 #royaLibrary .rvi-link:hover .rvi-play,
 #royaLibrary .rvi-link:focus-visible .rvi-play {
-  color: var(--ember-lit, #f0c47e);
+  color: var(--ember-lit, var(--h4,#f0c47e));
 }
 
 #royaLibrary .rvi-link:hover .rvi-play::before,
 #royaLibrary .rvi-link:focus-visible .rvi-play::before {
-  border-color: rgba(216, 166, 95, 0.78);
+  border-color: rgba(var(--g2,216,166,95), 0.78);
 }
 
 #royaLibrary .rvi-play svg {
@@ -289,7 +290,7 @@ html.rvp-on, html.rvp-on body { overflow: hidden; }
   width: min(86vw, calc(76vh * 16 / 9), 1280px);
   background: #000;
   box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.75);
-  border: 1px solid rgba(216, 166, 95, 0.22);
+  border: 1px solid rgba(var(--g2,216,166,95), 0.22);
 }
 
 .rvp-v,
@@ -331,8 +332,8 @@ html.rvp-on, html.rvp-on body { overflow: hidden; }
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: rgba(5, 4, 3, 0.55);
-  border: 1px solid rgba(216, 166, 95, 0.45);
+  background: rgba(3,3,7, 0.55);
+  border: 1px solid rgba(var(--g2,216,166,95), 0.45);
   color: #d8c9ab;
   cursor: pointer;
   padding: 0;
@@ -340,9 +341,9 @@ html.rvp-on, html.rvp-on body { overflow: hidden; }
 }
 
 .rvp-x svg { width: .72rem; height: .72rem; stroke-width: 1.6; }
-.rvp-x:hover { color: #0b0906; background: #d8a65f; border-color: #d8a65f; }
+.rvp-x:hover { color: #07070d; background: var(--h2,#d8a65f); border-color: var(--h2,#d8a65f); }
 .rvp-x:focus-visible {
-  outline: 1px solid rgba(216, 166, 95, 0.5);
+  outline: 1px solid rgba(var(--g2,216,166,95), 0.5);
   outline-offset: 3px;
 }
 
@@ -353,7 +354,7 @@ html.rvp-on, html.rvp-on body { overflow: hidden; }
      is wider than 16:9 is tall), and the ring sits in the screen's corner */
   .rvp-stage { width: min(100vw, calc(100vh * 16 / 9)); border: 0; box-shadow: none; }
   .rvp-x { position: fixed; top: max(0.6rem, env(safe-area-inset-top, 0px)); right: max(0.6rem, env(safe-area-inset-right, 0px));
-    width: 1.9rem; height: 1.9rem; background: rgba(5,4,3,.5); z-index: 2; }
+    width: 1.9rem; height: 1.9rem; background: rgba(3,3,7,.5); z-index: 2; }
 }
 /* an upright phone has room above the picture: the ring sits just over its
    top right corner, as on a desktop, not up in the corner of the screen */

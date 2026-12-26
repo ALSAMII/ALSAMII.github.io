@@ -1,5 +1,10 @@
 /* ══════════════════ THE INTRODUCTION ══════════════════
-   Version 10 · last updated 2026-12-24 16:11 PST — About and Library re-cut (v7 / v5), Listen re-framed (v5):
+   Version 11 · last updated 2026-12-25 18:00 PST — all four films re-filmed on the night-to-daylight site
+   (v9 / v7 / v7 / v6): the same narration and timing; the new header, colours and the crest in five shades;
+   the headers and the Listening Room shown wider, no zoom on "along the top"; the dial sections move on sooner;
+   the Library's Series/Sort zoomed in; No. 126 as the example card; the cover window, 130 down to 125;
+   Hold, Hold, Hold and No. 35 as the example song and book, with a slower walk into the lyrics; new -v6 stills. About 3:18, Library 0:37, Listen 0:36, Songs 0:17
+   Before: Version 10 · last updated 2026-12-24 16:11 PST — About and Library re-cut (v7 / v5), Listen re-framed (v5):
    About explains the page headers and Door, Room and Key, takes the moods slower, scrolls the series briefly,
    and opens Nos. 130 to 125 full screen; no "covers or a list"; About 3:18, Library 0:37, Listen 0:36
    Before: Version 9 · 2026-12-24 15:29 PST — all four films back in the original style (v6 / v4):
@@ -7,7 +12,7 @@
    new card, the Listen card, the 18+ part, the songs); About 2:47, Library 0:35, Listen 0:36, Songs 0:17
    Before: Version 8 · 2026-12-24 14:25 PST — all four films new (v3 / v5) in Chew Z's own voice
    Before: Version 7 · 2026-12-20 10:28 PST — all four films re-shot; the About film gains its adults-only part (2:23)
-   Served as assets/intro/intro.js?v=10 — keep the two numbers equal.
+   Served as assets/intro/intro.js?v=11 — keep the two numbers equal.
 
    A small link in the About panel, between the opening paragraph and the
    one that counts the stories. Clicking it opens the film full screen,
@@ -48,7 +53,7 @@
      and counts against the Pages bandwidth on every view.             */
 
   var FILM = {
-    src:      "https://f005.backblazeb2.com/file/roya-audio/chewz-intro-v7.mp4",   /* 2026-12-24 cut: headers, Door/Room/Key, 130–125 covers */
+    src:      "https://f005.backblazeb2.com/file/roya-audio/chewz-intro-v9.mp4",   /* 2026-12-25: the same film, filmed on the night-to-daylight site */
     /* The film's own end card — the crest, CHEWZFICTION.COM and the line
        under it, held still from 66s to the last frame — rather than a
        cover render. Its ground is lifted to a true #000 so the panel
@@ -58,10 +63,10 @@
        This path carries no ?v=, so a changed poster needs a CHANGED
        FILENAME. Overwriting the file in place leaves every returning
        visitor on the old one. */
-    poster:   "assets/intro/intro-poster-v4.webp",     /* the v6 cut's end card */
+    poster:   "assets/intro/intro-poster-v6.webp",     /* the v9 cut's end card, the crest in the five shades */
     captions: "",                                  /* a .vtt here turns captions on */
     head:     "How to find your way around",
-    meta:     "03:18"                         /* the 2026-12-24 v7 cut runs 3:18.2 */
+    meta:     "03:18"                         /* the 2026-12-25 v9 cut runs 3:18.2 */
   };
 
   /* ─────────────── the three section clips (2026-11) ───────────────
@@ -72,11 +77,11 @@
      clip, and as with the full film a changed still needs a new filename. */
   var B2 = "https://f005.backblazeb2.com/file/roya-audio/";
   var CLIPS = {
-    library: { src: B2 + "How%20the%20Library%20works%20v5.mp4", poster: "assets/intro/intro-poster-library-v4.webp",
+    library: { src: B2 + "How%20the%20Library%20works%20v7.mp4", poster: "assets/intro/intro-poster-library-v6.webp",
                head: "How the Library works",        meta: "00:37", captions: "" },
-    listen:  { src: B2 + "How%20the%20Listening%20Room%20works%20v5.mp4",  poster: "assets/intro/intro-poster-listen-v4.webp",
+    listen:  { src: B2 + "How%20the%20Listening%20Room%20works%20v7.mp4",  poster: "assets/intro/intro-poster-listen-v6.webp",
                head: "How the Listening Room works", meta: "00:36", captions: "" },
-    songs:   { src: B2 + "How%20the%20songs%20work%20v4.mp4",   poster: "assets/intro/intro-poster-songs-v4.webp",
+    songs:   { src: B2 + "How%20the%20songs%20work%20v6.mp4",   poster: "assets/intro/intro-poster-songs-v6.webp",
                head: "How the songs work",           meta: "00:17", captions: "" }
   };
 
