@@ -1,11 +1,12 @@
 /* ══════════════ THE PLAYER AS A FLOATING PILL (phone) ══════════════
-   Version 6 · last updated 2026-12-03 22:03 PST — the full bar on a phone shows the album cover again, beside the title
+   Version 7 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black
+   Before: Version 6 · last updated 2026-12-03 22:03 PST — the full bar on a phone shows the album cover again, beside the title
    Before: Version 5 · 21:56 PST — the pill sits on a solid band at the foot of the screen, so no page shows around or below it
    Before: Version 4 · 16:12 PST — back to the one-row pill (the two rows are dropped), with a small Lyrics button; solid ground
    Before: Version 3 · 15:46 PST — two rows (dropped)
    Before: Version 2 · 14:07 PST — Next and Up next on the pill; the pill on Songs too
    Before: Version 1 · 13:30 PST — new
-   Served as assets/recpill/recpill.css?v=6 — keep the two numbers equal.
+   Served as assets/recpill/recpill.css?v=7 — keep the two numbers equal.
 
    On a phone, away from Songs, the full player bar (a quarter of the
    screen) folds into a pill floating just above the foot: cover, title,
@@ -29,7 +30,7 @@
     display: flex; align-items: center;
     height: 3.6rem; padding: 0 0.4rem 0 0.45rem;
     border-radius: 1.8rem; border: 1px solid var(--ember-soft);
-    background: rgba(10, 8, 6, 0.97);   /* solid enough that the page doesn't show through */
+    background: rgba(6,6,12, 0.97);   /* solid enough that the page doesn't show through */
     -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     box-shadow: 0 10px 28px rgba(0,0,0,0.55);
     cursor: pointer; -webkit-tap-highlight-color: transparent;
@@ -50,12 +51,12 @@
   }
   .rpill-ring{ position: relative; width: 2.85rem; height: 2.85rem; flex: none; }
   .rpill-ring svg.rp-r{ position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-  .rpill-ring .rp-track{ stroke: rgba(216,166,95,0.18); }
+  .rpill-ring .rp-track{ stroke: rgba(var(--g2,216,166,95),0.18); }
   .rpill-ring .rp-fill{ stroke: var(--ember-lit); transition: stroke-dashoffset 0.4s linear; }
   .rpill-play{
     position: absolute; inset: 0.3rem; border-radius: 50%; border: none; padding: 0;
     display: grid; place-items: center; cursor: pointer;
-    background: rgba(216,166,95,0.12); color: var(--ember-lit);
+    background: rgba(var(--g2,216,166,95),0.12); color: var(--ember-lit);
   }
   .rpill-play svg{ width: 15px; height: 15px; }
   .rpill-b{
@@ -66,7 +67,7 @@
   .rpill-n{
     position: absolute; top: 0.05rem; right: 0.05rem; min-width: 1rem; height: 1rem; line-height: 1rem;
     border-radius: 0.5rem; padding: 0 0.2rem; font: 600 0.6rem/1rem var(--sans);
-    background: var(--ember); color: #120d08; text-align: center;
+    background: var(--ember); color: #0b0b13; text-align: center;
   }
   .rpill-n[hidden]{ display: none; }
   .rpill-x{
@@ -107,9 +108,9 @@
     display: block; position: fixed; z-index: 65; left: 0; right: 0; bottom: 0;
     height: calc(3.6rem + 22px + env(safe-area-inset-bottom, 0px));
     background: var(--night);
-    border-top: 1px solid rgba(216,166,95,0.10);
+    border-top: 1px solid rgba(var(--g2,216,166,95),0.10);
   }
-  body.rp-on .rpill{ background: #0d0a07; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  body.rp-on .rpill{ background: #08080e; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
   body.rp-on #royaLibrary .phone::after{ height: 6.5rem; }
 }
 
