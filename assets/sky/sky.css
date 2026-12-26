@@ -1,5 +1,9 @@
 /* ============================================================
-   Version 21 · last updated 2026-12-26 07:08 PST — Library newest book as one quiet line; Listening Room Listen / Song as plain links; Start a series without cards, each name on its own twilight brushstroke (eight series-*.webp)
+   Version 25 · last updated 2026-12-26 07:46 PST — Songs: English song titles in spaced capitals (list, sound bar and phone pill), numbers 01, 02…; Persian titles a little smaller
+   Before: Version 24 · last updated 2026-12-26 07:38 PST — Songs: opening line centred, more room above the Dark reggae line and the introduction film
+   Before: Version 23 · last updated 2026-12-26 07:30 PST — Door / Room / Key and the mood headings: explanations as a solid pop-up card with a pointer, above everything, open only on hover or tap
+   Before: Version 22 · last updated 2026-12-26 07:20 PST — desktop: Listening Room book title and explanation larger; every line in Notes larger
+   Before: Version 21 · last updated 2026-12-26 07:08 PST — Library newest book as one quiet line; Listening Room Listen / Song as plain links; Start a series without cards, each name on its own twilight brushstroke (eight series-*.webp)
    Before: Version 20 · last updated 2026-12-26 06:49 PST — desktop Library and Listening Room series / sort bars larger, Library search shorter; the intro-film pills in Library, Listen and Songs larger
    Before: Version 19 · last updated 2026-12-26 06:37 PST — more room under each mood heading; the soft cards' frame and wash fainter
    Before: Version 18 · last updated 2026-12-26 06:31 PST — Pick a mood: each heading on its own twilight brushstroke (mood-noir / -transgressive / -plausible.webp), the vertical rule removed
@@ -38,7 +42,7 @@
    file out and every colour falls back to the old gold.
      g1/h1  the main accent        g2/h2  the warm accent (candlelight)
      g3/h3  the muted accent       g4/h4  the light accent (titles, hover)
-   Served as assets/sky/sky.css?v=21
+   Served as assets/sky/sky.css?v=25
    ============================================================ */
 
 /* ── the palette: bands, borders, text; a light and a muted step ── */
@@ -1042,3 +1046,96 @@ html #royaLibrary#royaLibrary .rs-dev{opacity:.45}
 html #royaLibrary#royaLibrary .rs-plate{background:none!important;box-shadow:none!important}
 html #royaLibrary#royaLibrary .rs-plate::before,html #royaLibrary#royaLibrary .rs-plate::after{background:none!important;box-shadow:none!important}
 @media (max-width:46rem){html #royaLibrary#royaLibrary .rs-plate img{-webkit-mask:linear-gradient(180deg,transparent 0,#000 8%,#000 62%,transparent 100%),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask:linear-gradient(180deg,transparent 0,#000 8%,#000 62%,transparent 100%),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)!important;mask-composite:intersect!important}}
+
+/* v25 — desktop only: the Listening Room's book title and explanation larger;
+   every line in Notes larger */
+@media (min-width:46.01rem){
+  html #royaLibrary#royaLibrary .lst-info .lr-t,
+  html #royaLibrary#royaLibrary .lst-info .lr-t button,
+  html #royaLibrary#royaLibrary .lst-info .lr-t :is(.lr-n,.lr-dot,.lr-name){font-size:1.95rem!important;line-height:1.15!important}
+  html #royaLibrary#royaLibrary .lst-info .lr-t .bm-18{font-size:.8rem!important;vertical-align:.35em}
+  html #royaLibrary#royaLibrary .lst-info .bm-fa{font-size:1.45rem!important}
+  html #royaLibrary#royaLibrary .lst-info .lst-sharetxt{font-size:1.15rem!important}
+  html #royaLibrary#royaLibrary .lst-info .lr-syn{font-size:1.42rem!important;line-height:1.55!important;max-width:min(52rem,100%)!important;-webkit-line-clamp:8!important;line-clamp:8!important}
+
+  html #royaLibrary#royaLibrary .ab-notes-flow{max-width:1320px!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note{font-size:1.45rem!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--long:first-child{font-size:1.68rem!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note{break-inside:avoid}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note:nth-child(5){break-before:column}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--short{font-size:1.8rem!important}
+  html #royaLibrary#royaLibrary .ab-sig{font-size:2.05rem!important}
+}
+
+/* v26 — the explanations under Door / Room / Key and the three mood headings:
+   a solid card with a small pointer, opened only while the word is hovered or
+   tapped, and drawn above everything around it */
+html #royaLibrary#royaLibrary .ab-term:nth-child(1){--hc:135,123,181}
+html #royaLibrary#royaLibrary .ab-term:nth-child(2){--hc:156,106,141}
+html #royaLibrary#royaLibrary .ab-term:nth-child(3){--hc:205,110,73}
+html #royaLibrary#royaLibrary .ab-group:nth-child(1 of .ab-group){--hc:111,143,208}
+html #royaLibrary#royaLibrary .ab-group:nth-child(2 of .ab-group){--hc:176,86,106}
+html #royaLibrary#royaLibrary .ab-group:nth-child(3 of .ab-group){--hc:217,163,106}
+html #royaLibrary#royaLibrary :is(.ab-t,.ab-dial-t) .hint{
+  background:#100F17!important;border:1px solid rgba(230,224,212,.14)!important;border-top:2px solid rgb(var(--hc,201,165,101))!important;
+  border-radius:6px!important;padding:1rem 1.2rem 1.05rem!important;box-shadow:0 22px 60px rgba(0,0,0,.92),0 0 0 1px #000!important;
+  color:#E6E0D4!important;font-size:1.06rem!important;line-height:1.55!important;z-index:90!important;overflow:visible!important}
+html #royaLibrary#royaLibrary :is(.ab-t,.ab-dial-t) .hint::before{content:"";position:absolute;top:-8px;left:var(--nx,50%);width:13px;height:13px;
+  background:#100F17;border-left:2px solid rgb(var(--hc,201,165,101));border-top:2px solid rgb(var(--hc,201,165,101));transform:translateX(-50%) rotate(45deg)}
+html #royaLibrary#royaLibrary .ab-dial-t .hint{top:calc(100% + 2.6rem)!important;--nx:1.6rem}
+html #royaLibrary#royaLibrary .ab-dial-t .hint .hint-lead{font-size:1em!important}
+html #royaLibrary#royaLibrary .ab-dial-t .hint .hint-step{font-size:.82em!important}
+html #royaLibrary#royaLibrary .ab-dial-t .hint .hint-scale{border-top-color:rgba(230,224,212,.1)!important}
+html #royaLibrary#royaLibrary .ab-dial-t .hint .hint-step{color:#BDB6A8!important}
+/* drawn above "Pick a mood" and above the first book card */
+html #royaLibrary#royaLibrary .abt .ab-terms:has(.ab-t:is(:hover,:focus,:focus-visible)){z-index:95!important}
+html #royaLibrary#royaLibrary :is(.abp,.abt > section):has(.ab-t:is(:hover,:focus,:focus-visible)){z-index:96!important}
+html #royaLibrary#royaLibrary .ab-gh-t{position:relative}
+html #royaLibrary#royaLibrary .ab-gh-t:has(.ab-dial-t:is(:hover,:focus,:focus-visible)){z-index:95!important}
+html #royaLibrary#royaLibrary .ab-group:has(.ab-dial-t:is(:hover,:focus,:focus-visible)) > .ab-gh{z-index:95}
+/* on the phone the card spans the row; the pointer sits under its word */
+html #royaLibrary#royaLibrary .ab-term:nth-child(1) .ab-t .hint{--nx:16.6%}
+html #royaLibrary#royaLibrary .ab-term:nth-child(3) .ab-t .hint{--nx:83.4%}
+html #royaLibrary#royaLibrary .ab-t .hint{top:calc(100% + .9rem)!important}
+@media (min-width:46.01rem){
+  /* on the desktop the card hangs under its own word, below its grey line */
+  html #royaLibrary#royaLibrary .abt .ab-term{position:relative!important}
+  html #royaLibrary#royaLibrary .abt .ab-t .hint{--nx:50%!important;left:50%!important;right:auto!important;margin:0!important;
+    width:min(30rem,calc(100vw - 3rem))!important;max-width:none!important;top:calc(100% + 14px)!important;
+    transform:translate(-50%,.3rem)!important;font-size:1.3rem!important}
+  html #royaLibrary#royaLibrary .abt .ab-term .ab-t:is(:hover,:focus,:focus-visible) .hint{transform:translate(-50%,0)!important}
+  html #royaLibrary#royaLibrary .ab-dial-t .hint{font-size:1.3rem!important;width:max-content!important;max-width:min(34rem,calc(100vw - 3rem))!important}
+}
+
+/* v27 — Songs: the opening line centred on the page, with more room between
+   it, the Dark reggae line, and the introduction film */
+html #royaLibrary#royaLibrary .rec-head .rec-lede{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+html #royaLibrary#royaLibrary .rec-head .rec-lede:not(.rec-lede-2){margin-bottom:1.25rem!important}
+html #royaLibrary#royaLibrary .rec-head .rec-lede-2{margin-bottom:0!important}
+html #royaLibrary#royaLibrary .rec-head > .rvi-sec{margin-top:2.2rem!important}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .rec-head .rec-lede:not(.rec-lede-2){margin-bottom:1rem!important}
+  html #royaLibrary#royaLibrary .rec-head > .rvi-sec{margin-top:1.7rem!important}
+}
+
+/* v28 — Songs: English song titles in spaced capitals (Jost), in the album
+   list and in the sound bar; numbers 01, 02…; Persian titles a little smaller */
+html #royaLibrary#royaLibrary .rec-trk-t:not(.fa) .rec-trk-name,
+html body #recDock .rec-dock-ttl:not(.fa),
+html #royaLibrary#royaLibrary .rec-dock-ttl:not(.fa){
+  font-family:Jost,"DM Sans",sans-serif!important;font-weight:400!important;font-style:normal!important;
+  text-transform:uppercase!important;letter-spacing:.2em!important;font-size:.9rem!important;line-height:1.3!important}
+html body #recDock .rec-dock-ttl:not(.fa),
+html #royaLibrary#royaLibrary .rec-dock-ttl:not(.fa){font-size:.84rem!important;letter-spacing:.18em!important}
+html #royaLibrary#royaLibrary .rec-trk-n{font-family:Jost,sans-serif!important;font-weight:300!important;letter-spacing:.06em!important;font-variant-numeric:tabular-nums}
+html #royaLibrary#royaLibrary .rec-trk-t.fa .rec-trk-name{font-size:1.22em!important}
+html body #recDock .rec-dock-ttl.fa,html #royaLibrary#royaLibrary .rec-dock-ttl.fa{font-size:1.08rem!important}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .rec-trk-t:not(.fa) .rec-trk-name{font-size:.82rem!important;letter-spacing:.12em!important}
+  html body #recDock .rec-dock-ttl:not(.fa),html #royaLibrary#royaLibrary .rec-dock-ttl:not(.fa){font-size:.8rem!important;letter-spacing:.15em!important}
+  html #royaLibrary#royaLibrary .rec-trk-t.fa .rec-trk-name{font-size:1.16em!important}
+  html body #recDock .rec-dock-ttl.fa,html #royaLibrary#royaLibrary .rec-dock-ttl.fa{font-size:1.35rem!important}
+}
+/* the phone's round sound bar (#recPill) follows suit */
+html body #recPill .rpill-ttl:not(.fa){font-family:Jost,"DM Sans",sans-serif!important;font-weight:400!important;text-transform:uppercase!important;letter-spacing:.15em!important;font-size:.82rem!important;line-height:1.35!important}
+html body #recPill .rpill-ttl.fa{font-size:1.02rem!important}

@@ -1,5 +1,7 @@
 /* Roya Library — the section that replaces All Covers.
-   Version 155 · last updated 2026-12-24 06:09 PST — the Listen box restyled like the 18+ pop-up: a round headphone seal, centred heading, Listen here as the filled gold choice and Download as the outlined one, each with a mark and a two-line description; Download shows the file's size (hand edit; carry it over if this file is regenerated)
+   Version 157 · last updated 2026-12-26 07:46 PST — Notes: "Are we guilty of what we do in our dreams?…" added before the closing line (hand edit; carry it over if this file is regenerated)
+   Before: Version 156 · last updated 2026-12-26 07:38 PST — Notes: the second paragraph rewritten ("The mind negotiates. It will dress any want…"), "Something bad happens…" removed (hand edit; carry it over if this file is regenerated)
+   Before: Version 155 · last updated 2026-12-24 06:09 PST — the Listen box restyled like the 18+ pop-up: a round headphone seal, centred heading, Listen here as the filled gold choice and Download as the outlined one, each with a mark and a two-line description; Download shows the file's size (hand edit; carry it over if this file is regenerated)
    Before: Version 154 · 2026-12-22 20:35 PST — the grid, the rows and the enlarged view's strip load 400px covers from library/covers-400/, with the 560px file for anything drawn larger (hand edit; carry it over if this file is regenerated)
    Before: Version 153 · 2026-12-22 16:48 PST — on a desktop the selected book is scrolled fully into view, clear of the sticky bar, after stepping or opening a shared link (hand edit; carry it over if this file is regenerated)
    Before: Version 152 · 2026-12-22 16:25 PST — on a desktop the Library opens at its top: the first draw no longer scrolls to the remembered book (hand edit; carry it over if this file is regenerated)
@@ -1003,9 +1005,10 @@ const ABOUT = {
 const NOTES = [
   "Some thoughts can\u2019t be said out loud without changing how the room sees you afterward. So they don\u2019t get said.",
   "Not shameful thoughts. The partly true ones. Everyone keeps one, unsaid, for years \u2014 and unsaid is what keeps it alive. Sooner or later it wants a body that isn\u2019t yours. I give it one.",
-  "The mind negotiates. Given a minute alone it will reframe anything, delay anything, forgive itself in advance. The body won\u2019t. It keeps the actual record, underneath the words, where no conversation reaches \u2014 which is why nothing here gets settled by one. An ordeal is the only interrogation that works on a witness who doesn\u2019t talk.",
+  "The mind negotiates. It will dress any want in better clothes \u2014 call it curiosity, call it love, call it nothing. The body doesn\u2019t bother. It wants what it wants, in the dark, in detail, and it remembers every time.",
   "Nothing here resolves. I\u2019m suspicious of anyone whose does.",
-  "Call it noir, transgressive, plausible \u2014 most of these are all three. Something bad happens to someone who\u2019s earned about half of it, and nobody gets saved. I don\u2019t cut away from the ugly part. And it\u2019s plausible: everything in these books could actually happen. I let myself bend one thing about the world per book \u2014 never two \u2014 and everything else stays exactly as ordinary as it already is.",
+  "Call it noir, transgressive, plausible \u2014 most of these are all three. I don\u2019t cut away from the ugly part. And it\u2019s plausible: everything in these books could actually happen. I let myself bend one thing about the world per book \u2014 never two \u2014 and everything else stays exactly as ordinary as it already is.",
+  "Are we guilty of what we do in our dreams? Of the thought we\u2019ve had a hundred times and never acted on \u2014 yet? These books live in that yet.",
   "Bring your ugliest thought. There\u2019s a chair for it."
 ];
 const TERMICON = {

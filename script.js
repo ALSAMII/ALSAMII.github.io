@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 94 · last updated 2026-12-25 17:30 PST — Recommended: No. 126's note ends "Book one of the Mother Tongue series."; Songs: under each album the sound line and the Lyrics by Chew Z credit are gone (the top of the page says both); a Persian song shows its English meaning only, no transliteration
+   Version 95 · last updated 2026-12-26 07:46 PST — Songs: track numbers shown as 01, 02…
+   Before: Version 94 · last updated 2026-12-25 17:30 PST — Recommended: No. 126's note ends "Book one of the Mother Tongue series."; Songs: under each album the sound line and the Lyrics by Chew Z credit are gone (the top of the page says both); a Persian song shows its English meaning only, no transliteration
    Before: Version 93 · last updated 2026-12-25 05:12 PST — Songs: the album in the middle of the shelf opens full screen when pressed, in landscape on a phone (the series paintings' full-screen view, window.royaFullPicture); each album's panel opens with a line about its cover (a.cover); a Persian song shows its transliteration beside its meaning
    Before: Version 92 · last updated 2026-12-23 09:24 PST — window.recordRoom.play(cat): a song played in the bar at the foot of the page without opening Songs (for assets/booksong)
    Before: Version 91 · last updated 2026-12-23 06:34 PST — the narration bar shows hours and minutes only (16:06 / 0:25), no seconds (fmtHM)
@@ -5831,7 +5832,7 @@
     var li = el("li", "rec-trk");
     li.dataset.cat = s.cat;
 
-    li.append(el("span", "rec-trk-n", String(n)));
+    li.append(el("span", "rec-trk-n", String(n).padStart(2, "0")));
 
     var pb = el("button", "rec-trk-play");
     pb.type = "button";
