@@ -1,4 +1,4 @@
-<!-- Version 2 · last updated 2026-12-24 18:40 PST — Hungry Ghosts retired (125, 127, 128 stand alone); songs: the Song pill follows `from:`, ask for the lyrics; the introduction films; the home-screen app; phone facts (85% scale, the page under the Library). Before: Version 1 · 2026-12-22 15:30 PST — first house rules for Claude Code -->
+<!-- Version 3 · last updated 2026-12-26 13:00 PST — re-filming the introduction films: FILMS.md and tools/films/. Before: Version 2 · last updated 2026-12-24 18:40 PST — Hungry Ghosts retired (125, 127, 128 stand alone); songs: the Song pill follows `from:`, ask for the lyrics; the introduction films; the home-screen app; phone facts (85% scale, the page under the Library). Before: Version 1 · 2026-12-22 15:30 PST — first house rules for Claude Code -->
 
 # House rules for chewzfiction.com
 
@@ -127,6 +127,8 @@ goes live. Read this file before every task.
   A re-cut gets a new name (`chewz-intro-vN.mp4`, `How the Library works
   vN.mp4`), `assets/intro/intro.js` points at it, and its running time on
   the pill is updated there too. Never upload over an old film.
+  To re-film them (after the site's look changes), follow FILMS.md; the
+  tools are in `tools/films/`.
 - **The home-screen app "Roya" is the live site.** It needs nothing of its
   own; every upload reaches it on its next open.
 
