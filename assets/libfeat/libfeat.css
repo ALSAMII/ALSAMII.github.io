@@ -1,5 +1,6 @@
 /* ══════════════════ THE LIBRARY'S FEATURE ROW AND CLEAN WALL (Option D) ══════════════════
-   Version 12 · last updated 2026-12-24 18:31 PST — the enlarged cover: a new picture fades in over the last one instead of after a black frame
+   Version 13 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black
+   Before: Version 12 · last updated 2026-12-24 18:31 PST — the enlarged cover: a new picture fades in over the last one instead of after a black frame
    Before: Version 11 · 2026-12-23 13:20 PST — the enlarged cover: the two step arrows move beside the picture, a little larger, wherever it leaves a side margin (a phone held upright, any window 3:2 or wider); no scroll bar flickering at the edge while a cover is open
    Before: Version 10 · last updated 2026-12-20 07:05 PST — more space between the English and Persian titles (.75em, was .4em); re-stamped because index.html asked for ?v=9 before v9 was uploaded
    Before: Version 9 · 2026-12-20 06:57 PST — a little air between the English title and the Persian one; the line under the title balanced, so no word is left alone
@@ -13,7 +14,7 @@
    filter and the line pattern stay off); the row's cover in the same frame; Read the story as About's
    Start the series; on a phone, space between the filter bar and the row
    Before: Version 1 · 2026-12-17 07:09 PST
-   Served as assets/libfeat/libfeat.css?v=10 — keep the two numbers equal.
+   Served as assets/libfeat/libfeat.css?v=13 — keep the two numbers equal.
 
    Two things, both in the cards view only (the Rows view is not touched):
 
@@ -46,24 +47,24 @@ html #royaLibrary#royaLibrary .mob-grid:not(.is-rows) .mcard-plate img{ filter: 
 html #royaLibrary#royaLibrary .rl-feat{
   display: grid; grid-template-columns: 9.4rem minmax(0, 1fr); gap: 1.6rem; align-items: center;
   margin: 0 0 1.6rem; padding: .3rem 0 1.5rem;
-  border-bottom: 1px solid rgba(199,148,61,.25);
-  background: radial-gradient(ellipse 40% 100% at 10% 50%, rgba(199,148,61,.12), transparent 70%);
+  border-bottom: 1px solid rgba(var(--g1,199,148,61),.25);
+  background: radial-gradient(ellipse 40% 100% at 10% 50%, rgba(var(--g1,199,148,61),.12), transparent 70%);
 }
 html #royaLibrary#royaLibrary .rl-feat-cov{
-  display: block; padding: 0; cursor: pointer; background: #0a0806;
+  display: block; padding: 0; cursor: pointer; background: #06060c;
   border: 9px solid transparent; border-image: url(../../library/frame.png) 28 round;
-  box-shadow: 0 0 28px rgba(198,150,70,.17), 0 10px 20px rgba(0,0,0,.6);
+  box-shadow: 0 0 28px rgba(var(--g1,198,150,70),.17), 0 10px 20px rgba(0,0,0,.6);
   transition: transform .2s, box-shadow .2s;
 }
 html #royaLibrary#royaLibrary .rl-feat-cov img{ display: block; width: 100%; height: auto; aspect-ratio: 2/3; object-fit: cover; }
 html #royaLibrary#royaLibrary .rl-feat-cov:hover{
   transform: translateY(-2px);
-  box-shadow: 0 0 34px rgba(198,150,70,.3), 0 12px 22px rgba(0,0,0,.65);
+  box-shadow: 0 0 34px rgba(var(--g1,198,150,70),.3), 0 12px 22px rgba(0,0,0,.65);
 }
 html #royaLibrary#royaLibrary .rl-feat-body{ min-width: 0; text-align: left; }
 html #royaLibrary#royaLibrary .rl-feat-k{
   margin: 0; font-family: var(--sans, "Jost", sans-serif); font-size: .75rem; font-weight: 500;
-  letter-spacing: .2em; text-transform: uppercase; color: var(--ochre, #c7943d);
+  letter-spacing: .2em; text-transform: uppercase; color: var(--ochre, var(--h1,#c7943d));
 }
 html #royaLibrary#royaLibrary .rl-feat-t{
   margin: .3rem 0 0; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500;
@@ -71,7 +72,7 @@ html #royaLibrary#royaLibrary .rl-feat-t{
   color: var(--bone, #efe3ca);
 }
 html #royaLibrary#royaLibrary .rl-feat-tl{ cursor: pointer; }
-html #royaLibrary#royaLibrary .rl-feat-tl:hover{ color: #e2b862; }
+html #royaLibrary#royaLibrary .rl-feat-tl:hover{ color: var(--h4,#e2b862); }
 html #royaLibrary#royaLibrary .rl-feat-t .bm-18{ font-size: max(.4em, 10px); vertical-align: .35em; }
 html #royaLibrary#royaLibrary .rl-feat-t .bm-fa{ font-size: .72em; margin-top: .75em; }   /* v9: air between the English and Persian titles */
 html #royaLibrary#royaLibrary .rl-feat-h{
@@ -92,9 +93,9 @@ html #royaLibrary#royaLibrary .rl-feat-listen{
   letter-spacing: .16em; text-transform: uppercase; line-height: 1;
   transition: background-color .2s, border-color .2s, color .2s;
 }
-html #royaLibrary#royaLibrary .rl-feat-read{ color: #17110a; background: #9c7d52; border: 1px solid #9c7d52; }
+html #royaLibrary#royaLibrary .rl-feat-read{ color: #0e0e17; background: var(--h3,#9c7d52); border: 1px solid var(--h3,#9c7d52); }
 html #royaLibrary#royaLibrary .rl-feat-read:hover,
-html #royaLibrary#royaLibrary .rl-feat-read:focus-visible{ color: #17110a; background: #ad8d60; border-color: #ad8d60; }
+html #royaLibrary#royaLibrary .rl-feat-read:focus-visible{ color: #0e0e17; background: var(--h3,#ad8d60); border-color: var(--h3,#ad8d60); }
 html #royaLibrary#royaLibrary .rl-feat-read .rl-arr{ transition: transform .2s; }
 html #royaLibrary#royaLibrary .rl-feat-read:hover .rl-arr{ transform: translateX(3px); }
 html #royaLibrary#royaLibrary .rl-feat-listen{ color: var(--ochre); background: none; border: 1px solid var(--ochre); }
@@ -127,7 +128,7 @@ html #royaLibrary#royaLibrary .rl-feat svg{ width: 1rem; height: 1rem; fill: non
 }
 
 /* light theme */
-:root[data-lt="light-off"] #royaLibrary#royaLibrary .rl-feat-t{ color: #241c0f; }
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .rl-feat-t{ color: #161622; }
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .rl-feat-h{ color: #6d5c3e; }
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .rl-feat-k{ color: #8a6420; }
 
@@ -175,7 +176,7 @@ html #royaLibrary#royaLibrary .zoom.is-full .zoom-cap{
 html #royaLibrary#royaLibrary .zoom.is-full .zoom-cap b{
   font-family: var(--book, "EB Garamond", Georgia, serif); font-weight: 500; text-transform: none; letter-spacing: 0;
   font-size: 1.75rem; line-height: 1.05; color: var(--bone, #efe3ca);
-  text-shadow: 0 1px 14px rgba(5,4,3,.9);
+  text-shadow: 0 1px 14px rgba(3,3,7,.9);
 }
 /* the Persian or Japanese title beside the English rather than under it, so
    it does not take a line of the picture's height */
@@ -215,25 +216,25 @@ html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip::-webkit-scrollbar{ disp
 /* the band behind it, the full width of the window */
 html #royaLibrary#royaLibrary .zoom.is-full::after{
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--fs-h); z-index: 2; pointer-events: none;
-  background: linear-gradient(to top, rgba(5,4,3,1) 62%, rgba(5,4,3,0));
+  background: linear-gradient(to top, rgba(3,3,7,1) 62%, rgba(3,3,7,0));
 }
 html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip img{
   width: 100%; height: auto; aspect-ratio: 2/3; object-fit: cover; margin: 0; border: 0; border-radius: 1px;
   opacity: .42; filter: saturate(.7); transform: none; transform-origin: 50% 100%;
-  box-shadow: 0 0 0 1px rgba(199,148,61,.22);
+  box-shadow: 0 0 0 1px rgba(var(--g1,199,148,61),.22);
   transition: opacity .2s, filter .2s, box-shadow .2s, transform .3s cubic-bezier(.2,.7,.2,1);
 }
 html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip img:hover{ opacity: .85; filter: none; }
 html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip img[aria-current="true"]{
   opacity: 1; filter: none; transform: translateY(-2px) scale(1.16);
-  box-shadow: 0 0 0 1px #e2b862, 0 0 12px rgba(226,184,98,.4);
+  box-shadow: 0 0 0 1px var(--h4,#e2b862), 0 0 12px rgba(var(--g4,226,184,98),.4);
 }
 html #royaLibrary#royaLibrary .zoom.is-full .rl-fs-n{
   display: block; cursor: pointer; white-space: nowrap;
   font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 12px; line-height: 1;
   color: var(--dust, #a8987a);
 }
-html #royaLibrary#royaLibrary .zoom.is-full img[aria-current="true"] + .rl-fs-n{ color: #e2b862; }
+html #royaLibrary#royaLibrary .zoom.is-full img[aria-current="true"] + .rl-fs-n{ color: var(--h4,#e2b862); }
 @media (max-width: 46rem), (orientation: landscape) and (max-height: 34rem){
   html #royaLibrary#royaLibrary .zoom.is-full .zoom-strip{ grid-template-rows: minmax(0, 1fr); padding: 0 5px 9px; column-gap: 7px; gap: 0 7px; }
   html #royaLibrary#royaLibrary .zoom.is-full .rl-fs-n{ display: none; }
@@ -252,13 +253,13 @@ html #royaLibrary#royaLibrary .zoom-nav{
   bottom: calc((var(--fs-h) - var(--fs-nb)) / 2 + 4px);
   width: var(--fs-nb); height: var(--fs-nb); padding: 0;
   display: grid; place-items: center; border-radius: 50%;
-  border: 1px solid rgba(226,184,98,.6); background: rgba(12,10,7,.96); color: #e2b862;
+  border: 1px solid rgba(var(--g4,226,184,98),.6); background: rgba(7,7,13,.96); color: var(--h4,#e2b862);
   box-shadow: 0 4px 14px rgba(0,0,0,.6);
   transition: border-color .16s, background .16s, color .16s;
 }
 html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav.rot-r{ left: .8rem; right: auto; top: auto; }
 html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav.rot-l{ right: .8rem; left: auto; bottom: calc((var(--fs-h) - var(--fs-nb)) / 2 + 4px); }
-html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav:hover{ border-color: #e2b862; background: #e2b862; color: #120d08; }
+html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav:hover{ border-color: var(--h4,#e2b862); background: var(--h4,#e2b862); color: #0b0b13; }
 html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav svg{ display: none; }
 html #royaLibrary#royaLibrary .zoom.is-full .zoom-nav::before{
   content: ""; width: 46%; height: 46%; background: currentColor;
@@ -278,7 +279,7 @@ html #royaLibrary#royaLibrary .zoom.is-full .rl-mag{ bottom: calc(var(--fs-h) + 
 /* light theme */
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .zoom.is-full::after{ background: linear-gradient(to top, rgba(236,226,202,1) 62%, rgba(236,226,202,0)); }
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .zoom.is-full .zoom-nav{ background: rgba(247,241,226,.96); border-color: rgba(138,100,32,.6); color: #8a6420; }
-:root[data-lt="light-off"] #royaLibrary#royaLibrary .zoom.is-full .zoom-cap b{ color: #241c0f; text-shadow: none; }
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .zoom.is-full .zoom-cap b{ color: #161622; text-shadow: none; }
 
 /* ── 2026-12-23: the step arrows beside the picture ──
    Wherever the picture leaves a dark margin either side of it — a phone
