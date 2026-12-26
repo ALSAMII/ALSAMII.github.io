@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 7 · last updated 2026-12-25 19:45 PST — desktop About tighter: less space between its parts, shorter rows in Pick a mood and Start a series, the series pictures a little narrower
+   Version 8 · last updated 2026-12-25 20:04 PST — desktop Songs: each album's title with Play album and Share beside it, the cover line under it, the album's story running wider
+   Before: Version 7 · last updated 2026-12-25 19:45 PST — desktop About tighter: less space between its parts, shorter rows in Pick a mood and Start a series, the series pictures a little narrower
    Before: Version 6 · last updated 2026-12-25 19:29 PST — desktop: the page at 90% so more fits on a screen (the reader keeps its full size), the tabs nearer the sky, the book and series explanations a touch larger; the Library and Listening Room lettering in white and grey
    Before: Version 5 · last updated 2026-12-25 18:22 PST — the open tab's box only a hint: a faint fill and a soft border in its section's colour
    Before: Version 4 · last updated 2026-12-25 18:20 PST — the Los Angeles dawn (dawn-la.webp: stars, downtown on the far horizon, the coast and Santa Monica Pier, the sun) above the tabs on desktop and phone; the open tab plainly boxed in its section's colour
@@ -24,7 +25,7 @@
    file out and every colour falls back to the old gold.
      g1/h1  the main accent        g2/h2  the warm accent (candlelight)
      g3/h3  the muted accent       g4/h4  the light accent (titles, hover)
-   Served as assets/sky/sky.css?v=7
+   Served as assets/sky/sky.css?v=8
    ============================================================ */
 
 /* ── the palette: bands, borders, text; a light and a muted step ── */
@@ -709,4 +710,19 @@ html #royaLibrary#royaLibrary nav [data-view][aria-current="true"]{
      and the row is shorter */
   html #royaLibrary#royaLibrary .abt .rs-row{grid-template-columns:minmax(0,41fr) minmax(0,59fr)!important}
   html #royaLibrary#royaLibrary .abt .rs-body{padding-top:.9rem!important;padding-bottom:.9rem!important}
+}
+
+/* ══ v12 (desktop only): Songs — every album's head in one shape: the title
+   with Play album and Share beside it; under it the line about the cover;
+   then the album's story, running wider across the page ══ */
+@media (min-width:46.01rem){
+  html #royaLibrary#royaLibrary .rec-pane-head{grid-template-columns:auto auto minmax(0,1fr)!important}
+  html #royaLibrary#royaLibrary .rec-pane-ttl{grid-column:1!important;grid-row:1!important}
+  html #royaLibrary#royaLibrary .rec-pane-acts{grid-column:2!important;grid-row:1!important;justify-self:start!important}
+  html #royaLibrary#royaLibrary .rec-pane-translit,
+  html #royaLibrary#royaLibrary .rec-pane-cover,
+  html #royaLibrary#royaLibrary .rec-pane-syn{grid-column:1 / -1!important}
+  html #royaLibrary#royaLibrary .rec-pane-cover{max-width:none!important;margin-top:.7rem!important}
+  html #royaLibrary#royaLibrary .rec-pane-translit + .rec-pane-cover{margin-top:.35rem!important}
+  html #royaLibrary#royaLibrary .rec-pane-syn{max-width:min(100%,76rem)!important}
 }
