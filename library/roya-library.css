@@ -1,5 +1,6 @@
 /* Roya Library — the section that replaces All Covers.
-   Version 162 · last updated 2026-11-19 20:45 PST — No. 119 replaces No. 26 in Pick a door · Noir (hand edit; carry it over if this file is regenerated)
+   Version 163 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black (hand edit; carry it over if this file is regenerated)
+   Before: Version 162 · last updated 2026-11-19 20:45 PST — No. 119 replaces No. 26 in Pick a door · Noir (hand edit; carry it over if this file is regenerated)
    This is the v67 arrangement restored. v68 laid the section out at a fixed
    1800px and scaled it with CSS zoom; the scale did not take in the reader's
    browser while the 1800px width did, so the page ran wider than the window
@@ -9,13 +10,13 @@
 
 :root #royaLibrary{/* paper world */
   --paper:#e5dac0; --paper-2:#d8caab; --paper-edge:#c3b28d;
-  --board:#12100d; --board-2:#1a1712; --board-3:#0d0b08;
-  --ink:#191309; --cream:#ddd2bf; --cream-dim:#d1b377;
-  --blood:#631d19; --blood-lit:#7d2923;   --gold:#c7943d; --gold-lit:#e3c88e;
-  --bone:#ddd2bf; --bone-muted:#d1b377; --dust:#a99a82; --paper-dust:#c8ae78;
-  --gold-lt:#e3c88e; --gold-num:#cda45f; --gold-word:#d6b472; --gold-lab:#c79a50;
-  --t-num:#d7a14a; --t-pub:#d7be8d; --t-copy:#ddd2bf; --t-read:#d8b26a;
-  --t-kicker:#d1ae6b; --t-ctrl:#d3b274; --t-active:#cda85f; --t-foot:#c9a461;
+  --board:#0b0b13; --board-2:#10101a; --board-3:#08080e;
+  --ink:#101019; --cream:#ddd2bf; --cream-dim:#d1b377;
+  --blood:#631d19; --blood-lit:#7d2923;   --gold:var(--h1,#c7943d); --gold-lit:var(--h4,#e3c88e);
+  --bone:#ddd2bf; --bone-muted:#d1b377; --dust:#a99a82; --paper-dust:var(--h4,#c8ae78);
+  --gold-lt:var(--h4,#e3c88e); --gold-num:var(--h2,#cda45f); --gold-word:var(--h2,#d6b472); --gold-lab:var(--h1,#c79a50);
+  --t-num:var(--h1,#d7a14a); --t-pub:var(--h4,#d7be8d); --t-copy:#ddd2bf; --t-read:var(--h2,#d8b26a);
+  --t-kicker:var(--h2,#d1ae6b); --t-ctrl:var(--h2,#d3b274); --t-active:var(--h2,#cda85f); --t-foot:var(--h2,#c9a461);
   /* the secondary grey the live page sets "94 stories…" in, under the wordmark */
   --t-tag:#9c9280;
   /* the quiet grey the controls take, so the gold is left to the numbers,
@@ -27,9 +28,9 @@
      ground went black — at 13,11,8 the veil was lighter than what is behind
      it, so it read as a pale haze round the picture instead of dissolving it. */
   --over-ground:0,0,0;
-  --body:#ddd2bf; --ochre:#c7943d; --ochre-muted:#9d7736;
-  --oxblood:#631d19; --oxblood-lit:#d7a14a; --rule:#c7943d; --window-light:#d6ad64;
-  --rule-paper:rgba(25,19,9,.28); --rule-board:rgba(199,148,61,.45);
+  --body:#ddd2bf; --ochre:var(--h1,#c7943d); --ochre-muted:#9d7736;
+  --oxblood:#631d19; --oxblood-lit:var(--h1,#d7a14a); --rule:var(--h1,#c7943d); --window-light:var(--h2,#d6ad64);
+  --rule-paper:rgba(16,16,25,.28); --rule-board:rgba(var(--g1,199,148,61),.45);
   /* the five roles from the desktop typography spec */
   --identity:"Bebas Neue","Arial Narrow",Impact,sans-serif;
   --slab:"Rokkitt",Rockwell,Georgia,serif;
@@ -67,10 +68,10 @@
    TO RESTORE: replace light-off with light throughout this file — 177
    occurrences, every one of them a light-theme guard — and follow the
    four other steps listed beside the Theme button in index.html. */
-:root[data-lt="light-off"] #royaLibrary{--bone:#1d1710; --bone-muted:#4a3f2e; --dust:#6d6047; --paper-dust:#8a7a5c;
+:root[data-lt="light-off"] #royaLibrary{--bone:#12121c; --bone-muted:#4a3f2e; --dust:#6d6047; --paper-dust:#8a7a5c;
   --body:#3b3122; --ochre:#8a6524; --ochre-muted:#6f5220;
   --oxblood:#631d19; --oxblood-lit:#8c2a22; --rule:#9c8354;
-  --cream:#1d1710; --gold:#8a6524;
+  --cream:#12121c; --gold:#8a6524;
   /* the display and type colours, printed rather than lit */
   --gold-lt:#33260f; --gold-num:#7a5418; --gold-word:#5e4718; --gold-lab:#7a5c22;
   --t-num:#8a5a1e; --t-pub:#6b5733; --t-copy:#3b3122; --t-read:#7a5a20;
@@ -94,7 +95,7 @@
 :root[data-lt="light-off"] #royaLibrary .bcard-read, :root[data-lt="light-off"] #royaLibrary .sortbox, :root[data-lt="light-off"] #royaLibrary .side-search input{border-color:rgba(96,76,42,.55)}
 :root[data-lt="light-off"] #royaLibrary .bcard-read.is-listen, :root[data-lt="light-off"] #royaLibrary .mcard-read.is-listen{color:#5c4a28}
 :root[data-lt="light-off"] #royaLibrary .bcard-side .bcard-act, #royaLibrary .bcard-side span{border-color:rgba(96,76,42,.32)}
-:root[data-lt="light-off"] #royaLibrary .bcard-plate{box-shadow:0 0 26px rgba(150,110,45,.18), 0 10px 20px rgba(70,52,24,.3)}
+:root[data-lt="light-off"] #royaLibrary .bcard-plate{box-shadow:0 0 26px rgba(var(--g3,150,110,45),.18), 0 10px 20px rgba(70,52,24,.3)}
 :root[data-lt="light-off"] #royaLibrary .bcard-plate img{filter:saturate(.95) contrast(1.02) brightness(1)}
 :root[data-lt="light-off"] #royaLibrary .bcard-zoom{background:rgba(247,241,226,.8); border-color:rgba(96,76,42,.5)}
 :root[data-lt="light-off"] #royaLibrary .zoom{background:rgba(231,221,197,.95)}
@@ -105,7 +106,7 @@
 /* On paper the oxblood bar is the one thing dark enough to carry bone type,
    so it stays — only the resting grey and the pill move to ink values. */
 :root[data-lt="light-off"] #royaLibrary .side-list button{color:#6d5c3e}
-:root[data-lt="light-off"] #royaLibrary .side-list button:hover{color:#241c0f}
+:root[data-lt="light-off"] #royaLibrary .side-list button:hover{color:#161622}
 :root[data-lt="light-off"] #royaLibrary .side-list .solo{color:#8a6420}
 :root[data-lt="light-off"] #royaLibrary .side-ct{color:#8a6420; border-color:rgba(96,76,42,.4)}
 :root[data-lt="light-off"] #royaLibrary .side-list button[aria-pressed="true"]{background:var(--oxblood); color:#efe6d2}
@@ -120,25 +121,25 @@
 :root[data-lt="light-off"] #royaLibrary .mob-bar{border-bottom-color:rgba(96,76,42,.5)}
 :root[data-lt="light-off"] #royaLibrary .mob-nav button + button::before{background:rgba(96,76,42,.35)}
 :root[data-lt="light-off"] #royaLibrary .mob-search input, :root[data-lt="light-off"] #royaLibrary .pick-btn, :root[data-lt="light-off"] #royaLibrary .mob-ctrl .sortbox{border-color:rgba(96,76,42,.55)}
-:root[data-lt="light-off"] #royaLibrary .mob-search input{color:#1d1710}
+:root[data-lt="light-off"] #royaLibrary .mob-search input{color:#12121c}
 :root[data-lt="light-off"] #royaLibrary .mob-search svg, :root[data-lt="light-off"] #royaLibrary .pick-btn svg{stroke:#8a6524}
 :root[data-lt="light-off"] #royaLibrary .mob-ctrl .sep{background:rgba(96,76,42,.45)}
 :root[data-lt="light-off"] #royaLibrary .pick-list{background:#f3ead4; border-color:rgba(96,76,42,.55); box-shadow:0 18px 34px rgba(70,52,24,.3);}
 :root[data-lt="light-off"] #royaLibrary .sort-list{background:#f3ead4; border-color:rgba(96,76,42,.55); box-shadow:0 18px 34px rgba(70,52,24,.3);}
-:root[data-lt="light-off"] #royaLibrary .sort-list button{color:#1d1710}
+:root[data-lt="light-off"] #royaLibrary .sort-list button{color:#12121c}
 :root[data-lt="light-off"] #royaLibrary .sort-list button > i{color:#8a5a1e}
 :root[data-lt="light-off"] #royaLibrary .sort-list button + button{border-top-color:rgba(96,76,42,.18)}
 :root[data-lt="light-off"] #royaLibrary .sort-list button:hover{background:rgba(138,101,36,.12)}
-:root[data-lt="light-off"] #royaLibrary .sort-list button:hover > span{color:#1d1710}
+:root[data-lt="light-off"] #royaLibrary .sort-list button:hover > span{color:#12121c}
 :root[data-lt="light-off"] #royaLibrary .sort-list button[aria-selected="true"]{background:rgba(138,101,36,.18); box-shadow:inset 2px 0 0 #8a6524;}
 :root[data-lt="light-off"] #royaLibrary .sort-list button[aria-selected="true"] > span{color:#33260f}
-:root[data-lt="light-off"] #royaLibrary .pick-list button{color:#1d1710}
+:root[data-lt="light-off"] #royaLibrary .pick-list button{color:#12121c}
 :root[data-lt="light-off"] #royaLibrary .pick-list button > i{color:#8a5a1e}
 :root[data-lt="light-off"] #royaLibrary .pick-list button + button{border-top-color:rgba(96,76,42,.18)}
 :root[data-lt="light-off"] #royaLibrary .pick-list button:first-child{border-bottom-color:rgba(96,76,42,.5)}
 :root[data-lt="light-off"] #royaLibrary .pick-list button:last-child{border-top-color:rgba(96,76,42,.5)}
 :root[data-lt="light-off"] #royaLibrary .pick-list button:hover{background:rgba(138,101,36,.12)}
-:root[data-lt="light-off"] #royaLibrary .pick-list button:hover > span{color:#1d1710}
+:root[data-lt="light-off"] #royaLibrary .pick-list button:hover > span{color:#12121c}
 :root[data-lt="light-off"] #royaLibrary .pick-list button[aria-selected="true"]{background:rgba(138,101,36,.18); box-shadow:inset 2px 0 0 #8a6524;}
 :root[data-lt="light-off"] #royaLibrary .pick-list button[aria-selected="true"] > span,
 :root[data-lt="light-off"] #royaLibrary .pick-list button[aria-selected="true"] > i{color:#33260f}
@@ -151,13 +152,13 @@
 :root[data-lt="light-off"] #royaLibrary .mob.is-picking .sv{opacity:.68}
 :root[data-lt="light-off"] #royaLibrary .mcard{background:rgba(255,252,243,.45); border-color:rgba(96,76,42,.38)}
 :root[data-lt="light-off"] #royaLibrary .mcard hr{background:rgba(96,76,42,.45)}
-:root[data-lt="light-off"] #royaLibrary .mcard-plate{box-shadow:0 0 22px rgba(150,110,45,.18), 0 8px 16px rgba(70,52,24,.28)}
+:root[data-lt="light-off"] #royaLibrary .mcard-plate{box-shadow:0 0 22px rgba(var(--g3,150,110,45),.18), 0 8px 16px rgba(70,52,24,.28)}
 :root[data-lt="light-off"] #royaLibrary .mcard-plate img{filter:saturate(.95) contrast(1.02) brightness(1)}
 :root[data-lt="light-off"] #royaLibrary .mob-grid.is-rows .mcard{border-bottom-color:rgba(96,76,42,.32)}
 :root[data-lt="light-off"] #royaLibrary .sheet{background:#e7dcc3}
 :root[data-lt="light-off"] #royaLibrary .sheet-top{border-bottom-color:rgba(96,76,42,.5)}
 :root[data-lt="light-off"] #royaLibrary .sheet-x{border-color:rgba(96,76,42,.45)}
-:root[data-lt="light-off"] #royaLibrary .sheet-plate{box-shadow:0 0 28px rgba(150,110,45,.2), 0 14px 26px rgba(70,52,24,.32)}
+:root[data-lt="light-off"] #royaLibrary .sheet-plate{box-shadow:0 0 28px rgba(var(--g3,150,110,45),.2), 0 14px 26px rgba(70,52,24,.32)}
 :root[data-lt="light-off"] #royaLibrary .sheet-nav button{border-color:rgba(96,76,42,.45)}
 :root[data-lt="light-off"] #royaLibrary .mob-foot{border-top-color:rgba(96,76,42,.5)}
 :root[data-lt="light-off"] #royaLibrary .dnav{background:linear-gradient(to bottom,
@@ -246,7 +247,7 @@
      TO RESTORE THE PLATE: put the four commented lines back in place of the
      two below, and do the same in .lib further down (search bg-desk). The file
      is still in library/ — nothing was deleted.
-       background-color:#0b0906;
+       background-color:#07070d;
        background-image:url("bg-desk.webp");
        background-size:cover; background-position:center center;
        background-repeat:no-repeat; background-attachment:fixed; */
@@ -279,11 +280,11 @@
    the only place any of this is visible. */
 #royaLibrary .phone{position:relative; flex:0 1 420px; min-width:0; max-width:100%;
   height:min(860px, calc(100vh - var(--labh,0px) - 5rem));
-  border:10px solid #17140f; border-radius:34px;
+  border:10px solid #0e0e17; border-radius:34px;
   overflow-y:auto; overflow-x:clip; overscroll-behavior:contain;
   scrollbar-width:none;
   box-shadow:0 30px 70px rgba(0,0,0,.6);
-  background-color:#0b0906;}
+  background-color:#07070d;}
 #royaLibrary .phone::-webkit-scrollbar{display:none}
 /* ── where the phone's backdrop belongs ──
    On a handset .phone is not a frame around a page — it IS the page, and in
@@ -407,7 +408,7 @@
    can be picked at any point in the grid. .side is the full-height cell (it
    carries the rule); .side-in is what sticks. --labh is the lab bar's height,
    measured in draw() — without it the column slides under the bar. */
-#royaLibrary .side{position:relative; z-index:2; border-right:1px solid rgba(199,148,61,.42)}
+#royaLibrary .side{position:relative; z-index:2; border-right:1px solid rgba(var(--g1,199,148,61),.42)}
 #royaLibrary .side-in{position:sticky; top:var(--labh,0px); height:calc(100vh - var(--labh,0px));
   padding:.9rem .95rem .95rem; display:flex; flex-direction:column; gap:.45rem;
   overflow:hidden;}
@@ -429,7 +430,7 @@
   text-transform:uppercase; color:var(--t-tag);}
 #royaLibrary .side-count b{font-family:var(--identity); font-weight:400; font-size:1.65rem; line-height:.82;
   letter-spacing:.02em; color:var(--gold-num);}
-#royaLibrary .side hr{border:0; height:1px; background:rgba(199,148,61,.5); margin:0}
+#royaLibrary .side hr{border:0; height:1px; background:rgba(var(--g1,199,148,61),.5); margin:0}
 /* ── the emblem is the way home ──
    Both lockups are buttons now, so the UA chrome has to be taken off before
    anything else: a bare <button> arrives with a border, a grey face, its own
@@ -466,7 +467,7 @@
   padding:0; gap:.18rem; z-index:3}
 #royaLibrary .side-in > .side-set{margin-top:.15rem}
 #royaLibrary .side-who{margin:.3rem 0 0; padding:.3rem 0 .26rem; text-align:center;
-  border-top:1px solid rgba(199,148,61,.58); border-bottom:1px solid rgba(199,148,61,.58);
+  border-top:1px solid rgba(var(--g1,199,148,61),.58); border-bottom:1px solid rgba(var(--g1,199,148,61),.58);
   font-family:var(--cond); font-weight:400; font-size:.8125rem; letter-spacing:.2em;
   text-indent:.22em; text-transform:uppercase; color:var(--bone-muted); line-height:1.2;}
 #royaLibrary .side-sub{margin:.22rem 0 0; text-align:center;
@@ -528,10 +529,10 @@
 /* the figure: tabular, so fourteen rows of numbers line up down the rail */
 #royaLibrary .side-ct{flex:0 0 auto; font-family:var(--book); font-weight:500; font-size:.72rem;
   letter-spacing:.04em; font-variant-numeric:tabular-nums; color:var(--ochre-muted);
-  padding:.1rem .42rem; border:1px solid rgba(199,148,61,.34); border-radius:999px;
+  padding:.1rem .42rem; border:1px solid rgba(var(--g1,199,148,61),.34); border-radius:999px;
   line-height:1.4;}
 #royaLibrary .side-list button:hover{color:var(--bone)}
-#royaLibrary .side-list button:hover .side-ct{color:var(--ochre); border-color:rgba(199,148,61,.6)}
+#royaLibrary .side-list button:hover .side-ct{color:var(--ochre); border-color:rgba(var(--g1,199,148,61),.6)}
 /* the open row. The bar runs the full width of the rail — margin-left pulls it
    back past the column's own padding — with the pointer the reference puts at
    its head drawn rather than typed, so no glyph has to be in the font. */
@@ -543,11 +544,11 @@
   border-left:.32rem solid var(--gold-lt);}
 #royaLibrary .side-list button[aria-pressed="true"] .side-nm{padding-left:.44rem}
 #royaLibrary .side-list button[aria-pressed="true"] .side-ct{color:var(--gold-lt);
-  border-color:rgba(227,200,142,.55); background:rgba(0,0,0,.22)}
+  border-color:rgba(var(--g4,227,200,142),.55); background:rgba(0,0,0,.22)}
 #royaLibrary .side-list .solo{color:var(--ochre-muted)}
 #royaLibrary .side-search{position:relative}
 #royaLibrary .side-search input{width:100%; padding:.42rem 1.8rem .42rem .55rem; background:transparent; color:var(--bone);
-  border:1px solid rgba(199,148,61,.55); font-family:var(--book); font-weight:400; font-size:.9375rem;}
+  border:1px solid rgba(var(--g1,199,148,61),.55); font-family:var(--book); font-weight:400; font-size:.9375rem;}
 #royaLibrary .side-search input::placeholder{color:var(--paper-dust)}
 #royaLibrary .side-search svg{position:absolute; right:.55rem; top:50%; transform:translateY(-50%); width:.95rem; height:.95rem; stroke:var(--bone); fill:none; stroke-width:1.6}
 #royaLibrary .side-strap{display:none;}
@@ -556,9 +557,9 @@
 #royaLibrary .main-bar{display:flex; align-items:center; gap:1rem; padding-bottom:1.1rem}
 #royaLibrary .main-bar .t{font-family:var(--cond); font-weight:500; font-size:.6875rem; letter-spacing:.3em;
   text-transform:uppercase; color:var(--t-kicker); white-space:nowrap;}
-#royaLibrary .main-bar .rl-rule{flex:1; height:1px; background:rgba(199,148,61,.58)}
+#royaLibrary .main-bar .rl-rule{flex:1; height:1px; background:rgba(var(--g1,199,148,61),.58)}
 #royaLibrary .sortbox{display:flex; align-items:center; gap:.7rem; padding:.36rem .7rem;
-  border:1px solid rgba(199,148,61,.55);
+  border:1px solid rgba(var(--g1,199,148,61),.55);
   font-family:var(--cond); font-weight:500; font-size:.6875rem; letter-spacing:.2em;
   text-transform:uppercase; color:var(--t-quiet); white-space:nowrap;}
 #royaLibrary .sortbox svg{width:.8rem; height:.8rem; stroke:currentColor; fill:none; stroke-width:2}
@@ -575,7 +576,7 @@
 #royaLibrary .sortbox svg{transition:transform .18s ease}
 #royaLibrary .sort-list{position:absolute; top:calc(100% + .35rem); left:0; z-index:16;
   min-width:100%; width:max-content; max-width:min(17rem, 80vw);
-  background:#14110c; border:1px solid rgba(199,148,61,.6);
+  background:#0c0c14; border:1px solid rgba(var(--g1,199,148,61),.6);
   box-shadow:0 18px 34px rgba(0,0,0,.72);}
 /* Each row is a name and the shape of the order it puts the shelf in, so the
    choice can be made without trying all three. The gloss is computed from the
@@ -588,23 +589,23 @@
 #royaLibrary .sort-list button > i{flex:0 0 auto; font-style:normal;
   font-family:var(--cond); font-weight:400; font-size:.625rem; letter-spacing:.12em;
   text-transform:uppercase; color:var(--gold-num); font-variant-numeric:tabular-nums;}
-#royaLibrary .sort-list button + button{border-top:1px solid rgba(199,148,61,.18)}
-#royaLibrary .sort-list button:hover{background:rgba(199,148,61,.1)}
+#royaLibrary .sort-list button + button{border-top:1px solid rgba(var(--g1,199,148,61),.18)}
+#royaLibrary .sort-list button:hover{background:rgba(var(--g1,199,148,61),.1)}
 #royaLibrary .sort-list button:hover > span{color:var(--gold-lt)}
-#royaLibrary .sort-list button[aria-selected="true"]{background:rgba(199,148,61,.16);
+#royaLibrary .sort-list button[aria-selected="true"]{background:rgba(var(--g1,199,148,61),.16);
   box-shadow:inset 2px 0 0 var(--ochre)}
 #royaLibrary .sort-list button[aria-selected="true"] > span{color:var(--gold-lt)}
 @media (prefers-reduced-motion:reduce){
   #royaLibrary .sortbox svg{transition:none}
 }
-#royaLibrary .main-bar .sep{width:1px; height:1.4rem; background:rgba(199,148,61,.58)}
+#royaLibrary .main-bar .sep{width:1px; height:1.4rem; background:rgba(var(--g1,199,148,61),.58)}
 #royaLibrary .viewtog{display:flex; gap:.55rem}
 #royaLibrary .viewtog button{color:var(--dust); padding:.15rem}
 #royaLibrary .viewtog button[aria-pressed="true"]{color:var(--t-active)}
 #royaLibrary .viewtog svg{width:1.25rem; height:1.25rem; stroke:currentColor; fill:none; stroke-width:1.7}
 #royaLibrary .grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; padding-bottom:1.3rem}
 #royaLibrary .bcard{display:grid; grid-template-columns:52% minmax(0,1fr); gap:1.1rem;
-  padding:1.125rem; border:1px solid rgba(191,139,54,.55); background:rgba(11,9,6,.55);
+  padding:1.125rem; border:1px solid rgba(var(--g1,191,139,54),.55); background:rgba(7,7,13,.55);
   text-align:left; align-items:start; transition:border-color .16s;}
 #royaLibrary .bcard:hover{border-color:var(--ochre)}
 #royaLibrary .bcard[aria-current="true"]{border-color:var(--bone); box-shadow:inset 0 0 0 1px rgba(232,214,181,.4)}
@@ -612,15 +613,15 @@
 /* The plate: flat front-cover art inside a worn board frame. The frame is a
    9-slice border-image, so the wear never repeats identically corner to
    corner and never stretches out of proportion with the card. */
-#royaLibrary .bcard-plate{position:relative; display:block; background:#0a0806;
+#royaLibrary .bcard-plate{position:relative; display:block; background:#06060c;
   border:9px solid transparent; border-image:url(frame.png) 28 round;
-  box-shadow:0 0 28px rgba(198,150,70,.17), 0 10px 20px rgba(0,0,0,.6);}
+  box-shadow:0 0 28px rgba(var(--g1,198,150,70),.17), 0 10px 20px rgba(0,0,0,.6);}
 /* the spec's press treatment: a little desaturated, a little more contrast */
 #royaLibrary .bcard-plate img{aspect-ratio:2/3; object-fit:cover; width:100%; display:block;
   filter:saturate(.9) contrast(1.06) brightness(.94);}
 #royaLibrary .bcard-zoom{position:absolute; top:.4rem; right:.4rem; width:1.75rem; height:1.75rem;
   display:grid; place-items:center; color:var(--bone);
-  background:rgba(8,7,5,.72); border:1px solid rgba(233,223,201,.46);
+  background:rgba(5,5,10,.72); border:1px solid rgba(233,223,201,.46);
   opacity:.62; transition:opacity .16s, color .16s;}
 #royaLibrary .bcard-plate:hover .bcard-zoom, #royaLibrary .bcard:hover .bcard-zoom, #royaLibrary .bcard:focus-within .bcard-zoom{opacity:1}
 #royaLibrary .bcard-zoom:hover{color:var(--ochre); border-color:var(--ochre)}
@@ -638,7 +639,7 @@
    rather than stack five deep in a 164px information column. */
 #royaLibrary .bcard-ti.is-mid{font-size:clamp(1.3rem, 1.52vw, 1.7rem)}
 #royaLibrary .bcard-ti.is-long{font-size:clamp(1.06rem, 1.24vw, 1.38rem); line-height:1; text-wrap:pretty}
-#royaLibrary .bcard hr{border:0; height:1px; background:rgba(199,148,61,.58); margin:0}
+#royaLibrary .bcard hr{border:0; height:1px; background:rgba(var(--g1,199,148,61),.58); margin:0}
 #royaLibrary .bcard-hook{margin:1.25rem 0 .8rem; font-family:var(--book); font-weight:400;
             font-size:1.125rem; line-height:1.4; color:var(--t-copy)}
 #royaLibrary .bcard-meta{display:flex; gap:.55rem; flex-wrap:wrap; margin:0 0 .7rem;
@@ -647,7 +648,7 @@
 /* Read · PDF · Share now sit under the cover, not under the text. */
 #royaLibrary .bcard-acts{display:flex; flex-direction:column; gap:.4rem}
 #royaLibrary .bcard-read{display:flex; align-items:center; justify-content:space-between; gap:.5rem;
-  padding:.36rem .55rem; border:1px solid rgba(199,148,61,.5);
+  padding:.36rem .55rem; border:1px solid rgba(var(--g1,199,148,61),.5);
   font-family:var(--cond); font-weight:600; font-size:.6875rem; letter-spacing:.3em;
   text-transform:uppercase; color:var(--t-read);}
 #royaLibrary .bcard-read svg{width:1.05rem; height:.8rem; stroke:currentColor; fill:none; stroke-width:1.6; flex:0 0 auto}
@@ -698,7 +699,7 @@
 #royaLibrary .bcard-side{display:flex; gap:.4rem}
 #royaLibrary .bcard-side .bcard-act, #royaLibrary .bcard-side span{flex:1 1 0; min-width:0;
   display:inline-flex; align-items:center; justify-content:center; gap:.28rem;
-  padding:.3rem .2rem; border:1px solid rgba(199,148,61,.34);
+  padding:.3rem .2rem; border:1px solid rgba(var(--g1,199,148,61),.34);
   font-family:var(--cond); font-weight:600; font-size:.5625rem; letter-spacing:.15em;
   text-transform:uppercase; color:var(--dust);}
 #royaLibrary .bcard-side svg{width:.8rem; height:.8rem; stroke:currentColor; fill:none; stroke-width:1.6; flex:0 0 auto}
@@ -721,7 +722,7 @@
 #royaLibrary .grid.is-list .bcard-zoom{width:1.4rem; height:1.4rem; top:.25rem; right:.25rem}
 #royaLibrary .grid.is-list .bcard-zoom svg{width:.75rem; height:.75rem}
 #royaLibrary .main-foot{margin-top:auto; display:flex; align-items:center; gap:1rem; flex-wrap:wrap;
-  padding:.85rem 0 1rem; border-top:1px solid rgba(199,148,61,.55);
+  padding:.85rem 0 1rem; border-top:1px solid rgba(var(--g1,199,148,61),.55);
   font-family:var(--cond); font-weight:500; font-size:.5625rem; letter-spacing:.3em;
   text-transform:uppercase; color:var(--t-foot);}
 #royaLibrary .main-foot .sep{opacity:.5}
@@ -736,7 +737,7 @@
      rather than as a division. The band needs to keep type legible over
      whatever scrolls under it; the line was never doing that work. */
   position:sticky; top:var(--labh,0px); z-index:9;
-  /* Was a flat #100f0d fill. Against the boarded ground and the paintings
+  /* Was a flat #0a0a11 fill. Against the boarded ground and the paintings
      behind it that read as a lighter rectangle with a hard bottom edge — a
      bar laid over the page rather than part of it. What a frozen header
      actually needs is for the type to stay legible over whatever scrolls
@@ -744,8 +745,8 @@
      carries the ground colour, strongest where the band meets the top of
      the screen and gone by its foot, so there is no edge anywhere. */
   background:linear-gradient(to bottom,
-    rgba(16,15,13,.88) 0%, rgba(16,15,13,.80) 46%,
-    rgba(16,15,13,.46) 78%, rgba(16,15,13,0) 100%);
+    rgba(10,10,17,.88) 0%, rgba(10,10,17,.80) 46%,
+    rgba(10,10,17,.46) 78%, rgba(10,10,17,0) 100%);
   backdrop-filter:blur(14px) saturate(.88);
   -webkit-backdrop-filter:blur(14px) saturate(.88);}
 /* The pair sits at the left of the bar, out of the nav's own flow: the three
@@ -788,7 +789,7 @@
    hairline meant for the gaps between the three section links also drew down
    the left of Theme and of About. */
 #royaLibrary .dnav button:not(.side-tog) + button:not(.side-tog)::before{content:""; position:absolute;
-  left:calc(var(--dgap) / -2); top:.1rem; bottom:.1rem; width:1px; background:rgba(199,148,61,.4);}
+  left:calc(var(--dgap) / -2); top:.1rem; bottom:.1rem; width:1px; background:rgba(var(--g1,199,148,61),.4);}
 #royaLibrary .dnav b{font-family:var(--cond); font-weight:600; font-size:1.0625rem; letter-spacing:.2em;
   text-transform:uppercase; color:var(--ochre);}
 #royaLibrary .dnav i{font-style:normal; font-family:var(--book); font-size:1.0625rem; color:var(--dust)}
@@ -998,7 +999,7 @@
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--abgap);
   margin:1.8rem 0 .6rem;}
 #royaLibrary .ab-terms::before, #royaLibrary .ab-terms::after{content:""; position:absolute; top:.4rem; bottom:.4rem; width:1px;
-  background:rgba(199,148,61,.4); pointer-events:none;}
+  background:rgba(var(--g1,199,148,61),.4); pointer-events:none;}
 #royaLibrary .ab-terms::before{left:calc((100% - 2*var(--abgap))/3 + var(--abgap)/2)}
 #royaLibrary .ab-terms::after{left:calc((100% - 2*var(--abgap))/3*2 + var(--abgap)*1.5)}
 #royaLibrary .ab-term{text-align:center; position:relative; padding:0 .5rem}
@@ -1006,10 +1007,10 @@
 #royaLibrary .ab-ic svg{width:100%; height:100%}
 #royaLibrary .ab-t{display:inline-block; font-family:var(--cond); font-weight:600; font-size:.9375rem;
   letter-spacing:.24em; text-transform:uppercase; color:var(--ochre); cursor:help;
-  border-bottom:1px dotted rgba(199,148,61,.7); padding-bottom:.1rem;}
+  border-bottom:1px dotted rgba(var(--g1,199,148,61),.7); padding-bottom:.1rem;}
 #royaLibrary .ab-d{display:block; margin-top:.5rem; font-family:var(--book); font-size:1rem; color:var(--t-copy)}
 #royaLibrary .ab-rule{display:flex; align-items:center; gap:1.1rem; margin:2.2rem 0 1.2rem}
-#royaLibrary .ab-rule i{flex:1; height:1px; background:rgba(199,148,61,.5)}
+#royaLibrary .ab-rule i{flex:1; height:1px; background:rgba(var(--g1,199,148,61),.5)}
 /* The size of these labels is NOT set here. .ab-mark b carries it, further
    down this file, and being later it wins — so an edit made on this line does
    nothing at all to what the reader sees. */
@@ -1017,11 +1018,11 @@
   text-transform:uppercase; color:var(--ochre);}
 #royaLibrary .ab-recs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.9rem}
 #royaLibrary .ab-card{display:grid; grid-template-columns:5.2rem minmax(0,1fr); gap:.8rem; align-items:start;
-  padding:.7rem; border:1px solid rgba(191,139,54,.45); background:rgba(11,9,6,.5);
+  padding:.7rem; border:1px solid rgba(var(--g1,191,139,54),.45); background:rgba(7,7,13,.5);
   text-align:left; transition:border-color .16s;}
 #royaLibrary .ab-card:hover{border-color:var(--ochre)}
 #royaLibrary .ab-cov img{aspect-ratio:2/3; object-fit:cover; width:100%; display:block;
-  border:1px solid rgba(199,148,61,.4); box-shadow:0 6px 14px rgba(0,0,0,.6)}
+  border:1px solid rgba(var(--g1,199,148,61),.4); box-shadow:0 6px 14px rgba(0,0,0,.6)}
 #royaLibrary .ab-body{display:flex; flex-direction:column; min-width:0}
 #royaLibrary .ab-n{font-family:var(--cond); font-weight:600; font-size:.5625rem; letter-spacing:.2em;
   text-transform:uppercase; color:var(--t-pub);}
@@ -1046,7 +1047,7 @@
   grid-template-columns:2.6rem minmax(7rem,19rem) minmax(0,1fr) auto 1.4rem;
   align-items:center; column-gap:1.1rem; padding:.95rem .4rem; background:none; border:0;
   transition:background-color .16s;}
-#royaLibrary .ab-srow-h:hover{background:rgba(199,148,61,.07)}
+#royaLibrary .ab-srow-h:hover{background:rgba(var(--g1,199,148,61),.07)}
 #royaLibrary .ab-sx{font-family:var(--cond); font-weight:300; font-size:1.375rem;
   line-height:1; color:var(--ochre-muted); font-variant-numeric:tabular-nums;}
 #royaLibrary .ab-sn{font-family:var(--slab); font-weight:700; font-size:1.0625rem;
@@ -1069,7 +1070,7 @@
   grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;
   column-gap:2rem; align-items:start;
   margin:0 .4rem 1.1rem; padding:1.1rem 1.3rem;
-  border:1px solid var(--rule-board); background:rgba(11,9,6,.4);}
+  border:1px solid var(--rule-board); background:rgba(7,7,13,.4);}
 #royaLibrary .ab-spanel > * + *{border-left:1px solid var(--rule-board); padding-left:2rem}
 #royaLibrary .ab-sp-syn{margin:0; font-family:var(--book); font-size:.9375rem;
   line-height:1.55; color:var(--t-copy)}
@@ -1132,7 +1133,7 @@
 #royaLibrary .ab-term, #royaLibrary .dial-n{position:static}
 #royaLibrary .hint{position:absolute; left:0; right:0; top:calc(100% + .7rem); transform:translateY(.3rem);
   z-index:20; width:auto; max-width:34rem; margin:0 auto; padding:.7rem .9rem;
-  background:#14110c; border:1px solid rgba(199,148,61,.55);
+  background:#0c0c14; border:1px solid rgba(var(--g1,199,148,61),.55);
   box-shadow:0 14px 28px rgba(0,0,0,.7);
   font-family:var(--book); font-style:normal; font-weight:400; font-size:1rem;
   line-height:1.5; letter-spacing:0; text-transform:none; color:var(--t-copy);
@@ -1230,7 +1231,7 @@
 #royaLibrary .ab-gh h3{margin:0; font-family:var(--book); font-weight:500; font-size:2rem; line-height:1.1; color:var(--gold-lt)}
 #royaLibrary .ab-gh p{margin:.2rem 0 0; font-family:var(--book); font-size:1rem; color:var(--dust)}
 #royaLibrary .ab-row{position:relative; display:block; width:100%; text-align:left;
-  padding:1.4rem 0 1.6rem; border-bottom:1px solid rgba(199,148,61,.24);
+  padding:1.4rem 0 1.6rem; border-bottom:1px solid rgba(var(--g1,199,148,61),.24);
   /* not clipped: the scene is meant to run off the side of the card. Hiding the
      overflow cut it square, which is the vertical seam. The section clips it. */
   overflow:visible; isolation:isolate;}
@@ -1344,10 +1345,10 @@
 #royaLibrary .ab-syn{margin:0; font-family:var(--book); font-weight:400; font-size:1.125rem; line-height:1.48; color:var(--t-copy)}
 /* the words lie on the painting, so they carry the live page's shadows —
    without them the type greys into the brighter passages */
-#royaLibrary .ab-row .ab-head b, #royaLibrary .ab-row .ab-name, #royaLibrary .ab-row .ab-fa{text-shadow:0 1px 14px rgba(5,4,3,.9)}
-#royaLibrary .ab-row .ab-time{text-shadow:0 1px 10px rgba(5,4,3,.9)}
-#royaLibrary .ab-row .ab-gl{text-shadow:0 1px 3px rgba(5,4,3,.98), 0 1px 14px rgba(5,4,3,.95), 0 0 26px rgba(5,4,3,.9)}
-#royaLibrary .ab-row .ab-syn{text-shadow:0 1px 14px rgba(5,4,3,.95), 0 0 24px rgba(5,4,3,.8)}
+#royaLibrary .ab-row .ab-head b, #royaLibrary .ab-row .ab-name, #royaLibrary .ab-row .ab-fa{text-shadow:0 1px 14px rgba(3,3,7,.9)}
+#royaLibrary .ab-row .ab-time{text-shadow:0 1px 10px rgba(3,3,7,.9)}
+#royaLibrary .ab-row .ab-gl{text-shadow:0 1px 3px rgba(3,3,7,.98), 0 1px 14px rgba(3,3,7,.95), 0 0 26px rgba(3,3,7,.9)}
+#royaLibrary .ab-row .ab-syn{text-shadow:0 1px 14px rgba(3,3,7,.95), 0 0 24px rgba(3,3,7,.8)}
 #royaLibrary .ab-row:hover .ab-name{color:var(--gold-lt)}
 #royaLibrary .ab-feat{margin:0 0 2.6rem; text-align:center}
 #royaLibrary .ab-feat-t{margin:0 0 1.1rem; font-family:var(--book); font-weight:500; font-size:2rem; color:var(--gold-lt)}
@@ -1396,7 +1397,7 @@
 #royaLibrary .ab-feat--split *, #royaLibrary .ab-feat--spread *{text-align:inherit}
 #royaLibrary .pl{position:relative}
 #royaLibrary .pl-art{background-image:var(--plate); background-size:cover;
-  background-repeat:no-repeat; border:1px solid rgba(199,148,61,.4)}
+  background-repeat:no-repeat; border:1px solid rgba(var(--g1,199,148,61),.4)}
 
 /* ── the type, at the sizes the folded arrangement uses ── */
 /* The two scripts were stacked, English over Persian. They stand side by
@@ -1411,7 +1412,7 @@
   align-items:baseline; gap:.1rem .72rem;
   padding-bottom:.9rem; position:relative}
 #royaLibrary .pl-t::after{content:""; position:absolute; left:0; bottom:0;
-  width:38%; max-width:11rem; height:1px; background:rgba(199,148,61,.5)}
+  width:38%; max-width:11rem; height:1px; background:rgba(var(--g1,199,148,61),.5)}
 #royaLibrary .pl-t .ft-en{font-size:1.9rem; letter-spacing:.02em; text-transform:uppercase}
 #royaLibrary .pl-t .ft-fa{font-family:var(--nastaliq); font-weight:500; font-size:1.37rem;
   line-height:1; letter-spacing:0; color:var(--gold-word);
@@ -1434,7 +1435,7 @@
 #royaLibrary .pl-folio{display:none; margin:0; font-family:var(--book); color:var(--t-tag)}
 #royaLibrary .ft-cta{display:inline-flex; align-items:center; gap:.85rem;
   padding:.7rem 1.4rem; background:rgba(99,29,25,.45);
-  border:1px solid rgba(199,148,61,.55); color:var(--gold-lt);
+  border:1px solid rgba(var(--g1,199,148,61),.55); color:var(--gold-lt);
   font-family:var(--cond); font-weight:600; font-size:.6875rem; letter-spacing:.24em;
   text-transform:uppercase; transition:background-color .18s, border-color .18s, color .18s;}
 #royaLibrary .ft-cta:hover{background:var(--oxblood); border-color:var(--gold-lt); color:#f2e7cd}
@@ -1445,8 +1446,8 @@
   align-items:flex-start; gap:1rem; padding:1.4rem 1.3rem 0}
 #royaLibrary .pl-foot{padding-top:1.2rem; padding-bottom:1.4rem}
 #royaLibrary .ab-feat--split .pl, #royaLibrary .ab-feat--spread .pl{
-  border:1px solid rgba(199,148,61,.4); background:rgba(0,0,0,.5)}
-#royaLibrary .pl-art{border:0; border-bottom:1px solid rgba(199,148,61,.35)}
+  border:1px solid rgba(var(--g1,199,148,61),.4); background:rgba(0,0,0,.5)}
+#royaLibrary .pl-art{border:0; border-bottom:1px solid rgba(var(--g1,199,148,61),.35)}
 
 /* ── The Unsaid: the plate is the panel ──
    Two plates ship for this series, because one picture cannot be both shapes.
@@ -1461,7 +1462,7 @@
    than being pasted onto it. */
 #royaLibrary .ab-feat--split .pl{position:relative; overflow:hidden;
   container-type:inline-size; border:0;
-  /* #0d0b09 until the page went black. It was a slab a shade LIGHTER than the
+  /* #08080e until the page went black. It was a slab a shade LIGHTER than the
      ground, so every panel drew itself as a pale rectangle and the picture had
      something other than black to fade into. Both faults, one value.
      isolation:isolate is insurance: the plate below sits at z-index:-1, which
@@ -1490,8 +1491,8 @@
      applies if the pair ever wraps. */
   padding:.15rem 1.4rem 4.1rem; gap:.1rem .72rem;
   background:linear-gradient(to bottom,
-    rgba(7,6,5,.94) 0%, rgba(7,6,5,.9) 46%, rgba(7,6,5,.62) 76%,
-    rgba(7,6,5,.22) 92%, rgba(7,6,5,0) 100%);}
+    rgba(4,4,9,.94) 0%, rgba(4,4,9,.9) 46%, rgba(4,4,9,.62) 76%,
+    rgba(4,4,9,.22) 92%, rgba(4,4,9,0) 100%);}
 #royaLibrary .ab-feat--split .pl-t::after{display:none}
 #royaLibrary .ab-feat--split .pl-t .ft-en{font-size:2rem; letter-spacing:.05em}
 #royaLibrary .ab-feat--split .pl-t .ft-fa{font-size:1.44rem}
@@ -1499,7 +1500,7 @@
   background:var(--plate-tall, var(--plate)) top center/cover no-repeat; border:0}
 /* ── the panel's own edges ──
    There is no mask on .pl any more, and there must not be one again.
-   It existed to hide the four hard edges of the #0d0b09 slab against a warm
+   It existed to hide the four hard edges of the #08080e slab against a warm
    ground. The slab is #000 now and so is the ground, so it has no edges to
    hide — and .pl holds the WORDS as well as the picture, which is why every
    attempt to widen this rule ended with the synopsis losing its first and
@@ -1577,7 +1578,7 @@
   padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0}
 /* folded, the body reads as one column and the rules do the separating */
 #royaLibrary .ab-feat--split .pl-body, #royaLibrary .ab-feat--split .ft-eyebrow{
-  width:100%; padding-top:1rem; border-top:1px solid rgba(199,148,61,.28)}
+  width:100%; padding-top:1rem; border-top:1px solid rgba(var(--g1,199,148,61),.28)}
 /* the rule under the quote takes the thread's colour, as the design has it */
 #royaLibrary .ab-feat--split .pl-body{border-top-color:rgba(140,42,34,.55)}
 #royaLibrary .ab-feat--split .pl-q{width:100%}
@@ -1600,7 +1601,7 @@
      where there is room. The field cannot hold all four at twenty pixels;
      taking those two out is exactly what makes the rest fit. */
   #royaLibrary .ab-feat--split .pl{padding-top:40%; position:relative;
-    background:#0d0b09 var(--plate) top center/100% auto no-repeat;}
+    background:#08080e var(--plate) top center/100% auto no-repeat;}
   /* the wide plate carries the title itself */
   #royaLibrary .ab-feat--split .pl-t{display:none}
   #royaLibrary .ab-feat--split .pl-art{display:none}
@@ -1720,7 +1721,7 @@
        anything from square to tall; 88% keeps the stage near its middle at
        either end rather than sliding off the right-hand edge */
     aspect-ratio:auto; min-height:26rem; background-position:88% center;
-    border:0; border-right:1px solid rgba(199,148,61,.35)}
+    border:0; border-right:1px solid rgba(var(--g1,199,148,61),.35)}
   #royaLibrary .ab-feat--spread .pl-words{grid-area:words; padding:2.3rem 2.4rem 1.1rem;
     gap:1.15rem}
   #royaLibrary .ab-feat--spread .pl-foot{grid-area:foot; align-items:flex-start;
@@ -1740,8 +1741,8 @@
   #royaLibrary .ab-feat--spread .pl-lede{font-size:1.4rem; color:var(--bone)}
   #royaLibrary .ab-feat--spread .pl-p{font-size:1.25rem; line-height:1.6}
   #royaLibrary .ab-feat--spread .pl-q{font-size:1.35rem; width:100%;
-    padding:1.05rem 0; border-top:1px solid rgba(199,148,61,.45);
-    border-bottom:1px solid rgba(199,148,61,.45); color:var(--gold-lt)}
+    padding:1.05rem 0; border-top:1px solid rgba(var(--g1,199,148,61),.45);
+    border-bottom:1px solid rgba(var(--g1,199,148,61),.45); color:var(--gold-lt)}
   #royaLibrary .ab-feat--spread .pl-cap{width:100%; padding-top:1.1rem}
 }
 
@@ -1763,7 +1764,7 @@
     aspect-ratio:var(--ratio); position:relative;}
   /* the insets, not the folded rules, give this box its shape here */
   #royaLibrary .ab-feat--spread .pl-art{position:absolute; inset:0; aspect-ratio:auto;
-    background-position:center; border:1px solid rgba(199,148,61,.35)}
+    background-position:center; border:1px solid rgba(var(--g1,199,148,61),.35)}
   #royaLibrary .ab-feat--spread .pl-words,
   #royaLibrary .ab-feat--spread .pl-foot{position:absolute; padding:0; gap:0}
   /* The synopsis is set at the size the Unheard House section uses — 1.25rem,
@@ -1795,7 +1796,7 @@
   /* the page numbers, and the rule each one sits under */
   #royaLibrary .ab-feat--spread .pl-folio{display:block; position:absolute; bottom:5.2%;
     font-size:.95cqw; letter-spacing:.06em; text-align:center; padding-top:.9cqw;
-    border-top:1px solid rgba(199,148,61,.26)}
+    border-top:1px solid rgba(var(--g1,199,148,61),.26)}
   #royaLibrary .ab-feat--spread .pl-folio--l{left:4.0%; width:44.0%}
   #royaLibrary .ab-feat--spread .pl-folio--r{left:53%; right:5%}
 }
@@ -1876,7 +1877,7 @@
    thickness rather than an image in a box. */
 #royaLibrary .ab-feat--stage .pl-cover{position:relative; flex:0 0 auto;
   aspect-ratio:var(--ratio); container-type:inline-size;
-  background:#0c0a08 var(--plate) center center/cover no-repeat;
+  background:#07070d var(--plate) center center/cover no-repeat;
   border-radius:2px 4px 4px 2px;
   box-shadow:
     inset 9px 0 16px -10px rgba(0,0,0,.85),
@@ -1953,7 +1954,7 @@
     padding:1.25rem 0; max-width:none;}
   #royaLibrary .ab-feat--stage .pl-q::before,
   #royaLibrary .ab-feat--stage .pl-q::after{
-    background:linear-gradient(to right, rgba(199,148,61,.5) 0%, rgba(199,148,61,.24) 46%, transparent 100%);}
+    background:linear-gradient(to right, rgba(var(--g1,199,148,61),.5) 0%, rgba(var(--g1,199,148,61),.24) 46%, transparent 100%);}
   #royaLibrary .ab-feat--stage .pl-body p{font-size:clamp(1.25rem, 2.1cqw, 2.05rem);
     line-height:1.58; max-width:none;}
   #royaLibrary .ab-feat--stage .pl-way{margin-top:.45rem}
@@ -2004,7 +2005,7 @@
     padding:1.15rem 0 0; max-width:34ch;}
   #royaLibrary .ab-feat--stage .pl-q::before{left:50%; right:auto;
     width:4.2rem; transform:translateX(-50%);
-    background:linear-gradient(to right, transparent, rgba(199,148,61,.55), transparent);}
+    background:linear-gradient(to right, transparent, rgba(var(--g1,199,148,61),.55), transparent);}
   #royaLibrary .ab-feat--stage .pl-q::after{display:none}
   /* the paragraphs are the one thing here that is NOT centred: centred prose is
      readable for two lines and hard work for six, and these run to four */
@@ -2082,7 +2083,7 @@
 :root[data-lt="light-off"] #royaLibrary .ab-feat--stage .pl{background:none; border:0;
   box-shadow:none}
 :root[data-lt="light-off"] #royaLibrary .ab-feat--stage .pl-t{color:#8a6420}
-:root[data-lt="light-off"] #royaLibrary .ab-feat--stage .pl-t .ft-fa{color:#9b7430}
+:root[data-lt="light-off"] #royaLibrary .ab-feat--stage .pl-t .ft-fa{color:var(--h3,#9b7430)}
 :root[data-lt="light-off"] #royaLibrary .ab-feat--stage .pl-q{color:#4a3a1d}
 :root[data-lt="light-off"] #royaLibrary .ab-feat--stage .pl-body p{color:#2e2618}
 :root[data-lt="light-off"] #royaLibrary .ab-feat--stage .pl-q::before,
@@ -2099,7 +2100,7 @@
   :root[data-lt="light-off"] #royaLibrary .ab-feat--spread .pl{
     background-image:linear-gradient(105deg, rgba(255,252,243,.55), rgba(255,252,243,.3))}
   :root[data-lt="light-off"] #royaLibrary .ab-feat--spread .pl-t{color:#8a6420}
-  :root[data-lt="light-off"] #royaLibrary .ab-feat--spread .pl-t .ft-fa{color:#9b7430}
+  :root[data-lt="light-off"] #royaLibrary .ab-feat--spread .pl-t .ft-fa{color:var(--h3,#9b7430)}
 }
 
 /* ── and where the words stand on the picture, the night values hold ── */
@@ -2111,7 +2112,7 @@
   :root[data-lt="light-off"] #royaLibrary .ab-feat--spread .pl-cap,
   :root[data-lt="light-off"] #royaLibrary .ab-feat--spread .pl-folio{color:#c8bb9e}
   :root[data-lt="light-off"] #royaLibrary .ab-feat--spread .ft-cta{background:rgba(99,29,25,.6);
-    color:#e9d3a2; border-color:rgba(199,148,61,.62)}
+    color:var(--h4,#e9d3a2); border-color:rgba(var(--g1,199,148,61),.62)}
 }
 @media (min-width:1900px){
   :root[data-lt="light-off"] #royaLibrary .ab-feat--split .pl{background-color:transparent}
@@ -2121,9 +2122,9 @@
   :root[data-lt="light-off"] #royaLibrary .ab-feat--split .ft-eyebrow{color:#cdb37d}
   :root[data-lt="light-off"] #royaLibrary .ab-feat--split .pl-body,
   :root[data-lt="light-off"] #royaLibrary .ab-feat--split .ft-eyebrow{
-    border-top-color:rgba(199,148,61,.3)}
+    border-top-color:rgba(var(--g1,199,148,61),.3)}
   :root[data-lt="light-off"] #royaLibrary .ab-feat--split .ft-cta{background:rgba(99,29,25,.6);
-    color:#e9d3a2; border-color:rgba(199,148,61,.62)}
+    color:var(--h4,#e9d3a2); border-color:rgba(var(--g1,199,148,61),.62)}
 }
 
 /* Up from 2.4rem at ChewZ's asking: the title was sitting low in a panel
@@ -2182,10 +2183,10 @@
   color:var(--bone); opacity:.82; text-wrap:balance;}
 #royaLibrary .ab-sh{margin:1.6rem 0 .9rem; font-family:var(--cond); font-weight:600; font-size:.625rem;
   letter-spacing:.24em; text-transform:uppercase; color:var(--ochre); text-align:left;
-  padding-top:1.1rem; border-top:1px solid rgba(199,148,61,.34);}
+  padding-top:1.1rem; border-top:1px solid rgba(var(--g1,199,148,61),.34);}
 #royaLibrary .ab-start{display:grid; grid-template-columns:8.4rem minmax(0,1fr); gap:1.4rem; width:100%; text-align:left; align-items:start}
 #royaLibrary .ab-start-cov img{width:100%; display:block; aspect-ratio:2/3; object-fit:cover;
-  border:1px solid rgba(199,148,61,.4); box-shadow:0 10px 22px rgba(0,0,0,.65)}
+  border:1px solid rgba(var(--g1,199,148,61),.4); box-shadow:0 10px 22px rgba(0,0,0,.65)}
 #royaLibrary .ab-start-body{display:flex; flex-direction:column; min-width:0}
 #royaLibrary .ab-start-head{display:block; margin-bottom:.55rem}
 #royaLibrary .ab-start-head b{font-family:var(--book); font-weight:500; font-size:1.5rem; color:var(--ochre)}
@@ -2199,13 +2200,13 @@
 #royaLibrary .ab-start:hover .ab-start-en{color:var(--gold-lt)}
 #royaLibrary .ab-cycle{display:flex; flex-direction:column}
 #royaLibrary .ab-cycle button{display:flex; align-items:baseline; gap:1.8rem; width:100%; text-align:left;
-  padding:.7rem .2rem; border-bottom:1px solid rgba(199,148,61,.22);
+  padding:.7rem .2rem; border-bottom:1px solid rgba(var(--g1,199,148,61),.22);
   font-family:var(--book); font-size:1.125rem; color:var(--t-copy)}
 #royaLibrary .ab-cycle button span{flex:0 0 2.4rem; color:var(--ochre)}
 #royaLibrary .ab-cycle button:hover, #royaLibrary .ab-cycle button.rl-is-current{color:var(--gold-lt)}
 #royaLibrary .ab-cycle button.rl-is-current span{text-decoration:underline; text-underline-offset:.28em}
 #royaLibrary .ab-feat-books{display:flex; flex-wrap:wrap; justify-content:center; gap:.45rem}
-#royaLibrary .ab-feat-books button{padding:.34rem .7rem; border:1px solid rgba(199,148,61,.4);
+#royaLibrary .ab-feat-books button{padding:.34rem .7rem; border:1px solid rgba(var(--g1,199,148,61),.4);
   font-family:var(--cond); font-weight:500; font-size:.5625rem; letter-spacing:.15em;
   text-transform:uppercase; color:var(--bone-muted);}
 #royaLibrary .ab-feat-books button:hover{color:var(--gold-lt); border-color:var(--ochre)}
@@ -2490,7 +2491,7 @@
   /* above the record panel (42), which is where the enlarge control usually
      is — at 40 the record's own backdrop was painted over the picture and
      swallowed every click meant for it */
-  z-index:60; background:rgba(6,5,4,.93);}
+  z-index:60; background:rgba(4,4,8,.93);}
 /* the picture scrolls; the close and the two arrows do not */
 #royaLibrary .zoom-scroll{/* clear of the strip along the foot */
   position:absolute; inset:0 0 6.2rem; display:flex; overflow-y:auto; overflow-x:hidden;
@@ -2499,22 +2500,22 @@
    is taller than the frame — justify-content:center would clip the top */
 #royaLibrary .zoom-fig{margin:auto; display:flex; flex-direction:column; align-items:center;
   gap:.9rem; width:100%; padding:4rem 1.6rem 2.6rem;}
-#royaLibrary .zoom-plate{position:relative; display:block; background:#0a0806; min-height:0;
+#royaLibrary .zoom-plate{position:relative; display:block; background:#06060c; min-height:0;
   border:16px solid transparent; border-image:url(frame.png) 28 round;
   box-shadow:0 26px 60px rgba(0,0,0,.85);}
 /* the magnifier is for looking at the artwork, so the pair gets the screen:
    no frame, no strip, nothing else competing with it */
-#royaLibrary .zoom.is-full{background:#050403}
+#royaLibrary .zoom.is-full{background:#030307}
 #royaLibrary .zoom.is-full .zoom-plate{border:0; box-shadow:none; background:none; width:100%; max-width:100rem}
 #royaLibrary .zoom.is-full .zoom-plate img{
   display:block; margin:0 auto; width:auto; height:auto;
   max-width:100%; max-height:calc(100dvh - var(--labh,0px) - 9rem);}
 /* ── the reader ── */
 #royaLibrary .rdr{position:fixed; top:var(--labh,0px); left:0; right:0; bottom:0; z-index:70;
-  background:#0c0a07; display:flex; flex-direction:column;}
+  background:#07070d; display:flex; flex-direction:column;}
 #royaLibrary .phone-over .rdr{position:absolute; inset:0; top:0}
 #royaLibrary .rdr-top{flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:1rem;
-  padding:.9rem 1.1rem; border-bottom:1px solid rgba(199,148,61,.42);}
+  padding:.9rem 1.1rem; border-bottom:1px solid rgba(var(--g1,199,148,61),.42);}
 #royaLibrary .rdr-ti{font-family:var(--slab); font-weight:700; font-size:1.125rem; letter-spacing:0;
   text-transform:uppercase; color:var(--bone); min-width:0;}
 #royaLibrary .rdr-x{flex:0 0 auto; width:2.2rem; height:2.2rem; display:grid; place-items:center;
@@ -2526,7 +2527,7 @@
 #royaLibrary .rdr-line{margin:0 0 1.6rem; font-family:var(--cond); font-weight:600; font-size:.625rem;
   letter-spacing:.24em; text-transform:uppercase; color:var(--t-kicker);}
 #royaLibrary .rdr-p{margin:0 0 1.1rem; font-family:var(--book); font-size:1.1875rem; line-height:1.6; color:var(--t-copy)}
-#royaLibrary .rdr-note{margin:2.4rem 0 0; padding-top:1.2rem; border-top:1px solid rgba(199,148,61,.28);
+#royaLibrary .rdr-note{margin:2.4rem 0 0; padding-top:1.2rem; border-top:1px solid rgba(var(--g1,199,148,61),.28);
   font-family:var(--cond); font-weight:400; font-size:.8125rem; line-height:1.6; color:var(--dust);}
 #royaLibrary .rdr-note code{font-family:ui-monospace,Menlo,monospace; font-size:.9em; color:var(--t-quiet)}
 :root[data-lt="light-off"] #royaLibrary .rdr{background:#e8dfc6}
@@ -2543,14 +2544,14 @@
   font-family:var(--cond); font-weight:500; font-size:.625rem; letter-spacing:.2em;
   text-transform:uppercase; color:var(--dust);}
 #royaLibrary .zoom-nav{width:2.6rem; height:2.6rem; display:grid; place-items:center; color:var(--bone);
-  border:1px solid rgba(233,223,201,.4); background:rgba(12,10,7,.7);}
+  border:1px solid rgba(233,223,201,.4); background:rgba(7,7,13,.7);}
 #royaLibrary .zoom-nav:hover{color:var(--ochre); border-color:var(--ochre)}
 #royaLibrary .zoom-nav svg{width:1.15rem; height:1.15rem; stroke:currentColor; fill:none; stroke-width:1.7}
 #royaLibrary .zoom-nav.rot-r svg{transform:rotate(90deg)}
 #royaLibrary .zoom-nav.rot-l svg{transform:rotate(-90deg)}
 /* a close mark, not a word: the arrows either side are icons too */
 #royaLibrary .zoom-x{width:2.6rem; height:2.6rem; display:grid; place-items:center;
-  border:1px solid rgba(233,223,201,.4); background:rgba(12,10,7,.7); color:var(--bone);}
+  border:1px solid rgba(233,223,201,.4); background:rgba(7,7,13,.7); color:var(--bone);}
 #royaLibrary .zoom-x svg{width:1.05rem; height:1.05rem; stroke:currentColor; fill:none; stroke-width:1.6}
 #royaLibrary .zoom-x:hover{border-color:var(--bone)}
 #royaLibrary .zoom-x:hover{color:var(--bone)}
@@ -2561,7 +2562,7 @@
 #royaLibrary .zoom-strip{position:absolute; left:0; right:0; bottom:0; z-index:3;
   display:flex; gap:.5rem; overflow-x:auto; overflow-y:hidden;
   padding:.7rem .9rem .8rem; scrollbar-width:thin;
-  background:linear-gradient(to top, rgba(5,4,3,.94) 0, rgba(5,4,3,.72) 62%, transparent 100%);}
+  background:linear-gradient(to top, rgba(3,3,7,.94) 0, rgba(3,3,7,.72) 62%, transparent 100%);}
 #royaLibrary .zoom-strip img{height:4.4rem; width:auto; flex:0 0 auto; display:block; cursor:pointer;
   border:1px solid rgba(233,223,201,.22); opacity:.5; transition:opacity .15s, border-color .15s;}
 #royaLibrary .zoom-strip img:hover{opacity:.9}
@@ -2571,12 +2572,12 @@
 #royaLibrary .dial{display:flex; align-items:center; gap:.9rem}
 #royaLibrary .dial-n{flex:0 0 8.5rem; font-family:var(--cond); font-weight:600; font-size:.625rem;
   letter-spacing:.2em; text-transform:uppercase; color:var(--ochre);
-  border-bottom:1px dotted rgba(199,148,61,.6); padding-bottom:.12rem; cursor:help;}
+  border-bottom:1px dotted rgba(var(--g1,199,148,61),.6); padding-bottom:.12rem; cursor:help;}
 #royaLibrary .dial-m{display:flex; gap:.35rem; flex:0 0 auto}
 #royaLibrary .dial-m i{display:block; width:2.6rem; height:.42rem;
-  border:1px solid rgba(199,148,61,.45); background:transparent;}
+  border:1px solid rgba(var(--g1,199,148,61),.45); background:transparent;}
 #royaLibrary .dial-m i.on{background:var(--gold-word); border-color:var(--gold-word)}
-#royaLibrary .dial-l{padding-left:.9rem; border-left:1px solid rgba(199,148,61,.45);
+#royaLibrary .dial-l{padding-left:.9rem; border-left:1px solid rgba(var(--g1,199,148,61),.45);
   font-family:var(--book); font-weight:400; font-size:1rem; color:var(--t-copy);}
 #royaLibrary .keyed{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.4rem; margin-top:1.4rem}
 /* the note belongs to its own word, so it hangs off the cell rather than
@@ -2589,19 +2590,19 @@
    A dotted rule under it is the only thing that says the note is there — set
    inline-block so the rule stops at the word rather than crossing the cell. */
 #royaLibrary .keyed-l.has-hint{display:inline-block; cursor:help;
-  border-bottom:1px dotted rgba(199,148,61,.7); padding-bottom:.1rem;}
+  border-bottom:1px dotted rgba(var(--g1,199,148,61),.7); padding-bottom:.1rem;}
 #royaLibrary .keyed-l.has-hint:hover, #royaLibrary .keyed-l.has-hint:focus-visible{color:var(--gold-lt)}
 #royaLibrary .keyed .hint b{display:block; margin-bottom:.3rem; font-family:var(--cond); font-weight:600;
   font-size:.625rem; letter-spacing:.24em; text-transform:uppercase; color:var(--ochre);}
 #royaLibrary .keyed-t{margin:0; font-family:var(--book); font-weight:400; font-size:1rem; line-height:1.4; color:var(--t-copy)}
 #royaLibrary .keyed-t b{font-weight:500; color:var(--bone)}
 #royaLibrary .rec{position:fixed; inset:0; z-index:42; display:grid; place-items:center;
-  padding:2rem 1.6rem; background:rgba(6,5,4,.93);}
+  padding:2rem 1.6rem; background:rgba(4,4,8,.93);}
 #royaLibrary .rec-in{position:relative; width:min(62rem,94vw); max-height:88vh; overflow-y:auto;
-  padding:1.6rem 1.8rem 1.8rem; background:#0f0d09;
+  padding:1.6rem 1.8rem 1.8rem; background:#090910;
   border:13px solid transparent; border-image:url(edge.png) 30 round;}
 #royaLibrary .rec-x{position:absolute; top:1.1rem; right:1.3rem; padding:.34rem .9rem;
-  border:1px solid rgba(199,148,61,.4); color:var(--dust);
+  border:1px solid rgba(var(--g1,199,148,61),.4); color:var(--dust);
   font-family:var(--cond); font-weight:600; font-size:.625rem; letter-spacing:.2em; text-transform:uppercase;}
 #royaLibrary .rec-x:hover{color:var(--bone); border-color:var(--bone)}
 #royaLibrary .rec-line{margin:0 6rem .9rem 0; font-family:var(--cond); font-weight:600; font-size:.6875rem;
@@ -2609,15 +2610,15 @@
 #royaLibrary .rec-cols{display:grid; grid-template-columns:minmax(0,1fr) 18rem; gap:2rem; align-items:start}
 #royaLibrary .rec-syn{margin:0; font-family:var(--book); font-weight:400; font-size:1.125rem; line-height:1.48; color:var(--t-copy)}
 #royaLibrary .rec-side{display:flex; flex-direction:column; gap:.7rem}
-#royaLibrary .rec-plate{position:relative; display:block; background:#0a0806;
+#royaLibrary .rec-plate{position:relative; display:block; background:#06060c;
   border:9px solid transparent; border-image:url(frame.png) 28 round;
-  box-shadow:0 0 28px rgba(198,150,70,.17), 0 10px 20px rgba(0,0,0,.6);}
+  box-shadow:0 0 28px rgba(var(--g1,198,150,70),.17), 0 10px 20px rgba(0,0,0,.6);}
 #royaLibrary .rec-plate img{aspect-ratio:2/3; object-fit:cover; width:100%; display:block}
 #royaLibrary .rec-series{font-family:var(--cond); font-weight:600; font-size:.5625rem; letter-spacing:.24em;
   text-transform:uppercase; color:var(--dust); text-align:center;}
-#royaLibrary .rec-nav{display:flex; gap:.8rem; margin-top:1.5rem; padding-top:1rem; border-top:1px solid rgba(199,148,61,.4)}
+#royaLibrary .rec-nav{display:flex; gap:.8rem; margin-top:1.5rem; padding-top:1rem; border-top:1px solid rgba(var(--g1,199,148,61),.4)}
 #royaLibrary .rec-nav button{flex:1 1 0; display:flex; align-items:center; gap:.5rem; padding:.55rem .8rem;
-  border:1px solid rgba(199,148,61,.4);
+  border:1px solid rgba(var(--g1,199,148,61),.4);
   font-family:var(--cond); font-weight:600; font-size:.625rem; letter-spacing:.2em;
   text-transform:uppercase; color:var(--bone-muted);}
 #royaLibrary .rec-nav button:last-child{justify-content:flex-end; text-align:right}
@@ -2643,10 +2644,10 @@
 #royaLibrary .abt-lab{display:flex; align-items:center; gap:.9rem; margin-bottom:.8rem;
   font-family:var(--cond); font-weight:600; font-size:.625rem; letter-spacing:.2em;
   text-transform:uppercase; color:var(--ochre);}
-#royaLibrary .abt-lab i{flex:1; height:1px; background:rgba(199,148,61,.58)}
+#royaLibrary .abt-lab i{flex:1; height:1px; background:rgba(var(--g1,199,148,61),.58)}
 #royaLibrary .abt-rec{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.9rem}
 #royaLibrary .abt-ser{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem}
-#royaLibrary .abt-scard{padding:.9rem 1rem; border:1px solid rgba(233,223,201,.28); background:rgba(10,9,7,.5); text-align:left;}
+#royaLibrary .abt-scard{padding:.9rem 1rem; border:1px solid rgba(233,223,201,.28); background:rgba(6,6,12,.5); text-align:left;}
 #royaLibrary .abt-scard h3{margin:0 0 .35rem; font-family:var(--slab); font-weight:var(--dw); font-size:1.125rem; text-transform:uppercase; color:var(--bone)}
 #royaLibrary .abt-scard .n{font-family:var(--cond); font-weight:500; font-size:.5625rem; letter-spacing:.2em; text-transform:uppercase; color:var(--dust)}
 #royaLibrary .abt-scard p{margin:.45rem 0 0; font-family:var(--book); font-size:.9375rem; line-height:1.3; color:#cfc5ac}
@@ -2671,7 +2672,7 @@
 #royaLibrary .mob{position:relative; min-height:100%;
   /* glass over the phone frame's plate, with a scrim so the bloom sits
      behind the type rather than competing with it */
-  background-color:rgba(11,9,6,.44); background-image:none; color:var(--bone);}
+  background-color:rgba(7,7,13,.44); background-image:none; color:var(--bone);}
 #royaLibrary .mob::after{content:""; position:absolute; inset:0; pointer-events:none; z-index:6; opacity:.22;
   background-image:
     repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.025) 4px),
@@ -2685,8 +2686,8 @@
 #royaLibrary .mob-head{position:sticky; top:0; z-index:10;
   /* solid, not 97%: at three per cent a bright cover scrolling under the
      header ghosted through it legibly */
-  background:#0b0906; padding-bottom:.5rem;
-  border-bottom:1px solid rgba(199,148,61,.5);
+  background:#07070d; padding-bottom:.5rem;
+  border-bottom:1px solid rgba(var(--g1,199,148,61),.5);
   box-shadow:0 10px 18px rgba(0,0,0,.34);}
 #royaLibrary .mob-bar{/* the controls sit at the top of the bar, not on its centre line */
   display:flex; align-items:flex-start; gap:.65rem;
@@ -2695,7 +2696,7 @@
      crop is tight: its ink runs to within a pixel of the bottom of the plate,
      so at 0 the letters sat straight on the line. .4rem is the clearance. */
   padding:.5rem .7rem .4rem;
-  border-bottom:1px solid rgba(199,148,61,.58);}
+  border-bottom:1px solid rgba(var(--g1,199,148,61),.58);}
 :root[data-mcond="1"] #royaLibrary .mob-h{display:none}
 :root[data-mcond="1"] #royaLibrary .mob-nav{padding:.62rem 0 .78rem}
 :root[data-mcond="1"] #royaLibrary .mob-nav i{font-size:clamp(.5625rem, 2.15vw, .8125rem); margin-top:.22rem}
@@ -2785,7 +2786,7 @@
   font-size:clamp(.875rem, 3.45vw, 1.0625rem); letter-spacing:.1em;
   text-transform:uppercase; color:var(--ochre); line-height:1.3;}
 #royaLibrary .mob-nav button + button::before{content:""; position:absolute; left:0; top:.1rem; bottom:.1rem; width:1px;
-  background:rgba(199,148,61,.4);}
+  background:rgba(var(--g1,199,148,61),.4);}
 /* ── the end tabs keep the clearance the band used to give them ──
    The .7rem the band no longer holds is carried by the first and last tabs on
    their outer side, so About's description still stands off the screen edge
@@ -2831,14 +2832,14 @@
 #royaLibrary .mob-h i b{font-weight:300; color:var(--t-kicker)}
 #royaLibrary .mob-search{position:relative; margin:0 .7rem .5rem}
 #royaLibrary .mob-search input{width:100%; padding:.62rem 2.3rem .62rem .8rem; background:transparent; color:var(--bone);
-  border:1px solid rgba(199,148,61,.55); font-family:var(--book); font-size:1rem;}
+  border:1px solid rgba(var(--g1,199,148,61),.55); font-family:var(--book); font-size:1rem;}
 #royaLibrary .mob-search input::placeholder{color:var(--dust)}
 #royaLibrary .mob-search svg{position:absolute; right:.8rem; top:50%; transform:translateY(-50%);
   width:1.15rem; height:1.15rem; stroke:var(--ochre); fill:none; stroke-width:1.6;}
 #royaLibrary .mob-search .side-clear{right:.6rem; font-size:.875rem}
 #royaLibrary .mob-ctrl{position:relative; z-index:12; display:flex; align-items:center; gap:.5rem; margin:0 .7rem .55rem}
 #royaLibrary .mob-ctrl .sortbox{padding:.42rem .7rem; font-size:.625rem}
-#royaLibrary .mob-ctrl .sep{width:1px; align-self:stretch; background:rgba(199,148,61,.5)}
+#royaLibrary .mob-ctrl .sep{width:1px; align-self:stretch; background:rgba(var(--g1,199,148,61),.5)}
 #royaLibrary .mob-ctrl .viewtog{margin-left:0; gap:.7rem; flex:0 0 auto}
 #royaLibrary .mob-ctrl .sortbox{flex:0 0 auto}
 /* series picker, drawn here rather than by the OS: a native <select> hands
@@ -2846,7 +2847,7 @@
    on top of the page. */
 #royaLibrary .pickbox{position:relative; display:inline-flex; min-width:0; flex:1 1 auto}
 #royaLibrary .pick-btn{display:flex; align-items:center; justify-content:space-between; gap:.5rem; width:100%;
-  padding:.42rem .55rem .42rem .7rem; border:1px solid rgba(199,148,61,.55); color:var(--t-quiet);
+  padding:.42rem .55rem .42rem .7rem; border:1px solid rgba(var(--g1,199,148,61),.55); color:var(--t-quiet);
   font-family:var(--cond); font-weight:500; font-size:.625rem; letter-spacing:.2em;
   text-transform:uppercase;}
 #royaLibrary .pick-btn span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
@@ -2859,7 +2860,7 @@
      grows with them: 24rem is nine, and 46vh keeps it off the foot of a short
      handset rather than trusting the rem figure alone. */
   max-height:min(24rem, 46vh); overflow-y:auto; scrollbar-width:thin;
-  background:#14110c; border:1px solid rgba(199,148,61,.6);
+  background:#0c0c14; border:1px solid rgba(var(--g1,199,148,61),.6);
   box-shadow:0 18px 34px rgba(0,0,0,.72);}
 /* A series name is a title, so it is set in the reading face like every other
    title here — the list used to borrow the control face from the button it
@@ -2874,16 +2875,16 @@
 #royaLibrary .pick-list button > i{flex:0 0 auto; font-style:normal;
   font-family:var(--cond); font-weight:400; font-size:.625rem; letter-spacing:.12em;
   color:var(--gold-num); font-variant-numeric:tabular-nums;}
-#royaLibrary .pick-list button + button{border-top:1px solid rgba(199,148,61,.18)}
-#royaLibrary .pick-list button:hover{background:rgba(199,148,61,.1)}
+#royaLibrary .pick-list button + button{border-top:1px solid rgba(var(--g1,199,148,61),.18)}
+#royaLibrary .pick-list button:hover{background:rgba(var(--g1,199,148,61),.1)}
 #royaLibrary .pick-list button:hover > span{color:var(--gold-lt)}
-#royaLibrary .pick-list button[aria-selected="true"]{background:rgba(199,148,61,.13); box-shadow:inset 2px 0 0 var(--ochre);}
+#royaLibrary .pick-list button[aria-selected="true"]{background:rgba(var(--g1,199,148,61),.13); box-shadow:inset 2px 0 0 var(--ochre);}
 #royaLibrary .pick-list button[aria-selected="true"] > span,
 #royaLibrary .pick-list button[aria-selected="true"] > i{color:var(--gold-lt)}
 /* All series heads the list and the stand-alones close it, so each gets a
    stronger rule than the hairlines between the fourteen runs. */
-#royaLibrary .pick-list button:first-child{border-bottom:1px solid rgba(199,148,61,.45)}
-#royaLibrary .pick-list button:last-child{border-top:1px solid rgba(199,148,61,.45)}
+#royaLibrary .pick-list button:first-child{border-bottom:1px solid rgba(var(--g1,199,148,61),.45)}
+#royaLibrary .pick-list button:last-child{border-top:1px solid rgba(var(--g1,199,148,61),.45)}
 /* While the picker is open the covers stay on the page — they just step back.
    Two things do it together: the cards fade toward the ground, and a tint is
    washed over them.
@@ -2913,11 +2914,11 @@
 /* ── 4 · the cover wall ── */
 #royaLibrary .mob-grid{display:grid; grid-template-columns:1fr 1fr; gap:.55rem; padding:0 .7rem 1rem}
 #royaLibrary .mcard{display:flex; flex-direction:column; gap:.55rem; text-align:left; min-width:0;
-  padding:.55rem; border:1px solid rgba(191,139,54,.55); background:rgba(11,9,6,.55);}
+  padding:.55rem; border:1px solid rgba(var(--g1,191,139,54),.55); background:rgba(7,7,13,.55);}
 #royaLibrary .mcard[aria-current="true"]{border-color:var(--gold-lt)}
-#royaLibrary .mcard-plate{position:relative; display:block; background:#0a0806;
+#royaLibrary .mcard-plate{position:relative; display:block; background:#06060c;
   border:7px solid transparent; border-image:url(frame.png) 28 round;
-  box-shadow:0 0 22px rgba(198,150,70,.16), 0 8px 16px rgba(0,0,0,.6);}
+  box-shadow:0 0 22px rgba(var(--g1,198,150,70),.16), 0 8px 16px rgba(0,0,0,.6);}
 #royaLibrary .mcard-plate img{aspect-ratio:2/3; object-fit:cover; width:100%; display:block;
   filter:saturate(.9) contrast(1.06) brightness(.94);}
 #royaLibrary .mcard-plate .bcard-zoom{opacity:.7; width:1.5rem; height:1.5rem; top:.3rem; right:.3rem}
@@ -2929,7 +2930,7 @@
   font-size:1.0625rem; line-height:1; letter-spacing:-.012em;
   text-transform:uppercase; color:var(--gold-lt); text-wrap:balance;}
 #royaLibrary .mcard-ti.is-long{font-size:.9375rem}
-#royaLibrary .mcard hr{border:0; height:1px; background:rgba(199,148,61,.5); margin:0}
+#royaLibrary .mcard hr{border:0; height:1px; background:rgba(var(--g1,199,148,61),.5); margin:0}
 #royaLibrary .mcard-hook{margin:.5rem 0 .6rem; font-family:var(--book); font-weight:400;
   font-size:.9375rem; line-height:1.3; color:var(--t-copy);
   display:-webkit-box; -webkit-line-clamp:4; line-clamp:4; -webkit-box-orient:vertical; overflow:hidden;}
@@ -2951,7 +2952,7 @@
 #royaLibrary .mob-grid.is-rows{grid-template-columns:minmax(0,1fr); gap:0; padding:0 .7rem 1rem}
 #royaLibrary .mob-grid.is-rows .mcard{flex-direction:row; align-items:flex-start; gap:.85rem;
   padding:.85rem .1rem; border:0; background:none;
-  border-bottom:1px solid rgba(199,148,61,.3);}
+  border-bottom:1px solid rgba(var(--g1,199,148,61),.3);}
 #royaLibrary .mob-grid.is-rows .mcard:last-child{border-bottom:0}
 #royaLibrary .mob-grid.is-rows .mcard[aria-current="true"]{border-bottom-color:var(--gold-lt); box-shadow:inset 2px 0 0 var(--ochre);
   padding-left:.6rem;}
@@ -3014,16 +3015,16 @@
 /* The head stays put — the cover, the title and the line of facts — while the
    synopsis, the dials and the actions scroll under it. */
 #royaLibrary .sheet{position:absolute; top:0; left:0; right:0; height:100%; z-index:12;
-       background:#0d0b08; display:flex; flex-direction:column}
+       background:#08080e; display:flex; flex-direction:column}
 #royaLibrary .sheet-fixed{flex:0 0 auto; padding:.7rem .7rem .7rem;
-  border-bottom:1px solid rgba(199,148,61,.42);
+  border-bottom:1px solid rgba(var(--g1,199,148,61),.42);
   box-shadow:0 10px 16px rgba(0,0,0,.4);}
 #royaLibrary .sheet-scroll{flex:1 1 auto; min-height:0; overflow-y:auto; padding:1rem .9rem 1.6rem}
 #royaLibrary .sheet-top{display:flex; align-items:center; gap:.6rem; padding-bottom:.7rem;
-  border-bottom:1px solid rgba(199,148,61,.5);}
+  border-bottom:1px solid rgba(var(--g1,199,148,61),.5);}
 #royaLibrary .sheet-top b{font-family:var(--identity); font-weight:400; font-size:1.125rem;
   letter-spacing:.04em; color:var(--t-num);}
-#royaLibrary .sheet-x{margin-left:auto; padding:.3rem .7rem; border:1px solid rgba(199,148,61,.45);
+#royaLibrary .sheet-x{margin-left:auto; padding:.3rem .7rem; border:1px solid rgba(var(--g1,199,148,61),.45);
   font-family:var(--cond); font-weight:600; font-size:.5625rem; letter-spacing:.2em;
   text-transform:uppercase; color:var(--dust);}
 /* the pair render carries its own shelf and table; feathering the edges lets
@@ -3058,9 +3059,9 @@
 #royaLibrary .sheet-acts .bcard-act{font-size:.6875rem; padding:.7rem .6rem; gap:.45rem}
 #royaLibrary .sheet-acts .bcard-act svg{width:1.05rem; height:1.05rem}
 #royaLibrary .sheet-nav{display:flex; align-items:center; gap:.6rem; margin-top:1.1rem;
-  padding-top:.8rem; border-top:1px solid rgba(199,148,61,.4);}
+  padding-top:.8rem; border-top:1px solid rgba(var(--g1,199,148,61),.4);}
 #royaLibrary .sheet-nav button{flex:1 1 0; display:flex; align-items:center; gap:.4rem; padding:.5rem .6rem;
-  border:1px solid rgba(199,148,61,.4);
+  border:1px solid rgba(var(--g1,199,148,61),.4);
   font-family:var(--cond); font-weight:600; font-size:.5625rem; letter-spacing:.2em;
   text-transform:uppercase; color:var(--bone-muted);}
 #royaLibrary .sheet-nav button:last-child{justify-content:flex-end; text-align:right}
@@ -3078,7 +3079,7 @@
 #royaLibrary .sheet-acts{margin-top:1.3rem}
 /* ── 6 · foot ── */
 #royaLibrary .mob-foot{display:flex; flex-wrap:wrap; align-items:center; gap:.5rem;
-  padding:.9rem .7rem 1.2rem; border-top:1px solid rgba(199,148,61,.5);
+  padding:.9rem .7rem 1.2rem; border-top:1px solid rgba(var(--g1,199,148,61),.5);
   font-family:var(--cond); font-weight:500; font-size:.5625rem; letter-spacing:.3em;
   text-transform:uppercase; color:var(--t-foot);}
 #royaLibrary .mob-foot .r{margin-left:auto}
@@ -3169,7 +3170,7 @@ body.rl-on{overflow:hidden}
 #royaLibrary .rl-close{
   position:fixed; top:1rem; right:1.1rem; z-index:70;
   width:2.4rem; height:2.4rem; display:grid; place-items:center;
-  border:1px solid rgba(233,223,201,.34); background:rgba(12,10,7,.72); color:var(--dust);
+  border:1px solid rgba(233,223,201,.34); background:rgba(7,7,13,.72); color:var(--dust);
 }
 #royaLibrary .rl-close:hover{color:var(--bone); border-color:var(--bone)}
 #royaLibrary .rl-close svg{width:1rem; height:1rem; stroke:currentColor; fill:none; stroke-width:1.6}
@@ -3179,7 +3180,7 @@ body.rl-on{overflow:hidden}
    and the two were landing on the same 38 pixels */
 @media (max-width:46rem){
   #royaLibrary .rl-close{top:auto; bottom:1.1rem; left:1rem; right:auto;
-    background:rgba(12,10,7,.88); box-shadow:0 10px 24px rgba(0,0,0,.55);}
+    background:rgba(7,7,13,.88); box-shadow:0 10px 24px rgba(0,0,0,.55);}
 }
 
 /* ── the back-to-the-top arrow, while the section is open ──
@@ -3211,13 +3212,13 @@ body.rl-on #toTop{z-index:71}
    The devices are drawn by roya-library.js against these four variables rather
    than against the dark palette, so the light theme restates the colours here
    instead of keeping a second copy of fourteen pieces of markup. */
-#royaLibrary .sv{--sv-mark:rgba(199,148,61,.6); --sv-hi:#e9d3a2;
-  --sv-soft:rgba(199,148,61,.45); --sv-faint:rgba(199,148,61,.32);
-  --sv-rule:rgba(199,148,61,.28);
+#royaLibrary .sv{--sv-mark:rgba(var(--g1,199,148,61),.6); --sv-hi:var(--h4,#e9d3a2);
+  --sv-soft:rgba(var(--g1,199,148,61),.45); --sv-faint:rgba(var(--g1,199,148,61),.32);
+  --sv-rule:rgba(var(--g1,199,148,61),.28);
   display:flex; flex-direction:column; gap:1.1rem; margin:0 0 1.6rem;}
 #royaLibrary .sv-box{display:flex; flex-direction:column; gap:1.1rem;
-  padding:1.85rem 2.35rem; border:1px solid rgba(199,148,61,.26);
-  background:rgba(199,148,61,.04);}
+  padding:1.85rem 2.35rem; border:1px solid rgba(var(--g1,199,148,61),.26);
+  background:rgba(var(--g1,199,148,61),.04);}
 /* No measure cap. 74ch froze the paragraph at 772px however wide the panel
    got, so at a 1920px window 695px of it — very nearly half — stood empty
    beside text that had stopped. The panel is as wide as the grid under it,
@@ -3238,7 +3239,7 @@ body.rl-on #toTop{z-index:71}
   gap:.75rem; margin:0; font-family:var(--cond); font-size:.8125rem;
   letter-spacing:.2em; text-transform:uppercase;}
 #royaLibrary .sv-foot b{font-weight:500; color:var(--ochre)}
-#royaLibrary .sv-foot i{font-style:normal; color:rgba(199,148,61,.5)}
+#royaLibrary .sv-foot i{font-style:normal; color:rgba(var(--g1,199,148,61),.5)}
 #royaLibrary .sv-foot span{color:rgba(221,210,191,.58)}
 
 /* ── the marks ──
@@ -3297,13 +3298,13 @@ body.rl-on #toTop{z-index:71}
    a Listen control can be behind. */
 #royaLibrary .lsn{position:fixed; top:var(--labh,0px); left:0; right:0; bottom:0;
   z-index:61; display:grid; place-items:center; padding:2rem 1.4rem;
-  background:rgba(6,5,4,.93);}
+  background:rgba(4,4,8,.93);}
 #royaLibrary .lsn-box{position:relative; width:min(31rem,92vw); max-height:88vh; overflow-y:auto;
-  padding:1.9rem 1.8rem 1.6rem; background:#0f0d09; text-align:left;
+  padding:1.9rem 1.8rem 1.6rem; background:#090910; text-align:left;
   border:13px solid transparent; border-image:url(edge.png) 30 round;}
 #royaLibrary .lsn-x{position:absolute; top:.9rem; right:1rem; width:2rem; height:2rem;
   display:grid; place-items:center; padding:0; background:none;
-  border:1px solid rgba(199,148,61,.34); color:var(--t-quiet); cursor:pointer;}
+  border:1px solid rgba(var(--g1,199,148,61),.34); color:var(--t-quiet); cursor:pointer;}
 #royaLibrary .lsn-x svg{width:.85rem; height:.85rem; fill:none; stroke:currentColor; stroke-width:1.6}
 #royaLibrary .lsn-x:hover{color:var(--gold-lt); border-color:var(--ochre)}
 /* the kicker: the headphones and the one word that says what this book has */
@@ -3321,11 +3322,11 @@ body.rl-on #toTop{z-index:71}
    the same kind of thing — so both are laid out here, not by their tag. */
 #royaLibrary .lsn-opt{display:block; width:100%; margin:0 0 .7rem; padding:.95rem 1.05rem;
   text-align:left; text-decoration:none; cursor:pointer;
-  background:rgba(199,148,61,.05); border:1px solid rgba(199,148,61,.3);
+  background:rgba(var(--g1,199,148,61),.05); border:1px solid rgba(var(--g1,199,148,61),.3);
   transition:border-color .15s, background .15s;}
 #royaLibrary .lsn-opt:last-child{margin-bottom:.2rem}
 #royaLibrary .lsn-opt:hover, #royaLibrary .lsn-opt:focus-visible{
-  background:rgba(199,148,61,.11); border-color:var(--ochre)}
+  background:rgba(var(--g1,199,148,61),.11); border-color:var(--ochre)}
 #royaLibrary .lsn-opt-t{display:block; font-family:var(--cond); font-weight:600;
   font-size:.6875rem; letter-spacing:.2em; text-transform:uppercase; color:var(--t-read)}
 #royaLibrary .lsn-opt:hover .lsn-opt-t{color:var(--gold-lt)}
@@ -3381,7 +3382,7 @@ body.rl-on #toTop{z-index:71}
    used to occupy so the box measures the same. */
 #royaLibrary .ab-lsn-rule{display:inline-block; width:0; height:1.3em;
   margin:0 .9em 0 .6em; vertical-align:-.32em;
-  border-left:1px solid rgba(199,148,61,.45);}
+  border-left:1px solid rgba(var(--g1,199,148,61),.45);}
 /* The mark is a rounded pill: a gold hairline round a warm dark fill, the
    word in bone and the headphones in gold. It replaced a notched pennant
    whose tail and flooded gold background shouted louder than a reading
@@ -3392,7 +3393,7 @@ body.rl-on #toTop{z-index:71}
   cursor:pointer; position:relative; display:inline-flex; align-items:center;
   gap:.5em; font-style:normal; vertical-align:baseline;
   padding:.19em .95em .15em 1em; border-radius:999px;
-  border:1px solid #c8ae78; color:var(--bone); background:#251c17;
+  border:1px solid var(--h4,#c8ae78); color:var(--bone); background:#171723;
   transition:background .18s ease, border-color .18s ease;}
 #royaLibrary .ab-lsn::before{content:none}
 #royaLibrary .ab-lsn svg{position:relative; z-index:1; width:1.05em; height:1.05em;
@@ -3431,7 +3432,7 @@ body.rl-on #toTop{z-index:71}
 /* ══ COME IN, THE WATER'S LOVELY — the split, turned round ══
    The same plate arrangement as The Unsaid, mirrored: the painting sits in the
    RIGHT half of the plate and dissolves into a flat field of the panel's own
-   #0d0b09 on the LEFT, so the words stand on that side. Everything is inherited
+   #08080e on the LEFT, so the words stand on that side. Everything is inherited
    from .ab-feat--split — only the two margins, the two pinned boxes and the
    title change hands, which is why this block is short and why any later change
    to the split reaches this series without being repeated here.
@@ -3585,7 +3586,7 @@ body.rl-on #toTop{z-index:71}
 
 /* ══ the handset: the words stand in the plate's own foot ══
    This variant's upright plate is faded to flat ground from 63% of its height
-   down, so the bottom third of the picture IS the panel's #0d0b09 and there is
+   down, so the bottom third of the picture IS the panel's #08080e and there is
    nothing in it. Left alone, .pl-words sets underneath the art and that third
    renders as a gap between the chair and the first line, with the folded
    layout's hairline drawn across it — which is exactly what it looked like.
@@ -3613,7 +3614,7 @@ body.rl-on #toTop{z-index:71}
    different things should at least look like the same family. */
 #royaLibrary .lr-bar{display:flex; align-items:center; justify-content:space-between;
   flex-wrap:wrap; gap:.9rem 1.4rem; margin:0 0 1.6rem; padding-bottom:1rem;
-  border-bottom:1px solid rgba(199,148,61,.2)}
+  border-bottom:1px solid rgba(var(--g1,199,148,61),.2)}
 /* the count is set as a book line, not as a bar label: the same face, weight,
    size, tracking and leading .lr-t button carries, in the ochre .lr-n uses for
    the catalogue number — so "19 Recordings" and "102" below it are the same
@@ -3629,12 +3630,12 @@ body.rl-on #toTop{z-index:71}
 #royaLibrary .lr-sortlab{font-family:var(--cond); font-weight:600; font-size:.5625rem;
   letter-spacing:.24em; text-transform:uppercase; color:var(--t-quiet); margin-right:.15rem}
 #royaLibrary .lr-sort{cursor:pointer; padding:.44em 1em .4em; border-radius:999px;
-  border:1px solid rgba(199,148,61,.3); background:transparent;
+  border:1px solid rgba(var(--g1,199,148,61),.3); background:transparent;
   font-family:var(--cond); font-weight:600; font-size:.5625rem; letter-spacing:.2em;
   text-transform:uppercase; color:var(--t-quiet);
   transition:background .18s ease, border-color .18s ease, color .18s ease}
-#royaLibrary .lr-sort:hover{border-color:#c8ae78; color:var(--bone)}
-#royaLibrary .lr-sort.is-on{border-color:#c8ae78; background:#251c17; color:var(--bone)}
+#royaLibrary .lr-sort:hover{border-color:var(--h4,#c8ae78); color:var(--bone)}
+#royaLibrary .lr-sort.is-on{border-color:var(--h4,#c8ae78); background:#171723; color:var(--bone)}
 /* a finger needs the target: the bar stacks and the buttons grow */
 @media (max-width:820px){
   #royaLibrary .lr-bar{margin-bottom:1.3rem}
@@ -3660,7 +3661,7 @@ body.rl-on #toTop{z-index:71}
    happens to be — which a fixed line-clamp could never guarantee, the
    synopses running from 284 to 1251 characters. */
 #royaLibrary .lr-row{display:flex; gap:2rem; align-items:stretch;
-  padding:1.9rem .25rem 2rem; border-bottom:1px solid rgba(199,148,61,.13)}
+  padding:1.9rem .25rem 2rem; border-bottom:1px solid rgba(var(--g1,199,148,61),.13)}
 #royaLibrary .lr-row:first-child{padding-top:.4rem}
 /* ── the cover carries the row ──
    It was 11rem, which at 2:3 stood 264px against a text block of about 200 —
@@ -3674,12 +3675,12 @@ body.rl-on #toTop{z-index:71}
 /* the shelf's own cover button, same shape and the same place on the art */
 #royaLibrary .lr-zoom{position:absolute; top:.3rem; right:.3rem; z-index:1;
   display:flex; align-items:center; justify-content:center; width:1.5rem; height:1.5rem;
-  padding:0; background:rgba(11,9,7,.55); -webkit-backdrop-filter:blur(2px);
+  padding:0; background:rgba(7,7,13,.55); -webkit-backdrop-filter:blur(2px);
   backdrop-filter:blur(2px); border:1px solid rgba(233,223,201,.35); border-radius:50%;
   color:#e9dfc9; cursor:pointer; transition:background .25s ease, border-color .25s ease}
 #royaLibrary .lr-zoom svg{width:.75rem; height:.75rem; display:block; fill:none;
   stroke:currentColor; stroke-width:1.5}
-#royaLibrary .lr-zoom:hover{background:rgba(11,9,7,.8); border-color:var(--gold-lt)}
+#royaLibrary .lr-zoom:hover{background:rgba(7,7,13,.8); border-color:var(--gold-lt)}
 #royaLibrary .lr-body{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:.55rem}
 /* ── the head line, as the recommended rows set it ──
    The About page already has a house way of printing a book: number, a
@@ -3766,7 +3767,7 @@ body.rl-on #toTop{z-index:71}
   font-family:var(--book); font-style:italic; font-weight:500;
   font-size:1.0625rem; line-height:1.3; letter-spacing:.01em;
   text-transform:none; color:var(--t-quiet);
-  border-bottom:1px solid rgba(199,148,61,.38);
+  border-bottom:1px solid rgba(var(--g1,199,148,61),.38);
   transition:color .18s ease, border-color .18s ease}
 #royaLibrary .lr-read:hover{color:var(--bone); border-bottom-color:var(--gold-lt)}
 /* the phone: the cover keeps its place beside the words, at the size a
@@ -3787,7 +3788,7 @@ body.rl-on #toTop{z-index:71}
   #royaLibrary .lr-read{font-size:1rem}
 }
 :root[data-lt="light-off"] #royaLibrary .lr-row{border-bottom-color:rgba(96,76,42,.22)}
-:root[data-lt="light-off"] #royaLibrary .lr-t button{color:#1d1710}
+:root[data-lt="light-off"] #royaLibrary .lr-t button{color:#12121c}
 
 /* ── the Library's one line ──
    The Listening Room opens on a sentence and the Library did not, so the two
