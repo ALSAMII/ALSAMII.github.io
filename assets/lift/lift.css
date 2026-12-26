@@ -1,6 +1,7 @@
 /* ══════════════════ PICTURES A SHADE BRIGHTER ══════════════════
-   Version 1 · last updated 2026-12-17 14:23 PST
-   Served as assets/lift/lift.css?v=1 — keep the two numbers equal.
+   Version 2 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black
+   Before: Version 1 · last updated 2026-12-17 14:23 PST
+   Served as assets/lift/lift.css?v=2 — keep the two numbers equal.
 
    Asked for 2026-12-17: the pictures read better against the black page a
    shade brighter. One lift, set once below (--pic-lift), applied to every
@@ -44,5 +45,5 @@ html:root:not([data-lt="light-off"]) #royaLibrary#royaLibrary .sheet-pair img{
 }
 /* the album in front kept its two shadows */
 html:root:not([data-lt="light-off"]) #royaLibrary#royaLibrary .rec-item[aria-selected="true"] .rec-item-art img{
-  filter: var(--pic-lift) drop-shadow(0 18px 30px rgba(0,0,0,0.6)) drop-shadow(0 0 34px rgba(216,166,95,0.14));
+  filter: var(--pic-lift) drop-shadow(0 18px 30px rgba(0,0,0,0.6)) drop-shadow(0 0 34px rgba(var(--g2,216,166,95),0.14));
 }
