@@ -1,0 +1,637 @@
+/* ============================================================
+   Version 5 · last updated 2026-12-25 18:22 PST — the open tab's box only a hint: a faint fill and a soft border in its section's colour
+   Before: Version 4 · last updated 2026-12-25 18:20 PST — the Los Angeles dawn (dawn-la.webp: stars, downtown on the far horizon, the coast and Santa Monica Pier, the sun) above the tabs on desktop and phone; the open tab plainly boxed in its section's colour
+   Before: Version 3 · last updated 2026-12-25 18:15 PST — the open tab's box in its own section's colour; About's
+   three doors simplified to marks on the black parted by fading hairlines; more air under the crest
+   Before: Version 2 · last updated 2026-12-25 17:20 PST — the Listening Room's words in white and grey; a much darker
+   lyrics room; About's three doors far more see-through; the tabs stick to the top again, with a dark
+   ground while stuck (Version 1 had stopped them sticking, which left the Library bar floating)
+   Before: Version 1 · last updated 2026-12-25 12:35 PST — the sky
+   The five section tabs read left to right as one night turning to first
+   daylight: About is night, Library astronomical twilight, Listen
+   nautical, Songs civil, Notes the first daylight. The page stays black.
+   Each section's accents — the colour that was gold — take that
+   section's stage, in the tabs and in everything under them: cards,
+   pills, rules, buttons, the reader, the lyrics. Outside a stage (the
+   top row, the logo) the gold stays, held back a little.
+
+   How it works: every gold in the site's style sheets is written as
+   var(--g1..g4, <old rgb>) or var(--h1..h4, <old hex>). This file sets
+   those four names: a quieter gold on the page, and the open section's
+   stage on html[data-sky] (set by sky.js from the open tab). Take this
+   file out and every colour falls back to the old gold.
+     g1/h1  the main accent        g2/h2  the warm accent (candlelight)
+     g3/h3  the muted accent       g4/h4  the light accent (titles, hover)
+   Served as assets/sky/sky.css?v=3
+   ============================================================ */
+
+/* ── the palette: bands, borders, text; a light and a muted step ── */
+:root{
+  --n0:#070812;--n1:#11142A;--n2:#697296;--n3:#8B92AC;--n4:#494F69;
+  --a0:#0A0C21;--a1:#19193E;--a2:#776C9F;--a3:#9992B4;--a4:#524C6E;
+  --u0:#0F102C;--u1:#271C3E;--u2:#895D7C;--u3:#9E7994;--u4:#604157;
+  --c0:#201316;--c1:#542B1F;--c2:#B46140;--c3:#C28871;--c4:#7E432D;
+  --d0:#23180F;--d1:#5E401F;--d2:#B88547;--d3:#C5A478;--d4:#805D31;
+
+  /* the gold, held back: a little less saturated, a little dimmer */
+  --g1:175,136,70;  --h1:#AF8846;
+  --g2:199,155,93;  --h2:#C79B5D;
+  --g3:150,122,84;  --h3:#967A54;
+  --g4:214,189,137; --h4:#D6BD89;
+  --k0:var(--a0);--k1:var(--a1);--k2:var(--a2)}
+
+html[data-sky="about"]{--k0:var(--n0);--k1:var(--n1);--k2:var(--n2);
+  --g1:105,114,150;--g2:105,114,150;--g3:73,79,105;--g4:139,146,172;
+  --h1:#697296;--h2:#697296;--h3:#494F69;--h4:#8B92AC}
+html[data-sky="library"]{--k0:var(--a0);--k1:var(--a1);--k2:var(--a2);
+  --g1:119,108,159;--g2:119,108,159;--g3:82,76,110;--g4:153,146,180;
+  --h1:#776C9F;--h2:#776C9F;--h3:#524C6E;--h4:#9992B4}
+html[data-sky="listening"]{--k0:var(--u0);--k1:var(--u1);--k2:var(--u2);
+  --g1:137,93,124;--g2:137,93,124;--g3:96,65,87;--g4:158,121,148;
+  --h1:#895D7C;--h2:#895D7C;--h3:#604157;--h4:#9E7994}
+html[data-sky="songs"]{--k0:var(--c0);--k1:var(--c1);--k2:var(--c2);
+  --g1:180,97,64;--g2:180,97,64;--g3:126,67,45;--g4:194,136,113;
+  --h1:#B46140;--h2:#B46140;--h3:#7E432D;--h4:#C28871}
+html[data-sky="notes"]{--k0:var(--d0);--k1:var(--d1);--k2:var(--d2);
+  --g1:184,133,71;--g2:184,133,71;--g3:128,93,49;--g4:197,164,120;
+  --h1:#B88547;--h2:#B88547;--h3:#805D31;--h4:#C5A478}
+/* a book read aloud is in the Listening Room's hour, wherever it was opened */
+html[data-sky-read="listen"]{--k0:var(--u0);--k1:var(--u1);--k2:var(--u2);
+  --g1:137,93,124;--g2:137,93,124;--g3:96,65,87;--g4:158,121,148;
+  --h1:#895D7C;--h2:#895D7C;--h3:#604157;--h4:#9E7994}
+
+/* the gold-tinted body text, a shade nearer bone */
+:root #royaLibrary{--bone-muted:#cbb995;--cream-dim:#cbb995;--paper-dust:#c2ad86}
+
+/* ── the top row stays out of the sky: plain held-back gold ── */
+html #royaLibrary#royaLibrary .side,
+html #royaLibrary#royaLibrary .mob-bar{
+  --g1:175,136,70;--h1:#AF8846;--g2:199,155,93;--h2:#C79B5D;
+  --g3:150,122,84;--h3:#967A54;--g4:214,189,137;--h4:#D6BD89}
+
+/* ── the tab bar: a faint sky, each name in its own stage ── */
+html #royaLibrary#royaLibrary nav.dnav,
+html #royaLibrary#royaLibrary nav.mob-nav{
+  background-image:linear-gradient(90deg,rgba(7,8,18,.6) 0%,rgba(10,12,33,.65) 25%,rgba(15,16,44,.6) 50%,rgba(32,19,22,.55) 75%,rgba(35,24,15,.6) 100%)}
+html #royaLibrary#royaLibrary nav.dnav::after,
+html #royaLibrary#royaLibrary nav.mob-nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,var(--n4),var(--a4) 25%,var(--u4) 50%,var(--c4) 75%,var(--d4))}
+html #royaLibrary#royaLibrary nav [data-view="about"]{--t:var(--n2);--t0:var(--n0);--t1:var(--n1)}
+html #royaLibrary#royaLibrary nav [data-view="library"]{--t:var(--a2);--t0:var(--a0);--t1:var(--a1)}
+html #royaLibrary#royaLibrary nav [data-view="listening"]{--t:var(--u2);--t0:var(--u0);--t1:var(--u1)}
+html #royaLibrary#royaLibrary nav [data-view="songs"]{--t:var(--c2);--t0:var(--c0);--t1:var(--c1)}
+html #royaLibrary#royaLibrary nav [data-view="notes"]{--t:var(--d2);--t0:var(--d0);--t1:var(--d1)}
+html #royaLibrary#royaLibrary nav [data-view],
+html #royaLibrary#royaLibrary nav [data-view] b{color:var(--t)!important}
+html #royaLibrary#royaLibrary nav [data-view] i{color:var(--t)!important;opacity:.66}
+html #royaLibrary#royaLibrary nav [data-view] svg.ni,
+html #royaLibrary#royaLibrary nav [data-view] svg.ni *{stroke:var(--t)!important;color:var(--t)}
+html #royaLibrary#royaLibrary nav [data-view][aria-current="true"]{background:var(--t0)!important;box-shadow:inset 0 0 0 1px var(--t1)!important;border-color:var(--t1)!important}
+html #royaLibrary#royaLibrary nav [data-view][aria-current="true"] i{opacity:.9}
+
+/* ── book cards: a gentler, darker lavender than the section around them,
+   so the covers lead and the card's own marks stay quiet ── */
+html #royaLibrary#royaLibrary .bcard,
+html #royaLibrary#royaLibrary .mcard,
+html #royaLibrary#royaLibrary .rl-feat,
+html[data-sky="library"]:not([data-sky-read]) #reader,
+html[data-sky="library"]:not([data-sky-read]) .bm-gate{
+  --g1:99,93,131;--g2:99,93,131;--g3:70,65,94;--g4:127,121,155;
+  --h1:#635D83;--h2:#635D83;--h3:#46415E;--h4:#7F799B}
+html #royaLibrary#royaLibrary .bcard-plate{box-shadow:0 0 0 1px #12122E}
+
+/* ── About's three doors: each in the hour of the room it opens ── */
+html #royaLibrary#royaLibrary .abp-go[data-view="library"]{--t:var(--a2);--t0:var(--a0);--t1:var(--a1);
+  --g1:119,108,159;--g2:119,108,159;--g3:82,76,110;--g4:153,146,180;--h1:#776C9F;--h2:#776C9F;--h3:#524C6E;--h4:#9992B4}
+html #royaLibrary#royaLibrary .abp-go[data-view="listening"]{--t:var(--u2);--t0:var(--u0);--t1:var(--u1);
+  --g1:137,93,124;--g2:137,93,124;--g3:96,65,87;--g4:158,121,148;--h1:#895D7C;--h2:#895D7C;--h3:#604157;--h4:#9E7994}
+html #royaLibrary#royaLibrary .abp-go[data-view="songs"]{--t:var(--c2);--t0:var(--c0);--t1:var(--c1);
+  --g1:180,97,64;--g2:180,97,64;--g3:126,67,45;--g4:194,136,113;--h1:#B46140;--h2:#B46140;--h3:#7E432D;--h4:#C28871}
+/* one sky across the three, no seams: each door's ground runs from the
+   colour where its left neighbour ends to where its right one begins */
+html #royaLibrary#royaLibrary .abp-go[data-view]{border:0!important;box-shadow:none!important;border-radius:0}
+html #royaLibrary#royaLibrary .abp-go[data-view="library"]{background:linear-gradient(90deg,#0E1030,#131333)!important}
+html #royaLibrary#royaLibrary .abp-go[data-view="listening"]{background:linear-gradient(90deg,#131333,#211527)!important}
+html #royaLibrary#royaLibrary .abp-go[data-view="songs"]{background:linear-gradient(90deg,#211527,#2A161A)!important}
+html #royaLibrary#royaLibrary .abp-ways{background:none!important;border:1px solid transparent!important;overflow:hidden;
+  background:linear-gradient(90deg,#0E1030,#2A161A) padding-box,
+             linear-gradient(90deg,#19193E,#271C3E 50%,#542B1F) border-box!important}
+html #royaLibrary#royaLibrary .abp-go[data-view] .abp-ic,
+html #royaLibrary#royaLibrary .abp-go[data-view] .abp-ic *{stroke:var(--t)!important}
+html #royaLibrary#royaLibrary .abp-go[data-view] .abp-txt > :first-child{color:var(--t)!important}
+/* on a phone the three stand apart, so each carries its own share of the edge */
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .abp-ways{border:0!important;background:none!important;overflow:visible}
+  html #royaLibrary#royaLibrary .abp-go[data-view]{border:1px solid transparent!important;border-radius:10px}
+  html #royaLibrary#royaLibrary .abp-go[data-view="library"]{background:linear-gradient(90deg,#0E1030,#131333) padding-box,linear-gradient(90deg,#19193E,#201D40) border-box!important}
+  html #royaLibrary#royaLibrary .abp-go[data-view="listening"]{background:linear-gradient(90deg,#131333,#211527) padding-box,linear-gradient(90deg,#201D40,#3E232E) border-box!important}
+  html #royaLibrary#royaLibrary .abp-go[data-view="songs"]{background:linear-gradient(90deg,#211527,#2A161A) padding-box,linear-gradient(90deg,#3E232E,#542B1F) border-box!important}
+}
+
+/* ── the lyrics: an indigo-black room for every song, the words lit clear ── */
+.rec-theatre, html #royaLibrary .rec-theatre{
+  /* night at the top to a warm, low daylight at the foot, for every song.
+     Mixed in oklab with many stops so the steps are too small to see; the
+     faint grain on top breaks up what banding the screen would still show.
+     The foot stays dark enough that the white lines read clearly over it. */
+  background-color:#05061A!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(in oklab 180deg,#04051A 0%,#070923 14%,#0C0E2E 28%,#151436 42%,#201833 55%,#2C1B2C 67%,#371F26 78%,#3F2620 89%,#43301E 100%)!important;
+  background-size:160px 160px,100% 100%!important;background-repeat:repeat,no-repeat!important}
+.rec-th-bg, .rec-th-veil, #royaLibrary .rec-th-bg, #royaLibrary .rec-th-veil{display:none!important}
+.rec-th-ttl, #royaLibrary .rec-th-ttl{color:#F6EFE3!important}
+.rec-th-note, .rec-th-book, #royaLibrary .rec-th-note, #royaLibrary .rec-th-book{color:#D3CBE8!important;font-size:.9rem}
+.rec-ln, #royaLibrary .rec-ln{color:#F6EFE3}
+.rec-ln.cur, #royaLibrary .rec-ln.cur{color:#FFF8EC}
+.rec-ln.past, #royaLibrary .rec-ln.past{color:rgba(190,180,225,.42)}
+.rec-ln.now, #royaLibrary .rec-ln.now{color:var(--h4)}
+.rec-ln.mark, #royaLibrary .rec-ln.mark{color:var(--h1)!important}
+
+/* ── the ground: a clean, deep black — the old paper grain lifted it ── */
+html #royaLibrary#royaLibrary .lib::after{opacity:0}
+
+/* ── desktop: no rail; the logo across the top, the series in the Library's own bar ── */
+@media (min-width:46.01rem){
+  html #royaLibrary#royaLibrary .lib{grid-template-columns:minmax(0,1fr);--vig-l:0px}
+  html #royaLibrary#royaLibrary .side{border-right:0;border-bottom:1px solid rgba(var(--g1),.22)}
+  html #royaLibrary#royaLibrary .side-in{position:static;height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:.55rem 2.2rem .5rem}
+  html #royaLibrary#royaLibrary .side-in > :not(.side-head):not(.side-reach){display:none}
+  html #royaLibrary#royaLibrary .side-head{display:flex;align-items:center;gap:1.2rem}
+  html #royaLibrary#royaLibrary .side-head .side-sound{position:static}
+  html #royaLibrary#royaLibrary .side-emblem{width:3.2rem;margin:0}
+  html #royaLibrary#royaLibrary .side-in > .side-reach{margin:0 0 0 auto}
+
+  /* the tabs: the mark over its name, as on the phone, not off in its own column */
+  html #royaLibrary#royaLibrary nav.dnav [data-view]{display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+    gap:.35rem;text-align:center;grid-template-columns:none}
+  html #royaLibrary#royaLibrary nav.dnav [data-view] svg.ni{margin:0!important;grid-area:auto;position:static}
+  html #royaLibrary#royaLibrary nav.dnav [data-view] b,
+  html #royaLibrary#royaLibrary nav.dnav [data-view] i{grid-area:auto;text-align:center}
+
+  /* the rail's 21rem is the page's now: the reading measures open out to it */
+  html #royaLibrary#royaLibrary .ab-lede{max-width:min(1100px,92%)}
+  html #royaLibrary#royaLibrary .ab-notes-flow{max-width:1200px}
+  html #royaLibrary#royaLibrary .ab-note{max-width:1100px}
+  html #royaLibrary#royaLibrary .ab-syn{max-width:74%}
+  html #royaLibrary#royaLibrary .rs-lede{max-width:780px}
+  html #royaLibrary#royaLibrary .lr-syn{max-width:min(46rem,100%)}
+  html #royaLibrary#royaLibrary .rvi{max-width:780px}
+}
+
+/* ── the emblem: the same night-to-daylight run, left to right ──
+   The gold plate stays as the bottom layer, so its shading (the light on the
+   ears, the edge of the letters) still shows; the five shades lie over it in
+   "color" blend, which takes their hue and keeps the plate's light. The plate
+   itself is the mask, so nothing spills outside the drawing. On the phone the
+   lockup is two pieces side by side, so the run is split between them. */
+html #royaLibrary#royaLibrary .side-emblem,
+html #royaLibrary#royaLibrary .mob-word,
+html #royaLibrary#royaLibrary .mob-ears{
+  -webkit-mask-image:url("../roya.png"); mask-image:url("../roya.png");
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+  background-blend-mode:normal, color, normal}
+html #royaLibrary#royaLibrary .side-emblem{
+  background-image:linear-gradient(90deg,rgba(0,0,0,.44),rgba(0,0,0,.38) 25%,rgba(0,0,0,.28) 50%,rgba(0,0,0,.08) 75%,rgba(0,0,0,0)),linear-gradient(90deg,#8B92AC,#9992B4 25%,#9E7994 50%,#C28871 75%,#C5A478),url("../roya.png");
+  background-size:100% 100%,100% 100%,100% 100%; background-position:0 0,0 0,0 0;
+  -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-position:0 0; mask-position:0 0}
+html #royaLibrary#royaLibrary .mob-word{
+  background-image:linear-gradient(90deg,rgba(0,0,0,.44),rgba(0,0,0,.38) 50%,rgba(0,0,0,.28)),linear-gradient(90deg,#8B92AC,#9992B4 50%,#9E7994),url("../roya.png");
+  background-size:100% 100%,100% 100%,100% auto; background-position:0 0,0 0,0 0;
+  -webkit-mask-size:100% auto; mask-size:100% auto; -webkit-mask-position:0 0; mask-position:0 0}
+html #royaLibrary#royaLibrary .mob-ears{
+  background-image:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,.08) 50%,rgba(0,0,0,0)),linear-gradient(90deg,#9E7994,#C28871 50%,#C5A478),url("../roya.png");
+  background-size:100% 100%,100% 100%,133.333% auto; background-position:0 0,0 0,50% 81.565%;
+  -webkit-mask-size:133.333% auto; mask-size:133.333% auto; -webkit-mask-position:50% 81.565%; mask-position:50% 81.565%}
+/* the plate's own gold is bright, so the run is taken down to the noir */
+html #royaLibrary#royaLibrary .side-emblem,
+html #royaLibrary#royaLibrary .mob-word,
+html #royaLibrary#royaLibrary .mob-ears{filter:brightness(.68) saturate(1.15)!important}
+html #royaLibrary#royaLibrary .side-emblem:hover,
+html #royaLibrary#royaLibrary .mob-mark:hover .mob-word,
+html #royaLibrary#royaLibrary .mob-mark:hover .mob-ears{filter:brightness(.85) saturate(1.2)!important}
+
+/* ── the top of the page: the sky before dawn ──
+   Night to the left, with a few stars; the first light low on the right,
+   where Songs and Notes sit underneath. Drawn in CSS from the same five
+   stages as the tabs, kept dark, and run straight down into the tab bar
+   with no rule between them. */
+html #royaLibrary#royaLibrary{
+  --sky-stars:
+    radial-gradient(1px 1px at 19.5% 14.0%,rgba(235,232,255,0.18),transparent),
+    radial-gradient(1px 1px at 47.8% 10.2%,rgba(235,232,255,0.5),transparent),
+    radial-gradient(1.5px 1.5px at 52.9% 18.2%,rgba(235,232,255,0.18),transparent),
+    radial-gradient(1.5px 1.5px at 24.8% 19.9%,rgba(235,232,255,0.5),transparent),
+    radial-gradient(1px 1px at 4.4% 41.3%,rgba(235,232,255,0.25),transparent),
+    radial-gradient(1px 1px at 33.9% 30.2%,rgba(235,232,255,0.25),transparent),
+    radial-gradient(1px 1px at 32.7% 12.8%,rgba(235,232,255,0.4),transparent),
+    radial-gradient(1px 1px at 31.8% 41.7%,rgba(235,232,255,0.5),transparent),
+    radial-gradient(1px 1px at 6.9% 41.7%,rgba(235,232,255,0.25),transparent),
+    radial-gradient(1px 1px at 6.6% 51.0%,rgba(235,232,255,0.5),transparent),
+    radial-gradient(1.5px 1.5px at 36.3% 36.8%,rgba(235,232,255,0.5),transparent),
+    radial-gradient(1px 1px at 45.3% 34.7%,rgba(235,232,255,0.4),transparent),
+    radial-gradient(1px 1px at 18.1% 56.4%,rgba(235,232,255,0.25),transparent),
+    radial-gradient(1.5px 1.5px at 33.7% 38.7%,rgba(235,232,255,0.32),transparent),
+    radial-gradient(1.5px 1.5px at 17.4% 68.7%,rgba(235,232,255,0.18),transparent),
+    radial-gradient(1.5px 1.5px at 10.4% 26.6%,rgba(235,232,255,0.4),transparent),
+    radial-gradient(1px 1px at 3.2% 48.1%,rgba(235,232,255,0.5),transparent),
+    radial-gradient(1.5px 1.5px at 20.4% 27.1%,rgba(235,232,255,0.4),transparent),
+    radial-gradient(1.5px 1.5px at 4.9% 10.2%,rgba(235,232,255,0.32),transparent),
+    radial-gradient(1.5px 1.5px at 40.7% 8.3%,rgba(235,232,255,0.32),transparent),
+    radial-gradient(1px 1px at 17.2% 29.5%,rgba(235,232,255,0.32),transparent),
+    radial-gradient(1px 1px at 54.6% 27.5%,rgba(235,232,255,0.5),transparent),
+    radial-gradient(1px 1px at 29.1% 18.4%,rgba(235,232,255,0.32),transparent),
+    radial-gradient(1px 1px at 43.1% 30.3%,rgba(235,232,255,0.4),transparent),
+    radial-gradient(1px 1px at 10.5% 30.5%,rgba(235,232,255,0.32),transparent),
+    radial-gradient(1.5px 1.5px at 47.7% 61.0%,rgba(235,232,255,0.32),transparent);
+  --sky-glow:
+    radial-gradient(ellipse 42% 75% at 94% 108%,rgba(184,133,71,.30),transparent 70%),
+    radial-gradient(ellipse 70% 85% at 82% 115%,rgba(180,97,64,.20),transparent 72%),
+    radial-gradient(ellipse 60% 90% at 55% 120%,rgba(137,93,124,.14),transparent 70%);
+  --sky-base:linear-gradient(90deg,#04050C 0%,#070818 22%,#0B0B21 45%,#140F22 64%,#1E1119 80%,#26180F 100%);
+  --sky-top:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 45%,rgba(0,0,0,0) 70%)}
+/* no gold rule under the top row */
+html #royaLibrary#royaLibrary .side{border-bottom:0!important}
+html #royaLibrary#royaLibrary .mob-bar{border-bottom:0!important}
+@media (min-width:46.01rem){
+  /* one sky behind the top row and the tabs; it settles into the page's
+     black just under the tab bar */
+  html #royaLibrary#royaLibrary .lib{
+    background-image:linear-gradient(180deg,rgba(0,0,0,0) 78%,#000 100%),var(--sky-stars),var(--sky-top),var(--sky-glow),var(--sky-base)!important;
+    background-size:100% 320px!important;background-repeat:no-repeat!important;background-position:0 0!important}
+  html #royaLibrary#royaLibrary nav.dnav{background-image:none!important;background-color:transparent!important}
+}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .mob-head{
+    background-color:#030309!important;
+    background-image:var(--sky-stars),var(--sky-top),var(--sky-glow),var(--sky-base)!important}
+  html #royaLibrary#royaLibrary nav.mob-nav{background-image:none!important;background-color:transparent!important}
+}
+@media (max-width:46rem){
+  /* the tab bar's own spectrum hairline closes the header; no second rule */
+  html #royaLibrary#royaLibrary .mob-head{border-bottom:0!important}
+}
+
+/* ══ desktop header, v2: the phone's lockup, larger ══
+   With the rail gone the top row has the width for the side-by-side mark:
+   the wordmark and the ears are cut from the same plate (assets/roya.png)
+   the way the phone does it, as ::before and ::after of the one button, so
+   the markup does not change. To the right, the rights line over Write to
+   Chew Z, as on the phone, at a size that reads. */
+@media (min-width:46.01rem){
+  html #royaLibrary#royaLibrary .side-in{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;
+    align-items:center;column-gap:2rem;row-gap:.45rem;padding:1.1rem 2.4rem 1rem}
+  html #royaLibrary#royaLibrary .side-in > .side-head{grid-column:1;grid-row:1 / 3}
+  html #royaLibrary#royaLibrary .side-in > .side-rights{display:block!important;grid-column:2;grid-row:1;justify-self:end;align-self:end;
+    margin:0;font-size:0;line-height:1;text-align:right}
+  html #royaLibrary#royaLibrary .side-in > .side-rights::before{content:"All rights reserved \00a9  Chew\202FZ";
+    font-family:var(--cond);font-weight:400;font-size:.95rem;letter-spacing:.24em;text-transform:uppercase;color:var(--h2)}
+  html #royaLibrary#royaLibrary .side-in > .side-reach{grid-column:2;grid-row:2;justify-self:end;align-self:start;margin:0!important;
+    font-size:.95rem!important;letter-spacing:.2em}
+  html #royaLibrary#royaLibrary .side-in > .side-reach svg{width:1.15rem;height:1.15rem}
+
+  html #royaLibrary#royaLibrary .side-emblem{position:relative;width:14.9rem!important;height:6rem!important;aspect-ratio:auto!important;
+    background:none!important;-webkit-mask:none!important;mask:none!important;filter:none!important}
+  html #royaLibrary#royaLibrary .side-emblem::before,
+  html #royaLibrary#royaLibrary .side-emblem::after{content:"";position:absolute;bottom:0;background-repeat:no-repeat;
+    -webkit-mask-image:url("../roya.png");mask-image:url("../roya.png");-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    background-blend-mode:normal,color,normal;filter:brightness(.68) saturate(1.15);transition:filter .22s ease}
+  html #royaLibrary#royaLibrary .side-emblem::before{left:0;height:100%;aspect-ratio:520/453;
+    background-image:linear-gradient(90deg,rgba(0,0,0,.44),rgba(0,0,0,.38) 50%,rgba(0,0,0,.28)),linear-gradient(90deg,#8B92AC,#9992B4 50%,#9E7994),url("../roya.png");
+    background-size:100% 100%,100% 100%,100% auto;background-position:0 0,0 0,0 0;
+    -webkit-mask-size:100% auto;mask-size:100% auto;-webkit-mask-position:0 0;mask-position:0 0}
+  html #royaLibrary#royaLibrary .side-emblem::after{right:0;height:100%;aspect-ratio:390/335;
+    background-image:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,.08) 50%,rgba(0,0,0,0)),linear-gradient(90deg,#9E7994,#C28871 50%,#C5A478),url("../roya.png");
+    background-size:100% 100%,100% 100%,133.333% auto;background-position:0 0,0 0,50% 81.565%;
+    -webkit-mask-size:133.333% auto;mask-size:133.333% auto;-webkit-mask-position:50% 81.565%;mask-position:50% 81.565%}
+  html #royaLibrary#royaLibrary .side-emblem:hover::before,
+  html #royaLibrary#royaLibrary .side-emblem:hover::after{filter:brightness(.85) saturate(1.2)}
+
+  /* the tabs, a size up */
+  html #royaLibrary#royaLibrary nav.dnav [data-view] b{font-size:clamp(1.25rem,2vw,1.85rem)}
+  html #royaLibrary#royaLibrary nav.dnav [data-view] i{font-size:clamp(.95rem,1.2vw,1.1rem)}
+  html #royaLibrary#royaLibrary nav.dnav [data-view] svg.ni{width:1.45rem;height:1.45rem}
+
+  /* the sky runs on below the tabs and dies away into the black slowly */
+  html #royaLibrary#royaLibrary .lib{background-size:100% 470px!important;
+    background-image:linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.9) 88%,#000 100%),var(--sky-stars),var(--sky-top),var(--sky-glow),var(--sky-base)!important}
+}
+/* the tabs' spectrum hairline fades out at both ends instead of stopping */
+html #royaLibrary#royaLibrary nav.dnav::after,
+html #royaLibrary#royaLibrary nav.mob-nav::after{
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+/* phone: the header's sky settles toward black at its foot */
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .mob-head{
+    background-image:linear-gradient(180deg,rgba(3,3,9,0) 62%,rgba(3,3,9,.6) 88%,rgba(3,3,9,.85) 100%),var(--sky-stars),var(--sky-top),var(--sky-glow),var(--sky-base)!important}
+}
+/* About's three doors: their colour rises out of the black and sinks back into it */
+html #royaLibrary#royaLibrary .abp-ways,
+html #royaLibrary#royaLibrary .abp-go[data-view]{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 15%,#000 85%,transparent 100%);
+          mask-image:linear-gradient(180deg,transparent 0,#000 15%,#000 85%,transparent 100%)}
+@media (min-width:46.01rem){
+  html #royaLibrary#royaLibrary .abp-go[data-view]{-webkit-mask-image:none;mask-image:none}
+  html #royaLibrary#royaLibrary .abp-ways{padding-block:.55rem}
+}
+
+/* ── words that must read first: a soft white, a quiet grey under it ──
+   The tab names and their lines, and the Start the series buttons, were
+   set in the stage shades, which sit too low on the black to read at a
+   glance. The stages stay in the icons, the open tab's tile and the
+   hairline; the words go to the page's own whites. */
+html #royaLibrary#royaLibrary nav [data-view],
+html #royaLibrary#royaLibrary nav [data-view] b{color:#E6E0D4!important}
+html #royaLibrary#royaLibrary nav [data-view] i{color:#A29C91!important;opacity:1!important}
+html #royaLibrary#royaLibrary nav [data-view][aria-current="true"] b{color:#F4EFE6!important}
+html #royaLibrary#royaLibrary nav [data-view][aria-current="true"] i{color:#C3BDB2!important}
+html #royaLibrary#royaLibrary .rs-cta,
+html #royaLibrary#royaLibrary .rs-cta *,
+html #royaLibrary#royaLibrary .ft-cta,
+html #royaLibrary#royaLibrary .ft-cta *{color:#EEE8DC!important}
+
+/* ══ v3: the dawn made plain — stars far left, the sun just under the
+   horizon far right, small and warm. Only the top row carries them. ══ */
+html #royaLibrary#royaLibrary{
+  --sky-west:
+    radial-gradient(1.8px 1.8px at 10.2% 36.0%,rgba(240,238,255,0.65),transparent),
+    radial-gradient(1.8px 1.8px at 11.4% 37.7%,rgba(240,238,255,0.45),transparent),
+    radial-gradient(1.8px 1.8px at 14.0% 49.8%,rgba(240,238,255,0.35),transparent),
+    radial-gradient(1.8px 1.8px at 7.0% 8.3%,rgba(240,238,255,0.35),transparent),
+    radial-gradient(1px 1px at 21.2% 41.6%,rgba(240,238,255,0.75),transparent),
+    radial-gradient(1px 1px at 13.9% 52.1%,rgba(240,238,255,0.35),transparent),
+    radial-gradient(1px 1px at 1.3% 54.9%,rgba(240,238,255,0.75),transparent),
+    radial-gradient(1px 1px at 17.2% 22.3%,rgba(240,238,255,0.75),transparent),
+    radial-gradient(1px 1px at 11.7% 40.8%,rgba(240,238,255,0.65),transparent),
+    radial-gradient(1.8px 1.8px at 14.7% 30.0%,rgba(240,238,255,0.55),transparent),
+    radial-gradient(1.4px 1.4px at 21.9% 61.7%,rgba(240,238,255,0.35),transparent),
+    radial-gradient(1px 1px at 7.3% 16.6%,rgba(240,238,255,0.55),transparent),
+    radial-gradient(1px 1px at 2.0% 48.2%,rgba(240,238,255,0.65),transparent),
+    radial-gradient(1px 1px at 18.7% 25.8%,rgba(240,238,255,0.35),transparent),
+    radial-gradient(1.8px 1.8px at 5.1% 57.7%,rgba(240,238,255,0.35),transparent),
+    radial-gradient(1px 1px at 8.6% 44.8%,rgba(240,238,255,0.65),transparent),
+    radial-gradient(1.4px 1.4px at 12.7% 14.7%,rgba(240,238,255,0.55),transparent),
+    radial-gradient(1px 1px at 2.4% 22.6%,rgba(240,238,255,0.65),transparent),
+    radial-gradient(1px 1px at 3.4% 44.7%,rgba(240,238,255,0.35),transparent),
+    radial-gradient(1px 1px at 10.5% 31.7%,rgba(240,238,255,0.75),transparent),
+    radial-gradient(1.8px 1.8px at 10.1% 14.3%,rgba(240,238,255,0.45),transparent),
+    radial-gradient(1px 1px at 14.3% 9.9%,rgba(240,238,255,0.65),transparent),
+    radial-gradient(circle at 6.5% 22%,rgba(245,243,255,.85) 0,rgba(200,205,255,.25) 1.6px,transparent 4px),
+    radial-gradient(circle at 15% 44%,rgba(245,243,255,.7) 0,rgba(200,205,255,.2) 1.4px,transparent 3.5px)}
+@media (min-width:46.01rem){
+  html #royaLibrary#royaLibrary .lib{
+    background-image:
+      linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.9) 88%,#000 100%),
+      /* the sun: a warm rim at the horizon, a soft bloom above it */
+      radial-gradient(ellipse 4.4rem 3.2rem at 95.5% 136px,rgba(255,214,160,.42) 0,rgba(240,166,98,.26) 32%,rgba(214,128,78,.10) 62%,transparent 100%),
+      radial-gradient(ellipse 22rem 8rem at 95.5% 136px,rgba(226,150,88,.16) 0,rgba(196,110,72,.07) 45%,transparent 100%),
+      radial-gradient(ellipse 20% 1.5px at 92% 136px,rgba(236,170,110,.26),transparent),
+      var(--sky-west),var(--sky-stars),var(--sky-top),var(--sky-glow),var(--sky-base)!important}
+  /* the two lines at the top right, a little apart */
+  html #royaLibrary#royaLibrary .side-in{row-gap:1rem}
+}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .mob-head{
+    background-image:
+      linear-gradient(180deg,rgba(3,3,6,0) 55%,rgba(3,3,6,.7) 84%,#030306 100%),
+      radial-gradient(ellipse 4rem 1.9rem at 97% 66px,rgba(255,214,160,.40) 0,rgba(240,166,98,.24) 32%,rgba(214,128,78,.09) 62%,transparent 100%),
+      radial-gradient(ellipse 12rem 4.5rem at 97% 66px,rgba(226,150,88,.15) 0,rgba(196,110,72,.06) 45%,transparent 100%),
+      radial-gradient(ellipse 40% 1.2px at 86% 67px,rgba(236,170,110,.3),transparent),
+      var(--sky-west),var(--sky-stars),var(--sky-top),var(--sky-glow),var(--sky-base)!important}
+}
+
+/* no line under the tabs on any page — the fade does the work now */
+html #royaLibrary#royaLibrary nav.dnav::after,
+html #royaLibrary#royaLibrary nav.mob-nav::after{display:none!important}
+
+/* About's three doors: the whole tile is the way in; mark over words, all centred */
+html #royaLibrary#royaLibrary .abp-ways{display:flex!important;flex-wrap:nowrap}
+html #royaLibrary#royaLibrary .abp-go[data-view]{flex:1 1 0;display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+  gap:.3rem;text-align:center;cursor:pointer;padding:.9rem .6rem!important;transition:filter .2s ease}
+html #royaLibrary#royaLibrary .abp-go[data-view]:hover{filter:brightness(1.25)}
+html #royaLibrary#royaLibrary .abp-go[data-view] .abp-txt{display:flex;flex-direction:column;align-items:center;text-align:center}
+html #royaLibrary#royaLibrary .abp-go[data-view] .abp-lab{font-size:1.2rem!important;line-height:1.15}
+html #royaLibrary#royaLibrary .abp-go[data-view] .abp-note{font-size:.92rem!important;line-height:1.25}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .abp-ways{gap:.5rem}
+  html #royaLibrary#royaLibrary .abp-go[data-view]{padding:.7rem .3rem!important}
+  html #royaLibrary#royaLibrary .abp-go[data-view] .abp-lab{font-size:1.02rem!important}
+  html #royaLibrary#royaLibrary .abp-go[data-view] .abp-note{font-size:.74rem!important}
+}
+
+/* Door · Room · Key take the three doors' hours: lavender, mauve, terracotta */
+html #royaLibrary#royaLibrary .ab-terms .ab-term:nth-child(1) .ab-ic{color:#877BB5;--t:#877BB5}
+html #royaLibrary#royaLibrary .ab-terms .ab-term:nth-child(2) .ab-ic{color:#9C6A8D;--t:#9C6A8D}
+html #royaLibrary#royaLibrary .ab-terms .ab-term:nth-child(3) .ab-ic{color:#CD6E49;--t:#CD6E49}
+html #royaLibrary#royaLibrary .ab-terms .ab-term .ab-ic svg,
+html #royaLibrary#royaLibrary .ab-terms .ab-term .ab-ic svg *{stroke:var(--t)!important}
+
+/* the album's story: the book face, a clear soft white, an easy measure */
+.rec-pane-syn, html #royaLibrary#royaLibrary .rec-pane-syn{
+  font-family:"EB Garamond",Georgia,serif!important;font-weight:400!important;font-size:1.16rem!important;line-height:1.6!important;
+  color:#DDD6CA!important;letter-spacing:.005em;max-width:64ch}
+@media (max-width:46rem){
+  .rec-pane-syn, html #royaLibrary#royaLibrary .rec-pane-syn{font-size:1.08rem!important;line-height:1.55!important}
+}
+@media (min-width:46.01rem){
+  /* the old frame's edge-darkening was drawn for a page that began after
+     the rail; now the words run to the edge, it was dimming their first
+     letters. A light frame stays, and the page gets room at the sides. */
+  html #royaLibrary#royaLibrary .lib::before{box-shadow:inset 0 0 50px 0 rgba(0,0,0,.45)!important}
+  html #royaLibrary#royaLibrary .main{padding-left:2.4rem!important;padding-right:2.4rem!important}
+}
+
+/* ══ v4: the painted dawn (assets/sky/dawn.webp, 2448×816) ══
+   Stars to the left, the sun breaking the sea line at the right. The
+   painting's foot is already faded to black in the file; here it is placed
+   so the horizon runs just under the top row and the sun sits clear of the
+   words, then settled into the page with a last fade. Its horizon is 57.5%
+   down and the sun 90.7% across: the offsets below are worked from that. */
+@media (min-width:46.01rem){
+  /* drawn on the section itself (full width, scrolling with the page)
+     rather than on .lib, which stops at 1760px on a wide screen */
+  html #royaLibrary#royaLibrary{
+    background-color:#000!important;
+    background-image:
+      linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 90px),
+      url("dawn.webp")!important;
+    background-size:100% 340px,100% auto!important;
+    background-repeat:no-repeat!important;background-attachment:local,local!important;
+    /* horizon at 150px: the image is 1/3 as tall as it is wide, so its
+       horizon is 19.17% of the width down; lift it by the difference */
+    background-position:0 0,0 calc(150px - 19.17vw)!important}
+  html #royaLibrary#royaLibrary .lib{background-color:transparent!important;background-image:none!important}
+}
+@media (max-width:46rem){
+  /* the header is short and narrow: the painting is drawn larger and slid
+     left so the sun stands at the right edge, below the top row, with the
+     night and its stars behind the emblem */
+  html #royaLibrary#royaLibrary .mob-head{
+    background-color:#030306!important;
+    background-image:
+      linear-gradient(180deg,rgba(3,3,6,0) 70%,rgba(3,3,6,.75) 90%,#030306 100%),
+      url("dawn.webp")!important;
+    background-size:100% 100%,auto 250px!important;
+    background-repeat:no-repeat!important;
+    background-position:0 0,right -52px top -72px!important}
+}
+
+/* ══ v5 ══ */
+/* the open tab: a veil of its hour rather than a solid tile, its edges
+   lost in a soft black so the painting shows through and around it */
+html #royaLibrary#royaLibrary nav [data-view][aria-current="true"]{
+  background:color-mix(in srgb,var(--t0) 52%,transparent)!important;
+  border-color:color-mix(in srgb,var(--t1) 55%,transparent)!important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t1) 45%,transparent),0 0 22px 8px rgba(0,0,0,.38)!important;
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+/* phone: the three doors join into one band, so the hours run into each other */
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .abp-ways{gap:0!important;border-radius:12px;overflow:hidden;border:1px solid transparent!important;
+    background:linear-gradient(90deg,#0E1030,#131333 33%,#211527 66%,#2A161A) padding-box,
+               linear-gradient(90deg,#1F1F4E,#31234D 50%,#693627) border-box!important;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 15%,#000 85%,transparent 100%);
+            mask-image:linear-gradient(180deg,transparent 0,#000 15%,#000 85%,transparent 100%)}
+  html #royaLibrary#royaLibrary .abp-go[data-view]{background:none!important;border:0!important;border-radius:0;
+    -webkit-mask-image:none!important;mask-image:none!important}
+}
+
+/* ══ v6 ══ */
+/* the Listening Room: the words go to the page's whites and greys; the
+   mauve stays in the icons, the borders and the open pill */
+html[data-sky="listening"] #royaLibrary#royaLibrary .lr-count{color:#D9D3C8!important}
+html[data-sky="listening"] #royaLibrary#royaLibrary .lr-bar .pick-btn,
+html[data-sky="listening"] #royaLibrary#royaLibrary .lr-bar .pick-btn span{color:#E6E0D4!important}
+html[data-sky="listening"] #royaLibrary#royaLibrary .lr-sorts button,
+html[data-sky="listening"] #royaLibrary#royaLibrary .lr-sort{color:#CFC9BE!important}
+html[data-sky="listening"] #royaLibrary#royaLibrary .lr-sorts button[aria-pressed="true"],
+html[data-sky="listening"] #royaLibrary#royaLibrary .lr-sort[aria-pressed="true"],
+html[data-sky="listening"] #royaLibrary#royaLibrary .lr-sort.is-on{color:#F3EEE5!important}
+html[data-sky="listening"] #royaLibrary#royaLibrary .lr-n,
+html[data-sky="listening"] #royaLibrary#royaLibrary .lr-dot,
+html[data-sky="listening"] #royaLibrary#royaLibrary .lst-info .bm-fa,
+html[data-sky="listening"] #royaLibrary#royaLibrary .lst-sharetxt{color:#CFC9BE!important}
+html[data-sky="listening"] #royaLibrary#royaLibrary .lst-info .lr-listen,
+html[data-sky="listening"] #royaLibrary#royaLibrary .lst-info .lr-listen b,
+html[data-sky="listening"] #royaLibrary#royaLibrary .lst-info .lr-song,
+html[data-sky="listening"] #royaLibrary#royaLibrary .lst-info .lr-song b{color:#E6E0D4!important}
+html[data-sky="listening"] #royaLibrary#royaLibrary .lst-info .lr-pill-run,
+html[data-sky="listening"] #royaLibrary#royaLibrary .lst-info .lr-pill-sep{color:#A9A397!important}
+html[data-sky="listening"] #royaLibrary#royaLibrary .lst-info .lr-listen svg,
+html[data-sky="listening"] #royaLibrary#royaLibrary .lst-info .lr-listen svg *,
+html[data-sky="listening"] #royaLibrary#royaLibrary .lst-info .lr-song svg,
+html[data-sky="listening"] #royaLibrary#royaLibrary .lst-info .lr-song svg *{stroke:var(--h1)!important;color:var(--h1)!important}
+
+/* the lyrics room, much darker: the same night-to-day run, held low */
+.rec-theatre, html #royaLibrary .rec-theatre{
+  background-color:#020309!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(in oklab 180deg,#02030C 0%,#03040F 18%,#060716 34%,#0A0A1C 48%,#110C1B 62%,#170E17 74%,#1C1012 86%,#20140E 100%)!important}
+
+/* About's three doors: a breath of colour, not a band — mostly see-through,
+   melting into the black on every side */
+html #royaLibrary#royaLibrary .abp-ways{
+  background:linear-gradient(90deg,rgba(14,16,48,.45),rgba(19,19,51,.42) 33%,rgba(33,21,39,.42) 66%,rgba(42,22,26,.45)) padding-box,
+             linear-gradient(90deg,rgba(31,31,78,.35),rgba(49,35,77,.32) 50%,rgba(105,54,39,.35)) border-box!important;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);
+  -webkit-mask-composite:source-in;
+          mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%),linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);
+          mask-composite:intersect}
+@media (min-width:46.01rem){
+  html #royaLibrary#royaLibrary .abp-go[data-view="library"],
+  html #royaLibrary#royaLibrary .abp-go[data-view="listening"],
+  html #royaLibrary#royaLibrary .abp-go[data-view="songs"]{background:none!important}
+}
+
+/* the tabs, while stuck to the top: a dark ground of their own, its foot
+   fading into the page, so what scrolls under them stays out of view */
+@media (min-width:46.01rem){
+  html #royaLibrary#royaLibrary nav.dnav{transition:background-color .25s ease,box-shadow .25s ease}
+  html #royaLibrary#royaLibrary nav.dnav.is-stuck{background-color:#030308!important;z-index:40!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    box-shadow:0 18px 22px -8px rgba(0,0,0,.9)!important}
+}
+
+/* ══ v7 ══ */
+/* About's three doors, fainter still: a tint you notice rather than see */
+html #royaLibrary#royaLibrary .abp-ways{
+  background:linear-gradient(90deg,rgba(14,16,48,.26),rgba(19,19,51,.24) 33%,rgba(33,21,39,.24) 66%,rgba(42,22,26,.26)) padding-box,
+             linear-gradient(90deg,rgba(31,31,78,.18),rgba(49,35,77,.16) 50%,rgba(105,54,39,.18)) border-box!important;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent 100%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);
+          mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent 100%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .abp-ways{
+    background:linear-gradient(90deg,rgba(14,16,48,.3),rgba(19,19,51,.28) 33%,rgba(33,21,39,.28) 66%,rgba(42,22,26,.3)) padding-box,
+               linear-gradient(90deg,rgba(31,31,78,.2),rgba(49,35,77,.18) 50%,rgba(105,54,39,.2)) border-box!important}
+  /* the tab names a touch smaller on a phone */
+  html #royaLibrary#royaLibrary nav.mob-nav [data-view]{font-size:17.2px!important}
+  html #royaLibrary#royaLibrary nav.mob-nav [data-view] i{font-size:11.5px!important}
+}
+/* desktop top row: the rights line under the crest, Write to Chew Z in the top right corner */
+@media (min-width:46.01rem){
+  html #royaLibrary#royaLibrary .side-in{grid-template-columns:auto 1fr;grid-template-rows:auto auto;row-gap:.55rem}
+  html #royaLibrary#royaLibrary .side-in > .side-head{grid-column:1;grid-row:1}
+  html #royaLibrary#royaLibrary .side-in > .side-rights{grid-column:1;grid-row:2;justify-self:start;align-self:start;text-align:left}
+  html #royaLibrary#royaLibrary .side-in > .side-rights::before{font-size:.78rem;letter-spacing:.26em}
+  html #royaLibrary#royaLibrary .side-in > .side-reach{grid-column:2;grid-row:1;justify-self:end;align-self:start;margin-top:.2rem!important}
+}
+
+/* ══ v8 ══ */
+@media (min-width:46.01rem){
+  /* a little air between the crest and the rights line */
+  html #royaLibrary#royaLibrary .side-in{row-gap:1.05rem}
+}
+/* the open tab's box takes its own section's colour: a faint wash of the
+   stage's ink, edged in the same ink, fading out at its rim */
+html #royaLibrary#royaLibrary nav [data-view="about"]{--tk:119,129,171}
+html #royaLibrary#royaLibrary nav [data-view="library"]{--tk:135,123,181}
+html #royaLibrary#royaLibrary nav [data-view="listening"]{--tk:156,106,141}
+html #royaLibrary#royaLibrary nav [data-view="songs"]{--tk:205,110,73}
+html #royaLibrary#royaLibrary nav [data-view="notes"]{--tk:209,151,81}
+html #royaLibrary#royaLibrary nav [data-view][aria-current="true"]{
+  background:radial-gradient(ellipse 85% 95% at 50% 50%,rgba(var(--tk),.17),rgba(var(--tk),.07) 70%,rgba(var(--tk),.03))!important;
+  border-color:rgba(var(--tk),.32)!important;
+  box-shadow:inset 0 0 0 1px rgba(var(--tk),.30),0 0 22px 8px rgba(0,0,0,.38)!important}
+
+/* About's three doors, simplified: no band, no box. Three marks on the
+   black, each in its own hour, parted by hairlines that fade at both ends */
+html #royaLibrary#royaLibrary .abp-ways{background:none!important;border:0!important;
+  -webkit-mask-image:none!important;mask-image:none!important;padding-block:.4rem!important;overflow:visible!important}
+html #royaLibrary#royaLibrary .abp-go[data-view]{position:relative;background:none!important;border:0!important;box-shadow:none!important;
+  padding:.8rem .5rem!important;filter:none!important;transition:transform .2s ease}
+html #royaLibrary#royaLibrary .abp-go[data-view] + .abp-go[data-view]::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;
+  background:linear-gradient(180deg,transparent,rgba(214,204,186,.18) 50%,transparent)}
+html #royaLibrary#royaLibrary .abp-go[data-view] .abp-lab{position:relative;padding-bottom:.28rem}
+html #royaLibrary#royaLibrary .abp-go[data-view] .abp-lab::after{content:"";position:absolute;left:50%;bottom:0;width:1.6rem;height:1px;
+  transform:translateX(-50%);background:var(--t);opacity:.55;transition:width .25s ease,opacity .25s ease}
+html #royaLibrary#royaLibrary .abp-go[data-view]:hover .abp-lab::after,
+html #royaLibrary#royaLibrary .abp-go[data-view]:focus-visible .abp-lab::after{width:100%;opacity:.9}
+html #royaLibrary#royaLibrary .abp-go[data-view] .abp-note{color:#A29C91!important}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .abp-ways{background:none!important;border:0!important}
+}
+
+/* ══ v9: the Los Angeles dawn (assets/sky/dawn-la.webp, 2448×816) ══
+   Stars to the left; downtown's skyline small on the horizon at a
+   quarter of the way across; the coast, the pier and the sun on the right.
+   Its horizon is 55.4% down (18.46% of the width); the foot is faded to
+   black in the file itself. */
+@media (min-width:46.01rem){
+  html #royaLibrary#royaLibrary{
+    background-image:
+      linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,0) 90px),
+      url("dawn-la.webp")!important;
+    background-position:0 0,0 calc(150px - 18.46vw)!important}
+}
+@media (max-width:46rem){
+  /* the whole width of the painting, so the skyline and the sunrise both show */
+  html #royaLibrary#royaLibrary .mob-head{
+    background-image:
+      linear-gradient(180deg,rgba(3,3,6,0) 62%,rgba(3,3,6,.7) 86%,#030306 100%),
+      url("dawn-la.webp")!important;
+    background-size:100% 100%,100% auto!important;
+    background-position:0 0,0 -14px!important}
+}
+/* the open tab: just a hint of a box in its section's colour */
+html #royaLibrary#royaLibrary nav [data-view][aria-current="true"]{
+  background:radial-gradient(ellipse 90% 100% at 50% 50%,rgba(var(--tk),.10),rgba(var(--tk),.04) 72%,rgba(var(--tk),0))!important;
+  border:1px solid rgba(var(--tk),.30)!important;
+  box-shadow:0 0 22px 8px rgba(0,0,0,.30)!important}
