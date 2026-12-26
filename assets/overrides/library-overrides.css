@@ -1,9 +1,10 @@
 /* ══════════════ OVERRIDES FOR THE GENERATED LIBRARY STYLESHEET ══════════════
-   Version 22 · last updated 2026-12-25 05:12 PST — Songs: each album's story opens with an italic line about its cover;
+   Version 23 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black; the Listen box: Listen here set exactly like Download beneath it, with only a faint tint of the hour
+   Before: Version 22 · last updated 2026-12-25 05:12 PST — Songs: each album's story opens with an italic line about its cover;
    Persian album and song titles set in Gulzar (nastaliq), with the song's sound and meaning under it;
    phone: the Songs page shows everything down to Play album without scrolling; the player bar's Lyrics
    pill no longer runs over the song's title
-   Served as assets/overrides/library-overrides.css?v=22 — keep the two equal.
+   Served as assets/overrides/library-overrides.css?v=23 — keep the two equal.
    Before: Version 21 · 2026-12-24 18:15 PST — phone: Newest and Shortest as tall as the Series
    button (Library and Listen); Author's Notes set a little closer so it fits one screen; the page
    behind the Library can no longer be scrolled (no stray scroll bar on the Listen page)
@@ -176,7 +177,7 @@
 #royaLibrary .zoom-x:focus-visible,
 #royaLibrary .rdr-x:focus-visible,
 #royaLibrary .lsn-x:focus-visible {
-  box-shadow: 0 0 0 3px rgba(199, 148, 61, .13);
+  box-shadow: 0 0 0 3px rgba(var(--g1,199,148,61), .13);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -215,11 +216,11 @@
 #royaLibrary .grid:not(.is-list) .bcard:hover .bcard-plate,
 #royaLibrary .grid:not(.is-list) .bcard:focus-visible .bcard-plate{
   transform: translateY(-2px);
-  box-shadow: 0 0 34px rgba(198,150,70,.3), 0 12px 22px rgba(0,0,0,.65);
+  box-shadow: 0 0 34px rgba(var(--g1,198,150,70),.3), 0 12px 22px rgba(0,0,0,.65);
 }
 #royaLibrary .grid:not(.is-list) .bcard[aria-current="true"]{ box-shadow: none; }
 #royaLibrary .grid:not(.is-list) .bcard[aria-current="true"] .bcard-plate{
-  box-shadow: 0 0 0 1px var(--bone), 0 0 34px rgba(198,150,70,.3);
+  box-shadow: 0 0 0 1px var(--bone), 0 0 34px rgba(var(--g1,198,150,70),.3);
 }
 
 /* phone: three across, covers only */
@@ -233,7 +234,7 @@
 #royaLibrary .mob-grid:not(.is-rows) .mcard-plate{ border-width: 5px; }
 #royaLibrary .mob-grid:not(.is-rows) .mcard-body > :not(.mcard-no){ display: none; }
 #royaLibrary .mob-grid:not(.is-rows) .mcard[aria-current="true"] .mcard-plate{
-  box-shadow: 0 0 0 1px var(--gold-lt), 0 0 22px rgba(198,150,70,.25);
+  box-shadow: 0 0 0 1px var(--gold-lt), 0 0 22px rgba(var(--g1,198,150,70),.25);
 }
 /* at a third of the screen the enlarge button would sit on the art; the
    record a tap opens has its own */
@@ -254,7 +255,7 @@
 #royaLibrary .grid:not(.is-list) .bcard-no::after,
 #royaLibrary .mob-grid:not(.is-rows) .mcard-no::before,
 #royaLibrary .mob-grid:not(.is-rows) .mcard-no::after{
-  content: ""; flex: 1; height: 1px; background: rgba(216,166,95,.4);
+  content: ""; flex: 1; height: 1px; background: rgba(var(--g2,216,166,95),.4);
 }
 #royaLibrary .mob-grid:not(.is-rows) .mcard-no{ font-size: .9375rem; gap: .35rem; margin-top: .45rem; }
 
@@ -284,8 +285,8 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-side{display:contents}
 html #royaLibrary#royaLibrary .grid.is-list .bcard-read[data-read]{
   order:0; flex:1 0 100%; min-width:0; box-sizing:border-box;
   display:flex; align-items:center; justify-content:space-between; gap:.5rem;
-  padding:.5rem .8rem; border:1px solid #b9823f; border-radius:2px;
-  background:#b9823f; color:#1c1107;
+  padding:.5rem .8rem; border:1px solid var(--h3,#b9823f); border-radius:2px;
+  background:var(--h3,#b9823f); color:#11111b;
   font-family:var(--cond); font-weight:600; font-size:.625rem; letter-spacing:.24em;
   text-transform:uppercase; white-space:nowrap;
   transition:background .15s, border-color .15s}
@@ -300,14 +301,14 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-read[data-read]::after{
 html #royaLibrary#royaLibrary .grid.is-list .bcard-acts{position:relative; z-index:2}
 html #royaLibrary#royaLibrary .grid.is-list .bcard:hover .bcard-read[data-read],
 html #royaLibrary#royaLibrary .grid.is-list .bcard-read[data-read]:hover{
-  background:#cb9450; border-color:#cb9450; color:#1c1107}
+  background:var(--h1,#cb9450); border-color:var(--h1,#cb9450); color:#11111b}
 html #royaLibrary#royaLibrary .grid.is-list .bcard-read[data-read]:focus-visible{outline:1px solid var(--gold-lt); outline-offset:2px}
 
 html #royaLibrary#royaLibrary .grid.is-list .bcard-read.is-listen,
 html #royaLibrary#royaLibrary .grid.is-list .bcard-side .bcard-act{
   order:1; flex:1 1 0; min-width:0; position:relative;
   display:inline-flex; align-items:center; justify-content:center; gap:.32rem;
-  padding:.55rem .15rem 0; border:0; border-top:1px solid rgba(199,148,61,.3); border-radius:0;
+  padding:.55rem .15rem 0; border:0; border-top:1px solid rgba(var(--g1,199,148,61),.3); border-radius:0;
   background:none; color:var(--t-ctrl);
   font-family:var(--cond); font-weight:600; font-size:.5625rem; letter-spacing:.16em;
   text-transform:uppercase; white-space:nowrap; text-decoration:none}
@@ -315,11 +316,11 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-read.is-listen svg,
 html #royaLibrary#royaLibrary .grid.is-list .bcard-side .bcard-act svg{width:.85rem; height:.85rem; stroke:currentColor; fill:none; stroke-width:1.5}
 html #royaLibrary#royaLibrary .grid.is-list .bcard:hover .bcard-read.is-listen,
 html #royaLibrary#royaLibrary .grid.is-list .bcard-read.is-listen:hover,
-html #royaLibrary#royaLibrary .grid.is-list .bcard-side .bcard-act:hover{color:#fff1d2; border-color:rgba(199,148,61,.3)}
+html #royaLibrary#royaLibrary .grid.is-list .bcard-side .bcard-act:hover{color:#fff1d2; border-color:rgba(var(--g1,199,148,61),.3)}
 /* the thin rule between the small links: before PDF and Share, and before
    PDF only when Listen is there to its left */
 html #royaLibrary#royaLibrary .grid.is-list .bcard-side .bcard-act::before{
-  content:""; position:absolute; left:0; top:.6rem; bottom:.05rem; width:1px; background:rgba(199,148,61,.3)}
+  content:""; position:absolute; left:0; top:.6rem; bottom:.05rem; width:1px; background:rgba(var(--g1,199,148,61),.3)}
 html #royaLibrary#royaLibrary .grid.is-list .bcard-acts:not(:has(.is-listen)) .bcard-side .bcard-act:first-child::before{display:none}
 
 /* ══════════════ THE LISTEN PAGE ON ONE SCREEN (Version 5, 2026-12-22) ══════════════
@@ -357,10 +358,10 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-acts:not(:has(.is-listen)) .b
    the title and its length. The film itself and what it opens are unchanged. */
 #royaLibrary :has(> .lst) > .ab-lede{display:none}
 #royaLibrary :has(> .lst) > .rvi.rvi-sec{margin:-.4rem auto .8rem;max-width:none;display:flex;justify-content:center}
-#royaLibrary :has(> .lst) > .rvi .rvi-link{width:auto;gap:.7rem;flex-direction:row-reverse;align-items:center;padding:.45rem 1.1rem .45rem .5rem;border:1px solid rgba(199,148,61,.35);border-radius:999px}
+#royaLibrary :has(> .lst) > .rvi .rvi-link{width:auto;gap:.7rem;flex-direction:row-reverse;align-items:center;padding:.45rem 1.1rem .45rem .5rem;border:1px solid rgba(var(--g1,199,148,61),.35);border-radius:999px}
 #royaLibrary :has(> .lst) > .rvi .rvi-thumb{flex:0 0 1.9rem;width:1.9rem;height:1.9rem;padding:0;border-radius:50%;overflow:hidden}
 #royaLibrary :has(> .lst) > .rvi .rvi-thumb img{opacity:0}
-#royaLibrary :has(> .lst) > .rvi .rvi-play{background:#b9823f;color:#1c1107}
+#royaLibrary :has(> .lst) > .rvi .rvi-play{background:var(--h3,#b9823f);color:#11111b}
 #royaLibrary :has(> .lst) > .rvi .rvi-text{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
 #royaLibrary :has(> .lst) > .rvi .rvi-kicker{margin:0;font-size:.62rem}
 #royaLibrary :has(> .lst) > .rvi .rvi-head{font-size:1.05rem;margin:0}
@@ -376,10 +377,10 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-acts:not(:has(.is-listen)) .b
    and its length, on one centred line. The taglines stay. The film and what it opens are
    unchanged; only these two introductions are touched (data-clip from assets/intro). */
 #royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]){margin:.2rem auto 1rem;max-width:none;display:flex;justify-content:center}
-#royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-link{width:auto;gap:.7rem;flex-direction:row-reverse;align-items:center;padding:.45rem 1.1rem .45rem .5rem;border:1px solid rgba(199,148,61,.35);border-radius:999px}
+#royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-link{width:auto;gap:.7rem;flex-direction:row-reverse;align-items:center;padding:.45rem 1.1rem .45rem .5rem;border:1px solid rgba(var(--g1,199,148,61),.35);border-radius:999px}
 #royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-thumb{flex:0 0 1.9rem;width:1.9rem;height:1.9rem;padding:0;border-radius:50%;overflow:hidden}
 #royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-thumb img{opacity:0}
-#royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-play{background:#b9823f;color:#1c1107}
+#royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-play{background:var(--h3,#b9823f);color:#11111b}
 #royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-text{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
 #royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-kicker{margin:0;font-size:.62rem}
 #royaLibrary .rvi.rvi-sec:is([data-clip="library"],[data-clip="songs"]) .rvi-head{font-size:1.05rem;margin:0}
@@ -398,11 +399,11 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-acts:not(:has(.is-listen)) .b
    the Roya crest (its gold lifted a little) beside CHEWZFICTION.COM. Only the About card
    is touched (the other pages' introductions carry .rvi-sec). The crest is cut from the
    same poster file the card already loads, so nothing new is uploaded. */
-#royaLibrary .rvi:not(.rvi-sec) .rvi-play::before{width:1.75rem;height:1.75rem;background:#b9823f;border:0}
-#royaLibrary .rvi:not(.rvi-sec) .rvi-play{color:#1c1107}
+#royaLibrary .rvi:not(.rvi-sec) .rvi-play::before{width:1.75rem;height:1.75rem;background:var(--h3,#b9823f);border:0}
+#royaLibrary .rvi:not(.rvi-sec) .rvi-play{color:#11111b}
 #royaLibrary .rvi:not(.rvi-sec) .rvi-play svg{width:.6rem;height:.6rem}
 #royaLibrary .rvi:not(.rvi-sec){margin:.6rem auto 1.6rem;max-width:42rem}
-#royaLibrary .rvi:not(.rvi-sec) .rvi-link{position:relative;display:flex;align-items:center;gap:0;height:3.5rem;padding:0;border:1px solid rgba(199,148,61,.32);border-radius:.55rem;overflow:hidden;background:#000}
+#royaLibrary .rvi:not(.rvi-sec) .rvi-link{position:relative;display:flex;align-items:center;gap:0;height:3.5rem;padding:0;border:1px solid rgba(var(--g1,199,148,61),.32);border-radius:.55rem;overflow:hidden;background:#000}
 #royaLibrary .rvi:not(.rvi-sec) .rvi-text::before{display:none}
 #royaLibrary .rvi:not(.rvi-sec) .rvi-text{position:relative;z-index:2;display:flex;align-items:baseline;gap:.6rem;padding:0 0 0 3.6rem;flex:0 1 auto}
 #royaLibrary .rvi:not(.rvi-sec) .rvi-kicker{display:none}
@@ -435,8 +436,8 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-acts:not(:has(.is-listen)) .b
    with the grid/list pair beside it on a phone (assets/libbar v8). */
 #royaLibrary .lb-title{display:flex;align-items:center;justify-content:center;gap:1rem;width:100%;align-self:stretch;box-sizing:border-box;margin:1.6rem auto .55rem;line-height:1}
 #royaLibrary .lb-title::before,#royaLibrary .lb-title::after{content:"";flex:0 1 7rem;height:1px;
-  background:linear-gradient(90deg,rgba(199,148,61,0),rgba(199,148,61,.75))}
-#royaLibrary .lb-title::after{background:linear-gradient(90deg,rgba(199,148,61,.75),rgba(199,148,61,0))}
+  background:linear-gradient(90deg,rgba(var(--g1,199,148,61),0),rgba(var(--g1,199,148,61),.75))}
+#royaLibrary .lb-title::after{background:linear-gradient(90deg,rgba(var(--g1,199,148,61),.75),rgba(var(--g1,199,148,61),0))}
 #royaLibrary .lb-n{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:3.1rem;
   letter-spacing:.01em;color:#d6ae62;background:linear-gradient(180deg,#f3dc9f 10%,#c9963f 60%,#9c6c2a 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:0 .06em .08em 0}
@@ -468,7 +469,7 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-acts:not(:has(.is-listen)) .b
    small front covers, the playing one ringed in gold — the title is already
    above it — and the room that frees goes to the synopsis (four lines on a
    phone, was two). The Listen pill takes the colour of a book card's Read the
-   story (solid #b99555, dark ink), a little slimmer than before, so it is the
+   story (solid var(--h3,#b99555), dark ink), a little slimmer than before, so it is the
    first thing on the page to reach for. */
 #royaLibrary#royaLibrary .lst-dots{display:none}
 #royaLibrary#royaLibrary .lst-strip{gap:.5rem;padding:.7rem 0 .6rem}
@@ -476,14 +477,14 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-acts:not(:has(.is-listen)) .b
 #royaLibrary#royaLibrary .lst-th img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:30% 50%;border-radius:2px}
 #royaLibrary#royaLibrary .lst-th .lst-cap{display:none}
 #royaLibrary#royaLibrary .lst-th:hover,#royaLibrary#royaLibrary .lst-th.is-on{opacity:1}
-#royaLibrary#royaLibrary .lst-th.is-on img{box-shadow:0 0 0 1.5px #e2b862,0 0 10px rgba(226,184,98,.45)}
+#royaLibrary#royaLibrary .lst-th.is-on img{box-shadow:0 0 0 1.5px var(--h4,#e2b862),0 0 10px rgba(var(--g4,226,184,98),.45)}
 #royaLibrary#royaLibrary .lst-info .lr-listen{
-  background:#b99555;border:1px solid #b99555;color:#160f06;
+  background:var(--h3,#b99555);border:1px solid var(--h3,#b99555);color:#0e0e16;
   padding:.28rem .8rem;font-size:.64rem;box-shadow:none}
-#royaLibrary#royaLibrary .lst-info .lr-listen b{color:#160f06;font-weight:600}
-#royaLibrary#royaLibrary .lst-info .lr-listen svg{color:#160f06;stroke:#160f06}
+#royaLibrary#royaLibrary .lst-info .lr-listen b{color:#0e0e16;font-weight:600}
+#royaLibrary#royaLibrary .lst-info .lr-listen svg{color:#0e0e16;stroke:#0e0e16}
 #royaLibrary#royaLibrary .lst-info .lr-listen:hover,
-#royaLibrary#royaLibrary .lst-info .lr-listen:focus-visible{background:#c9a565;border-color:#c9a565}
+#royaLibrary#royaLibrary .lst-info .lr-listen:focus-visible{background:var(--h3,#c9a565);border-color:var(--h3,#c9a565)}
 @media (min-width:46.01rem){
   #royaLibrary#royaLibrary .lst-th{flex-basis:4.2rem;width:4.2rem}
   #royaLibrary#royaLibrary .lst-info .lr-listen{font-size:.74rem;padding:.3rem .9rem}
@@ -521,14 +522,14 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-acts:not(:has(.is-listen)) .b
     position:relative;width:1.4rem;height:1.4rem;margin:.15rem 0 0 -.55rem;z-index:2}
   html #royaLibrary#royaLibrary .lst-zoomslot .lr-zoom{position:absolute;inset:0;top:0;left:0;right:auto;
     width:1.4rem;height:1.4rem;border-radius:0;display:grid;place-items:center;
-    color:var(--bone,#e9dfc9);background:rgba(8,7,5,.72);border:1px solid rgba(233,223,201,.46);
+    color:var(--bone,#e9dfc9);background:rgba(5,5,10,.72);border:1px solid rgba(233,223,201,.46);
     opacity:.55;-webkit-backdrop-filter:none;backdrop-filter:none}
   html #royaLibrary#royaLibrary .lst-zoomslot .lr-zoom svg{display:none}
   html #royaLibrary#royaLibrary .lst-zoomslot .lr-zoom::before{content:"";width:.8rem;height:.8rem;background:currentColor;
     -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.6 5.6h4.8v4.8M10.4 18.4H5.6v-4.8M18.4 5.6l-6 6M5.6 18.4l6-6'/%3E%3C/svg%3E") center/contain no-repeat;
             mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.6 5.6h4.8v4.8M10.4 18.4H5.6v-4.8M18.4 5.6l-6 6M5.6 18.4l6-6'/%3E%3C/svg%3E") center/contain no-repeat}
   html #royaLibrary#royaLibrary .lst-zoomslot .lr-zoom:hover,
-  html #royaLibrary#royaLibrary .lst-zoomslot .lr-zoom:active{opacity:1;color:var(--ochre,#c7943d);border-color:var(--ochre,#c7943d)}
+  html #royaLibrary#royaLibrary .lst-zoomslot .lr-zoom:active{opacity:1;color:var(--ochre,var(--h1,#c7943d));border-color:var(--ochre,var(--h1,#c7943d))}
   html #royaLibrary#royaLibrary .lst-info,
   html #royaLibrary#royaLibrary .lst-info .lr-acts,
   html #royaLibrary#royaLibrary .lst-info .lst-head{display:contents}
@@ -557,14 +558,14 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-acts:not(:has(.is-listen)) .b
 @media (min-width:46.01rem){
   html #royaLibrary#royaLibrary .lst-zoomslot .lr-zoom{top:.7rem;left:.7rem;right:auto;
     width:1.75rem;height:1.75rem;border-radius:0;display:grid;place-items:center;
-    color:var(--bone,#e9dfc9);background:rgba(8,7,5,.72);border:1px solid rgba(233,223,201,.46);
+    color:var(--bone,#e9dfc9);background:rgba(5,5,10,.72);border:1px solid rgba(233,223,201,.46);
     opacity:.55;-webkit-backdrop-filter:none;backdrop-filter:none;transition:opacity .16s,color .16s,border-color .16s}
   html #royaLibrary#royaLibrary .lst-zoomslot .lr-zoom svg{display:none}
   html #royaLibrary#royaLibrary .lst-zoomslot .lr-zoom::before{content:"";width:.86rem;height:.86rem;background:currentColor;
     -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.6 5.6h4.8v4.8M10.4 18.4H5.6v-4.8M18.4 5.6l-6 6M5.6 18.4l6-6'/%3E%3C/svg%3E") center/contain no-repeat;
             mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.6 5.6h4.8v4.8M10.4 18.4H5.6v-4.8M18.4 5.6l-6 6M5.6 18.4l6-6'/%3E%3C/svg%3E") center/contain no-repeat}
   html #royaLibrary#royaLibrary .lst-zoomslot .lr-zoom:hover,
-  html #royaLibrary#royaLibrary .lst-zoomslot .lr-zoom:focus-visible{opacity:1;color:var(--ochre,#c7943d);border-color:var(--ochre,#c7943d)}
+  html #royaLibrary#royaLibrary .lst-zoomslot .lr-zoom:focus-visible{opacity:1;color:var(--ochre,var(--h1,#c7943d));border-color:var(--ochre,var(--h1,#c7943d))}
 }
 
 
@@ -577,12 +578,12 @@ html #royaLibrary#royaLibrary .grid.is-list .bcard-acts:not(:has(.is-listen)) .b
    carries its mark and a description held to two lines. The Persian title
    under the English keeps its own font (assets/bookmeta). */
 html #royaLibrary#royaLibrary .lsn-box{width:min(28.5rem,92vw); padding:2.1rem 1.7rem 1.6rem;
-  background:#14100c; border:1px solid rgba(216,166,95,.55); border-image:none; border-radius:6px;
+  background:#0c0c14; border:1px solid rgba(var(--g2,216,166,95),.55); border-image:none; border-radius:6px;
   text-align:center; box-shadow:0 24px 60px rgba(0,0,0,.6)}
 html #royaLibrary#royaLibrary .lsn-seal{display:inline-grid; place-items:center; width:3.2rem; height:3.2rem;
-  border-radius:50%; border:1.5px solid #d8a65f; color:#d8a65f}
+  border-radius:50%; border:1.5px solid var(--h2,#d8a65f); color:var(--h2,#d8a65f)}
 html #royaLibrary#royaLibrary .lsn-seal svg{width:1.45rem; height:1.45rem; fill:none; stroke:currentColor; stroke-width:1.5}
-html #royaLibrary#royaLibrary .lsn-eyebrow{justify-content:center; margin:1rem 0 .4rem; color:#d8a65f}
+html #royaLibrary#royaLibrary .lsn-eyebrow{justify-content:center; margin:1rem 0 .4rem; color:var(--h2,#d8a65f)}
 html #royaLibrary#royaLibrary .lsn-eyebrow i{font-size:.72rem; letter-spacing:.2em}
 html #royaLibrary#royaLibrary .lsn-t{font-family:"Cormorant Garamond",var(--book),serif; font-size:1.85rem; color:#e4dcc9}
 html #royaLibrary#royaLibrary .lsn-t .bm-fa{margin-left:auto; margin-right:auto}
@@ -595,33 +596,35 @@ html #royaLibrary#royaLibrary .lsn-opt-ic svg{width:1.35rem; height:1.35rem}
 html #royaLibrary#royaLibrary .lsn-opt-tx{flex:1; min-width:0}
 html #royaLibrary#royaLibrary .lsn-opt-t{font-size:.74rem; letter-spacing:.16em}
 html #royaLibrary#royaLibrary .lsn-opt-d{margin-top:.3rem; font-size:1rem; line-height:1.35; opacity:1}
-html #royaLibrary#royaLibrary .lsn-opt.is-play{background:#9c7d52; border:1px solid #9c7d52}
-html #royaLibrary#royaLibrary .lsn-opt.is-play .lsn-opt-ic svg{fill:#17110a}
-html #royaLibrary#royaLibrary .lsn-opt.is-play .lsn-opt-t{color:#17110a}
-html #royaLibrary#royaLibrary .lsn-opt.is-play .lsn-opt-d{color:rgba(23,17,10,.8)}
+/* v23: Listen here keeps a faint tint of the hour, so it still reads as the
+   first choice, but its words are set exactly like Download's beneath it */
+html #royaLibrary#royaLibrary .lsn-opt.is-play{background:rgba(var(--g1,216,166,95),.12); border:1px solid rgba(var(--g1,216,166,95),.42)}
+html #royaLibrary#royaLibrary .lsn-opt.is-play .lsn-opt-ic svg{fill:var(--h2,#d8a65f)}
+html #royaLibrary#royaLibrary .lsn-opt.is-play .lsn-opt-t{color:#e4dcc9}
+html #royaLibrary#royaLibrary .lsn-opt.is-play .lsn-opt-d{color:#9c9280}
 html #royaLibrary#royaLibrary .lsn-opt.is-play:hover,
-html #royaLibrary#royaLibrary .lsn-opt.is-play:focus-visible{background:#ad8d60; border-color:#ad8d60}
-html #royaLibrary#royaLibrary .lsn-opt.is-play:hover .lsn-opt-t{color:#17110a}
+html #royaLibrary#royaLibrary .lsn-opt.is-play:focus-visible{background:rgba(var(--g1,216,166,95),.2); border-color:rgba(var(--g1,216,166,95),.6)}
+html #royaLibrary#royaLibrary .lsn-opt.is-play:hover .lsn-opt-t{color:var(--h4,#f0c47e)}
 html #royaLibrary#royaLibrary .lsn-opt.is-dl{background:none; border:1px solid rgba(216,208,192,.13)}
-html #royaLibrary#royaLibrary .lsn-opt.is-dl .lsn-opt-ic svg{fill:none; stroke:#d8a65f; stroke-width:1.6}
+html #royaLibrary#royaLibrary .lsn-opt.is-dl .lsn-opt-ic svg{fill:none; stroke:var(--h2,#d8a65f); stroke-width:1.6}
 html #royaLibrary#royaLibrary .lsn-opt.is-dl .lsn-opt-t{color:#e4dcc9}
 html #royaLibrary#royaLibrary .lsn-opt.is-dl .lsn-opt-d{color:#9c9280}
 html #royaLibrary#royaLibrary .lsn-opt.is-dl:hover,
-html #royaLibrary#royaLibrary .lsn-opt.is-dl:focus-visible{background:rgba(216,166,95,.06); border-color:rgba(216,166,95,.55)}
-html #royaLibrary#royaLibrary .lsn-opt.is-dl:hover .lsn-opt-t{color:#f0c47e}
+html #royaLibrary#royaLibrary .lsn-opt.is-dl:focus-visible{background:rgba(var(--g2,216,166,95),.06); border-color:rgba(var(--g2,216,166,95),.55)}
+html #royaLibrary#royaLibrary .lsn-opt.is-dl:hover .lsn-opt-t{color:var(--h4,#f0c47e)}
 /* the paper look (lights on), as the gate does it */
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-box{background:#f4efe3; border-color:rgba(138,101,36,.45);
   box-shadow:0 24px 60px rgba(0,0,0,.25)}
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-seal,
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-eyebrow{color:#8a6524; border-color:#8a6524}
-:root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-t{color:#1d1710}
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-t{color:#12121c}
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-sub{color:#6f5220}
-:root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-play{background:#8a6a3e; border-color:#8a6a3e}
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-play{background:var(--h3,#8a6a3e); border-color:var(--h3,#8a6a3e)}
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-play .lsn-opt-ic svg{fill:#fff}
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-play .lsn-opt-t{color:#fff}
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-play .lsn-opt-d{color:rgba(255,255,255,.85)}
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-dl{border-color:rgba(96,76,42,.3)}
-:root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-dl .lsn-opt-t{color:#1d1710}
+:root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-dl .lsn-opt-t{color:#12121c}
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-dl .lsn-opt-d{color:#5e4718}
 :root[data-lt="light-off"] #royaLibrary#royaLibrary .lsn-opt.is-dl .lsn-opt-ic svg{stroke:#8a6524}
 
