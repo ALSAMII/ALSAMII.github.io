@@ -1,7 +1,8 @@
 /* ══════════════════ THE LIBRARY'S CONTROL BAR ══════════════════
-   Version 12 · last updated 2026-12-23 21:41 PST — typing in the search is smooth: the Library redraws
+   Version 13 · last updated 2026-12-25 12:35 PST — desktop: the series rail is gone, so the Series menu (deskSeries) is back in the Library's own bar, as on the phone
+   Before: Version 12 · last updated 2026-12-23 21:41 PST — typing in the search is smooth: the Library redraws
    once you pause (about a quarter second), not on every letter; a search that finds nothing says so
-   Served as assets/libbar/libbar.js?v=12 — keep the two numbers equal.
+   Served as assets/libbar/libbar.js?v=13 — keep the two numbers equal.
    Before: Version 11 · 2026-12-23 21:37 PST — desktop: the search moves up onto the Sort line,
    stretched to fill the space between the sort pills and grid/list
    Before: Version 10 · 2026-12-23 21:31 PST — phone: one line — Series, Newest, Shortest, a round
@@ -281,6 +282,8 @@
     }
     /* Version 9: no Series menu on a desktop. The rail beside the Library
        is the same list, always open, and the menu's list spread over it. */
+    /* sky v1: the rail is gone on a desktop, so the Series menu comes back */
+    if (!phone && ROOT.querySelector(".side [data-filter]")) ctrls.appendChild(deskSeries());
     ctrls.appendChild(sortPills(phone));
 
     if (!phone && sbox) ctrls.appendChild(sbox);
