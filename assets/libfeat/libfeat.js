@@ -1,5 +1,6 @@
 /* ══════════════════ THE LIBRARY'S FEATURE ROW (Option D) ══════════════════
-   Version 12 · last updated 2026-12-24 18:31 PST — the enlarged view steps from cover to cover without a black frame: the next and previous pictures are fetched ahead, and a new picture fades in over the one it replaces (zoomSmooth, at the end)
+   Version 13 · last updated 2026-12-26 07:08 PST — one quiet line: the label says only "New", the number leads the title ("130 · Slave of the Moon"), the length, series and what it follows sit in one grey line under it
+   Before: Version 12 · last updated 2026-12-24 18:31 PST — the enlarged view steps from cover to cover without a black frame: the next and previous pictures are fetched ahead, and a new picture fades in over the one it replaces (zoomSmooth, at the end)
    Before: Version 11 · 2026-12-20 07:02 PST — the first book a sequel follows says "Book 1 of N" (No. 126)
    Before: Version 10 · 2026-12-20 06:59 PST — a sequel's small line ends "Follows No. NN" (follows: in stories.js)
    Before: Version 9 · 2026-12-17 18:16 PST — the feature row says New only on the whole catalogue, not with a series picked
@@ -11,7 +12,7 @@
    Before: Version 3 · 2026-12-17 07:59 PST — Read the story carries a text arrow, as Start the series does
    Before: Version 2 · 2026-12-17 07:13 PST — the enlarged view's cover column ripples under the pointer (stripRipple, at the end)
    Before: Version 1 · 2026-12-17 07:09 PST — the feature row
-   Served as assets/libfeat/libfeat.js?v=12 — keep the two numbers equal.
+   Served as assets/libfeat/libfeat.js?v=13 — keep the two numbers equal.
 
    In the cards view the first book of the list stands on its own above the
    wall: its cover, a small line (New · No. · reading time · series), the
@@ -85,19 +86,23 @@
 
     /* "New" only on the whole catalogue: with a series (or the stand-alones)
        picked, the row is simply that list's first book */
-    var kick = (n === MAX && !filtered() ? "New \u00b7 " : "") + "No. " + n +
-               (rt ? " \u00b7 " + rt : "") +
-               (series && !/^stand ?alone$/i.test(series) ? " \u00b7 " + series : "");
+    /* v13: one quiet line. The small label says only "New" (on the whole
+       catalogue's newest book); the number leads the title ("130 · Slave of
+       the Moon"); the length, the series and what it follows sit in one grey
+       line under the title */
+    var kick = (n === MAX && !filtered()) ? "New" : "";
+    var line = (rt ? rt : "") +
+               (series && !/^stand ?alone$/i.test(series) ? (rt ? " \u00b7 " : "") + series : "");
     /* a sequel names the book it follows (follows: in stories.js, v10) */
     var bk = (typeof STORIES !== "undefined" && STORIES.filter) ?
              STORIES.filter(function (b) { return b && b.num === n; })[0] : null;
-    if (bk && bk.follows) kick += " \u00b7 Follows No. " + bk.follows;
+    if (bk && bk.follows) line += (line ? " \u00b7 " : "") + "Follows No. " + bk.follows;
     /* ...and the first book of such a pair or chain says which of how many
        (No. 126: "Book 1 of 2"), counted from the follows: fields */
     else if (bk && typeof STORIES !== "undefined") {
       var len = 1, cur = n, nx;
       while ((nx = STORIES.filter(function (b) { return b && b.follows === cur; })[0])) { len++; cur = nx.num; }
-      if (len > 1) kick += " \u00b7 Book 1 of " + len;
+      if (len > 1) line += (line ? " \u00b7 " : "") + "Book 1 of " + len;
     }
 
     var f = document.createElement("div");
@@ -110,7 +115,8 @@
       '</button>' +
       '<div class="rl-feat-body">' +
         '<p class="rl-feat-k"></p>' +
-        '<h3 class="rl-feat-t"><span class="rl-feat-tl" role="button" tabindex="0" data-' + w[2] + '="' + n + '"></span></h3>' +
+        '<h3 class="rl-feat-t"><span class="rl-feat-no">' + n + '<i aria-hidden="true"> \u00b7 </i></span><span class="rl-feat-tl" role="button" tabindex="0" data-' + w[2] + '="' + n + '"></span></h3>' +
+        '<p class="rl-feat-m"></p>' +
         '<p class="rl-feat-h"></p>' +
         '<div class="rl-feat-acts">' +
           '<span class="rl-feat-read" role="button" tabindex="0" data-read="' + n + '">Read the story<span class="rl-arr" aria-hidden="true">\u2192</span></span>' +
@@ -118,6 +124,9 @@
         '</div>' +
       '</div>';
     f.querySelector(".rl-feat-k").textContent = kick;
+    if (!kick) f.querySelector(".rl-feat-k").hidden = true;
+    f.querySelector(".rl-feat-m").textContent = line;
+    if (!line) f.querySelector(".rl-feat-m").hidden = true;
     f.querySelector(".rl-feat-tl").textContent = title;
     f.querySelector(".rl-feat-h").textContent = hook;
     card.classList.add("rl-featured");

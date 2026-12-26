@@ -1,5 +1,13 @@
 /* ============================================================
-   Version 13 · last updated 2026-12-25 20:43 PST — soft cards: each recommended book and each recommended series in a faint rounded card that fades into the black
+   Version 21 · last updated 2026-12-26 07:08 PST — Library newest book as one quiet line; Listening Room Listen / Song as plain links; Start a series without cards, each name on its own twilight brushstroke (eight series-*.webp)
+   Before: Version 20 · last updated 2026-12-26 06:49 PST — desktop Library and Listening Room series / sort bars larger, Library search shorter; the intro-film pills in Library, Listen and Songs larger
+   Before: Version 19 · last updated 2026-12-26 06:37 PST — more room under each mood heading; the soft cards' frame and wash fainter
+   Before: Version 18 · last updated 2026-12-26 06:31 PST — Pick a mood: each heading on its own twilight brushstroke (mood-noir / -transgressive / -plausible.webp), the vertical rule removed
+   Before: Version 17 · last updated 2026-12-26 06:19 PST — About: the play circle and "How to find your way around" side by side, centred above the brushstroke
+   Before: Version 16 · last updated 2026-12-26 06:10 PST — About: Library / Listen / Albums row removed; the play circle rests on the brushstroke, the film's name a small italic caption under chewzfiction.com
+   Before: Version 15 · last updated 2026-12-26 06:01 PST — About's introduction film: the twilight brushstroke with chewzfiction.com painted in (assets/intro/intro-band.webp) as the card, with only a play circle and the film's name beneath
+   Before: Version 14 · last updated 2026-12-26 05:44 PST — "Write to Chew Z" in dawn gold with a fading lead-in line; phone tabs a little lower so more horizon shows
+   Before: Version 13 · last updated 2026-12-25 20:43 PST — soft cards: each recommended book and each recommended series in a faint rounded card that fades into the black
    Before: Version 12 · last updated 2026-12-25 20:23 PST — Door / Room / Key: names in white, lines under them in grey; only the icons keep their colours
    Before: Version 11 · last updated 2026-12-25 20:19 PST — About's recommended books and series in white and grey; larger Listen / Song pills and reading time; Start the series a slim gold-outlined pill
    Before: Version 10 · last updated 2026-12-25 20:16 PST — About: more room around the introduction film's bar (desktop), no rule under "130 stories"; Read the story in the same white as Listen
@@ -30,7 +38,7 @@
    file out and every colour falls back to the old gold.
      g1/h1  the main accent        g2/h2  the warm accent (candlelight)
      g3/h3  the muted accent       g4/h4  the light accent (titles, hover)
-   Served as assets/sky/sky.css?v=13
+   Served as assets/sky/sky.css?v=21
    ============================================================ */
 
 /* ── the palette: bands, borders, text; a light and a muted step ── */
@@ -809,3 +817,228 @@ html #royaLibrary#royaLibrary .rs-en{font-size:1.75rem!important}
   html #royaLibrary#royaLibrary .rs-row{background:linear-gradient(180deg,rgba(230,224,212,.04),rgba(230,224,212,.016) 55%,rgba(230,224,212,0) 95%)!important}
   html #royaLibrary#royaLibrary .rs-row::before{background:linear-gradient(180deg,rgba(230,224,212,.17),rgba(230,224,212,.07) 45%,rgba(230,224,212,0) 92%)!important}
 }
+
+/* ══ v18: "Write to Chew Z" in the sunrise's own gold — widely spaced
+   capitals led in by a short fading line instead of the envelope; and on
+   the phone the tabs sit a little lower so more of the horizon shows
+   (the folded header on scroll is unchanged) ══ */
+html #royaLibrary#royaLibrary :is(.mob-reach,.side-reach){color:#D9A36A!important;letter-spacing:.34em!important;
+  display:inline-flex!important;align-items:center;gap:.7rem!important}
+html #royaLibrary#royaLibrary :is(.mob-reach,.side-reach) svg{display:none!important}
+html #royaLibrary#royaLibrary :is(.mob-reach,.side-reach)::before{content:"";width:1.8rem;height:1px;display:inline-block;flex:0 0 auto;
+  background:linear-gradient(90deg,rgba(217,163,106,0),rgba(217,163,106,.75))}
+html #royaLibrary#royaLibrary :is(.mob-reach,.side-reach):hover{color:#EDBB82!important}
+@media (max-width:46rem){
+  html:root:not([data-mcond="1"]) #royaLibrary#royaLibrary .mob-nav{margin-top:1.45rem!important}
+}
+
+/* ══ v19: About's introduction film — the painting is the card. The twilight
+   brushstroke (assets/intro/intro-band.webp, chewzfiction.com painted in)
+   fills the band, its edges fading into the black; under it only a play
+   circle, the film's name and its length. The same card under the other
+   sections' opening lines (.rvi-sec) keeps its small still. ══ */
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec){max-width:none!important;width:100%!important;border:0!important;background:none!important;padding:0!important;box-shadow:none!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link{all:unset;box-sizing:border-box;cursor:pointer;width:100%;
+  display:grid!important;grid-template-columns:1fr auto auto 1fr;grid-template-areas:"art art art art" ". play head .";
+  align-items:center;column-gap:.9rem;row-gap:.25rem;text-align:center}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link::before{content:"";grid-area:art;justify-self:center;display:block;
+  width:min(100%,84rem);aspect-ratio:4.6/1;background:url("../intro/intro-band.webp") center 46%/100% auto no-repeat;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent);mask-composite:intersect;
+  transition:filter .3s ease}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link:hover::before,
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link:focus-visible::before{filter:brightness(1.12)}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-text{display:contents!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-kicker{display:none!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-head{grid-area:head;font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:500!important;
+  font-size:1.7rem!important;line-height:1.1!important;color:#F3EEE5!important;letter-spacing:0!important;text-transform:none!important;margin:0!important;white-space:nowrap}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-meta{grid-area:meta;font-family:Jost,sans-serif!important;font-size:.8rem!important;letter-spacing:.16em!important;color:#A29C91!important;margin:0!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-thumb{grid-area:play;display:block!important;width:2.9rem!important;height:2.9rem!important;position:relative!important;inset:auto!important;left:auto!important;top:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;transform:none!important;aspect-ratio:auto!important;overflow:visible!important;border-radius:0!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-thumb img{display:none!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-play{position:absolute!important;inset:0!important;margin:0!important;transform:none!important;width:100%!important;height:100%!important;
+  display:grid!important;place-items:center;border-radius:50%!important;border:1.5px solid rgba(237,227,207,.7)!important;background:rgba(0,0,0,.4)!important;color:#F3EEE5!important;box-shadow:none!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-play svg{width:42%!important;height:42%!important;margin-left:8%}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link:hover .rvi-play{border-color:#EDE3CF!important;background:rgba(217,163,106,.16)!important}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link{column-gap:.7rem}
+  html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link::before{width:100%;aspect-ratio:auto;height:10.5rem;background-size:auto 13.4rem;background-position:center 46%;
+    -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;
+    mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
+  html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-head{font-size:1.3rem!important}
+  html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-thumb{width:2.5rem!important;height:2.5rem!important}
+}
+/* the old card's still, logo crop and filled disc stay off the painting card */
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-thumb::before,
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-thumb::after,
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-play::before,
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-play::after{display:none!important;content:none!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link{height:auto!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-text{padding:0!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-meta{display:block!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-play svg{display:block!important;fill:currentColor}
+@media (max-width:46rem){html #royaLibrary#royaLibrary .rvi:not(.rvi-sec){margin:.4rem 0 1.3rem!important}}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-play svg{width:1.05rem!important;height:1.05rem!important;margin-left:.15rem!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-meta{display:none!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+
+/* ══ v20: About — the Library / Listen / Albums row removed (the tabs above
+   already lead there). The film card as one quiet composition: the play
+   circle rests on the brushstroke itself, and the film's name sits close
+   under chewzfiction.com in small italic, like a caption ══ */
+html #royaLibrary#royaLibrary .abp-ways{display:none!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec)::before,html #royaLibrary#royaLibrary .rvi:not(.rvi-sec)::after{display:none!important;content:none!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link{position:relative!important;container-type:inline-size;
+  grid-template-columns:1fr!important;grid-template-areas:"art" "head"!important;row-gap:0!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-thumb{position:absolute!important;left:50%!important;
+  top:calc(min(100cqw,84rem)*.0805)!important;transform:translate(-50%,-50%)!important;width:3.9rem!important;height:3.9rem!important;z-index:2}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-play{border:1px solid rgba(243,238,229,.55)!important;background:rgba(3,3,8,.28)!important;
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:none!important;transition:border-color .3s ease,box-shadow .3s ease,background .3s ease}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-play svg{width:1.1rem!important;height:1.1rem!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link:hover .rvi-play,
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link:focus-visible .rvi-play{border-color:rgba(237,187,130,.9)!important;background:rgba(3,3,8,.18)!important;box-shadow:0 0 28px rgba(237,187,130,.28)!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-head{grid-area:head;justify-self:center;margin-top:calc(min(100cqw,84rem)*-.022)!important;
+  font-style:italic!important;font-size:1.6rem!important;letter-spacing:.03em!important;color:#CFC7B9!important;transition:color .3s ease}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link:hover .rvi-head{color:#F3EEE5!important}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-thumb{top:4.05rem!important;width:2.9rem!important;height:2.9rem!important}
+  html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-head{margin-top:-.9rem!important;font-size:1.12rem!important}
+}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-text::before,html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-text::after{display:none!important}
+/* the painting's black melts into whatever shade of night is behind it */
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link::before{mix-blend-mode:lighten}
+
+/* ══ v21: the play circle and the film's name side by side, centred above
+   the brushstroke, clear of the paint ══ */
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link{grid-template-columns:1fr auto auto 1fr!important;
+  grid-template-areas:". play head ." "art art art art"!important;column-gap:.85rem!important;row-gap:0!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link::before{margin-top:calc(min(100cqw,84rem)*-.045)}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-thumb{grid-area:play!important;position:relative!important;left:auto!important;top:auto!important;
+  transform:none!important;width:3rem!important;height:3rem!important;z-index:2}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-play svg{width:.95rem!important;height:.95rem!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-head{grid-area:head!important;justify-self:start!important;align-self:center;margin-top:0!important;font-size:1.55rem!important}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link{column-gap:.7rem!important}
+  html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link::before{margin-top:-1.6rem}
+  html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-thumb{top:auto!important;width:2.6rem!important;height:2.6rem!important}
+  html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-head{margin-top:0!important;font-size:1.2rem!important}
+}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link{padding-top:1.7rem!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link::before{margin-bottom:calc(min(100cqw,84rem)*-.03)}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link{padding-top:1.3rem!important}
+  html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link::before{margin-bottom:-1.3rem}
+}
+
+/* ══ v22: Pick a mood — each mood's heading on a dark oil brushstroke in its
+   own shade of astronomical twilight (mood-noir / -transgressive /
+   -plausible.webp): night blue, violet-plum, dusky mauve. The vertical rule
+   is gone; the paint's black melts into the page, its top and bottom fade
+   to black, and Noir's stroke fades out on the right so the Persian line
+   stays readable ══ */
+html #royaLibrary#royaLibrary .ab-group:nth-child(1 of .ab-group){--mb:url("mood-noir.webp");--mx:linear-gradient(90deg,#000 0,#000 48%,transparent 88%)}
+html #royaLibrary#royaLibrary .ab-group:nth-child(2 of .ab-group){--mb:url("mood-transgressive.webp")}
+html #royaLibrary#royaLibrary .ab-group:nth-child(3 of .ab-group){--mb:url("mood-plausible.webp")}
+html #royaLibrary#royaLibrary .ab-gh{border-left:0!important;position:relative!important;isolation:isolate;padding-left:1.6rem!important}
+html #royaLibrary#royaLibrary .ab-gh::before{display:none!important}
+html #royaLibrary#royaLibrary .ab-gh::after{content:"";position:absolute;z-index:-1;left:-.6rem;top:50%;transform:translateY(-50%);
+  width:min(36rem,100%);height:175%;background:var(--mb) left center/100% 100% no-repeat;mix-blend-mode:lighten;pointer-events:none;
+  -webkit-mask:linear-gradient(180deg,transparent 0,#000 24%,#000 76%,transparent 100%),var(--mx,linear-gradient(#000,#000));-webkit-mask-composite:source-in;
+  mask:linear-gradient(180deg,transparent 0,#000 24%,#000 76%,transparent 100%),var(--mx,linear-gradient(#000,#000));mask-composite:intersect}
+html #royaLibrary#royaLibrary .ab-gh-t{border-left:0!important;position:relative;z-index:1;transform:translateY(-.3rem)}
+html #royaLibrary#royaLibrary .ab-gh-t h3 .ab-dial-t{color:#F3EEE5!important}
+html #royaLibrary#royaLibrary .ab-gh-t p{color:#C9C2B6!important}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .ab-gh{padding-left:1.2rem!important}
+  html #royaLibrary#royaLibrary .ab-gh::after{width:calc(100% + .6rem);max-width:30rem;height:165%}
+  html #royaLibrary#royaLibrary .ab-group:nth-child(1 of .ab-group){--mx:linear-gradient(90deg,#000 0,#000 40%,transparent 80%)}
+}
+/* a little room between each mood heading and its first book; the soft
+   cards' frame and wash a step fainter, so they sit further into the black */
+html #royaLibrary#royaLibrary .ab-group > .ab-gh.ab-gh{margin-bottom:1.55rem!important}
+html #royaLibrary#royaLibrary :is(.ab-row,.rs-row){background:linear-gradient(100deg,rgba(230,224,212,.026),rgba(230,224,212,.01) 55%,rgba(230,224,212,0) 92%)!important}
+html #royaLibrary#royaLibrary :is(.ab-row,.rs-row)::before{background:linear-gradient(100deg,rgba(230,224,212,.10),rgba(230,224,212,.04) 45%,rgba(230,224,212,0) 85%)!important}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .rs-row{background:linear-gradient(180deg,rgba(230,224,212,.026),rgba(230,224,212,.01) 55%,rgba(230,224,212,0) 95%)!important}
+  html #royaLibrary#royaLibrary .rs-row::before{background:linear-gradient(180deg,rgba(230,224,212,.10),rgba(230,224,212,.04) 45%,rgba(230,224,212,0) 90%)!important}
+  html #royaLibrary#royaLibrary .ab-group > .ab-gh.ab-gh{margin-bottom:1.25rem!important}
+}
+
+/* ══ v23: easier to read controls — desktop Library and Listening Room
+   series / sort bars a size larger, the Library search a little shorter;
+   the small introduction-film pills in Library, Listen and Songs a step
+   larger on every screen ══ */
+@media (min-width:46.01rem){
+  html #royaLibrary#royaLibrary :is(.lb-series,.lb-sorts,.lr-sorts,.lrs) :is(.lr-sortlab,.lrs-lab){font-size:.78rem!important;letter-spacing:.2em!important}
+  html #royaLibrary#royaLibrary :is(.lb-series,.lb-sorts,.lr-sorts,.lrs) :is(.lr-sort,.pick-btn){font-size:.8rem!important;padding:.5rem 1rem!important;min-height:2.2rem!important;letter-spacing:.16em!important}
+  html #royaLibrary#royaLibrary :is(.lb-series,.lb-sorts,.lr-sorts,.lrs) .pick-btn span{font-size:inherit!important}
+  html #royaLibrary#royaLibrary :is(.lr-sorts,.lb-sorts){gap:.55rem!important}
+  html #royaLibrary#royaLibrary .lb-search{flex:0 1 22rem!important;max-width:22rem!important;margin-left:auto!important}
+  html #royaLibrary#royaLibrary .lb-search input{font-size:.95rem!important}
+}
+html #royaLibrary#royaLibrary .rvi.rvi-sec{zoom:1.2}
+@media (max-width:46rem){html #royaLibrary#royaLibrary .rvi.rvi-sec{zoom:1.12}}
+
+/* ══ v24: three quieter pieces —
+   Library's newest book as one quiet line: "New", then "130 · Slave of the
+   Moon" at its usual size, one grey line of details, the italic hook a
+   touch larger, slim pill buttons.
+   The Listening Room's Listen and Song as plain links: icon and word, no
+   outlines, a hairline between them.
+   Start a series without cards: each picture melts into the black, and each
+   series name sits centred on its own twilight brushstroke ══ */
+html #royaLibrary#royaLibrary .rl-feat-k{font-size:.72rem!important;letter-spacing:.28em!important;color:#C5A478!important;margin-bottom:.35rem!important}
+html #royaLibrary#royaLibrary .rl-feat-no{font-family:inherit;color:#8E897F;font-weight:inherit}
+html #royaLibrary#royaLibrary .rl-feat-no i{font-style:normal;color:#5E5A55}
+html #royaLibrary#royaLibrary .rl-feat-m{font-family:Jost,sans-serif;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#8E897F;margin:.4rem 0 .2rem}
+html #royaLibrary#royaLibrary .rl-feat-h{font-size:1.18rem!important;color:#C9C2B6!important;margin-top:.55rem!important}
+html #royaLibrary#royaLibrary .rl-feat-acts{gap:.7rem!important}
+html #royaLibrary#royaLibrary :is(.rl-feat-read,.rl-feat-listen){display:inline-flex!important;align-items:center;gap:.5rem;border-radius:999px!important;
+  background:transparent!important;border:1px solid rgba(230,224,212,.22)!important;padding:.6rem 1.25rem!important;color:#E6E0D4!important;box-shadow:none!important}
+html #royaLibrary#royaLibrary .rl-feat-read{border-color:rgba(197,164,120,.6)!important}
+html #royaLibrary#royaLibrary :is(.rl-feat-read,.rl-feat-listen):hover{background:rgba(197,164,120,.08)!important}
+
+html #royaLibrary#royaLibrary .ab-lsn:is(.lr-listen,.lr-song){background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;
+  min-height:0!important;height:auto!important;width:auto!important;padding:.2rem 1.2rem!important;display:inline-flex!important;flex-direction:row!important;
+  align-items:center!important;gap:.5rem!important;color:#E6E0D4!important}
+html #royaLibrary#royaLibrary .ab-lsn:is(.lr-listen,.lr-song)::before,html #royaLibrary#royaLibrary .ab-lsn:is(.lr-listen,.lr-song)::after{display:none!important}
+html #royaLibrary#royaLibrary .ab-lsn.lr-listen{padding-left:0!important}
+html #royaLibrary#royaLibrary .ab-lsn.lr-song{border-left:1px solid rgba(230,224,212,.2)!important}
+html #royaLibrary#royaLibrary .ab-lsn:is(.lr-listen,.lr-song) svg{width:1.05rem!important;height:1.05rem!important;margin:0!important}
+html #royaLibrary#royaLibrary .ab-lsn:is(.lr-listen,.lr-song) b{font-family:Jost,sans-serif!important;font-size:.8rem!important;letter-spacing:.2em!important;font-weight:500!important;color:#E6E0D4!important}
+html #royaLibrary#royaLibrary .ab-lsn:is(.lr-listen,.lr-song) :is(i,em,small,.ab-lsn-t){font-style:normal!important;font-family:Jost,sans-serif!important;font-size:.74rem!important;letter-spacing:.12em!important;color:#A29C91!important;margin:0!important}
+html #royaLibrary#royaLibrary .ab-lsn:is(.lr-listen,.lr-song):hover b{color:#EDBB82!important}
+html #royaLibrary#royaLibrary :has(> .ab-lsn.lr-listen){display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center!important;gap:0!important}
+
+html #royaLibrary#royaLibrary .rs-row{background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+html #royaLibrary#royaLibrary .rs-row::before{display:none!important}
+html #royaLibrary#royaLibrary .rs-plate{border-radius:0!important}
+html #royaLibrary#royaLibrary .rs-rows{gap:0!important}
+html #royaLibrary#royaLibrary .rs-row + .rs-row{border-top:1px solid rgba(230,224,212,.07)!important;padding-top:2.4rem!important;margin-top:2.4rem!important}
+html #royaLibrary#royaLibrary .rs-plate img{-webkit-mask:linear-gradient(90deg,#000 55%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,#000 55%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
+html #royaLibrary#royaLibrary .rs-row:has([data-series="The Mother Tongue"]){--sb:url("series-mother-tongue.webp")}
+html #royaLibrary#royaLibrary .rs-row:has([data-series="Here Be Delos"]){--sb:url("series-here-be-delos.webp")}
+html #royaLibrary#royaLibrary .rs-row:has([data-series="Come In, the Water Is Lovely"]){--sb:url("series-come-in-the-water.webp")}
+html #royaLibrary#royaLibrary .rs-row:has([data-series^="From the Delgosh"]){--sb:url("series-delgosha.webp")}
+html #royaLibrary#royaLibrary .rs-row:has([data-series="From the Unsaid"]){--sb:url("series-unsaid.webp")}
+html #royaLibrary#royaLibrary .rs-row:has([data-series="The Water Ordeals"]){--sb:url("series-water-ordeals.webp")}
+html #royaLibrary#royaLibrary .rs-row:has([data-series="The Unheard House"]){--sb:url("series-unheard-house.webp")}
+html #royaLibrary#royaLibrary .rs-row:has([data-series="Daughters of Anahita"]){--sb:url("series-anahita.webp")}
+html #royaLibrary#royaLibrary .rs-eyebrow{margin-bottom:.9rem!important}
+html #royaLibrary#royaLibrary .rs-title{position:relative!important;isolation:isolate}
+html #royaLibrary#royaLibrary .rs-title::after{content:"";position:absolute;z-index:-1;left:-1.4rem;top:50%;transform:translateY(-50%);width:min(36rem,112%);height:235%;
+  background:var(--sb) left center/100% 100% no-repeat;mix-blend-mode:lighten;pointer-events:none;
+  -webkit-mask:linear-gradient(180deg,transparent 0,#000 24%,#000 76%,transparent 100%),linear-gradient(90deg,#000 45%,transparent 96%);-webkit-mask-composite:source-in;
+  mask:linear-gradient(180deg,transparent 0,#000 24%,#000 76%,transparent 100%),linear-gradient(90deg,#000 45%,transparent 96%);mask-composite:intersect}
+html #royaLibrary#royaLibrary .rs-title button{position:relative;z-index:1}
+html #royaLibrary#royaLibrary .rs-dev{opacity:.45}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .rs-plate img{-webkit-mask:linear-gradient(180deg,transparent 0,#000 8%,#000 62%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 8%,#000 62%,transparent 100%)}
+  html #royaLibrary#royaLibrary .rs-body{padding-left:.2rem!important;padding-right:.2rem!important}
+  html #royaLibrary#royaLibrary .rs-title::after{left:-.9rem;width:calc(100% + 1.8rem);height:215%}
+  html #royaLibrary#royaLibrary .rl-feat-h{font-size:1.05rem!important}
+  html #royaLibrary#royaLibrary :is(.rl-feat-read,.rl-feat-listen){padding:.5rem .95rem!important}
+}
+html #royaLibrary#royaLibrary .rs-plate{background:none!important;box-shadow:none!important}
+html #royaLibrary#royaLibrary .rs-plate::before,html #royaLibrary#royaLibrary .rs-plate::after{background:none!important;box-shadow:none!important}
+@media (max-width:46rem){html #royaLibrary#royaLibrary .rs-plate img{-webkit-mask:linear-gradient(180deg,transparent 0,#000 8%,#000 62%,transparent 100%),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask:linear-gradient(180deg,transparent 0,#000 8%,#000 62%,transparent 100%),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)!important;mask-composite:intersect!important}}
