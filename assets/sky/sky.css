@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 6 · last updated 2026-12-25 19:29 PST — desktop: the page at 90% so more fits on a screen (the reader keeps its full size), the tabs nearer the sky, the book and series explanations a touch larger; the Library and Listening Room lettering in white and grey
+   Version 7 · last updated 2026-12-25 19:45 PST — desktop About tighter: less space between its parts, shorter rows in Pick a mood and Start a series, the series pictures a little narrower
+   Before: Version 6 · last updated 2026-12-25 19:29 PST — desktop: the page at 90% so more fits on a screen (the reader keeps its full size), the tabs nearer the sky, the book and series explanations a touch larger; the Library and Listening Room lettering in white and grey
    Before: Version 5 · last updated 2026-12-25 18:22 PST — the open tab's box only a hint: a faint fill and a soft border in its section's colour
    Before: Version 4 · last updated 2026-12-25 18:20 PST — the Los Angeles dawn (dawn-la.webp: stars, downtown on the far horizon, the coast and Santa Monica Pier, the sun) above the tabs on desktop and phone; the open tab plainly boxed in its section's colour
    Before: Version 3 · last updated 2026-12-25 18:15 PST — the open tab's box in its own section's colour; About's
@@ -23,7 +24,7 @@
    file out and every colour falls back to the old gold.
      g1/h1  the main accent        g2/h2  the warm accent (candlelight)
      g3/h3  the muted accent       g4/h4  the light accent (titles, hover)
-   Served as assets/sky/sky.css?v=6
+   Served as assets/sky/sky.css?v=7
    ============================================================ */
 
 /* ── the palette: bands, borders, text; a light and a muted step ── */
@@ -687,3 +688,25 @@ html #royaLibrary#royaLibrary nav [data-view][aria-current="true"]{
 :is(html[data-sky="library"],html[data-sky="listening"]) #royaLibrary#royaLibrary .viewtog button{color:#6F6B65!important}
 :is(html[data-sky="library"],html[data-sky="listening"]) #royaLibrary#royaLibrary .viewtog button:is([aria-pressed="true"],.is-on,[aria-current="true"]){color:#E6E0D4!important}
 :is(html[data-sky="library"],html[data-sky="listening"]) #royaLibrary#royaLibrary .hint{border-color:rgba(230,224,212,.2)!important}
+
+/* ══ v11 (desktop only): About, tighter, so more of it fits on a screen ══ */
+@media (min-width:46.01rem){
+  html #royaLibrary#royaLibrary .abt{padding-top:.6rem!important}
+  html #royaLibrary#royaLibrary .abt .ab-lede{margin-bottom:.8rem!important}
+  html #royaLibrary#royaLibrary .abt > .rvi{margin-top:0!important;margin-bottom:1rem!important}
+  html #royaLibrary#royaLibrary .abt .abp-panel{gap:1.4rem!important}
+  html #royaLibrary#royaLibrary .abt .abp-side{padding-bottom:1.35rem!important}
+  html #royaLibrary#royaLibrary .abt .abp-terms{margin-bottom:1rem!important}
+  html #royaLibrary#royaLibrary .abt .abp-ways{margin-top:1.2rem!important}
+  html #royaLibrary#royaLibrary .abt .abp{margin-bottom:1rem!important}
+  html #royaLibrary#royaLibrary .abt .ab-rule{margin-top:1.3rem!important;margin-bottom:.9rem!important}
+  html #royaLibrary#royaLibrary .abt .ab-gh{margin-bottom:.4rem!important}
+  html #royaLibrary#royaLibrary .abt .ab-group{margin-bottom:1.4rem!important}
+  html #royaLibrary#royaLibrary .abt .ab-row{padding-top:.85rem!important;padding-bottom:.95rem!important}
+  html #royaLibrary#royaLibrary .abt .rs-lede{margin-bottom:1.1rem!important}
+  html #royaLibrary#royaLibrary .abt .rs-rows{gap:1.4rem!important}
+  /* the series pictures a little narrower, so each explanation runs wider
+     and the row is shorter */
+  html #royaLibrary#royaLibrary .abt .rs-row{grid-template-columns:minmax(0,41fr) minmax(0,59fr)!important}
+  html #royaLibrary#royaLibrary .abt .rs-body{padding-top:.9rem!important;padding-bottom:.9rem!important}
+}
