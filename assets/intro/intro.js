@@ -1,5 +1,6 @@
 /* ══════════════════ THE INTRODUCTION ══════════════════
-   Version 14 · last updated 2026-12-26 13:00 PST — About re-cut as chewz-intro-v12.mp4: v11 went black for 2.5 s at 1:34 (the 18+ question); otherwise the same film
+   Version 15 · last updated 2026-12-27 08:57 PST — About re-cut as chewz-intro-v13.mp4 (3:25): a new part on Notes and the back room before Write to Chew Z; shorter holds on Noir and Transgressive; the pauses between sections tightened; the list of every series and No. 125 left out
+   Before: Version 14 · last updated 2026-12-26 13:00 PST — About re-cut as chewz-intro-v12.mp4: v11 went black for 2.5 s at 1:34 (the 18+ question); otherwise the same film
    Before: Version 13 · last updated 2026-12-26 11:35 PST — all four films rebuilt in 4K (3840×2160) at 30 frames a second, the page scrolls drawn smoothly between captured frames;
    About's holds after Noir, Transgressive and Plausible cut to about a second (v11 / v9 / v9 / v8); new -v8 stills. About 3:15, Library 0:37, Listen 0:36, Songs 0:17
    Before: Version 12 · last updated 2026-12-26 08:23 PST — all four films re-filmed on the LA-skyline site (v10 / v8 / v8 / v7): the same narration and timing;
@@ -59,7 +60,7 @@
      and counts against the Pages bandwidth on every view.             */
 
   var FILM = {
-    src:      "https://f005.backblazeb2.com/file/roya-audio/chewz-intro-v12.mp4",   /* 2026-12-26: 4K, 30 frames a second, smooth scrolling, shorter holds after the moods; no black at 1:34 */
+    src:      "https://f005.backblazeb2.com/file/roya-audio/chewz-intro-v13.mp4",   /* 2026-12-27: 4K, 30 frames a second; Notes and the back room added, the pauses between sections tightened */
     /* The film's own end card — the crest, CHEWZFICTION.COM and the line
        under it, held still from 66s to the last frame — rather than a
        cover render. Its ground is lifted to a true #000 so the panel
@@ -72,7 +73,7 @@
     poster:   "assets/intro/intro-poster-v8.webp",     /* the v11 cut's end card, the crest in the five shades */
     captions: "",                                  /* a .vtt here turns captions on */
     head:     "How to find your way around",
-    meta:     "03:15"                         /* the 2026-12-26 v11 cut runs 3:14.5 */
+    meta:     "03:25"                         /* the 2026-12-27 v13 cut runs 3:24.6 */
   };
 
   /* ─────────────── the three section clips (2026-11) ───────────────
