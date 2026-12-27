@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# Version 3 · last updated 2026-12-27 06:12 PST — every mention of the private writing chats is stripped; the build stops if one remains
+# Version 4 · last updated 2026-12-27 13:13 PST — a plain index (number, title, door, room, key, words, empty fields) beside the data, so check-book.js can confirm every book is in the room once it is locked
+# Before: Version 3 · last updated 2026-12-27 06:12 PST — every mention of the private writing chats is stripped; the build stops if one remains
 # Before: Version 2 · last updated 2026-12-27 05:33 PST — private cover notes (art mix-ups) stay out of the vault
 # Before: Version 1 · last updated 2026-12-26 20:54 PST — builds back-room/vault.json from the private master
 """Build the reader edition of the Roya Bible (back-room/vault.json).
@@ -83,9 +84,19 @@ def main():
     if b'"chats"' in blob or re.search(rb"\bchats?\b", blob, re.I):
         raise SystemExit("refusing: private chat notes are still in the data")
 
+    # The plain index check-book.js reads once the room is locked. Only what the
+    # site already shows: number, title, door, room, key, words, and which of
+    # the required fields are empty (never their contents).
+    REQUIRED = ["hook", "setting", "titleMeaning", "seed", "theme", "plot", "characters",
+                "ending", "moral", "synopsis", "door", "room", "key", "words", "cov_front"]
+    index = [{"n": b["num"], "t": b.get("title", ""), "d": b.get("door", ""), "r": b.get("room", ""),
+              "k": b.get("key", ""), "w": b.get("words", ""), "m": [x for x in REQUIRED if not b.get(x)]}
+             for b in books]
+    updated = __import__("datetime").datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z")
+
     if not a.phrase:
         with open(a.out, "w", encoding="utf-8") as f:
-            json.dump({"v": 1, "open": True, "updated": "", "data": data}, f, ensure_ascii=False, separators=(",", ":"))
+            json.dump({"v": 1, "open": True, "updated": updated, "index": index, "data": data}, f, ensure_ascii=False, separators=(",", ":"))
         print(f"wrote {a.out}: OPEN (no phrase), {len(books)} books")
         return
     salt, iv = os.urandom(16), os.urandom(12)
@@ -93,7 +104,7 @@ def main():
     ct = AESGCM(key).encrypt(iv, gzip.compress(blob, 9), None)
     e = lambda x: base64.b64encode(x).decode()
     with open(a.out, "w") as f:
-        json.dump({"v": 1, "iter": ITER, "salt": e(salt), "iv": e(iv), "ct": e(ct)}, f)
+        json.dump({"v": 1, "updated": updated, "index": index, "iter": ITER, "salt": e(salt), "iv": e(iv), "ct": e(ct)}, f, ensure_ascii=False)
     print(f"wrote {a.out}: {len(books)} books, {len(influences)} influences, {len(ct)//1024} KB")
 
 
