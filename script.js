@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 95 · last updated 2026-12-26 07:46 PST — Songs: track numbers shown as 01, 02…
+   Version 96 · last updated 2026-12-27 13:01 PST — Listen/reader: every jump goes through readerSeek, so a chapter, a tapped sentence or the seek strip chosen before the recording has loaded (an iPhone loads nothing until play) is no longer lost or overwritten by the saved place; the highlight and Back to the narration follow the voice again
+   Before: Version 95 · last updated 2026-12-26 07:46 PST — Songs: track numbers shown as 01, 02…
    Before: Version 94 · last updated 2026-12-25 17:30 PST — Recommended: No. 126's note ends "Book one of the Mother Tongue series."; Songs: under each album the sound line and the Lyrics by Chew Z credit are gone (the top of the page says both); a Persian song shows its English meaning only, no transliteration
    Before: Version 93 · last updated 2026-12-25 05:12 PST — Songs: the album in the middle of the shelf opens full screen when pressed, in landscape on a phone (the series paintings' full-screen view, window.royaFullPicture); each album's panel opens with a line about its cover (a.cover); a Persian song shows its transliteration beside its meaning
    Before: Version 92 · last updated 2026-12-23 09:24 PST — window.recordRoom.play(cat): a song played in the bar at the foot of the page without opening Songs (for assets/booksong)
@@ -4515,15 +4516,60 @@
     /* A new src always resets playback to the start; the saved spot is
        reapplied as soon as the browser knows how long the file is. */
     readerAudioEl.src = s.audio;
+    rsPending = null;
     var savedT = Number(readerPref("audioPlace:" + n, 0));
-    if (savedT > 0) {
-      readerAudioEl.addEventListener("loadedmetadata", function once() {
-        readerAudioEl.removeEventListener("loadedmetadata", once);
-        if (readerAudioEl.duration) {
-          readerAudioEl.currentTime = Math.min(savedT, Math.max(0, readerAudioEl.duration - 0.5));
-        }
-      });
+    if (savedT > 0) readerSeek(savedT);
+  }
+
+  /* ---- Moving the recording ------------------------------------
+     Every jump in the reader (the saved place, a chapter, a tapped
+     sentence, the seek strip, Start from the beginning, the skip buttons
+     and the lock-screen controls) goes through readerSeek.
+
+     A recording that has not loaded yet cannot be moved. A phone loads
+     nothing until play is pressed, and Safari simply ignores a jump made
+     before then. The saved place also used to wait for the recording to
+     load and then jump, unconditionally. So on a phone, choosing a chapter
+     before (or while) the recording loaded either did nothing or was
+     overwritten a moment later by the saved place: the voice went back to
+     where the listener last stopped while the highlight and the page went
+     to the chapter, and Back to the narration then led to the wrong line.
+
+     Now a jump made too early is kept in rsPending, a later jump replaces
+     an earlier one (so a chapter wins over the saved place), and it is
+     applied as soon as the recording can take it, then checked once it is
+     playing. While a jump is pending, timeupdate leaves the highlight and
+     the saved place alone, so a phone starting at 0:00 for a moment cannot
+     light the opening line or write 0:00 over the listener's place. */
+  var rsPending = null;
+  var rsTries = 0;
+  function readerSeek(t) {
+    if (!isFinite(t)) return;
+    t = Math.max(0, t);
+    var d = readerAudioEl.duration;
+    if (readerAudioEl.readyState >= 1 && d && isFinite(d)) {
+      t = Math.min(t, Math.max(0, d - 0.5));
+      rsPending = null;
+      try { readerAudioEl.currentTime = t; } catch (e) { rsPending = t; }
+    } else {
+      rsPending = t; rsTries = 0;
+      /* Chrome keeps this as the place to start from; Safari drops it,
+         which is what rsPending is for */
+      try { readerAudioEl.currentTime = t; } catch (e) { /* not loaded */ }
     }
+  }
+  /* where the recording is, or is about to be */
+  function readerNow() {
+    return rsPending !== null ? rsPending : (readerAudioEl.currentTime || 0);
+  }
+  function rsApply() {
+    if (rsPending === null) return;
+    var d = readerAudioEl.duration;
+    if (readerAudioEl.readyState < 1 || !d || !isFinite(d)) return;
+    var t = Math.min(rsPending, Math.max(0, d - 0.5));
+    if (Math.abs((readerAudioEl.currentTime || 0) - t) < 1.5) { rsPending = null; updateHighlight(t); return; }
+    if (++rsTries > 6) { rsPending = null; return; }
+    try { readerAudioEl.currentTime = t; } catch (e) { /* tried again on the next event */ }
   }
 
   /* Finds the sentence whose start time is the latest one at or before
@@ -4710,7 +4756,7 @@
       if (!el || !readerAudioEl.src) return;
       var t = parseFloat(el.dataset.t);
       if (isNaN(t)) return;
-      readerAudioEl.currentTime = t;
+      readerSeek(t);
       rfFollow = true;
       updateHighlight(t);
       rfPaint();
@@ -4778,7 +4824,7 @@
     var rcBuild = function () {
       var heads = readerPage.querySelectorAll(".r-h");
       rcPanel.innerHTML = "";
-      var nowT = readerAudioEl.src ? readerAudioEl.currentTime : -1;
+      var nowT = readerAudioEl.src ? readerNow() : -1;
       var list = document.createElement("ol");
       var current = null;
       [].forEach.call(heads, function (h, i) {
@@ -4800,7 +4846,7 @@
         b.addEventListener("click", function () {
           rcClose();
           if (!isNaN(t) && readerAudioEl.src) {
-            try { readerAudioEl.currentTime = t; } catch (e) { /* not seekable yet */ }
+            readerSeek(t);
             rfFollow = true;
             updateHighlight(t);
             readerAudioEl.play().catch(function () { /* blocked */ });
@@ -4857,7 +4903,7 @@
     if (readerRestart) {
       readerRestart.addEventListener("click", function () {
         if (readerBook) readerSave("audioPlace:" + readerBook, "0");
-        try { readerAudioEl.currentTime = 0; } catch (e) { /* not seekable yet */ }
+        readerSeek(0);
         updateHighlight(0);
         readerAudioEl.play().catch(function () { /* blocked or no src */ });
       });
@@ -4872,7 +4918,12 @@
       readerPauseIcon.style.display = "none";
     });
 
+    ["loadedmetadata", "canplay", "playing", "seeked"].forEach(function (ev) {
+      readerAudioEl.addEventListener(ev, rsApply);
+    });
+
     readerAudioEl.addEventListener("timeupdate", function () {
+      if (rsPending !== null) { rsApply(); return; }
       var t = readerAudioEl.currentTime;
       var d = readerAudioEl.duration;
       if (!d || isNaN(d)) d = currentSync ? currentSync.duration : 0;
@@ -5048,10 +5099,9 @@
         if (readerAudioEl.paused) readerAudioEl.play().catch(function () {});
         else readerAudioEl.pause();
       } else if (act === "back") {
-        readerAudioEl.currentTime = Math.max(0, readerAudioEl.currentTime - 15);
+        readerSeek(readerNow() - 15);
       } else if (act === "fwd") {
-        var dd = bdDuration();
-        readerAudioEl.currentTime = Math.min(dd || Infinity, readerAudioEl.currentTime + 15);
+        readerSeek(readerNow() + 15);
       }
     });
     var rail = d.querySelector(".bd-rail");
@@ -5059,7 +5109,7 @@
       var r = rail.getBoundingClientRect(), dd = bdDuration();
       if (!dd || !r.width) return;
       var x = (e.touches ? e.touches[0].clientX : e.clientX);
-      readerAudioEl.currentTime = Math.max(0, Math.min(1, (x - r.left) / r.width)) * dd;
+      readerSeek(Math.max(0, Math.min(1, (x - r.left) / r.width)) * dd);
       bdPaint();
     };
     rail.addEventListener("pointerdown", function (e) {
@@ -5074,8 +5124,8 @@
       document.addEventListener("pointerup", up);
     });
     rail.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") { readerAudioEl.currentTime += 15; e.preventDefault(); }
-      else if (e.key === "ArrowLeft") { readerAudioEl.currentTime = Math.max(0, readerAudioEl.currentTime - 15); e.preventDefault(); }
+      if (e.key === "ArrowRight") { readerSeek(readerNow() + 15); e.preventDefault(); }
+      else if (e.key === "ArrowLeft") { readerSeek(readerNow() - 15); e.preventDefault(); }
     });
     bdDock = d;
     return d;
@@ -5182,9 +5232,9 @@
     BMS.playbackState = "playing";
     bookMsAct("play", function () { readerAudioEl.play().catch(function () {}); });
     bookMsAct("pause", function () { readerAudioEl.pause(); });
-    bookMsAct("seekbackward", function (d) { readerAudioEl.currentTime = Math.max(0, readerAudioEl.currentTime - ((d && d.seekOffset) || 15)); });
-    bookMsAct("seekforward", function (d) { readerAudioEl.currentTime = Math.min(bdDuration() || Infinity, readerAudioEl.currentTime + ((d && d.seekOffset) || 15)); });
-    bookMsAct("seekto", function (d) { if (d && isFinite(d.seekTime)) readerAudioEl.currentTime = d.seekTime; });
+    bookMsAct("seekbackward", function (d) { readerSeek(readerNow() - ((d && d.seekOffset) || 15)); });
+    bookMsAct("seekforward", function (d) { readerSeek(readerNow() + ((d && d.seekOffset) || 15)); });
+    bookMsAct("seekto", function (d) { if (d && isFinite(d.seekTime)) readerSeek(d.seekTime); });
     bookMsAct("previoustrack", null);
     bookMsAct("nexttrack", null);
     bookMsPos();
@@ -5217,7 +5267,7 @@
       var d = readerAudioEl.duration;
       if (!d || isNaN(d)) d = currentSync ? currentSync.duration : 0;
       if (d > 0) {
-        readerAudioEl.currentTime = frac * d;
+        readerSeek(frac * d);
         updateHighlight(frac * d);
         var pct = (frac * 100).toFixed(2) + "%";
         readerAudioFill.style.width = pct;
@@ -5242,10 +5292,10 @@
       if (!d || isNaN(d)) d = currentSync ? currentSync.duration : 0;
       if (!d) return;
       if (e.key === "ArrowRight" || e.key === "ArrowUp") {
-        readerAudioEl.currentTime = Math.min(d, readerAudioEl.currentTime + 5);
+        readerSeek(readerNow() + 5);
         e.preventDefault();
       } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
-        readerAudioEl.currentTime = Math.max(0, readerAudioEl.currentTime - 5);
+        readerSeek(readerNow() - 5);
         e.preventDefault();
       }
     });
