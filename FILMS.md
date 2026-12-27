@@ -1,4 +1,5 @@
-<!-- Version 1 · last updated 2026-12-26 13:00 PST — new: how the four introduction films are made, from the narration to the upload, and how to make them again. -->
+<!-- Version 2 · last updated 2026-12-27 08:57 PST — About v13 (chewz-intro-v13.mp4, 3:25): the Notes / back-room part, the cuts in films8.py, and a warning not to paste the pause marks into ElevenLabs. -->
+<!-- Before: Version 1 · last updated 2026-12-26 13:00 PST — new: how the four introduction films are made, from the narration to the upload, and how to make them again. -->
 
 # The introduction films
 
@@ -18,7 +19,7 @@ video editor is involved. All the tools are in [`tools/films/`](tools/films/).
 
 | Film | Backblaze file (bucket `roya-audio`, top level) | Length | Still (in `assets/intro/`) |
 |---|---|---|---|
-| About: *How to find your way around* | `chewz-intro-v12.mp4` | 3:15 | `intro-poster-v8.webp` |
+| About: *How to find your way around* | `chewz-intro-v13.mp4` | 3:25 | `intro-poster-v8.webp` |
 | Library: *How the Library works* | `How the Library works v9.mp4` | 0:37 | `intro-poster-library-v8.webp` |
 | Listening Room: *How the Listening Room works* | `How the Listening Room works v9.mp4` | 0:36 | `intro-poster-listen-v8.webp` |
 | Songs: *How the songs work* | `How the songs work v8.mp4` | 0:17 | `intro-poster-songs-v8.webp` |
@@ -46,6 +47,8 @@ not the other way round: re-record, and the timings are refitted.
    - **Plain text:** one sentence per line, with a blank line between paragraphs. Line breaks and full stops make the pauses.
    - **Pause chips:** one paragraph per line, then put the cursor after a sentence and use ElevenLabs' **Insert pause** (⏸).
 
+   **Never paste the ⏸ marks themselves** (⏸0.8, ⏸1.0). On 27 December they were read aloud ("zero point eight"), and the five spoken marks had to be cut out of the Notes paragraph by hand (§2.3).
+
    The pause lengths in the scripts are a guide. The pictures are cut to whatever the recording does.
 3. Export each film as a WAV named for its film (`about`, `library`, `listen`, `songs`) and drop it in `Claude Exchange/In`.
 
@@ -59,6 +62,8 @@ moves on. Differences between this text and the final recording are small;
 The scripts were drafted in the Claude Doc *Intro films v3 — narration scripts*
 (24 December 2026). The About script then gained two paragraphs (the tabs, and
 Door / Room / Key), and the Library script lost "Browse it as covers, or as a list."
+On 27 December (v13) About lost "At the foot of the page, every series on one list."
+and gained the Notes / back-room paragraph.
 
 **About: How to find your way around** (3:15)
 
@@ -76,12 +81,17 @@ Door / Room / Key), and the Library script lost "Browse it as covers, or as a li
 > Every book says how long it takes to read. Listen opens it read aloud. And where a book has a song of its own, Song plays it at the foot of the page. ⏸1.5
 >
 > Or start a series. ⏸0.6 Some are meant to be read in order, some in any order, and each one says which: how many books, how many hours, and where it starts. ⏸2.5
-> At the foot of the page, every series on one list. ⏸2.0
 > Start the series, and the Library opens on that series alone. The Mother Tongue: its painting, what it is about, and its three books in reading order, each ready to read or to listen to. ⏸1.5
 >
 > Some of these stories are for adult readers, and they say so: eighteen plus. Open one, and it asks first. ⏸1.0 Confirm you are eighteen or over, and the book opens: read it, listen here, or download it. ⏸1.5
 >
 > [The Library, Listening Room and Songs parts follow here: the three short films' narration, in that order.]
+>
+> In Notes, the author speaks for himself. ⏸0.8 And beside his signature, a key. ⏸1.0
+> Behind the shelves is the back room, for the curious. ⏸0.8
+> Every book on one table: the book in a line, what it is really about, and where the idea came from. ⏸1.0
+> Open a row for the rest. The endings stay sealed until you ask. ⏸1.0
+> Then the series, the characters, the themes, the poems, and the writers behind them. ⏸1.0
 >
 > At the foot of the page, write back. Say what you thought. Chew Z reads every one. ⏸1.2
 > Chewzfiction dot com.
@@ -137,6 +147,15 @@ The picture side of the same cut is `CUTS` / `Tm()` in `films7.py`, and the
 three `INS` lengths were shortened by the same amounts (3.5 → 2.3, 3.5 → 2.3,
 3.0 → 1.75).
 
+### 2.4 The v13 re-cut (27 December): `aud/about7.wav`
+
+v13 is v12 with cuts and one new part, all made on the v12 film's own timeline
+(`films8.py`):
+- `CUT8`: ten stretches taken out of `about6.wav` and the picture alike. The holds on Noir's and Transgressive's books (about 2 s each); the pauses between sections, each left at about 0.7 s (after Plausible, the Song line, Start the series, the 18+ question, the Library and the Listening Room); "At the foot of the page, every series on one list." with its scroll (`A/s6`); and the silent end of the cover walk.
+- The cover walk now steps 130 → 127 in time with its narration (No. 125 and the two after 127 are gone).
+- **The Notes paragraph** (`aud/notes.wav`, 30.7 s) goes in after Songs, at v12's 180.70 s. It was taken from ElevenLabs' full re-export of About (`aud/about_new_full.wav`, 168.46–207.77 s), with the five spoken pause marks cut out, clean pauses of 0.6–0.75 s in their place, and 3 dB taken off to match `about6.wav`. Its line times are in `aud/notes_lines.json`.
+- `build_audio()` in `films8.py` writes `about7.wav` (3:21); the film runs 3.3 s past it with the end card.
+
 ---
 
 ## 3. The toolkit (`tools/films/`)
@@ -153,10 +172,12 @@ three `INS` lengths were shortened by the same amounts (3.5 → 2.3, 3.5 → 2.3
 | `c7_lib.py`, `c6_feat.py` | The Library: top, the New book, a series, Shortest, a search typed, a book card, the enlarged cover stepping 130 → 125 (`cap/L/`). |
 | `c7_sg.py` | Songs: the albums scrolled, the lyrics, the book link, the player, the queue (`cap/G/`). |
 | `c4_ab.py`, `c5_ab.py`, `c6_ab.py` | About: Door / Room / Key hovers, the mood scrolls (`A/s0`, `A/s1b`, `A/s2b`, `A/s3b`), No. 78's Song playing, the series scroll (`A/s4`, `A/s5b`, `A/s6`), Start the series, No. 126 and the 18+ question, the letter typed (`cap/A/`). The scroll positions are read from the page, so they follow layout changes. |
+| `c8_br.py` | Notes with the key beside the signature (`cap/N2/`), and the back room: its top, the table, a row opened, the sealed ending, the five tabs (`cap/B/`). |
 | `runall4k.sh` | Runs every capture in order at 4K (about 45 minutes). |
 | `comp3.py` | The compositor (§5). **`FILM4K=1`** gives 3840×2160 at 30 frames a second; without it, 1920×1080 at 24. |
 | `films4.py`, `films7.py` | The four timelines: every shot, when it starts and ends, its crop and its moves. |
 | `r8.py` / `r8o.py` | Build the About film / the Library, Listen and Songs films in 4K (`out8/`). `r7.py` is the older 1080p builder. |
+| `films8.py`, `r9.py` | About v13: v12's timeline with `CUT8` and the Notes / back-room part (§2.4); `r9.py` builds it to `out9/about.mp4`, or a test window with its sound (`python3 r9.py 157 36`). |
 | `relogo.py` | Re-colours the logo animation's gold to the site's five dusk shades (only needed if the logo frames come from an older film). |
 
 ---
