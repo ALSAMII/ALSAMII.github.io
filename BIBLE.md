@@ -1,4 +1,5 @@
-<!-- Version 1 · last updated 2026-12-26 20:33 PST — the Roya Bible: private master, reader edition in the back room -->
+<!-- Version 2 · last updated 2026-12-27 13:13 PST — the back room is a publishing requirement: check-book.js fails a book the vault does not carry, and the vault keeps a plain index once it is locked
+     Before: Version 1 · last updated 2026-12-26 20:33 PST — the Roya Bible: private master, reader edition in the back room -->
 
 # The Roya Bible
 
@@ -44,7 +45,15 @@ knew the old phrase then need the new one.
 
 ## When a new book is published
 
-Part of every new book (see step 9 of [ADDING-A-BOOK.md](ADDING-A-BOOK.md)):
+Part of every new book (step 6b of [ADDING-A-BOOK.md](ADDING-A-BOOK.md)), and
+**a requirement, not a follow-up: a book is not published, and its production
+time is not logged, until the back room carries it.** `node check-book.js NN`
+fails the book if the vault has no entry for it, if any required field is empty
+(hook, setting, title meaning, seed, theme, plot, characters, ending, moral,
+synopsis, door, room, key, words, front cover), or if its title, door, room,
+key or words differ from `stories.js`. The last one also catches a republish
+or a retitle that changed the site and not the Bible.
+
 
 1. Read the whole book and write its entry in the master format (memory hook,
    setting, title meaning, seed, theme, plot, characters, ending, moral,
@@ -58,10 +67,22 @@ Part of every new book (see step 9 of [ADDING-A-BOOK.md](ADDING-A-BOOK.md)):
 5. Rebuild the vault:
    `python3 tools/bible/build_reader.py --master "<master path>"` while the room is open, or add
    `--phrase "<the phrase>"` once one is set (ask ChewZ; never write it in a file)
-6. Upload only `back-room/vault.json`. The page itself changes only when its
-   design changes.
+6. Run `node check-book.js NN` and fix whatever it reports in the back room.
+7. Upload `back-room/vault.json` with the book's other files. The page itself
+   changes only when its design changes.
+
+**Once the room is locked** the entries are encrypted and the checker cannot
+read them, so `build_reader.py` (version 4 on) writes a plain `index` beside
+them: each book's number, title, door, room, key, words, and the names of any
+empty required fields. All of it is already on the public site; no entry text
+is in it.
 
 ## Corrections
 
 Every correction goes to the master first, then both editions are rebuilt. Never
 edit the vault or the private page by hand.
+
+**A republished or retitled book counts as a correction.** If its title, word
+count, door, room or key changed on the site, the same change goes into the
+master and the vault is rebuilt in the same delivery; the checker fails the
+book until it is.

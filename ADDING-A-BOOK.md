@@ -1,4 +1,5 @@
-<!-- Version 9 · last updated 2026-12-26 20:33 PST — step 9: add the book to the Roya Bible (BIBLE.md).
+<!-- Version 10 · last updated 2026-12-27 13:13 PST — the back room is part of publishing: the Bible step moves before the check (now step 6b), vault.json goes up with the book, and check-book.js fails a book the back room does not carry.
+     Version 9 · 2026-12-26 20:33 PST — step 9: add the book to the Roya Bible (BIBLE.md).
      Version 8 · 2026-12-24 18:40 PST — counts at 130 books; adult books are Nos. 125–130 (Hungry Ghosts retired as a series); a song written from a book gives it a Song pill with no step here.
      Version 7 · 2026-12-23 04:57 PST — step 6: index.html no longer preloads two pictures, so three ?v= numbers sit near the top, not five.
      Version 6 · 2026-12-22 20:35 PST — the Library grid's 400px covers (library/covers-400/), made by optimize-art.py in step 2b.
@@ -47,12 +48,16 @@ filter, the dials, the newsletter — see [CUSTOMISING.md](CUSTOMISING.md).
    `build-audio-sync.py`, `bash upload-audio.sh NN`, then `audio:` and
    `runtime:` on the book's block, and step 4 again for its listen page
 6. Raise the `?v=` number in `index.html` — the shared six
-7. **Run `node check-book.js NN` and fix whatever it reports** (see §0)
+6b. **Add the book to the back room:** its entry and cover meanings go into
+   the Roya Bible's private master, then rebuild `back-room/vault.json` — see
+   [BIBLE.md](BIBLE.md). Not optional, and not afterwards: a book is not
+   published until the back room carries it
+7. **Run `node check-book.js NN` and fix whatever it reports** (see §0) — it
+   fails a book that is missing from the back room, incomplete there, or
+   different there from `stories.js`
 8. Upload: `stories.js`, `index.html`, `feed.xml`, `sitemap.xml`,
-   the new `share/` page(s), `read/NN.json`, all the covers — the PDF goes to
-   Backblaze, never to GitHub
-9. Add the book to the Roya Bible: its entry and cover meanings go into the
-   private master, then rebuild `back-room/vault.json` — see [BIBLE.md](BIBLE.md)
+   the new `share/` page(s), `read/NN.json`, all the covers, and
+   `back-room/vault.json` — the PDF goes to Backblaze, never to GitHub
 
 **The count looks after itself.** Nowhere on the site do you type how
 many stories there are: everything on the page counts `STORIES` as it
@@ -97,6 +102,7 @@ The check knows about every failure that has actually happened here:
 | `read/NN.json` opens on the title | `build-reader.py` takes the title from `stories.js`, so running it first leaves the reader with no title |
 | door is one of the four, room and key carry their em dash | a typo here shows on the page |
 | the pair render's two files agree | the shelf wants the `.jpg`, the Library wants the `.webp` |
+| the back room carries the book, every required field filled, and its title, door, room, key and words the same as `stories.js` | nothing breaks when the Bible is skipped — the back room just stops at the book before — so nobody would notice |
 
 It exits non-zero on a failure, so it can gate a commit:
 
@@ -744,6 +750,7 @@ covers/thumb/41.webp    the standing render, small
 covers/pairs/41.jpg + .webp   the pair render
 library/covers/41.webp  the flat front
 library/covers-400/41.webp  the same, small, for the Library grid
+back-room/vault.json    rebuilt in step 6b (the only Bible file that goes up)
 ```
 
 **⚠ Upload the newest `index.html`, never one from an earlier delivery.**

@@ -1,4 +1,5 @@
-// Version 5 · last updated 2026-12-11 10:40 PST — adult books (adult: true): the reader text and read-along are checked on Backblaze, and must NOT be in the repo
+// Version 6 · last updated 2026-12-27 13:13 PST — the back room: every book must be in back-room/vault.json, complete and matching stories.js
+// Before: Version 5 · last updated 2026-12-11 10:40 PST — adult books (adult: true): the reader text and read-along are checked on Backblaze, and must NOT be in the repo
 // Before: Version 4 · 2026-11-17 06:50 PST
 /*
    CHECKS THAT A BOOK IS ACTUALLY FINISHED — every file on disk, every
@@ -78,6 +79,48 @@ function readWords(n) {
   return (text.replace(/<[^>]+>/g, " ").match(/[A-Za-z’'\-]+/g) || []).length;
 }
 
+/* The back room (BIBLE.md). A book is not published until the Roya Bible's
+   reader edition carries it: the vault is rebuilt from the private master
+   and back-room/vault.json goes up with the book. Nothing on the site breaks
+   when this is skipped — the back room simply stops at the book before — so
+   it is checked here. While the room is open the vault's own entries are
+   read. Once a phrase is set the entries are encrypted, and the check reads
+   the plain index build_reader.py (v4 on) writes beside them: numbers,
+   titles and which fields are empty, nothing that is not already public. */
+const BIBLE_REQUIRED = ["hook", "setting", "titleMeaning", "seed", "theme", "plot",
+  "characters", "ending", "moral", "synopsis", "door", "room", "key", "words", "cov_front"];
+const VAULT = (() => {
+  const f = "back-room/vault.json";
+  if (!exists(f)) return { err: `${f} is missing` };
+  let v; try { v = JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { return { err: `${f} does not parse` }; }
+  const m = new Map();
+  if (v.open && v.data && Array.isArray(v.data.books)) {
+    for (const b of v.data.books) m.set(b.num, { t: b.title, d: b.door, r: b.room, k: b.key, w: b.words,
+      miss: BIBLE_REQUIRED.filter(x => !b[x]) });
+  } else if (Array.isArray(v.index)) {
+    for (const b of v.index) m.set(b.n, { t: b.t, d: b.d, r: b.r, k: b.k, w: b.w, miss: b.m || [] });
+  } else return { err: `${f} is locked and carries no index — rebuild it with tools/bible/build_reader.py v4 or later` };
+  return { m };
+})();
+
+function checkBackRoom(s) {
+  const n = s.num;
+  if (VAULT.err) { check(false, `back room: ${VAULT.err}`); return; }
+  const b = VAULT.m.get(n);
+  check(!!b, b ? `back room: No. ${n} is in back-room/vault.json`
+               : `back room: No. ${n} is not in back-room/vault.json — add it to the Bible's ` +
+                 `master and rebuild the vault (BIBLE.md, "When a new book is published")`);
+  if (!b) return;
+  check(b.miss.length === 0, `back room: the entry is complete` +
+        (b.miss.length ? ` — empty: ${b.miss.join(", ")}` : ""));
+  const nm = (x) => String(x || "").split("—")[0].trim();
+  const diff = [["title", s.title, b.t], ["door", s.door, b.d], ["room", nm(s.room), b.r],
+                ["key", nm(s.key), b.k], ["words", s.words, b.w]].filter(([, a, c]) => a !== c);
+  check(diff.length === 0, `back room: title, door, room, key and words match stories.js` +
+        (diff.length ? ` — differs: ${diff.map(([f, a, c]) => `${f} "${c}" (site: "${a}")`).join("; ")}. ` +
+         `Correct the master and rebuild the vault` : ""));
+}
+
 function checkBook(s) {
   const n = s.num, p = pad(n), slug = slugFor(s);
   console.log(`\n── No. ${n} · ${s.title}`);
@@ -155,6 +198,9 @@ function checkBook(s) {
         `door "${s.door}" is one of the four in GLOSSARY`);
   for (const f of ["room", "key"])
     check(/—/.test(String(s[f] || "")), `${f} is written "Name — what it is"`);
+
+  /* 3a. the back room */
+  checkBackRoom(s);
 
   /* 3b. the narration address. The mp3s left this repository on 2026-10-06
      and live on Backblaze B2, so every audio field is a whole address. A
