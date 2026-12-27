@@ -1,0 +1,456 @@
+<!-- Version 9 · last updated 2026-12-27 06:47 PST — one-line bar with a Filter drawer; book number in the title (larger titles); antique-brass gold; faint open-row highlight; opened rows no longer repeat the visible columns; sources one per line; trimmed text
+     Before: Version 8 · last updated 2026-12-27 06:12 PST — row guide as four transparent dark-plum boxes (header on top); table column headers and phone cards in the same plum; all plum darker and more transparent
+     Before: Version 7 · last updated 2026-12-27 05:59 PST — the column guide as a dark plum panel
+     Before: Version 6 · last updated 2026-12-27 05:57 PST — column picker as small lamps (soft gold dots), "Open every row" as a quiet underlined line
+     Before: Version 5 · last updated 2026-12-27 05:53 PST — title now "The Back Room" (like the Listening Room), more space under "Roya Publication"
+     Before: Version 4 · last updated 2026-12-27 05:50 PST — header painting about 20% darker (backroom.webp?v=2)
+     Before: Version 3 · last updated 2026-12-27 05:41 PST — header painting: the Roya back room (desk, laptop, rabbit, yellow paperbacks), faded into black on every side
+     Before: Version 2 · last updated 2026-12-27 05:33 PST — the back room in black throughout (header, panels, bars, rows)
+     Before: Version 1 · last updated 2026-12-26 20:54 PST — the back room: the reader edition of the Roya Bible (open, no phrase yet) -->
+<meta charset="utf-8">
+<title>The Back Room · Roya Publication</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&family=Noto+Naskh+Arabic:wght@400;500&family=Gulzar&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday reference, in the house style of chewzfiction.com
+   IDEA a private card catalogue kept in the Roya library after dark
+   PICTURE the Los Angeles dawn panorama from the site, then the wall of 130 covers
+   COLOUR black #000, bone #ddd2bf, gold (antique brass) #a88d5e / #cbb98f, oxblood #631d19
+   TYPE Bebas Neue identity, Cormorant Garamond display, EB Garamond text, Jost spaced caps
+   LAYOUT laptop: dawn band, sticky bar, cover wall; phone: same order, two-column wall */
+:root{--plum-top:rgba(40,18,62,.15);--plum-bot:rgba(26,12,42,.06);--plum-card:rgba(26,12,42,.05);--plum-strip:rgba(46,22,70,.10);--plum-edge:rgba(120,85,160,.10);--soot:#000;--soot2:#0a0a0a;--soot3:#000;--bone:#ddd2bf;--dust:#a2988a;--gold:#a88d5e;--gold-lt:#cbb98f;--ox:#631d19;--ox-lt:#8c2a22;--rule:rgba(199,148,61,.28);
+  --id:"Bebas Neue","Arial Narrow",Impact,sans-serif;--disp:"Cormorant Garamond",Georgia,serif;--book:"EB Garamond",Georgia,serif;--cond:"Jost",Avenir,Futura,Arial,sans-serif;color-scheme:dark}
+html,body{background:var(--soot);color:var(--bone)}
+body{font-family:var(--book);font-size:17px;line-height:1.55;margin:0}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:99;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+a{color:var(--gold-lt)}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+/* dawn */
+.dawn{position:relative;min-height:400px;padding-top:2.4rem;background:#000 url("backroom.webp?v=2") right center/cover no-repeat;display:flex;align-items:flex-end}
+.dawn::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.94) 28%,rgba(0,0,0,.45) 50%,rgba(0,0,0,0) 64%),linear-gradient(180deg,#000 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 70%,#000 100%),linear-gradient(270deg,#000 0%,rgba(0,0,0,0) 6%)}
+.dawn .wrap{position:relative;width:100%;padding-bottom:1.6rem}
+.mark{font-family:var(--id);font-size:1.05rem;letter-spacing:.55em;color:var(--gold);margin:0}
+h1{font-family:var(--disp);font-weight:500;font-style:italic;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.02;letter-spacing:-.01em;margin:.2rem 0 .5rem;color:var(--bone)}
+.lede{font-family:var(--cond);text-transform:uppercase;letter-spacing:.26em;font-size:.78rem;color:var(--dust);margin:0}
+.lede b{color:var(--gold-lt);font-weight:500}
+/* bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(0,0,0,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--soot3);z-index:21}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;padding:.7rem 0}
+.tabs{display:flex;gap:1.3rem}
+.tab{all:unset;cursor:pointer;font-family:var(--cond);text-transform:uppercase;letter-spacing:.24em;font-size:.8rem;color:var(--dust);padding:.3rem 0;border-bottom:1px solid transparent}
+.tab[aria-selected=true]{color:var(--gold-lt);border-bottom-color:var(--gold)}
+.tab:focus-visible{outline:1px solid var(--gold)}
+.tools{display:flex;gap:.6rem;margin-left:auto;flex-wrap:wrap;min-width:0}
+.tools input,.tools select{background:var(--soot2);color:var(--bone);border:1px solid var(--rule);border-radius:2px;font-family:var(--book);font-size:1rem;padding:.4rem .6rem;min-width:0}
+.tools input{width:15rem;max-width:100%}
+.tools input::placeholder{color:#7d7568;font-style:italic}
+.view{padding-block:2rem 4rem}
+.kicker{font-family:var(--cond);text-transform:uppercase;letter-spacing:.3em;font-size:.72rem;color:var(--gold);margin:0 0 .4rem}
+h2{font-family:var(--disp);font-weight:500;font-size:2.1rem;line-height:1.08;margin:0 0 .4rem}
+.count{color:var(--dust);font-style:italic;margin:0 0 1.4rem}
+/* wall */
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.6rem 1.2rem}
+.card{all:unset;cursor:pointer;display:block;min-width:0}
+.card img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;box-shadow:0 10px 26px rgba(0,0,0,.55);transition:transform .25s,box-shadow .25s;background:var(--soot2)}
+.card:hover img,.card:focus-visible img{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.7),0 0 0 1px var(--gold)}
+.card .n{font-family:var(--id);color:var(--gold);letter-spacing:.12em;font-size:.95rem;margin-top:.55rem;display:block}
+.card .t{font-family:var(--disp);font-weight:600;font-size:1.08rem;line-height:1.15;display:block}
+.card .s{font-family:var(--cond);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dust);display:block;margin-top:.25rem}
+.pending{opacity:.45}
+/* index table */
+.tbl{overflow-x:auto;border-top:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th{font-family:var(--cond);font-weight:500;text-transform:uppercase;letter-spacing:.2em;font-size:.68rem;color:var(--gold);text-align:left;padding:.7rem .6rem;border-bottom:1px solid var(--rule)}
+td{padding:.55rem .6rem;border-bottom:1px solid rgba(221,210,191,.08);vertical-align:top;font-size:.96rem}
+tr.row{cursor:pointer}tr.row:hover td{background:rgba(205,170,110,.025)}
+td.no{font-family:var(--id);color:var(--gold);letter-spacing:.1em}
+td.ti{font-family:var(--disp);font-weight:600;font-size:1.06rem;white-space:nowrap}
+.mode{display:flex;gap:.4rem;margin:0 0 1.2rem}
+.chip{all:unset;cursor:pointer;font-family:var(--cond);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;padding:.35rem .7rem;border:1px solid var(--rule);color:var(--dust)}
+.chip[aria-pressed=true]{color:var(--soot);background:var(--gold);border-color:var(--gold)}
+/* series */
+.ser{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.4rem 2.4rem;padding:2.2rem 0;border-top:1px solid var(--rule)}
+.ser .ban{width:100%;aspect-ratio:3.2/1;object-fit:cover;display:block;grid-column:1/-1;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.ser h3{font-family:var(--disp);font-weight:500;font-size:1.9rem;line-height:1.05;margin:0}
+.ser .fa{font-family:"Noto Naskh Arabic",serif;color:var(--gold-lt);font-size:1.2rem}
+.ser p{margin:.5rem 0}
+.lab{font-family:var(--cond);text-transform:uppercase;letter-spacing:.24em;font-size:.68rem;color:#A8A196;display:block;margin-top:1rem}
+.sw{margin:.4rem 0;padding-left:1.1rem}.sw li{margin:.25rem 0}
+.minis{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.minis button{all:unset;cursor:pointer;width:62px}
+.minis img{width:62px;aspect-ratio:2/3;object-fit:cover;display:block;box-shadow:0 4px 12px rgba(0,0,0,.6)}
+.minis span{font-family:var(--id);font-size:.75rem;color:var(--gold);letter-spacing:.1em}
+/* influences */
+.inf{columns:2 340px;column-gap:3rem}
+.inf div{break-inside:avoid;padding:.55rem 0;border-bottom:1px solid rgba(221,210,191,.08)}
+.inf .cat{column-span:all;font-family:var(--disp);font-weight:500;font-size:1.5rem;color:var(--gold-lt);margin:2rem 0 .4rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
+.inf .cat:first-child{margin-top:0}
+.inf .note{display:block;color:var(--dust);font-style:italic;font-size:.95rem}
+.inf strong{font-family:var(--disp);font-weight:600;font-size:1.1rem}
+.inf .bk{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.25rem}
+.inf .bk button{all:unset;cursor:pointer;font-family:var(--cond);font-size:.7rem;letter-spacing:.12em;color:var(--gold-lt);border:1px solid var(--rule);padding:.1rem .45rem}
+/* dossier */
+.dos{position:fixed;inset:0;z-index:40;background:rgba(4,4,8,.86);backdrop-filter:blur(4px);overflow-y:auto;padding:max(3vh,env(safe-area-inset-top,0px)) 0 4rem}
+.dos[hidden]{display:none!important}
+.sheet{max-width:1080px;margin:0 auto;background:var(--soot2);border:1px solid var(--rule);box-shadow:0 30px 80px rgba(0,0,0,.7);position:relative}
+.sheet .top{display:grid;grid-template-columns:240px minmax(0,1fr);gap:2rem;padding:2.2rem}
+.sheet .cov{width:100%;aspect-ratio:2/3;object-fit:cover;box-shadow:0 14px 34px rgba(0,0,0,.7)}
+.sheet .no{font-family:var(--id);font-size:1.3rem;letter-spacing:.3em;color:var(--gold)}
+.sheet h2{font-size:clamp(2rem,4vw,3rem);margin:.1rem 0 .3rem}
+.sheet .hook{font-family:var(--disp);font-style:italic;font-size:1.35rem;line-height:1.3;color:var(--gold-lt);margin:.6rem 0 1rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-family:var(--cond);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dust)}
+.meta b{color:var(--bone);font-weight:500}
+.drk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);margin-top:1.2rem;border:1px solid var(--rule)}
+.drk div{background:var(--soot3);padding:.6rem .8rem}
+.drk span{display:block;font-family:var(--cond);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:#A8A196}
+.drk em{font-family:var(--disp);font-style:normal;font-weight:600;font-size:1.05rem}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 2.6rem;padding:0 2.2rem 2.2rem}
+.f{padding:1rem 0;border-top:1px solid rgba(221,210,191,.1)}
+.f.wide{grid-column:1/-1}
+.f h4{margin:0 0 .3rem;font-family:var(--cond);font-weight:500;text-transform:uppercase;letter-spacing:.26em;font-size:.7rem;color:var(--gold)}
+.f p{margin:0}
+.f ul{margin:0;padding-left:1.1rem}.f li{margin:.25rem 0}
+.f.mine{background:linear-gradient(90deg,rgba(199,148,61,.10),transparent 70%);padding-left:1rem;margin-left:-1rem;border-top-color:rgba(199,148,61,.45)}
+.f.mine h4{color:var(--gold-lt)}
+.f.spoil{background:linear-gradient(90deg,rgba(99,29,25,.22),transparent 70%);padding-left:1rem;margin-left:-1rem;border-top-color:rgba(140,42,34,.5)}
+.f.spoil h4{color:#d98a6e}
+.close,.nav{all:unset;cursor:pointer;font-family:var(--cond);letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:var(--dust);padding:.5rem .7rem;border:1px solid var(--rule);background:var(--soot3)}
+.close:hover,.nav:hover{color:var(--gold-lt);border-color:var(--gold)}
+.sheet .ctl{display:flex;gap:.5rem;justify-content:flex-end;padding:1rem 2.2rem 0}
+.empty{color:var(--dust);font-style:italic;padding:2rem 0}
+.foot{border-top:1px solid var(--rule);padding-block:1.6rem 3rem;color:var(--dust);font-size:.9rem}
+@media (max-width:700px){.dawn{min-height:0;padding-top:min(54vw,230px);background:#000 url("backroom.webp?v=2") 90% 0/auto min(62vw,260px) no-repeat}.dawn::before{background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) min(34vw,150px),#000 min(62vw,260px)),linear-gradient(90deg,#000 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 94%,#000 100%)}.bar{position:relative}.tabs{flex-wrap:nowrap!important;overflow-x:auto;gap:1rem;width:100%;scrollbar-width:none}.tab{letter-spacing:.16em;font-size:.74rem;white-space:nowrap}}
+@media (max-width:760px){
+  .sheet .top{grid-template-columns:1fr;padding:1.4rem}
+  .sheet .cov{max-width:200px}
+  .fields{grid-template-columns:1fr;padding:0 1.4rem 1.4rem}
+  .sheet .ctl{padding:1rem 1.4rem 0}
+  .ser{grid-template-columns:1fr}
+  .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tools{margin-left:0;width:100%}.tools input{flex:1 1 100%;width:auto}.tools select{flex:1}
+  .dawn{min-height:250px}
+}
+.dawn .mark{margin-bottom:1.1rem}
+h1 .sub{display:block;font-size:.42em;letter-spacing:.02em;color:var(--dust);margin-top:.35rem}
+.welcome{max-width:36rem;font-size:1.1rem;line-height:1.6;margin:.4rem 0 1rem;color:var(--bone)}
+/* column picker: small lamps */
+#cols{gap:.55rem 1.6rem}
+.cols .lbl{color:#5d574e;margin-right:.6rem}
+.cdot{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:.55rem;font-family:var(--disp);font-size:1.1rem;color:#5d574e;padding:.15rem 0;transition:color .2s}
+.cdot::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid #5d574e;transition:all .2s}
+.cdot[aria-pressed=true]{color:var(--bone)}
+.cdot[aria-pressed=true]::before{background:rgba(199,148,61,.6);border-color:rgba(199,148,61,.6);box-shadow:0 0 7px rgba(199,148,61,.3)}
+.cdot:hover{color:var(--dust)}.cdot[aria-pressed=true]:hover{color:var(--gold-lt)}
+.cdot:focus-visible,.xall:focus-visible{outline:1px solid rgba(199,148,61,.6);outline-offset:4px}
+.xall{all:unset;cursor:pointer;font-family:var(--cond);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dust);border-bottom:1px solid rgba(199,148,61,.3);padding:.2rem 0}
+.xall:hover,.xall[aria-pressed=true]{color:var(--bone);border-bottom-color:rgba(199,148,61,.6)}
+@media (prefers-reduced-motion:reduce){.cdot,.cdot::before{transition:none}}
+.guideB{margin:0 0 1.8rem}.guideB dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;margin:0}
+.guideB dl>div{background:linear-gradient(180deg,var(--plum-top) 0%,var(--plum-bot) 100%);border:1px solid var(--plum-edge);border-top:2px solid rgba(199,148,61,.5)}
+.guideB dt{font-family:var(--cond);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-lt);padding:.7rem 1.1rem .6rem;border-bottom:1px solid var(--plum-edge);background:var(--plum-strip)}
+.guideB dd{margin:0;padding:.8rem 1.1rem 1rem;color:#d8cfe0;font-size:.97rem;line-height:1.55}
+@media (max-width:900px){.guideB dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* the door */
+.gate{padding-block:3rem 5rem}.gate h2{font-size:2.4rem}
+.gate form{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.gate input{background:var(--soot2);color:var(--bone);border:1px solid var(--rule);font:1.1rem var(--book);padding:.6rem .8rem;min-width:16rem}
+.seal{all:unset;cursor:pointer;font-family:var(--cond);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#d98a6e;border:1px solid rgba(140,42,34,.7);padding:.4rem .8rem;margin-top:.3rem}
+/* readability */
+.intro{font-size:1.08rem;max-width:62rem;color:var(--bone);margin:.2rem 0 1.4rem;line-height:1.6}
+.intro b{color:var(--gold-lt);font-weight:500}
+
+
+.clp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.bt tr.row.alt td{background:rgba(255,255,255,.018)}
+.bt tr.row:hover td{background:rgba(205,170,110,.03)}
+.bt tr.row td{padding-top:.9rem;padding-bottom:.9rem}
+.bt td.no{font-size:1.15rem}
+.bt .more{display:block;font-family:var(--cond);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:.5rem}
+.grp{grid-column:1/-1;font-family:var(--disp);font-weight:500;font-size:1.35rem;color:var(--gold-lt);margin:1.1rem 0 0;padding-bottom:.3rem;border-bottom:1px solid var(--rule)}
+.grp:first-of-type{margin-top:0}
+.grp small{font-family:var(--book);font-size:.9rem;color:var(--dust);font-style:italic;margin-left:.6rem}
+/* tabs that wrap */
+.tabs{flex-wrap:wrap;row-gap:.3rem}
+/* characters, coppermind-like */
+.cs{margin:0 0 2.6rem}
+.cs>h3{font-family:var(--disp);font-weight:500;font-size:1.7rem;margin:0 0 .9rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1rem}
+.cc{background:var(--soot2);border:1px solid rgba(199,148,61,.22);padding:1rem 1.1rem}
+.cc h4{font-family:var(--disp);font-weight:600;font-size:1.3rem;margin:0;line-height:1.1}
+.cc .al{font-family:var(--cond);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#A8A196;margin:.3rem 0 .5rem}
+.cc p{margin:0 0 .6rem;font-size:.95rem}
+.cc table{min-width:0;width:100%}
+.cc td{font-size:.88rem;padding:.35rem .3rem;border-bottom:1px solid rgba(221,210,191,.08)}
+.cc td:first-child{width:3.6rem;white-space:nowrap}
+/* themes, sf-encyclopedia-like */
+.th{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:.4rem 2rem;padding:1.2rem 0;border-top:1px solid rgba(221,210,191,.1)}
+.th h3{font-family:var(--disp);font-weight:600;font-size:1.35rem;margin:0;line-height:1.15}
+.th .n{font-family:var(--cond);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#A8A196;display:block;margin-top:.3rem}
+.th p{margin:0 0 .5rem}
+/* poems, ganjoor-like */
+.pm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem 2.4rem;padding:1.4rem 0;border-top:1px solid rgba(221,210,191,.1)}
+.pm .fa{white-space:pre-line;direction:rtl;text-align:right;font-family:"Gulzar","Noto Naskh Arabic",serif;font-size:1.45rem;line-height:2.1;color:var(--gold-lt)}
+.pm .en{font-family:var(--disp);font-style:italic;font-size:1.15rem;line-height:1.4}
+.pm .pw{font-family:var(--cond);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.pm .tr{font-style:italic;color:var(--gold-lt);margin:.3rem 0}
+.pm .us{color:var(--dust);font-size:.95rem;margin:.3rem 0}
+@media (max-width:760px){.th,.pm{grid-template-columns:1fr}.cg{grid-template-columns:1fr}}
+.xr{display:flex;flex-wrap:wrap;gap:.2rem .4rem;align-items:center}
+.xr .k{font-family:var(--cond);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#A8A196;margin-right:.3rem}
+.tchip{all:unset;cursor:pointer;font-family:var(--cond);font-size:.7rem;letter-spacing:.08em;color:var(--bone);background:rgba(99,29,25,.45);border:1px solid rgba(140,42,34,.7);padding:.15rem .55rem;margin:.1rem .25rem .1rem 0;display:inline-block}
+.tchip:hover{border-color:#d98a6e}
+/* table-first bible */
+.cols{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem;align-items:center}
+.cols .lbl{font-family:var(--cond);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#A8A196;margin-right:.4rem}
+.bt{overflow-x:auto;border-top:2px solid rgba(199,148,61,.5)}
+.bt table{min-width:980px;table-layout:fixed}
+.bt th{position:sticky;top:0;background:var(--plum-strip);border-bottom:1px solid var(--plum-edge);color:var(--gold-lt)}
+.bt td{font-size:.95rem;line-height:1.45}
+.bt td.no{width:3.4rem}
+.bt tr.row td:first-child{border-left:2px solid transparent}
+.bt tr.row.open td{background:rgba(205,170,110,.035)}
+.bt tr.row.open td:first-child{border-left-color:rgba(168,141,94,.4)}
+.bt .tg{font-family:var(--cond);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dust);display:block;margin-top:.15rem;white-space:normal}
+.yw{color:var(--gold-lt)}
+tr.det td{background:var(--soot2);padding:1.1rem 1.2rem 1.4rem;border-bottom:1px solid var(--rule)}
+.dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.2rem 2rem}
+.dg .f{padding:.7rem 0}
+.dg .f.wide{grid-column:span 2}
+.dg .f.full{grid-column:1/-1}
+@media (max-width:900px){.dg{grid-template-columns:1fr}.dg .f.wide,.dg .f.full{grid-column:auto}}
+.jump{all:unset;cursor:pointer;font-family:var(--cond);font-size:.7rem;letter-spacing:.1em;color:var(--gold-lt);border:1px solid var(--rule);padding:.15rem .5rem;margin:.15rem .3rem .15rem 0;display:inline-block}
+.jump:hover{border-color:var(--gold)}
+.ser .ban{aspect-ratio:auto;height:130px}
+.dg .f.mine,.dg .f.spoil{margin-left:0;padding-left:.9rem}
+@media (max-width:700px){.bt table{min-width:0;table-layout:auto}.bt thead,.bt colgroup{display:none}
+ .bt tr.row{display:block;padding:0 0 .7rem;margin-top:.9rem;border:1px solid var(--plum-edge);border-top:2px solid rgba(199,148,61,.5);background:var(--plum-card)}
+ .bt tr.row td.no,.bt tr.row td:nth-child(2){background:var(--plum-strip)}
+ .bt tr.row td:nth-child(2){padding-bottom:.6rem;border-bottom:1px solid var(--plum-edge);margin-bottom:.3rem}
+ .bt tr.row td.no{padding-top:.5rem}
+ .bt tr.row td{display:block;border:0;padding:.2rem .4rem}.bt td.no{width:auto;font-size:1.1rem}
+ .bt td[data-l]::before{content:attr(data-l);display:block;font-family:var(--cond);font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:#A8A196}
+ tr.det,tr.det td{display:block}}
+
+/* one-line bar (v9) */
+.bar .wrap{flex-wrap:nowrap;gap:1.2rem;padding:.45rem 0}
+.tab{font-size:.72rem;letter-spacing:.22em}
+.tools{flex-wrap:nowrap;align-items:center;gap:1.1rem}
+.srch{display:flex;align-items:center;gap:.45rem;border-bottom:1px solid rgba(221,210,191,.18);padding:.15rem 0;width:13rem}
+.srch span{color:var(--gold);font-size:.95rem}
+.tools .srch input{all:unset;width:100%;font-family:var(--book);font-size:.95rem;color:var(--bone)}
+.tools .srch input::placeholder{color:#6f685c;font-style:italic}
+.srch:focus-within{border-bottom-color:var(--gold)}
+.fbtn{all:unset;cursor:pointer;font-family:var(--cond);text-transform:uppercase;letter-spacing:.2em;font-size:.6rem;color:var(--gold-lt);white-space:nowrap;display:flex;align-items:center;gap:.4rem}
+.fbtn::after{content:"▾";font-size:.6rem;color:var(--gold);transition:transform .2s}
+.fbtn[aria-expanded=true]::after{transform:rotate(180deg)}
+.fbtn i{font-style:normal;font-family:var(--id);letter-spacing:.05em;font-size:.72rem;color:var(--gold);border:1px solid var(--rule);border-radius:9px;padding:0 .35rem;line-height:1.25}
+.fbtn:focus-visible,.sel select:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.drawer{background:var(--plum-strip);border-top:1px solid var(--plum-edge)}
+.drawer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;padding:.6rem 1rem .75rem}
+.sel{display:block;min-width:0;position:relative}
+.sel span{display:block;font-family:var(--cond);text-transform:uppercase;letter-spacing:.2em;font-size:.56rem;color:var(--dust);margin-bottom:.15rem}
+.sel select{appearance:none;-webkit-appearance:none;width:100%;background:transparent;border:0;border-bottom:1px solid rgba(221,210,191,.18);border-radius:0;color:var(--bone);font-family:var(--book);font-size:.95rem;padding:.15rem 1.2rem .2rem 0;cursor:pointer;text-overflow:ellipsis}
+.sel select option{background:#000;color:var(--bone)}
+.sel::after{content:"▾";position:absolute;right:0;bottom:.3rem;font-size:.65rem;color:var(--gold);pointer-events:none}
+@media (max-width:700px){
+ .bar .wrap{flex-wrap:wrap;gap:.35rem;padding:.4rem 0 .5rem}
+ .tools{width:100%;margin-left:0}
+ .srch{flex:1;width:auto}
+ .drawer .wrap{grid-template-columns:1fr;gap:.35rem;padding:.5rem .9rem .6rem}
+ .sel{display:grid;grid-template-columns:4.2rem minmax(0,1fr);align-items:end;gap:.6rem}
+ .sel span{margin:0 0 .3rem}
+}
+
+/* option A: number in the title (v9) */
+.bt .bn{font-family:var(--id);font-weight:400;letter-spacing:.08em;color:var(--gold);font-size:1.02rem;margin-right:.5rem;vertical-align:.04em}
+.bt .tg{margin-top:.3rem}
+.bt .tg .dt{color:#5d574e;margin:0 .4rem}
+.bt .tg .more{display:inline;margin:0;font-size:inherit;letter-spacing:inherit}
+.bt tr.row.open td:first-child{box-shadow:inset 2px 0 0 rgba(168,141,94,.4)}
+@media (max-width:700px){.bt tr.row td:first-child{background:var(--plum-strip);padding:.6rem .8rem .55rem;border-bottom:1px solid var(--plum-edge);margin-bottom:.3rem}}
+.bt tr.row.open .clp{display:block;-webkit-line-clamp:unset;overflow:visible}
+.src{display:block}.src+.src{margin-top:.35rem}
+.bt tr.row td:first-child strong{font-size:1.3rem;line-height:1.2;letter-spacing:.005em}
+.bt tr.row td:first-child .bn{font-size:1.12rem}
+</style>
+
+<header class="dawn gut"><div class="wrap">
+  <p class="mark"><a href="../" style="color:inherit;text-decoration:none">ROYA PUBLICATION</a></p>
+  <h1>The Back Room<span class="sub">where the endings sleep</span></h1>
+  <p class="welcome">You found the room behind the shelves. Every book’s seed, its theme, the people who return, the verse and the covers. The endings stay sealed until you ask.</p>
+  <p class="lede">For the curious · <b id="nb">130</b> books · <b id="ns">17</b> series</p>
+</div></header>
+
+<section class="gate gut" id="gate" hidden><div class="wrap">
+  <form id="gateForm" autocomplete="off"><input id="gatePw" type="password" aria-label="Phrase" required><button type="submit" class="chip" aria-pressed="true">Knock</button></form>
+  <p class="count" id="gateMsg"></p>
+</div></section>
+<div id="room">
+<nav class="bar gut"><div class="wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-v="books" aria-selected="true">Books</button>
+    <button class="tab" role="tab" data-v="series" aria-selected="false">Series</button>
+    <button class="tab" role="tab" data-v="characters" aria-selected="false">Characters</button>
+    <button class="tab" role="tab" data-v="themes" aria-selected="false">Themes</button>
+    <button class="tab" role="tab" data-v="poems" aria-selected="false">Poems</button>
+    <button class="tab" role="tab" data-v="influences" aria-selected="false">Influences</button>
+  </div>
+  <div class="tools">
+    <label class="srch"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Search a name, theme, author…" aria-label="Search"></label>
+    <button class="fbtn" id="fbtn" type="button" aria-expanded="false" aria-controls="drawer">Filter<i id="fcount" hidden>0</i></button>
+  </div>
+</div>
+<div class="drawer" id="drawer" hidden><div class="wrap">
+  <label class="sel"><span>Series</span><select id="fs"><option value="">All series</option></select></label>
+  <label class="sel"><span>Door</span><select id="fd"><option value="">Every door</option></select></label>
+  <label class="sel"><span>Theme</span><select id="ft"><option value="">Every theme</option></select></label>
+</div></div></nav>
+
+<main class="gut"><div class="wrap">
+  <section class="view" id="v-books">
+    <p class="kicker">The catalogue</p>
+    <h2>Every book, its theme and where it came from</h2>
+    <p class="intro">One row per book, in catalogue order. Each row gives the book in a sentence, what it is really about, and where the idea came from. <b>Tap any row</b> to open everything else: the story, the characters, the ending and its links to other books.</p>
+    <div class="guideB"><dl><div><dt>In one line</dt><dd>The whole book in a sentence, to jog your memory.</dd></div><div><dt>Core theme</dt><dd>What the book is really about, underneath the plot.</dd></div><div><dt>Inspiration</dt><dd>Where the idea came from, in the author’s own note.</dd></div><div><dt>Sources</dt><dd>The authors, works, research and real events the book draws on.</dd></div></dl></div>
+    <p class="count" id="cnt"></p>
+    <div class="cols" id="cols"></div>
+    <div class="mode"><button class="xall" id="exp" aria-pressed="false">Open every row</button></div>
+    <div id="books"></div>
+  </section>
+  <section class="view" id="v-series" hidden>
+    <p class="kicker">The series</p>
+    <h2>Premise, theme, and what started each</h2>
+    <p class="intro">The 17 series, each with its <b>premise</b> (the shared setup), its <b>theme</b> (what joins the books), what started it, and its books in reading order. Tap a book to open its row.</p>
+    <div id="series"></div>
+  </section>
+  <section class="view" id="v-characters" hidden>
+    <p class="kicker">Who returns</p>
+    <h2>The people who carry a series</h2>
+    <p class="intro">The people who return. For each series: everyone who appears in more than one book, plus the lead of each book where the series passes from one lead to the next. Each card shows who they are and what they do in each book.</p>
+    <div id="chars"></div>
+  </section>
+  <section class="view" id="v-themes" hidden>
+    <p class="kicker">Themes</p>
+    <h2>What the books keep returning to</h2>
+    <p class="intro">The ideas the catalogue keeps coming back to. Each theme has a short explanation and the books that take it up. To see only those books in the table, choose the theme in the Books filter.</p>
+    <div id="themes"></div>
+  </section>
+  <section class="view" id="v-poems" hidden>
+    <p class="kicker">The verse in the books</p>
+    <h2>Poems quoted, sung and borrowed</h2>
+    <p class="intro">Every classical poem the books quote, retell or take a title from. Each entry gives the poet and work, the book’s English, how the book uses it, and the Persian where the book prints it.</p>
+    <div id="poems"></div>
+  </section>
+  <section class="view" id="v-influences" hidden>
+    <p class="kicker">The library behind the library</p>
+    <h2>Authors, works and sources that fed the books</h2>
+    <p class="intro">The writers, works, films and research behind the books, as named in their own notes, epigraphs, dedications and glossaries.</p>
+    <div class="inf" id="inf"></div>
+  </section>
+</div></main>
+<footer class="foot gut"><div class="wrap">Roya Publication · the back room · <a href="../">return to the Library</a></div></footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
+const val=v=>Array.isArray(v)?v.join(' · '):(v||'');
+let BOOKS=[],SERIES=[],INF=[],THEMES=[],CHARS=[],POEMS=[],TOF={},COF={},POF={},T={},open=new Set(),all=false;
+const COLS=[
+ {k:'title',l:'Book',w:'21%',on:1,fixed:1,r:b=>`<strong><span class="bn">${b.num}</span>${esc(b.title)}</strong><span class="tg"><bdi>${esc(b.series||'Standalone')}</bdi>${b.seriesPos?' · '+esc(b.seriesPos):''}<span class="dt">·</span><span class="more">${open.has(b.num)||all?'Close ▴':'Open ▾'}</span></span>`},
+ {k:'hook',l:'In one line',w:'18%',on:1},
+ {k:'theme',l:'Core theme',w:'18%',on:1},
+ {k:'insp',l:'Inspiration',w:'25%',on:1,r:b=>md(b.seed)},
+ {k:'sources',l:'Sources',w:'16%',on:1,r:b=>srcs(b.sources)},
+ {k:'setting',l:'Setting',w:'14%',on:0},
+ {k:'moral',l:'Moral',w:'18%',on:0},
+ {k:'drk',l:'Door · room · key',w:'14%',on:0},
+];
+const GROUPS=[
+ ['Why it was written','the seed, as the author tells it',[['seed','From the author’s note','wide'],['sources','Sources of inspiration','']]],
+ ['What it is about','the idea underneath',[['hook','In one line',''],['theme','Core theme',''],['moral','Moral or observation',''],['titleMeaning','Title meaning',''],['setting','Setting and era',''],['drk','Door · room · key','']]],
+ ['The covers','what the front, rear and plate show',[['cov_front','Front cover',''],['cov_rear','Rear cover',''],['cov_plate','Plate','']]],
+ ['What happens','the ending is sealed until you open it',[['plot','The story','full'],['characters','Key characters','full'],['ending','Ending and twists','full spoil'],['links','Links to other books','full']]]];
+function filtered(){const q=$('#q').value.trim().toLowerCase(),s=$('#fs').value,d=$('#fd').value,t=$('#ft').value;
+  return BOOKS.filter(b=>(!s||(s==='Standalone'?!b.series:b.series===s))&&(!d||b.door===d)&&(!t||(TOF[b.num]||[]).includes(t))&&(!q||JSON.stringify(b).toLowerCase().includes(q)))}
+function cell(c,b){const h=c.r?c.r(b):md(val(b[c.k]));return c.k==='title'?h:`<div class="clp">${h}</div>`}
+function xref(b){const th=TOF[b.num]||[],ch=COF[b.num]||[],po=POF[b.num]||[];
+  const nums=[...new Set([...(b.links||'').matchAll(/No\.\s?(\d{1,3})/g)].map(m=>+m[1]).filter(n=>n!==b.num&&T[n]))];
+  return (th.length||ch.length||po.length||nums.length)?`<div class="f full"><div class="xr">${th.length?`<span class="k">Themes</span>${th.map(x=>`<button class="tchip" data-theme="${esc(x)}">${esc(x)}</button>`).join('')}`:''}</div>${ch.length?`<div class="xr" style="margin-top:.4rem"><span class="k">Characters</span>${ch.map(x=>`<button class="jump" data-char="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}${po.length?`<div class="xr" style="margin-top:.4rem"><span class="k">Verse</span>${po.map(x=>`<button class="jump" data-poem="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}${nums.length?`<div class="xr" style="margin-top:.4rem"><span class="k">See also</span>${nums.map(n=>`<button class="jump" data-n="${n}">No. ${n} · ${esc(T[n])}</button>`).join('')}</div>`:''}</div>`:''}
+function srcs(s){return (s||'').split(' · ').map(x=>`<span class="src">${md(x)}</span>`).join('')}
+function fld(b,[k,l,c]){if(k==='sources')return `<div class="f ${c}"><h4>${l}</h4><p>${srcs(b[k])}</p></div>`;if(k==='ending')return `<div class="f full spoil"><h4>${l}</h4><button class="seal" data-seal>Break the seal ▾</button><p hidden>${md(b[k])}</p></div>`;return `<div class="f ${c}"><h4>${l}</h4>${Array.isArray(b[k])?'<ul>'+b[k].map(x=>`<li>${md(x)}</li>`).join('')+'</ul>':`<p>${md(b[k])}</p>`}</div>`}
+function detail(b){const shown=new Set(COLS.filter(c=>c.on).map(c=>c.k==='insp'?'seed':c.k));return `<div class="dg">${GROUPS.map(([t,sub,fs])=>{const h=fs.filter(([k])=>b[k]&&b[k].length&&!shown.has(k)).map(f=>fld(b,f)).join('');return h?`<h3 class="grp">${t}<small>${sub}</small></h3>${h}`:''}).join('')}<h3 class="grp">Connections<small>themes, people and verse it shares with other books</small></h3>${xref(b)}</div>`}
+function renderBooks(){
+  const L=filtered(),C=COLS.filter(c=>c.on);
+  $('#cnt').textContent=L.length===BOOKS.length?`${L.length} books. Tap a row to open everything about that book.`:`${L.length} of ${BOOKS.length} books match.`;
+  if(!L.length){$('#books').innerHTML='<p class="empty">Nothing matches. Try a character’s first name, a city or an author.</p>';return}
+  $('#books').innerHTML=`<div class="bt"><table><colgroup>${C.map(c=>`<col style="width:${c.w}">`).join('')}</colgroup><thead><tr>${C.map(c=>`<th scope="col">${c.l}</th>`).join('')}</tr></thead><tbody>`+
+   L.map((b,i)=>{const o=all||open.has(b.num);return `<tr class="row${o?' open':''}${i%2?' alt':''}" id="no-${b.num}" data-t="${b.num}">${C.map(c=>`<td${c.k!=='title'?` data-l="${c.l}"`:''}>${cell(c,b)}</td>`).join('')}</tr>${o?`<tr class="det"><td colspan="${C.length}">${detail(b)}</td></tr>`:''}`}).join('')+'</tbody></table></div>';
+}
+function renderCols(){$('#cols').innerHTML='<span class="lbl">Columns</span>'+COLS.map((c,i)=>c.fixed?'':`<button class="cdot" data-c="${i}" aria-pressed="${!!c.on}">${c.l}</button>`).join('')}
+function goTo(n){show('books');$('#q').value='';$('#fs').value='';$('#fd').value='';$('#ft').value='';fcount();open.add(n);renderBooks();const r=document.getElementById('no-'+n);if(r)r.scrollIntoView({block:'start'});history.replaceState(null,'','#no-'+n)}
+function renderSeries(){
+  $('#series').innerHTML=SERIES.map(s=>`<article class="ser">${s.art?`<img class="ban" loading="lazy" src="${ART[s.art]||""}" alt="">`:''}<div>
+   <p class="kicker">${s.books.length} books</p><h3>${esc(s.title)} ${s.fa?`<span class="fa">${esc(s.fa)}</span>`:''}</h3>
+   <span class="lab">Premise</span><p>${md(s.premise)}</p><span class="lab">Theme</span><p>${md(s.theme)}</p>
+   <span class="lab">Read in order</span><div>${s.books.map(n=>`<button class="jump" data-n="${n}">No. ${n} · ${esc(T[n]||'')}</button>`).join('')}</div></div>
+   <div>${s.chats?`<span class="lab">In your own words</span><ul class="sw">${s.chats.map(x=>`<li>${md(x)}</li>`).join('')}</ul>`:''}<span class="lab">From the author’s notes</span><p>${md(s.inspiration)}</p></div></article>`).join('')}
+function renderInf(){const cats=[...new Set(INF.map(e=>e.category))];
+  $('#inf').innerHTML=cats.map(c=>`<h3 class="cat">${esc(c)}</h3>`+INF.filter(e=>e.category===c).map(e=>`<div><strong>${esc(e.name)}</strong>${e.work?` · <em>${esc(e.work)}</em>`:''}${e.note?`<span class="note">${esc(e.note)}</span>`:''}<div class="bk">${e.books.map(n=>`<button data-n="${n}">No. ${n}</button>`).join('')}</div></div>`).join('')).join('')}
+function aid(x){return 'a-'+String(x).toLowerCase().replace(/[^a-z0-9]+/g,'-')}
+function chips(ns){return ns.map(n=>`<button class="jump" data-n="${n}">No. ${n} · ${esc(T[n]||'')}</button>`).join('')}
+function renderChars(){$('#chars').innerHTML=CHARS.map(g=>`<div class="cs"><h3>${esc(g.series)}</h3><div class="cg">${g.characters.map(c=>`<div class="cc" id="${aid('c '+c.name)}"><h4>${esc(c.name)}</h4>${c.aliases?`<div class="al">${esc(c.aliases)}</div>`:''}<p>${md(c.about)}</p><table>${c.books.map(x=>`<tr><td><button class="jump" data-n="${x.num}">No. ${x.num}</button></td><td>${md(x.role)}</td></tr>`).join('')}</table></div>`).join('')}</div></div>`).join('')}
+function renderThemes(){$('#themes').innerHTML=THEMES.map(t=>`<div class="th" id="${aid('t '+t.name)}"><div><h3>${esc(t.name)}</h3><span class="n">${t.books.length} books</span></div><div><p>${md(t.entry)}</p><div>${chips(t.books)}</div></div></div>`).join('')}
+function renderPoems(){$('#poems').innerHTML=POEMS.map(p=>`<div class="pm" id="${aid('p '+p.poet+' '+p.work)}"><div><div class="pw">${esc(p.poet)}${p.work?' · '+esc(p.work):''}</div>${p.translit?`<p class="tr">${esc(p.translit)}</p>`:''}${p.en?`<p class="en">${md(p.en)}</p>`:''}<p class="us">${md(p.use)}</p><div>${chips(p.books)}</div>${p.link?`<p class="us"><a href="${esc(p.link)}">Read it on Ganjoor</a></p>`:''}</div><div>${p.fa?`<div class="fa" lang="fa">${esc(p.fa.replace(/ \/ /g,"\n"))}</div>`:''}</div></div>`).join('')}
+function jumpTo(v,id){show(v);const el=document.getElementById(id);if(el){el.scrollIntoView({block:'start'});el.style.outline='1px solid var(--gold)';setTimeout(()=>el.style.outline='',1600)}}
+function show(v){document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));scrollTo(0,0);['books','series','characters','themes','poems','influences'].forEach(x=>$('#v-'+x).hidden=x!==v);$('.tools').style.display=v==='books'?'':'none';if(v!=='books'){$('#drawer').hidden=true;$('#fbtn').setAttribute('aria-expanded','false')}}
+document.addEventListener('click',e=>{
+  const sl=e.target.closest('[data-seal]');if(sl){sl.nextElementSibling.hidden=false;sl.remove();return}
+  const th=e.target.closest('[data-theme]');if(th){jumpTo('themes',aid('t '+th.dataset.theme));return}
+  const ch=e.target.closest('[data-char]');if(ch){jumpTo('characters',aid('c '+ch.dataset.char));return}
+  const po=e.target.closest('[data-poem]');if(po){jumpTo('poems',aid('p '+po.dataset.poem));return}
+  const j=e.target.closest('[data-n]');if(j){goTo(+j.dataset.n);return}
+  const r=e.target.closest('tr.row');if(r){const n=+r.dataset.t;open.has(n)?open.delete(n):open.add(n);renderBooks();return}
+  const c=e.target.closest('[data-c]');if(c){COLS[+c.dataset.c].on^=1;renderCols();renderBooks();return}
+  if(e.target.id==='exp'){all=!all;e.target.ariaPressed=String(all);e.target.textContent=all?'Close every row':'Open every row';renderBooks();return}
+  const tb=e.target.closest('.tab');if(tb)show(tb.dataset.v);
+});
+['q','fs','fd','ft'].forEach(id=>$('#'+id).addEventListener('input',()=>{renderBooks();fcount()}));
+function fcount(){const n=['fs','fd','ft'].filter(id=>$('#'+id).value).length,c=$('#fcount');c.textContent=n;c.hidden=!n}
+$('#fbtn').addEventListener('click',()=>{const d=$('#drawer');d.hidden=!d.hidden;$('#fbtn').setAttribute('aria-expanded',String(!d.hidden))});
+const ART={"series-anahita.webp":"../assets/sky/series-anahita.webp","series-come-in-the-water.webp":"../assets/sky/series-come-in-the-water.webp","series-delgosha.webp":"../assets/sky/series-delgosha.webp","series-here-be-delos.webp":"../assets/sky/series-here-be-delos.webp","series-mother-tongue.webp":"../assets/sky/series-mother-tongue.webp","series-unheard-house.webp":"../assets/sky/series-unheard-house.webp","series-unsaid.webp":"../assets/sky/series-unsaid.webp","series-water-ordeals.webp":"../assets/sky/series-water-ordeals.webp","borrowed-sun.webp":"../assets/borrowed-sun.webp","les-folies.webp":"../assets/les-folies.webp","ghariban.webp":"../assets/ghariban.webp"};
+const norm=x=>x.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+async function unlock(phrase){
+  const v=await (await fetch('vault.json',{cache:'no-store'})).json();
+  const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(phrase)),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(v.salt),iterations:v.iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+  const gz=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(v.iv)},key,u(v.ct));
+  const txt=await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  return JSON.parse(txt);
+}
+function start(D){const b=D.books,s=D.series,inf=D.influences,th=D.themes,chs=D.characters,pm=D.poems;
+  BOOKS=b;SERIES=s;INF=inf;THEMES=th;CHARS=chs;POEMS=pm;b.forEach(x=>T[x.num]=x.title);
+  th.forEach(t=>t.books.forEach(n=>(TOF[n]=TOF[n]||[]).push(t.name)));th.forEach(t=>$('#ft').insertAdjacentHTML('beforeend',`<option>${esc(t.name)}</option>`));
+  chs.forEach(g=>g.characters.forEach(c=>c.books.forEach(x=>{(COF[x.num]=COF[x.num]||[]).includes(c.name)||COF[x.num].push(c.name)})));
+  pm.forEach(p=>p.books.forEach(n=>(POF[n]=POF[n]||[]).push(p.poet+' '+p.work)));
+  $('#nb').textContent=b.length;$('#ns').textContent=s.length;
+  s.forEach(x=>$('#fs').insertAdjacentHTML('beforeend',`<option>${esc(x.title)}</option>`));$('#fs').insertAdjacentHTML('beforeend','<option>Standalone</option>');
+  [...new Set(b.map(x=>x.door).filter(Boolean))].sort().forEach(d=>$('#fd').insertAdjacentHTML('beforeend',`<option>${esc(d)}</option>`));
+  renderCols();renderBooks();renderSeries();renderInf();renderChars();renderThemes();renderPoems();
+  const m=location.hash.match(/^#no-(\d+)/);if(m)goTo(+m[1]);
+}
+$('#gateForm').addEventListener('submit',async e=>{e.preventDefault();const p=$('#gatePw').value;$('#gateMsg').textContent='…';
+  try{const D=await unlock(p);try{sessionStorage.setItem('roya-room',p)}catch(_){}$('#gate').hidden=true;$('#room').hidden=false;start(D)}
+  catch(_){$('#gateMsg').textContent='The door stays shut. That isn’t the phrase.'}});
+(async()=>{try{const v=await (await fetch('vault.json',{cache:'no-store'})).json();if(v.open){start(v.data);return}$('#room').hidden=true;$('#gate').hidden=false}catch(_){$('#books').innerHTML='<p class="empty">The room could not be opened. Reload the page.</p>';return}
+  let p=null;try{p=sessionStorage.getItem('roya-room')}catch(_){}if(p){try{const D=await unlock(p);$('#gate').hidden=true;$('#room').hidden=false;start(D)}catch(_){}}})();
+}
+</script>

@@ -1,4 +1,4 @@
-<!-- Version 3 · last updated 2026-12-26 13:00 PST — re-filming the introduction films: FILMS.md and tools/films/. Before: Version 2 · last updated 2026-12-24 18:40 PST — Hungry Ghosts retired (125, 127, 128 stand alone); songs: the Song pill follows `from:`, ask for the lyrics; the introduction films; the home-screen app; phone facts (85% scale, the page under the Library). Before: Version 1 · 2026-12-22 15:30 PST — first house rules for Claude Code -->
+<!-- Version 4 · last updated 2026-12-26 20:33 PST — the Roya Bible: BIBLE.md, back-room/ and its encrypted vault. Before: Version 3 · last updated 2026-12-26 13:00 PST — re-filming the introduction films: FILMS.md and tools/films/. Before: Version 2 · last updated 2026-12-24 18:40 PST — Hungry Ghosts retired (125, 127, 128 stand alone); songs: the Song pill follows `from:`, ask for the lyrics; the introduction films; the home-screen app; phone facts (85% scale, the page under the Library). Before: Version 1 · 2026-12-22 15:30 PST — first house rules for Claude Code -->
 
 # House rules for chewzfiction.com
 
@@ -18,6 +18,7 @@ goes live. Read this file before every task.
     were generated*, *Cache-busting* and *If something breaks*)
   - `ADDING-A-BOOK.md`, `ADDING-AUDIO.md`, `ADDING-A-SONG.md`
   - `CUSTOMISING.md`, `HOSTING.md`
+  - `BIBLE.md`: the Roya Bible, its private master and the back room
 - **Ask before changing anything a visitor reads.** This includes titles,
   synopses, hooks, button labels and headings. If the task needs new wording,
   put two or three options in the pull request description and use the first
@@ -45,6 +46,9 @@ goes live. Read this file before every task.
 - **Never overwrite a recording.** A re-cut narration gets a new name
   (`129-v2.mp3`) and the book's `audio:` field points to it.
 - **Never put keys, tokens or passwords in any file.**
+- **Never put the Roya Bible's private master, or the back room's phrase,
+  into this repository.** Only the encrypted `back-room/vault.json` belongs
+  here. Read [BIBLE.md](BIBLE.md) before touching `back-room/`.
 - **Never move a `?v=` number backwards, and never edit `index.html` from an
   old copy.**
 - **Never add a framework, bundler, package manager or build step.** The site

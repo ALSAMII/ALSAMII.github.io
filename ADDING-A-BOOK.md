@@ -1,4 +1,5 @@
-<!-- Version 8 · last updated 2026-12-24 18:40 PST — counts at 130 books; adult books are Nos. 125–130 (Hungry Ghosts retired as a series); a song written from a book gives it a Song pill with no step here.
+<!-- Version 9 · last updated 2026-12-26 20:33 PST — step 9: add the book to the Roya Bible (BIBLE.md).
+     Version 8 · 2026-12-24 18:40 PST — counts at 130 books; adult books are Nos. 125–130 (Hungry Ghosts retired as a series); a song written from a book gives it a Song pill with no step here.
      Version 7 · 2026-12-23 04:57 PST — step 6: index.html no longer preloads two pictures, so three ?v= numbers sit near the top, not five.
      Version 6 · 2026-12-22 20:35 PST — the Library grid's 400px covers (library/covers-400/), made by optimize-art.py in step 2b.
      Version 5 · 2026-12-11 10:11 PST — books for adult readers (§2c): adult: and fa:, the 18+ mark and the cover seal, the reader text and read-along on Backblaze (never in the repo), READ_V; check-book's adult checks; HOSTING.md.
@@ -50,6 +51,8 @@ filter, the dials, the newsletter — see [CUSTOMISING.md](CUSTOMISING.md).
 8. Upload: `stories.js`, `index.html`, `feed.xml`, `sitemap.xml`,
    the new `share/` page(s), `read/NN.json`, all the covers — the PDF goes to
    Backblaze, never to GitHub
+9. Add the book to the Roya Bible: its entry and cover meanings go into the
+   private master, then rebuild `back-room/vault.json` — see [BIBLE.md](BIBLE.md)
 
 **The count looks after itself.** Nowhere on the site do you type how
 many stories there are: everything on the page counts `STORIES` as it

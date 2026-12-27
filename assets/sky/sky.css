@@ -1,5 +1,7 @@
 /* ============================================================
-   Version 29 · last updated 2026-12-26 17:34 PST — Pick a mood: Noir, Transgressive and Plausible in larger spaced grey capitals, the line under each smaller, in white italic
+   Version 31 · last updated 2026-12-27 07:13 PST — the back room door beside the Notes signature, and a key line in each book's panel
+   Before: Version 30 · last updated 2026-12-26 20:53 PST — the back room door: a faint key line at the foot of the Library
+   Before: Version 29 · last updated 2026-12-26 17:34 PST — Pick a mood: Noir, Transgressive and Plausible in larger spaced grey capitals, the line under each smaller, in white italic
    Before: Version 28 · last updated 2026-12-26 09:17 PST — Songs, Persian album: the English name beside the Persian one (phone), and each song's English meaning beside its Persian title
    Before: Version 27 · last updated 2026-12-26 09:12 PST — phone Notes: type larger, filling the screen down to the music player
    Before: Version 26 · last updated 2026-12-26 07:57 PST — phone Listening Room: Listen and Song stacked (icon, word, running time) so they fit beside the picture; phone Notes fit on one screen; Songs intro film nearer the line above
@@ -46,7 +48,7 @@
    file out and every colour falls back to the old gold.
      g1/h1  the main accent        g2/h2  the warm accent (candlelight)
      g3/h3  the muted accent       g4/h4  the light accent (titles, hover)
-   Served as assets/sky/sky.css?v=29
+   Served as assets/sky/sky.css?v=30
    ============================================================ */
 
 /* ── the palette: bands, borders, text; a light and a muted step ── */
@@ -1213,3 +1215,20 @@ html #royaLibrary#royaLibrary .ab-gh-t h3 .ab-dial-t .hint{top:calc(100% + 2.9re
   html #royaLibrary#royaLibrary .ab-gh-t p{font-size:1.05rem!important}
   html #royaLibrary#royaLibrary .ab-gh-t h3 .ab-dial-t .hint{top:calc(100% + 2.7rem)!important}
 }
+
+/* ══ v30: the back room door — a faint key at the foot of the Library ══
+   Quiet on purpose: the curious find it. It brightens on hover or focus. */
+html #royaLibrary#royaLibrary .br-door{display:inline-flex!important;align-items:center;gap:.45em;flex-basis:100%;justify-content:flex-start;margin-top:.2rem;
+  color:var(--bone)!important;opacity:.28;text-decoration:none!important;text-transform:none!important;letter-spacing:.02em!important;
+  font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic;font-size:.95rem!important;transition:opacity .3s}
+html #royaLibrary#royaLibrary .br-door:hover,html #royaLibrary#royaLibrary .br-door:focus-visible{opacity:.85;color:var(--gold-lt,#e3c88e)!important}
+html #royaLibrary#royaLibrary .mob-foot .br-door{justify-content:center;margin-top:.5rem}
+@media (prefers-reduced-motion:reduce){html #royaLibrary#royaLibrary .br-door{transition:none}}
+
+/* the back room from Notes and from each book (v31) */
+html #royaLibrary#royaLibrary .ab-sig.ab-sig--door{display:flex!important;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:nowrap}
+html #royaLibrary#royaLibrary .br-sig,html #royaLibrary#royaLibrary .br-book{display:inline-flex;align-items:center;gap:.5em;font-family:"Jost",Avenir,sans-serif;font-style:normal;font-weight:400;text-transform:uppercase;letter-spacing:.24em;font-size:.68rem;line-height:1.2;color:#a88d5e!important;text-decoration:none!important;border-bottom:1px solid rgba(168,141,94,.35);padding-bottom:.2rem;white-space:nowrap;transition:color .2s,border-color .2s}
+html #royaLibrary#royaLibrary .br-book{margin:1.1rem 0 .2rem;font-size:.62rem}
+html #royaLibrary#royaLibrary .br-sig:hover,html #royaLibrary#royaLibrary .br-sig:focus-visible,html #royaLibrary#royaLibrary .br-book:hover,html #royaLibrary#royaLibrary .br-book:focus-visible{color:#cbb98f!important;border-bottom-color:rgba(203,185,143,.6)}
+html #royaLibrary#royaLibrary .br-sig:focus-visible,html #royaLibrary#royaLibrary .br-book:focus-visible{outline:1px solid rgba(168,141,94,.6);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){html #royaLibrary#royaLibrary .br-sig,html #royaLibrary#royaLibrary .br-book{transition:none}}

@@ -1,5 +1,7 @@
 /* Roya Library — the section that replaces All Covers.
-   Version 157 · last updated 2026-12-26 07:46 PST — Notes: "Are we guilty of what we do in our dreams?…" added before the closing line (hand edit; carry it over if this file is regenerated)
+   Version 159 · last updated 2026-12-27 07:13 PST — the back room from the main page: "The back room" beside the signature in Notes, and "Find this book in the back room" in every book's panel (hand edit; carry it over if this file is regenerated)
+   Before: Version 158 · last updated 2026-12-26 20:53 PST — the back room: a faint key and "There is a room behind the shelves." at the foot of the Library, desktop and phone (hand edit; carry it over if this file is regenerated)
+   Before: Version 157 · last updated 2026-12-26 07:46 PST — Notes: "Are we guilty of what we do in our dreams?…" added before the closing line (hand edit; carry it over if this file is regenerated)
    Before: Version 156 · last updated 2026-12-26 07:38 PST — Notes: the second paragraph rewritten ("The mind negotiates. It will dress any want…"), "Something bad happens…" removed (hand edit; carry it over if this file is regenerated)
    Before: Version 155 · last updated 2026-12-24 06:09 PST — the Listen box restyled like the 18+ pop-up: a round headphone seal, centred heading, Listen here as the filled gold choice and Download as the outlined one, each with a mark and a two-line description; Download shows the file's size (hand edit; carry it over if this file is regenerated)
    Before: Version 154 · 2026-12-22 20:35 PST — the grid, the rows and the enlarged view's strip load 400px covers from library/covers-400/, with the 560px file for anything drawn larger (hand edit; carry it over if this file is regenerated)
@@ -789,6 +791,7 @@ function recordPanel(){
         </div>
       </div>
       ${keyed(b)}
+      ${brBook(b)}
       <div class="rec-nav">
         <button class="rot-r" type="button" data-rec="${prev.n}">${DICON.caret} ${esc(prev.t)}</button>
         <button class="rot-l" type="button" data-rec="${next.n}">${esc(next.t)} ${DICON.caret}</button>
@@ -958,6 +961,7 @@ function deskPage(){
         <span>${BOOKS.length} stories</span><span class="sep">|</span>
         <span>People · Places · Possibilities</span>
         <span class="r">Fiction keeps us human</span>
+        <a class="br-door" href="back-room/" aria-label="There is a room behind the shelves."><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7.5" cy="12" r="3.6"/><path d="M11.1 12H21M17.5 12v3.2M20 12v2.4"/></svg><span>There is a room behind the shelves.</span></a>
       </div>
     </div>
   </div>`;
@@ -1488,7 +1492,11 @@ function notesBody(){
   return `
   <p class="ab-eyebrow">Author&rsquo;s Notes</p>
   ${NOTES.map(n=>`<p class="ab-note ab-note--long">${esc(n)}</p>`).join("")}
-  <p class="ab-sig">&mdash; Chew&#8239;Z</p>`;
+  <p class="ab-sig ab-sig--door"><span>&mdash; Chew&#8239;Z</span><a class="br-sig" href="back-room/"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7.5" cy="12" r="3.6"/><path d="M11.1 12H21M17.5 12v3.2M20 12v2.4"/></svg><span>The back room</span></a></p>`;
+}
+/* the back room, from a book: opens the room at that book's own row */
+function brBook(b){
+  return `<a class="br-book" href="back-room/#no-${b.n}" data-stop="1"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7.5" cy="12" r="3.6"/><path d="M11.1 12H21M17.5 12v3.2M20 12v2.4"/></svg><span>Find this book in the back room</span></a>`;
 }
 
 /* ── the record ──
@@ -1563,6 +1571,7 @@ function mobSheet(){
     <p class="syn">${esc(b.syn || b.hook + ".")}</p>
     ${dials(b)}
     ${keyed(b)}
+    ${brBook(b)}
     <div class="sheet-acts">
       ${readRow(b, "bcard-read")}
       <span class="bcard-side">
@@ -1708,6 +1717,7 @@ function mobile(){
     <footer class="mob-foot">
       <span>Roya Publication</span><span>·</span><span>${BOOKS.length} stories</span>
       <span class="r">Fiction keeps us human</span>
+      <a class="br-door" href="back-room/" aria-label="There is a room behind the shelves."><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7.5" cy="12" r="3.6"/><path d="M11.1 12H21M17.5 12v3.2M20 12v2.4"/></svg><span>There is a room behind the shelves.</span></a>
     </footer>
   </div>`;
 }
