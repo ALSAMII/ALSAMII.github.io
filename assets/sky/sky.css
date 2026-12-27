@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 28 · last updated 2026-12-26 09:17 PST — Songs, Persian album: the English name beside the Persian one (phone), and each song's English meaning beside its Persian title
+   Version 29 · last updated 2026-12-26 17:34 PST — Pick a mood: Noir, Transgressive and Plausible in larger spaced grey capitals, the line under each smaller, in white italic
+   Before: Version 28 · last updated 2026-12-26 09:17 PST — Songs, Persian album: the English name beside the Persian one (phone), and each song's English meaning beside its Persian title
    Before: Version 27 · last updated 2026-12-26 09:12 PST — phone Notes: type larger, filling the screen down to the music player
    Before: Version 26 · last updated 2026-12-26 07:57 PST — phone Listening Room: Listen and Song stacked (icon, word, running time) so they fit beside the picture; phone Notes fit on one screen; Songs intro film nearer the line above
    Before: Version 25 · last updated 2026-12-26 07:46 PST — Songs: English song titles in spaced capitals (list, sound bar and phone pill), numbers 01, 02…; Persian titles a little smaller
@@ -45,7 +46,7 @@
    file out and every colour falls back to the old gold.
      g1/h1  the main accent        g2/h2  the warm accent (candlelight)
      g3/h3  the muted accent       g4/h4  the light accent (titles, hover)
-   Served as assets/sky/sky.css?v=28
+   Served as assets/sky/sky.css?v=29
    ============================================================ */
 
 /* ── the palette: bands, borders, text; a light and a muted step ── */
@@ -1184,3 +1185,31 @@ html #royaLibrary#royaLibrary .rec-trk-t.fa{display:flex!important;flex-wrap:wra
 html #royaLibrary#royaLibrary .rec-trk-t.fa > .rec-trk-name{order:1}
 html #royaLibrary#royaLibrary .rec-trk-t.fa > .rec-trk-sub2{order:2;display:inline-block!important;margin:0!important;position:relative;top:.08em}
 html #royaLibrary#royaLibrary .rec-trk-t.fa > .rec-trk-ly{order:3}
+
+/* v32 — Pick a mood: the mood names (Noir, Transgressive, Plausible) as a small
+   spaced grey label, and the line under each as the white italic voice */
+html #royaLibrary#royaLibrary .ab-gh-t h3{line-height:1!important;margin:0!important}
+html #royaLibrary#royaLibrary .ab-gh-t h3 .ab-dial-t{font-family:Jost,"DM Sans",sans-serif!important;font-weight:500!important;font-style:normal!important;
+  font-size:.8rem!important;letter-spacing:.34em!important;text-transform:uppercase!important;color:#A8A196!important;
+  border-bottom-color:rgba(168,161,150,.45)!important;padding-bottom:.18rem}
+html #royaLibrary#royaLibrary .ab-gh-t p{font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-weight:400!important;
+  font-size:1.5rem!important;line-height:1.25!important;color:#F1ECE3!important;margin-top:.55rem!important;letter-spacing:.005em!important}
+/* the explanation card opened from the label keeps its own lettering */
+html #royaLibrary#royaLibrary .ab-gh-t h3 .ab-dial-t .hint{font-family:"EB Garamond",Georgia,serif!important;font-weight:400!important;
+  letter-spacing:normal!important;text-transform:none!important}
+html #royaLibrary#royaLibrary .ab-gh-t h3 .ab-dial-t .hint .hint-step{letter-spacing:normal!important}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .ab-gh-t h3 .ab-dial-t{font-size:.74rem!important;letter-spacing:.3em!important}
+  html #royaLibrary#royaLibrary .ab-gh-t p{font-size:1.3rem!important;margin-top:.45rem!important}
+}
+html #royaLibrary#royaLibrary .ab-gh-t h3 .ab-dial-t .hint{top:calc(100% + 3.7rem)!important}
+@media (max-width:46rem){html #royaLibrary#royaLibrary .ab-gh-t h3 .ab-dial-t .hint{top:calc(100% + 3.4rem)!important}}
+/* … the mood name is the larger of the two (grey, spaced capitals); its line is the smaller white italic */
+html #royaLibrary#royaLibrary .ab-gh-t h3 .ab-dial-t{font-size:1.32rem!important;letter-spacing:.3em!important;padding-bottom:.22rem}
+html #royaLibrary#royaLibrary .ab-gh-t p{font-size:1.12rem!important;margin-top:.5rem!important}
+html #royaLibrary#royaLibrary .ab-gh-t h3 .ab-dial-t .hint{top:calc(100% + 2.9rem)!important}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .ab-gh-t h3 .ab-dial-t{font-size:1.15rem!important;letter-spacing:.26em!important}
+  html #royaLibrary#royaLibrary .ab-gh-t p{font-size:1.05rem!important}
+  html #royaLibrary#royaLibrary .ab-gh-t h3 .ab-dial-t .hint{top:calc(100% + 2.7rem)!important}
+}
