@@ -1,5 +1,6 @@
 /* Roya Library — the section that replaces All Covers.
-   Version 159 · last updated 2026-12-27 07:13 PST — the back room from the main page: "The back room" beside the signature in Notes, and "Find this book in the back room" in every book's panel (hand edit; carry it over if this file is regenerated)
+   Version 160 · last updated 2026-12-27 12:45 PST — Notes: "The mind negotiates…" removed; the foot drops "130 stories" (phone: Roya Publication and Fiction keeps us human on one line); the foot's back-room line no longer shows under Notes, which has the key beside the signature
+   Before: Version 159 · last updated 2026-12-27 07:13 PST — the back room from the main page: "The back room" beside the signature in Notes, and "Find this book in the back room" in every book's panel (hand edit; carry it over if this file is regenerated)
    Before: Version 158 · last updated 2026-12-26 20:53 PST — the back room: a faint key and "There is a room behind the shelves." at the foot of the Library, desktop and phone (hand edit; carry it over if this file is regenerated)
    Before: Version 157 · last updated 2026-12-26 07:46 PST — Notes: "Are we guilty of what we do in our dreams?…" added before the closing line (hand edit; carry it over if this file is regenerated)
    Before: Version 156 · last updated 2026-12-26 07:38 PST — Notes: the second paragraph rewritten ("The mind negotiates. It will dress any want…"), "Something bad happens…" removed (hand edit; carry it over if this file is regenerated)
@@ -958,10 +959,9 @@ function deskPage(){
       ${view==="library" ? deskLibraryBody() : `<div class="abt">${view==="notes" ? notesBody() : view==="listening" ? listeningBody() : aboutBody()}</div>`}
       <div class="main-foot">
         <span>Roya Publication</span><span class="sep">|</span>
-        <span>${BOOKS.length} stories</span><span class="sep">|</span>
         <span>People · Places · Possibilities</span>
         <span class="r">Fiction keeps us human</span>
-        <a class="br-door" href="back-room/" aria-label="There is a room behind the shelves."><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7.5" cy="12" r="3.6"/><path d="M11.1 12H21M17.5 12v3.2M20 12v2.4"/></svg><span>There is a room behind the shelves.</span></a>
+        ${view==="notes" ? "" : `<a class="br-door" href="back-room/" aria-label="There is a room behind the shelves."><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7.5" cy="12" r="3.6"/><path d="M11.1 12H21M17.5 12v3.2M20 12v2.4"/></svg><span>There is a room behind the shelves.</span></a>`}
       </div>
     </div>
   </div>`;
@@ -1009,7 +1009,6 @@ const ABOUT = {
 const NOTES = [
   "Some thoughts can\u2019t be said out loud without changing how the room sees you afterward. So they don\u2019t get said.",
   "Not shameful thoughts. The partly true ones. Everyone keeps one, unsaid, for years \u2014 and unsaid is what keeps it alive. Sooner or later it wants a body that isn\u2019t yours. I give it one.",
-  "The mind negotiates. It will dress any want in better clothes \u2014 call it curiosity, call it love, call it nothing. The body doesn\u2019t bother. It wants what it wants, in the dark, in detail, and it remembers every time.",
   "Nothing here resolves. I\u2019m suspicious of anyone whose does.",
   "Call it noir, transgressive, plausible \u2014 most of these are all three. I don\u2019t cut away from the ugly part. And it\u2019s plausible: everything in these books could actually happen. I let myself bend one thing about the world per book \u2014 never two \u2014 and everything else stays exactly as ordinary as it already is.",
   "Are we guilty of what we do in our dreams? Of the thought we\u2019ve had a hundred times and never acted on \u2014 yet? These books live in that yet.",
@@ -1715,9 +1714,9 @@ function mobile(){
     </div>`}
 
     <footer class="mob-foot">
-      <span>Roya Publication</span><span>·</span><span>${BOOKS.length} stories</span>
+      <span>Roya Publication</span>
       <span class="r">Fiction keeps us human</span>
-      <a class="br-door" href="back-room/" aria-label="There is a room behind the shelves."><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7.5" cy="12" r="3.6"/><path d="M11.1 12H21M17.5 12v3.2M20 12v2.4"/></svg><span>There is a room behind the shelves.</span></a>
+      ${view==="notes" ? "" : `<a class="br-door" href="back-room/" aria-label="There is a room behind the shelves."><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7.5" cy="12" r="3.6"/><path d="M11.1 12H21M17.5 12v3.2M20 12v2.4"/></svg><span>There is a room behind the shelves.</span></a>`}
     </footer>
   </div>`;
 }
