@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 32 · last updated 2026-12-27 12:45 PST — Notes larger (about 7%) with a bigger key; desktop columns rebalanced after a paragraph was removed
+   Version 33 · last updated 2026-12-27 13:05 PST — About's film card: chewzfiction.com smaller, under the brushstroke (intro-band-v2.webp); 03:25 beside the film's name
+   Before: Version 32 · last updated 2026-12-27 12:45 PST — Notes larger (about 7%) with a bigger key; desktop columns rebalanced after a paragraph was removed
    Before: Version 31 · last updated 2026-12-27 07:13 PST — the back room door beside the Notes signature, and a key line in each book's panel
    Before: Version 30 · last updated 2026-12-26 20:53 PST — the back room door: a faint key line at the foot of the Library
    Before: Version 29 · last updated 2026-12-26 17:34 PST — Pick a mood: Noir, Transgressive and Plausible in larger spaced grey capitals, the line under each smaller, in white italic
@@ -1256,4 +1257,16 @@ html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--long:first-child{text-wra
   /* six notes now: the right column starts at "Call it noir" */
   html #royaLibrary#royaLibrary .ab-notes-flow .ab-note:nth-child(5){break-before:auto!important}
   html #royaLibrary#royaLibrary .ab-notes-flow .ab-note:nth-child(4){break-before:column!important}
+}
+
+/* v33 — About's film card: chewzfiction.com smaller and tucked under the
+   brushstroke (intro-band-v2.webp), and the film's length beside its name,
+   the way the Library, Listen and Songs cards show theirs */
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link::before{background-image:url("../intro/intro-band-v2.webp")!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link{grid-template-columns:1fr auto auto auto 1fr!important;
+  grid-template-areas:". play head meta ." "art art art art art"!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-meta{display:block!important;grid-area:meta!important;align-self:center;
+  font-family:Jost,sans-serif!important;font-size:.8rem!important;letter-spacing:.16em!important;color:#A29C91!important;margin:0 0 0 .15rem!important;white-space:nowrap}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-meta{font-size:.68rem!important;letter-spacing:.12em!important;margin-left:0!important}
 }
