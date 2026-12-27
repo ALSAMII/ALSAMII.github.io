@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 31 · last updated 2026-12-27 07:13 PST — the back room door beside the Notes signature, and a key line in each book's panel
+   Version 32 · last updated 2026-12-27 12:45 PST — Notes larger (about 7%) with a bigger key; desktop columns rebalanced after a paragraph was removed
+   Before: Version 31 · last updated 2026-12-27 07:13 PST — the back room door beside the Notes signature, and a key line in each book's panel
    Before: Version 30 · last updated 2026-12-26 20:53 PST — the back room door: a faint key line at the foot of the Library
    Before: Version 29 · last updated 2026-12-26 17:34 PST — Pick a mood: Noir, Transgressive and Plausible in larger spaced grey capitals, the line under each smaller, in white italic
    Before: Version 28 · last updated 2026-12-26 09:17 PST — Songs, Persian album: the English name beside the Persian one (phone), and each song's English meaning beside its Persian title
@@ -1232,3 +1233,27 @@ html #royaLibrary#royaLibrary .br-book{margin:1.1rem 0 .2rem;font-size:.62rem}
 html #royaLibrary#royaLibrary .br-sig:hover,html #royaLibrary#royaLibrary .br-sig:focus-visible,html #royaLibrary#royaLibrary .br-book:hover,html #royaLibrary#royaLibrary .br-book:focus-visible{color:#cbb98f!important;border-bottom-color:rgba(203,185,143,.6)}
 html #royaLibrary#royaLibrary .br-sig:focus-visible,html #royaLibrary#royaLibrary .br-book:focus-visible{outline:1px solid rgba(168,141,94,.6);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){html #royaLibrary#royaLibrary .br-sig,html #royaLibrary#royaLibrary .br-book{transition:none}}
+
+/* v32 — Notes a little larger everywhere and the key beside the signature bigger.
+   One paragraph fewer (2026-12-27) pays for the size: on a phone the note still
+   runs from its first line to the signature on one screen. */
+html #royaLibrary#royaLibrary .br-sig{font-size:.8rem!important;gap:.6em!important}
+html #royaLibrary#royaLibrary .br-sig svg{width:17px!important;height:17px!important}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note{font-size:1.09rem!important;line-height:1.4!important;margin:0 0 .5rem!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--long:first-child{font-size:1.28rem!important;line-height:1.26!important;margin-bottom:.55rem!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--short{font-size:1.3rem!important;line-height:1.25!important;padding:.3rem 0!important;margin:.1rem 0 .5rem!important}
+  html #royaLibrary#royaLibrary .ab-sig{font-size:1.45rem!important;margin-top:.1rem!important}
+}
+html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--long:first-child{text-wrap:balance}
+@media (min-width:46.01rem){
+  html #royaLibrary#royaLibrary .br-sig{font-size:.9rem!important}
+  html #royaLibrary#royaLibrary .br-sig svg{width:19px!important;height:19px!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note{font-size:1.56rem!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--long:first-child{font-size:1.8rem!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--short{font-size:1.95rem!important}
+  html #royaLibrary#royaLibrary .ab-sig{font-size:2.2rem!important}
+  /* six notes now: the right column starts at "Call it noir" */
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note:nth-child(5){break-before:auto!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note:nth-child(4){break-before:column!important}
+}
