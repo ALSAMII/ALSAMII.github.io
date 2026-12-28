@@ -1,4 +1,5 @@
-<!-- Version 11 · last updated 2026-12-27 13:05 PST — books newest first (130 at the top, like the Series list); a clear "Back to the Library" button at the top left
+<!-- Version 12 · last updated 2026-12-28 12:50 PST — each book opens with a heading across the whole row (number, title, series, Open); an open book keeps its name and Close pinned at the top while you read, and a second Close at the end
+     Before: Version 11 · last updated 2026-12-27 13:05 PST — books newest first (130 at the top, like the Series list); a clear "Back to the Library" button at the top left
      Before: Version 10 · last updated 2026-12-27 07:33 PST — Series: newest series first, no cover pictures, text at full width
      Before: Version 9 · last updated 2026-12-27 06:47 PST — one-line bar with a Filter drawer; book number in the title (larger titles); antique-brass gold; faint open-row highlight; opened rows no longer repeat the visible columns; sources one per line; trimmed text
      Before: Version 8 · last updated 2026-12-27 06:12 PST — row guide as four transparent dark-plum boxes (header on top); table column headers and phone cards in the same plum; all plum darker and more transparent
@@ -287,6 +288,31 @@ tr.det td{background:var(--soot2);padding:1.1rem 1.2rem 1.4rem;border-bottom:1px
 .back:hover,.back:focus-visible{color:#ece3cf;border-color:rgba(203,185,143,.8);background:rgba(46,22,70,.35)}
 .back:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
 @media (max-width:700px){.back{font-size:.64rem;padding:.45rem .85rem .45rem .7rem}}
+
+/* v12 (heading across the row, chosen 2026-12-28): the open book's name and Close stay in view while you read its details */
+:root{--barh:3.2rem}
+.stk{position:sticky;top:var(--barh);z-index:6;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:-1.1rem -1.2rem 1rem;padding:.6rem 1.2rem;
+  background:rgba(14,8,20,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(199,148,61,.35);box-shadow:0 8px 18px rgba(0,0,0,.5)}
+.stk-t{font-family:var(--disp);font-weight:600;font-size:1.12rem;color:#efe5d1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stk-t b{font-family:var(--id);font-weight:400;color:var(--gold);letter-spacing:.06em;margin-right:.6rem}
+.stk-c{all:unset;cursor:pointer;flex:none;font-family:var(--cond);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:#F8DDF0;padding:.42rem .95rem;border-radius:99px;
+  background:linear-gradient(135deg,#5e2a57,#341738);box-shadow:0 0 0 1px rgba(226,150,206,.5)}
+.stk-c:hover,.stk-c:focus-visible{color:#fff;box-shadow:0 0 0 1px rgba(240,170,222,.85),0 0 14px rgba(196,92,176,.45)}
+.endc{display:flex;justify-content:center;margin-top:1.2rem}
+.bt tr.hd{scroll-margin-top:calc(var(--barh) + .4rem)}
+@media (min-width:1000px),(max-width:700px){.bt{overflow:visible}}
+@media (max-width:700px){.stk{margin:-1.1rem -1.2rem .8rem;padding:.5rem .8rem}.stk-t{font-size:1rem}}
+
+.bt tr.hd td{padding:1.1rem 1rem .55rem;border-top:1px solid rgba(199,148,61,.4);background:linear-gradient(90deg,rgba(66,30,92,.34),rgba(40,18,62,.04) 75%);cursor:pointer}
+.bt tr.hd + tr.row td{padding-top:.5rem}
+.hdi{display:flex;align-items:baseline;gap:.4rem 1rem;flex-wrap:wrap}
+.hdi .num{font-family:var(--id);font-size:1.9rem;line-height:1;color:var(--gold);letter-spacing:.04em}
+.hdi .ttl{font-family:var(--disp);font-weight:600;font-size:1.8rem;line-height:1.05;color:#f3e9d5}
+.hdi .tg{font-family:var(--cond);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:#b8a5c6;margin:0!important}
+.opn{all:unset;cursor:pointer;margin-left:auto;align-self:center;font-family:var(--cond);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-lt);padding:.32rem .8rem;border:1px solid rgba(199,148,61,.5);border-radius:99px}
+tr.hd:hover .opn{border-color:var(--gold);color:#f3e9d5}
+@media (max-width:700px){.bt tr.hd{display:block;margin-top:.9rem}.bt tr.hd td{display:block;padding:.8rem .8rem .6rem}.hdi .num{font-size:1.5rem}.hdi .ttl{font-size:1.4rem;flex-basis:100%;order:2}.hdi .num{order:1}.hdi .tg{order:3}.opn{order:4;margin-left:auto}
+ .bt tr.hd + tr.row{margin-top:0;border-top:0}}
 </style>
 
 <header class="dawn gut"><a class="back" href="../"><span aria-hidden="true">&larr;</span> Back to the Library</a><div class="wrap">
@@ -374,7 +400,7 @@ const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.
 const val=v=>Array.isArray(v)?v.join(' · '):(v||'');
 let BOOKS=[],SERIES=[],INF=[],THEMES=[],CHARS=[],POEMS=[],TOF={},COF={},POF={},T={},open=new Set(),all=false;
 const COLS=[
- {k:'title',l:'Book',w:'21%',on:1,fixed:1,r:b=>`<strong><span class="bn">${b.num}</span>${esc(b.title)}</strong><span class="tg"><bdi>${esc(b.series||'Standalone')}</bdi>${b.seriesPos?' · '+esc(b.seriesPos):''}<span class="dt">·</span><span class="more">${open.has(b.num)||all?'Close ▴':'Open ▾'}</span></span>`},
+ {k:'title',l:'Book',w:'0%',on:0,fixed:1,r:b=>''},
  {k:'hook',l:'In one line',w:'18%',on:1},
  {k:'theme',l:'Core theme',w:'18%',on:1},
  {k:'insp',l:'Inspiration',w:'25%',on:1,r:b=>md(b.seed)},
@@ -402,7 +428,7 @@ function renderBooks(){
   $('#cnt').textContent=L.length===BOOKS.length?`${L.length} books. Tap a row to open everything about that book.`:`${L.length} of ${BOOKS.length} books match.`;
   if(!L.length){$('#books').innerHTML='<p class="empty">Nothing matches. Try a character’s first name, a city or an author.</p>';return}
   $('#books').innerHTML=`<div class="bt"><table><colgroup>${C.map(c=>`<col style="width:${c.w}">`).join('')}</colgroup><thead><tr>${C.map(c=>`<th scope="col">${c.l}</th>`).join('')}</tr></thead><tbody>`+
-   L.map((b,i)=>{const o=all||open.has(b.num);return `<tr class="row${o?' open':''}${i%2?' alt':''}" id="no-${b.num}" data-t="${b.num}">${C.map(c=>`<td${c.k!=='title'?` data-l="${c.l}"`:''}>${cell(c,b)}</td>`).join('')}</tr>${o?`<tr class="det"><td colspan="${C.length}">${detail(b)}</td></tr>`:''}`}).join('')+'</tbody></table></div>';
+   L.map((b,i)=>{const o=all||open.has(b.num);return `<tr class="hd${o?' open':''}" id="no-${b.num}" data-t="${b.num}"><td colspan="${C.length}"><div class="hdi"><span class="num">${b.num}</span><span class="ttl">${esc(b.title)}</span><span class="tg"><bdi>${esc(b.series||'Standalone')}</bdi>${b.seriesPos?' · '+esc(b.seriesPos):''}</span><button class="opn" tabindex="-1">${o?'Close ▴':'Open ▾'}</button></div></td></tr><tr class="row${o?' open':''}${i%2?' alt':''}" data-t="${b.num}">${C.map(c=>`<td${c.k!=='title'?` data-l="${c.l}"`:''}>${cell(c,b)}</td>`).join('')}</tr>${o?`<tr class="det"><td colspan="${C.length}"><div class="stk"><span class="stk-t"><b>${b.num}</b>${esc(b.title)}</span><button class="stk-c" data-close="${b.num}">Close ▴</button></div>${detail(b)}<div class="endc"><button class="stk-c" data-close="${b.num}">Close ${esc(b.title)} ▴</button></div></td></tr>`:''}`}).join('')+'</tbody></table></div>';
 }
 function renderCols(){$('#cols').innerHTML='<span class="lbl">Columns</span>'+COLS.map((c,i)=>c.fixed?'':`<button class="cdot" data-c="${i}" aria-pressed="${!!c.on}">${c.l}</button>`).join('')}
 function goTo(n){show('books');$('#q').value='';$('#fs').value='';$('#fd').value='';$('#ft').value='';fcount();open.add(n);renderBooks();const r=document.getElementById('no-'+n);if(r)r.scrollIntoView({block:'start'});history.replaceState(null,'','#no-'+n)}
@@ -427,7 +453,8 @@ document.addEventListener('click',e=>{
   const ch=e.target.closest('[data-char]');if(ch){jumpTo('characters',aid('c '+ch.dataset.char));return}
   const po=e.target.closest('[data-poem]');if(po){jumpTo('poems',aid('p '+po.dataset.poem));return}
   const j=e.target.closest('[data-n]');if(j){goTo(+j.dataset.n);return}
-  const r=e.target.closest('tr.row');if(r){const n=+r.dataset.t;open.has(n)?open.delete(n):open.add(n);renderBooks();return}
+  const cl=e.target.closest('[data-close]');if(cl){const n=+cl.dataset.close;if(all){all=false;BOOKS.forEach(x=>open.add(x.num));const x=$('#exp');if(x){x.ariaPressed='false';x.textContent='Open every row'}}open.delete(n);renderBooks();const rr=document.getElementById('no-'+n);if(rr){const y=rr.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--barh'))||0)-8;if(rr.getBoundingClientRect().top<0)scrollTo(0,y)}return}
+  const r=e.target.closest('tr.row,tr.hd');if(r){const n=+r.dataset.t;open.has(n)?open.delete(n):open.add(n);renderBooks();return}
   const c=e.target.closest('[data-c]');if(c){COLS[+c.dataset.c].on^=1;renderCols();renderBooks();return}
   if(e.target.id==='exp'){all=!all;e.target.ariaPressed=String(all);e.target.textContent=all?'Close every row':'Open every row';renderBooks();return}
   const tb=e.target.closest('.tab');if(tb)show(tb.dataset.v);
@@ -464,4 +491,6 @@ $('#gateForm').addEventListener('submit',async e=>{e.preventDefault();const p=$(
 (async()=>{try{const v=await (await fetch('vault.json',{cache:'no-store'})).json();if(v.open){start(v.data);return}$('#room').hidden=true;$('#gate').hidden=false}catch(_){$('#books').innerHTML='<p class="empty">The room could not be opened. Reload the page.</p>';return}
   let p=null;try{p=sessionStorage.getItem('roya-room')}catch(_){}if(p){try{const D=await unlock(p);$('#gate').hidden=true;$('#room').hidden=false;start(D)}catch(_){}}})();
 }
+
+(()=>{const b=document.querySelector('.bar');if(!b)return;const f=()=>{const st=getComputedStyle(b).position;const r=b.getBoundingClientRect();document.documentElement.style.setProperty('--barh',((st==='sticky'||st==='fixed')?b.offsetHeight:0)+'px')};addEventListener('scroll',()=>{},{passive:true});f();new ResizeObserver(f).observe(b)})();
 </script>
