@@ -1,5 +1,7 @@
 /* ============================================================
-   Version 35 · last updated 2026-12-28 09:18 PST — the whole site a touch brighter and richer: 10% more light, 8% more colour
+   Version 37 · last updated 2026-12-28 10:11 PST — Notes foot: signature in engraved small caps, the back room a plum pill; more room before the footer; desktop Notes spread to fill the screen
+   Before: Version 36 · last updated 2026-12-28 09:59 PST — phone Notes 10% larger, filling the screen down to Safari's bar
+   Before: Version 35 · last updated 2026-12-28 09:18 PST — the whole site a touch brighter and richer: 10% more light, 8% more colour
    Before: Version 34 · last updated 2026-12-28 09:00 PST — the open tab lit as if by a lamp: a capsule of its colour from above, no box
    Before: Version 33 · last updated 2026-12-27 13:05 PST — About's film card: chewzfiction.com smaller, under the brushstroke (intro-band-v2.webp); 03:25 beside the film's name
    Before: Version 32 · last updated 2026-12-27 12:45 PST — Notes larger (about 7%) with a bigger key; desktop columns rebalanced after a paragraph was removed
@@ -1290,3 +1292,47 @@ html #royaLibrary#royaLibrary nav.mob-nav [data-view][aria-current="true"]{borde
    scrolls (the Library is its own scroller), so a filter here moves
    nothing that is fixed. ══ */
 html{filter:brightness(1.1) saturate(1.08)}
+
+/* ══ v36: phone Notes 10% larger, so the note fills the screen to just above
+   Safari's floating bar on a 6.1–6.3" iPhone, still without scrolling ══ */
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note{font-size:1.2rem!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--long:first-child{font-size:1.408rem!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--short{font-size:1.43rem!important}
+  html #royaLibrary#royaLibrary .ab-sig{font-size:1.595rem!important}
+}
+
+/* ══ v37: the foot of Notes (chosen 2026-12-28: small caps + plum pill).
+   Chew Z in engraved small capitals; the back room a plum pill, the back
+   room's own colour, so it reads as a door. More room after the last line
+   and before the footer. On a phone the text steps back from 10% to 8%
+   larger so the page still fits one screen. On a desktop the note spreads
+   to fill the height of the screen, and grows a little on wide screens. ══ */
+html #royaLibrary#royaLibrary .ab-sig > span{font-family:"Cormorant SC","Cormorant Garamond",serif!important;font-style:normal!important;font-weight:500!important;letter-spacing:.16em!important;font-size:.86em!important;color:#EDE3CF!important}
+html #royaLibrary#royaLibrary .br-sig{padding:.55em 1.15em!important;border-radius:99px!important;border:0!important;color:#F8DDF0!important;letter-spacing:.2em!important;
+  background:linear-gradient(135deg,#6a2e62,#341738)!important;box-shadow:0 0 0 1px rgba(226,150,206,.6),0 0 20px rgba(196,92,176,.38)!important;text-decoration:none!important}
+html #royaLibrary#royaLibrary .br-sig svg{stroke:#F5BDE6!important;color:#F5BDE6!important}
+html #royaLibrary#royaLibrary .br-sig:hover,html #royaLibrary#royaLibrary .br-sig:focus-visible{color:#fff!important;box-shadow:0 0 0 1px rgba(240,170,222,.85),0 0 26px rgba(210,100,190,.55)!important}
+html #royaLibrary#royaLibrary .ab-sig.ab-sig--door{align-items:center!important}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note{font-size:1.177rem!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--long:first-child{font-size:1.382rem!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--short{font-size:1.404rem!important}
+  html #royaLibrary#royaLibrary .ab-sig{font-size:1.566rem!important}
+  html #royaLibrary#royaLibrary .ab-sig.ab-sig--door{margin-top:.95rem!important;margin-bottom:1.25rem!important}
+}
+@media (min-width:46.01rem){
+  html #royaLibrary#royaLibrary .abt:has(> .ab-notes-flow){min-height:calc(100vh - 410px)!important;display:flex!important;flex-direction:column!important;justify-content:space-evenly!important}
+  html #royaLibrary#royaLibrary .abt:has(> .ab-notes-flow) > *{flex:0 0 auto!important}
+  html #royaLibrary#royaLibrary .abt:has(> .ab-notes-flow) > .ab-sig{width:100%!important;box-sizing:border-box}
+}
+@media (min-width:46.01rem) and (min-height:860px){
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note{line-height:1.8!important;letter-spacing:.015em!important}
+}
+@media (min-width:100rem){
+  html #royaLibrary#royaLibrary .ab-notes-flow{max-width:max(1320px,72vw)!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note{font-size:max(1.56rem,1.25vw)!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--long:first-child{font-size:max(1.8rem,1.45vw)!important}
+  html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--short{font-size:max(1.95rem,1.55vw)!important}
+  html #royaLibrary#royaLibrary .ab-sig{font-size:max(2.2rem,1.75vw)!important;max-width:max(1320px,72vw)!important}
+}
