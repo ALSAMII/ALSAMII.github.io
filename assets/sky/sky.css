@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 37 · last updated 2026-12-28 10:11 PST — Notes foot: signature in engraved small caps, the back room a plum pill; more room before the footer; desktop Notes spread to fill the screen
+   Version 38 · last updated 2026-12-28 10:35 PST — About's film card: the new darker-middle brushstroke (intro-band-v3.webp), CHEWZFICTION.COM smaller (−10% again, 10:38) and set in its middle, the stroke centred between the film and 130 stories
+   Before: Version 37 · last updated 2026-12-28 10:11 PST — Notes foot: signature in engraved small caps, the back room a plum pill; more room before the footer; desktop Notes spread to fill the screen
    Before: Version 36 · last updated 2026-12-28 09:59 PST — phone Notes 10% larger, filling the screen down to Safari's bar
    Before: Version 35 · last updated 2026-12-28 09:18 PST — the whole site a touch brighter and richer: 10% more light, 8% more colour
    Before: Version 34 · last updated 2026-12-28 09:00 PST — the open tab lit as if by a lamp: a capsule of its colour from above, no box
@@ -1335,4 +1336,20 @@ html #royaLibrary#royaLibrary .ab-sig.ab-sig--door{align-items:center!important}
   html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--long:first-child{font-size:max(1.8rem,1.45vw)!important}
   html #royaLibrary#royaLibrary .ab-notes-flow .ab-note--short{font-size:max(1.95rem,1.55vw)!important}
   html #royaLibrary#royaLibrary .ab-sig{font-size:max(2.2rem,1.75vw)!important;max-width:max(1320px,72vw)!important}
+}
+
+/* ══ v38: About's film card on the new brushstroke (stroke 1, chosen
+   2026-12-28). The painting has no lettering: CHEWZFICTION.COM is set as
+   live text in the darker middle of the stroke, smaller, and the band is
+   shallower, so "130 stories" comes up the page. The stroke sits midway
+   between the film's name and "130 stories". ══ */
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link::before{aspect-ratio:6.4/1!important;background-image:url("../intro/intro-band-v3.webp")!important;
+  background-size:66% auto!important;background-position:center 50%!important;margin-top:calc(min(100cqw,84rem)*-.008)!important}
+html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link::after{content:"CHEWZFICTION.COM";position:absolute;left:0;right:0;
+  bottom:calc(min(100cqw,84rem)*-.03);height:calc(min(100cqw,84rem)/6.4);display:flex;align-items:center;justify-content:center;
+  padding-left:.62em;pointer-events:none;z-index:1;font-family:Jost,sans-serif;font-weight:400;font-size:.81rem;letter-spacing:.62em;
+  color:rgba(244,236,220,.9);text-shadow:0 0 12px rgba(0,0,0,.7),0 0 3px rgba(0,0,0,.65)}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link::before{height:6.6rem!important;background-size:auto 10rem!important;margin-top:-.35rem!important}
+  html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link::after{height:6.6rem;bottom:-1.3rem;font-size:.612rem;letter-spacing:.5em}
 }
