@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 38 · last updated 2026-12-28 10:35 PST — About's film card: the new darker-middle brushstroke (intro-band-v3.webp), CHEWZFICTION.COM smaller (−10% again, 10:38) and set in its middle, the stroke centred between the film and 130 stories
+   Version 39 · last updated 2026-12-28 20:54 PST — the Listen pill's running time: the H and M take the figures' own colour and size (they had caught the grey small-label rule meant for the Song pill)
+   Before: Version 38 · last updated 2026-12-28 10:35 PST — About's film card: the new darker-middle brushstroke (intro-band-v3.webp), CHEWZFICTION.COM smaller (−10% again, 10:38) and set in its middle, the stroke centred between the film and 130 stories
    Before: Version 37 · last updated 2026-12-28 10:11 PST — Notes foot: signature in engraved small caps, the back room a plum pill; more room before the footer; desktop Notes spread to fill the screen
    Before: Version 36 · last updated 2026-12-28 09:59 PST — phone Notes 10% larger, filling the screen down to Safari's bar
    Before: Version 35 · last updated 2026-12-28 09:18 PST — the whole site a touch brighter and richer: 10% more light, 8% more colour
@@ -55,7 +56,7 @@
    file out and every colour falls back to the old gold.
      g1/h1  the main accent        g2/h2  the warm accent (candlelight)
      g3/h3  the muted accent       g4/h4  the light accent (titles, hover)
-   Served as assets/sky/sky.css?v=30
+   Served as assets/sky/sky.css?v=39
    ============================================================ */
 
 /* ── the palette: bands, borders, text; a light and a muted step ── */
@@ -1353,3 +1354,9 @@ html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link::after{content:"CHEWZ
   html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link::before{height:6.6rem!important;background-size:auto 10rem!important;margin-top:-.35rem!important}
   html #royaLibrary#royaLibrary .rvi:not(.rvi-sec) .rvi-link::after{height:6.6rem;bottom:-1.3rem;font-size:.612rem;letter-spacing:.5em}
 }
+
+/* v39 — the units of the Listen pill's running time (16h 06m) read as part of
+   the figure. The small-label rule above (.ab-lsn :is(i,em,small)) was written
+   for the Song pill's second line and caught the H and M once the running time
+   moved inside the Listen pill, greying and shrinking them. */
+html #royaLibrary#royaLibrary .ab-lsn .lr-pill-run i.lr-u{color:inherit!important;font-size:inherit!important;letter-spacing:inherit!important;font-family:inherit!important;font-weight:inherit!important}
