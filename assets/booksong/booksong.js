@@ -1,14 +1,15 @@
 /* ══════════════ THE SONG FOR A BOOK ══════════════
-   Version 5 · last updated 2026-12-24 18:25 PST — the Listening Room's Song pill drawn like the outlined Listen pill (css)
+   Version 6 · last updated 2026-12-28 20:19 PST — a song with book: N (taken from a book, not inspired by one) also puts the Song pill on No. N
+   Before: Version 5 · last updated 2026-12-24 18:25 PST — the Listening Room's Song pill drawn like the outlined Listen pill (css)
    Before: Version 4 · 2026-12-24 18:21 PST — the Listening Room: the Song pill after the Listen pill, which now carries the running time
    Before: Version 3 · 2026-12-24 18:15 PST — the Song pill also beside Listen on the Listening Room's book (.lst-info)
    Before: Version 2 · 2026-12-23 09:44 PST — the Song pill also beside Listen on About's Pick a door rows (.ab-row)
    Before: Version 1 · 2026-12-23 09:24 PST — new: a Song button on a book's page, for the books a song was written from
-   Served as assets/booksong/booksong.js?v=5 — keep the two numbers equal.
+   Served as assets/booksong/booksong.js?v=6 — keep the two numbers equal.
 
    WHAT. On a book's page in the Library (the desktop card, .rec, and the
    phone sheet, .sheet) a "Song" button sits right after Listen, drawn like it,
-   when a song in songs.js names that book in its `from` field. Pressing
+   when a song in songs.js names that book in its `from` field (or `book`). Pressing
    it plays the song in the player bar at the foot of the page
    (#recDock) — the reader stays on the book; Songs does not open.
    Pressing it again pauses or resumes it.
@@ -31,7 +32,8 @@
 
   var SONG_FOR = {};
   SONGS.forEach(function (s) {
-    if (s.from && !SONG_FOR[s.from] && s.audio) SONG_FOR[s.from] = s;
+    var n = s.from || s.book;   /* a song from a book (book:) gets the pill too */
+    if (n && !SONG_FOR[n] && s.audio) SONG_FOR[n] = s;
   });
   if (!Object.keys(SONG_FOR).length) return;
 
