@@ -1,5 +1,6 @@
 /* ══════════════════ THE LISTENING ROOM: STAGE AND STRIP ══════════════════
-   Version 14 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black
+   Version 15 · last updated 2026-12-29 09:12 PST — the stage picture and the strip's covers fade all the way to black at every edge, so no brown rectangle of shelf shows against the page (ChewZ's option A)
+   Before: Version 14 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black
    Before: Version 13 · last updated 2026-12-24 18:55 PST — the Listen pill becomes a tile (ChewZ's option D): the headphones on top,
    LISTEN, then the running time, on a faint gold ground; desktop and phone
    Before: Version 12 · 2026-12-24 18:31 PST — the Listen pill's time a little smaller again, centred under the word LISTEN on a phone; stage pictures fade in as they arrive
@@ -12,7 +13,7 @@
    the caption under them holds
    Before: Version 7 · 2026-11-26 07:30 PST — the Recordings bar locks under the
    header instead of sliding over it; Share is a gold word beside the title
-   Served as assets/lrstage/lrstage.css?v=14. Goes with lrstage.js; see that
+   Served as assets/lrstage/lrstage.css?v=15. Goes with lrstage.js; see that
    file for what this is. Every selector is scoped to #royaLibrary and named
    .lst-something, except where it sets the library's own row parts
    (.lr-syn, .lr-acts, .lr-read) inside the stage — and only inside it.
@@ -54,6 +55,19 @@
      it as a lit rectangle — the lit shelf and the wood floor go first */
   -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 47%, #000 52%, transparent 100%);
           mask-image: radial-gradient(ellipse 72% 68% at 50% 47%, #000 52%, transparent 100%);
+  /* v15: the oval alone left each edge about a third lit, so the shelf still
+     read as a brown rectangle on the black. Two edge fades are laid over it,
+     and only what all three keep is shown: every edge reaches pure black. */
+  -webkit-mask-image:
+    radial-gradient(ellipse 72% 68% at 50% 47%, #000 52%, transparent 100%),
+    linear-gradient(to right, transparent, #000 9%, #000 91%, transparent),
+    linear-gradient(to bottom, transparent, #000 9%, #000 90%, transparent);
+  -webkit-mask-composite: source-in, source-in;
+          mask-image:
+    radial-gradient(ellipse 72% 68% at 50% 47%, #000 52%, transparent 100%),
+    linear-gradient(to right, transparent, #000 9%, #000 91%, transparent),
+    linear-gradient(to bottom, transparent, #000 9%, #000 90%, transparent);
+          mask-composite: intersect;
 }
 
 /* the arrows, desktop only; a phone swipes */
@@ -138,6 +152,17 @@
   /* the same vignette, a touch gentler at this size */
   -webkit-mask-image: radial-gradient(ellipse 75% 72% at 50% 48%, #000 55%, transparent 100%);
           mask-image: radial-gradient(ellipse 75% 72% at 50% 48%, #000 55%, transparent 100%);
+  /* v15: the same full fade at every edge as the stage */
+  -webkit-mask-image:
+    radial-gradient(ellipse 75% 72% at 50% 48%, #000 55%, transparent 100%),
+    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-composite: source-in, source-in;
+          mask-image:
+    radial-gradient(ellipse 75% 72% at 50% 48%, #000 55%, transparent 100%),
+    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+          mask-composite: intersect;
 }
 #royaLibrary .lst-cap {
   display: block; margin-top: .5rem;
