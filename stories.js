@@ -1,4 +1,5 @@
-/* Version 508 · last updated 2026-12-24 10:04 PST — Nos. 126 to 130: new recordings with the author's own opening (126-v3, 127-v2, 128-v2, 129-v2, 130-v2) and their runtimes
+/* Version 509 · last updated 2026-12-28 19:07 PST — No. 131 Morning Came Anyway (adult, a standalone), with its narration (runtime 334)
+   Before: Version 508 · last updated 2026-12-24 10:04 PST — Nos. 126 to 130: new recordings with the author's own opening (126-v3, 127-v2, 128-v2, 129-v2, 130-v2) and their runtimes
    Before: Version 507 · last updated 2026-12-23 22:40 PST — No. 130's narration: audio (130.mp3 on Backblaze), runtime 827, words 157,900 matching its rebuilt reader text
    Before: Version 506 · last updated 2026-12-23 20:08 PST — series: Hungry Ghosts retired at ChewZ's ruling; Nos. 125, 127, 128 are standalones (The Mother Tongue keeps 126, 129, 130)
    Before: Version 505 · last updated 2026-12-22 15:55 PST — word counts matched to the books' own text (Nos. 14, 16, 18, 22, 35, 49, 56, 80, 85, 88); No. 128 runtime 403
@@ -1788,6 +1789,27 @@ const STORIES = [
     audio: "https://f005.backblazeb2.com/file/roya-audio/130-v2.mp3",
     runtime: 829,
     synopsis: "The title is the first line of a Rumi poem every Persian knows: I am the slave of the moon. The moon hides in his wife\u2019s name, Mahn\u0101z. This is a story about whether a man can want anything nobody wrote for him. At fifty-five Behruz leaves Tehran with one suitcase, for the taverns of Istanbul and a full moon on a Thai beach, and writes all of it down. Nine years later the diary comes home to his widow. The sequel to No. 129, The House Was Always Hungry."
+  },
+  {
+    num: 131,
+    title: "Morning Came Anyway",
+    /* For adult readers (assets/bookmeta). No second-language title.
+       A standalone. */
+    adult: true,
+    words: "61,800 words",
+    hook: "Every morning at ten to five he writes down two numbers: how far the sun is under the mountain, and how much it hurts",
+    door: "Ordeal",
+    room: "The House in Valle Albasca \u2014 four stone walls and no roof, three hours\u2019 walk above the last village in the Swiss Alps, where one man means to finish the building before he decides anything else",
+    key: "The Two Numbers \u2014 the sun\u2019s degrees below the horizon and the day\u2019s pain from zero to ten, set at the head of every page of a journal nobody was meant to read",
+    notes: [3, 2, 3],
+    /* Narration (2026-12-28): 5 h 34 min, mp3 48 kbps mono 24 kHz with
+       chapter marks. The author reads the opening (title, synopsis, note and
+       first verses) and the closing verses; the book is read between them.
+       No glossary. Its read-along, read/131.sync.json, is on Backblaze
+       beside read/131.json. */
+    audio: "https://f005.backblazeb2.com/file/roya-audio/131.mp3",
+    runtime: 334,
+    synopsis: "Morning came anyway is what a body learns after a bad night: the sun comes up whether you have healed or not. Soren is fifty-seven, an engineer with a ruined back and a daughter who does not answer his calls. He walks up to a roofless stone house in the Swiss Alps and begins to build. This is a story about pain that work can quiet but never cure. He has money enough to reach the roof. He does not say what comes after it."
   }
 ];
 
