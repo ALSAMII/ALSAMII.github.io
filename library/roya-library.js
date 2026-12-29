@@ -1,5 +1,6 @@
 /* Roya Library — the section that replaces All Covers.
-   Version 160 · last updated 2026-12-27 12:45 PST — Notes: "The mind negotiates…" removed; the foot drops "130 stories" (phone: Roya Publication and Fiction keeps us human on one line); the foot's back-room line no longer shows under Notes, which has the key beside the signature
+   Version 161 · last updated 2026-12-28 19:51 PST — COVER_V: No. 131's library cover replaced (a touch more colour and light, ?v=1) (hand edit; carry it over if this file is regenerated)
+   Before: Version 160 · last updated 2026-12-27 12:45 PST — Notes: "The mind negotiates…" removed; the foot drops "130 stories" (phone: Roya Publication and Fiction keeps us human on one line); the foot's back-room line no longer shows under Notes, which has the key beside the signature
    Before: Version 159 · last updated 2026-12-27 07:13 PST — the back room from the main page: "The back room" beside the signature in Notes, and "Find this book in the back room" in every book's panel (hand edit; carry it over if this file is regenerated)
    Before: Version 158 · last updated 2026-12-26 20:53 PST — the back room: a faint key and "There is a room behind the shelves." at the foot of the Library, desktop and phone (hand edit; carry it over if this file is regenerated)
    Before: Version 157 · last updated 2026-12-26 07:46 PST — Notes: "Are we guilty of what we do in our dreams?…" added before the closing line (hand edit; carry it over if this file is regenerated)
@@ -123,7 +124,7 @@ const pad2 = n => String(n).padStart(2,"0");
    the browser's cache, because the address carries no version. List the
    book here with a number one higher each time its library cover is
    replaced. (hand edit; carry it over if this file is regenerated) */
-const COVER_V = { 127: 3 };   /* 127: brightened, then made more vibrant, 2026-12-15 */
+const COVER_V = { 127: 3, 131: 1 };   /* 127: brightened, then made more vibrant, 2026-12-15; 131: a touch more colour and light, 2026-12-28 */
 const cov  = n => basePath() + "library/covers/" + pad2(n) + ".webp" + (COVER_V[n] ? "?v=" + COVER_V[n] : "");
 /* The same flat front at 400 x 600, for wherever covers are drawn small: the
    grid, the rows and the strip under the enlarged view. optimize-art.py makes
