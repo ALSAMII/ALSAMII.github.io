@@ -1,6 +1,7 @@
 /* ════════════════════════════════════════════════════════════════
    songs.js — the recordings catalogue
-   Version 30 · last updated 2026-12-25 05:12 PST — both albums' stories set to one shape: a line about the cover (cover:), then about 55 words — what the title means, then its three parts; Minister of Calm's no longer ends on a song it has dropped
+   Version 31 · last updated 2026-12-28 20:19 PST — 01-16 Body Keeps the Score: book: 131, so its lyric page links "From Roya No. 131 — Morning Came Anyway" and No. 131's card carries the Song pill
+   Before: Version 30 · last updated 2026-12-25 05:12 PST — both albums' stories set to one shape: a line about the cover (cover:), then about 55 words — what the title means, then its three parts; Minister of Calm's no longer ends on a song it has dropped
    Before: Version 29 · last updated 2026-12-24 21:46 PST — Minister of Calm: four songs taken off the album (01-02 Lean Into the Drift, 01-04 Right Where We Are, 01-07 Everybody Here Is Somewhere Else, 01-10 Teach Me How to Stay); 12 songs, 58:38; the rest renumbered 1-12. Their catalogue numbers are not reused.
    Before: Version 28 · last updated 2026-12-24 21:33 PST — Minister of Calm: new song 01-16 Body Keeps the Score (5:15) as track 3, after Hold, Hold, Hold; the rest from track 3 move down one; album 16 songs
    Before: Version 27 · 2026-12-24 15:11 PST — 03-09 غیرِ قَمَر gets its lyric sheet (songs/03-09.json)
@@ -96,6 +97,7 @@ const SONGS = [
     note: "Daena sings this to her baby daughter about the aunt she never met: Roya, who never spoke, never sat, never turned her head, and died two days short of eleven. Daena grew up the glass child beside her, giving a silent sister a voice and a filthy sense of humour, and at the end she stayed away from the hospice so her mother could leave the room and let her go. For ten years every hand in that house had a job: lifting, stretching, holding a head that couldn't hold itself. Then their father waded into the sea and opened the jar, the wind took her in four seconds, and nobody knew what to do with their hands." },
 
   { cat: "01-16", album: 1, track: 3, title: "Body Keeps the Score", dur: 315,
+    book: 131,
     audio: "https://f005.backblazeb2.com/file/roya-audio/songs/01-16.mp3",
     lyric: "songs/01-16.json",
     note: "One slow dawn from first dark to full light. Each colour of the sky is read as a stage of a wound: indigo like a fresh bruise, violet yellowing at the edges as it heals, rose like new skin over a scar, and the orange of an open cut as the sun breaks the ridge, before the calm, uncertain gold. The chorus walks the colours in a chain that loops back to the bruise, the way trauma returns. In the last chorus the loop finally breaks. Some of it heals, and some stays in the body and the body keeps the score." },
