@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- Version 988 · last updated 2026-12-28 19:16 PST — No. 131 Morning Came Anyway joins the catalogue, with its narration (shared stamp ?v=814) -->
+<!-- Version 989 · last updated 2026-12-28 19:41 PST — No. 131: narration held back until it is proof-listened; Listen button and Listening Room entry removed (shared stamp ?v=815) -->
+<!-- Before: Version 988 · last updated 2026-12-28 19:16 PST — No. 131 Morning Came Anyway joins the catalogue, with its narration (shared stamp ?v=814) -->
 <!-- Before: Version 987 · last updated 2026-12-28 10:45 PST — the About brushstroke preloaded, and its image halved (intro-band-v3.webp 197 KB → 96 KB) -->
 <!-- Before: Version 986 · last updated 2026-12-28 10:35 PST — About film card on the new brushstroke, the address in its middle (sky.css?v=38, new assets/intro/intro-band-v3.webp) -->
 <!-- Before: Version 985 · last updated 2026-12-28 10:11 PST — Notes foot: small-caps signature, plum back room pill, more room; desktop Notes fill the screen (sky.css?v=37; Cormorant SC added to the fonts) -->
@@ -223,10 +224,10 @@
      The ?v= numbers further up — the three share images — and
      the handful further down on assets/intro, assets/lrseries and
      assets/overrides are all separate, and lag deliberately. See README.md. -->
-<link rel="stylesheet" href="style.css?v=814">
+<link rel="stylesheet" href="style.css?v=815">
 <!-- The Roya Library. Loaded after style.css: every rule in it is scoped
      to #royaLibrary, so it cannot reach the page around it. -->
-<link rel="stylesheet" href="library/roya-library.css?v=814">
+<link rel="stylesheet" href="library/roya-library.css?v=815">
 <link rel="stylesheet" href="assets/intro/intro.css?v=13">
 <!-- The Listening Room's series filter. Loaded after roya-library.css
      because it leans on that file's own picker rules (.pickbox, .pick-btn,
@@ -1445,9 +1446,9 @@
 
 <!-- the book PDFs live on Backblaze; every PDF link goes through this (first) -->
 <script src="assets/pdfs/pdfs.js?v=5"></script>
-<script src="stories.js?v=814"></script>
-<script src="songs.js?v=814"></script>
-<script src="script.js?v=814"></script>
+<script src="stories.js?v=815"></script>
+<script src="songs.js?v=815"></script>
+<script src="script.js?v=815"></script>
 <!-- Stage 3. This one line is what points the nav item at the Roya Library
      instead of the old All Covers overlay. Remove it and the section goes
      back to being reachable only at ?library=1; the overlay is still in the
@@ -1463,7 +1464,7 @@
      Delete this one line and the site is exactly as it was: the old page
      first, with the Library one click away under ROYA LIBRARY in the nav. -->
 <script>window.ROYA_LIBRARY_HOME = true;</script>
-<script src="library/roya-library.js?v=814"></script>
+<script src="library/roya-library.js?v=815"></script>
 <!-- not deferred: it has to be watching before the first paint, or the
      Library's own header would show for a frame before the bar replaces it -->
 <script src="assets/libbar/libbar.js?v=13"></script>

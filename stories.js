@@ -1802,13 +1802,6 @@ const STORIES = [
     room: "The House in Valle Albasca \u2014 four stone walls and no roof, three hours\u2019 walk above the last village in the Swiss Alps, where one man means to finish the building before he decides anything else",
     key: "The Two Numbers \u2014 the sun\u2019s degrees below the horizon and the day\u2019s pain from zero to ten, set at the head of every page of a journal nobody was meant to read",
     notes: [3, 2, 3],
-    /* Narration (2026-12-28): 5 h 34 min, mp3 48 kbps mono 24 kHz with
-       chapter marks. The author reads the opening (title, synopsis, note and
-       first verses) and the closing verses; the book is read between them.
-       No glossary. Its read-along, read/131.sync.json, is on Backblaze
-       beside read/131.json. */
-    audio: "https://f005.backblazeb2.com/file/roya-audio/131.mp3",
-    runtime: 334,
     synopsis: "Morning came anyway is what a body learns after a bad night: the sun comes up whether you have healed or not. Soren is fifty-seven, an engineer with a ruined back and a daughter who does not answer his calls. He walks up to a roofless stone house in the Swiss Alps and begins to build. This is a story about pain that work can quiet but never cure. He has money enough to reach the roof. He does not say what comes after it."
   }
 ];
