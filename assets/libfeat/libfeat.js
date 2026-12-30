@@ -1,5 +1,6 @@
 /* ══════════════════ THE LIBRARY'S FEATURE ROW (Option D) ══════════════════
-   Version 13 · last updated 2026-12-26 07:08 PST — one quiet line: the label says only "New", the number leads the title ("130 · Slave of the Moon"), the length, series and what it follows sit in one grey line under it
+   Version 14 · last updated 2026-12-30 06:59 PST — with the 18+ pill on, the row features the first book for adult readers, not a book the pill has hidden (assets/libbar v14)
+   Before: Version 13 · last updated 2026-12-26 07:08 PST — one quiet line: the label says only "New", the number leads the title ("130 · Slave of the Moon"), the length, series and what it follows sit in one grey line under it
    Before: Version 12 · last updated 2026-12-24 18:31 PST — the enlarged view steps from cover to cover without a black frame: the next and previous pictures are fetched ahead, and a new picture fades in over the one it replaces (zoomSmooth, at the end)
    Before: Version 11 · 2026-12-20 07:02 PST — the first book a sequel follows says "Book 1 of N" (No. 126)
    Before: Version 10 · 2026-12-20 06:59 PST — a sequel's small line ends "Follows No. NN" (follows: in stories.js)
@@ -12,7 +13,7 @@
    Before: Version 3 · 2026-12-17 07:59 PST — Read the story carries a text arrow, as Start the series does
    Before: Version 2 · 2026-12-17 07:13 PST — the enlarged view's cover column ripples under the pointer (stripRipple, at the end)
    Before: Version 1 · 2026-12-17 07:09 PST — the feature row
-   Served as assets/libfeat/libfeat.js?v=13 — keep the two numbers equal.
+   Served as assets/libfeat/libfeat.js?v=14 — keep the two numbers equal.
 
    In the cards view the first book of the list stands on its own above the
    wall: its cover, a small line (New · No. · reading time · series), the
@@ -69,8 +70,14 @@
     [".mob-grid:not(.is-rows)", ".mcard", "sheet", ".mcard-ti", ".mcard-hook", ".mcard-meta"]
   ];
 
+  /* Version 14: the first book the Library is showing — with the 18+ pill on
+     (assets/libbar), the cards it hides carry .lb-no18 and are passed over */
+  function firstCard(w, grid) {
+    return grid.querySelector(w[1] + (ROOT.classList.contains("lb-18only") ? ":not(.lb-no18)" : ""));
+  }
+
   function build(w, grid) {
-    var card = grid.querySelector(w[1]);
+    var card = firstCard(w, grid);
     if (!card) return null;
     var n = +card.dataset[w[2]];
     var img = card.querySelector("img");
@@ -140,7 +147,7 @@
       if (!grid) return;
       var prev = grid.previousElementSibling;
       var have = prev && prev.classList.contains("rl-feat") ? prev : null;
-      var first = grid.querySelector(w[1]);
+      var first = firstCard(w, grid);   /* v14: skips books the 18+ pill hides */
       if (!first) return;
       var n = first.dataset[w[2]];
       if (have && have.dataset.n === n && have.dataset.f === (filtered() ? "1" : "0") && first.classList.contains("rl-featured")) { keep.push(have); return; }
@@ -160,6 +167,13 @@
     try { apply(); } finally { busy = false; }
   });
   mo.observe(ROOT, { childList: true, subtree: true });
+  /* Version 14: the 18+ pill only changes a class on the Library (no redraw),
+     so the row is looked at again when the Library's own classes change */
+  new MutationObserver(function () {
+    if (busy) return;
+    busy = true;
+    try { apply(); } finally { busy = false; }
+  }).observe(ROOT, { attributes: true, attributeFilter: ["class"] });
   apply();
 }());
 
