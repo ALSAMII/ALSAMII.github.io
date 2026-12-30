@@ -1,9 +1,10 @@
 /* ══════════════════ THE LIBRARY'S CONTROL BAR ══════════════════
-   Version 14 · last updated 2026-12-30 06:28 PST — an 18+ pill after the sort pills, desktop and phone: on, the Library shows only the books for adult readers (ChewZ, 2026-12-30)
+   Version 15 · last updated 2026-12-30 07:05 PST — phone: the 18+ pill is given exactly Newest's width, measured (the fonts decide it)
+   Before: Version 14 · last updated 2026-12-30 06:28 PST — an 18+ pill after the sort pills, desktop and phone: on, the Library shows only the books for adult readers (ChewZ, 2026-12-30)
    Before: Version 13 · last updated 2026-12-25 12:35 PST — desktop: the series rail is gone, so the Series menu (deskSeries) is back in the Library's own bar, as on the phone
    Before: Version 12 · last updated 2026-12-23 21:41 PST — typing in the search is smooth: the Library redraws
    once you pause (about a quarter second), not on every letter; a search that finds nothing says so
-   Served as assets/libbar/libbar.js?v=14 — keep the two numbers equal.
+   Served as assets/libbar/libbar.js?v=15 — keep the two numbers equal.
    Before: Version 11 · 2026-12-23 21:37 PST — desktop: the search moves up onto the Sort line,
    stretched to fill the space between the sort pills and grid/list
    Before: Version 10 · 2026-12-23 21:31 PST — phone: one line — Series, Newest, Shortest, a round
@@ -135,6 +136,20 @@
     wrap.appendChild(b);
     return wrap;
   }
+
+  /* Version 15: on the phone the 18+ pill is exactly as wide as Newest. The
+     width is measured rather than written down, because it depends on the
+     font the phone ends up with; measured again once the fonts arrive. */
+  function matchAdultWidth() {
+    var a = ROOT.querySelector(".lb-one .lb-18");
+    var nw = ROOT.querySelector('.lb-one .lr-sort[data-sortpick="newest"]');
+    if (!a || !nw) { if (a) a.style.minWidth = ""; return; }
+    a.style.minWidth = "";
+    var w = nw.getBoundingClientRect().width;
+    if (w) a.style.minWidth = w.toFixed(2) + "px";
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(matchAdultWidth);
+  window.addEventListener("resize", matchAdultWidth);
 
   /* desktop: the rail's series rows are the list, read back off the page */
   function deskSeries() {
@@ -366,6 +381,7 @@
     }
     ROOT.classList.add("lb-on");
     measure();
+    matchAdultWidth();
 
     if (hadFocus) {
       search.focus({ preventScroll: true });
