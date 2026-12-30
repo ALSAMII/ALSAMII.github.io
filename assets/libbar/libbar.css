@@ -1,9 +1,10 @@
 /* ══════════════════ THE LIBRARY'S CONTROL BAR ══════════════════
-   Version 15 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black
+   Version 16 · last updated 2026-12-30 06:43 PST — the 18+ pill: a sort pill's size and height, in gentle wine colours (option A), and the filter itself (cards without the 18+ seal hidden)
+   Before: Version 15 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black
    Before: Version 14 · last updated 2026-12-23 21:41 PST — phone: the search no longer zooms the page when
    tapped (19px type: the page is drawn at 0.85, and an iPhone zooms on anything under 16px on screen);
    a search that finds nothing says so (lb-empty)
-   Served as assets/libbar/libbar.css?v=15 — keep the two numbers equal.
+   Served as assets/libbar/libbar.css?v=16 — keep the two numbers equal.
    Before: Version 13 · 2026-12-23 21:37 PST — desktop: the search on the Sort line, filling the
    space up to grid/list (libbar.js v11)
    Before: Version 12 · 2026-12-23 21:31 PST — phone: one line (libbar.js v10) — Series, Newest,
@@ -323,3 +324,18 @@
   margin-top: 1.1rem; padding: .62rem 1.3rem .55rem; border: 1px solid var(--h3,#b99555); border-radius: 99px;
   background: none; color: #e2c27e; cursor: pointer;
   font: 500 .66rem/1 Jost, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+
+/* ── Version 16: the 18+ pill ──
+   It IS a sort pill (.lr-sort), so its height, padding and type size come
+   from the same rules as Newest and Shortest and cannot drift from them.
+   Only its colour differs, kept gentle (ChewZ's option A, "soft wine"):
+   off, the number in a muted rose inside the usual grey outline; on, a
+   faint maroon wash and a muted rose outline. On, every card without the
+   18+ seal is hidden, on the desktop grid and list and on the phone. */
+#royaLibrary .lb-adult { margin-left: .1rem; }
+/* !important only because sky.css colours every sort pill that way */
+html #royaLibrary#royaLibrary#royaLibrary .lb-bar .lr-sort.lb-18 { color: #b98f94 !important; font-variant-numeric: lining-nums; }
+html #royaLibrary#royaLibrary#royaLibrary .lb-bar .lr-sort.lb-18.is-on { color: #ecd3d5 !important; background: rgba(110,31,42,.28) !important; border-color: rgba(176,92,102,.45) !important; }
+html #royaLibrary#royaLibrary#royaLibrary .lb-bar .lr-sort.lb-18:hover { border-color: rgba(176,92,102,.45) !important; }
+#royaLibrary.lb-18only .main .grid > .bcard.lb-no18,
+#royaLibrary.lb-18only .mob-grid > .mcard.lb-no18 { display: none !important; }

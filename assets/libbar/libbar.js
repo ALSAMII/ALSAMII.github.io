@@ -1,8 +1,9 @@
 /* ══════════════════ THE LIBRARY'S CONTROL BAR ══════════════════
-   Version 13 · last updated 2026-12-25 12:35 PST — desktop: the series rail is gone, so the Series menu (deskSeries) is back in the Library's own bar, as on the phone
+   Version 14 · last updated 2026-12-30 06:28 PST — an 18+ pill after the sort pills, desktop and phone: on, the Library shows only the books for adult readers (ChewZ, 2026-12-30)
+   Before: Version 13 · last updated 2026-12-25 12:35 PST — desktop: the series rail is gone, so the Series menu (deskSeries) is back in the Library's own bar, as on the phone
    Before: Version 12 · last updated 2026-12-23 21:41 PST — typing in the search is smooth: the Library redraws
    once you pause (about a quarter second), not on every letter; a search that finds nothing says so
-   Served as assets/libbar/libbar.js?v=13 — keep the two numbers equal.
+   Served as assets/libbar/libbar.js?v=14 — keep the two numbers equal.
    Before: Version 11 · 2026-12-23 21:37 PST — desktop: the search moves up onto the Sort line,
    stretched to fill the space between the sort pills and grid/list
    Before: Version 10 · 2026-12-23 21:31 PST — phone: one line — Series, Newest, Shortest, a round
@@ -64,6 +65,24 @@
   if (!ROOT) return;
 
   var deskOpen = false;        /* the desktop series menu (the phone uses the library's own) */
+
+  /* Version 14: the 18+ filter. The Library itself knows nothing of it: a
+     book for adult readers carries the 18+ seal (.bm-18) on its card, so
+     the pill sets one class on the Library and libbar.css hides every card
+     without the seal. Remembered for the visit (sessionStorage), so it
+     survives the Library's redraws and a reload, and is off on a new visit. */
+  var adultOnly = false;
+  try { adultOnly = sessionStorage.getItem("roya-18only") === "1"; } catch (e) {}
+  ROOT.classList.toggle("lb-18only", adultOnly);
+  /* which books are for adult readers comes from stories.js (adult: true),
+     not from the seal on the card: the seal is added by bookmeta.js after
+     the Library draws, so it is not there yet when the bar is rebuilt */
+  var ADULT = {};
+  (typeof STORIES !== "undefined" ? STORIES : []).forEach(function (b) { if (b.adult) ADULT[b.num] = 1; });
+  function isAdultCard(c) {
+    var n = c.getAttribute("data-rec") || c.getAttribute("data-sheet");
+    return !!ADULT[n];
+  }
   var busy = false;
 
   /* the opening line: the library's own ("All {n} stories, in one place.")
@@ -100,6 +119,20 @@
       b.setAttribute("aria-pressed", String(s[0] === on));
       wrap.appendChild(b);
     });
+    return wrap;
+  }
+
+  /* Version 14: the 18+ pill — a sort pill in size and shape (same class),
+     in a group of its own after Sort, because it filters rather than sorts */
+  function adultPill() {
+    var wrap = el("span", "lr-sorts lb-sorts lb-adult");
+    var b = el("button", "lr-sort lb-18" + (adultOnly ? " is-on" : ""), "18+");
+    b.type = "button";
+    b.setAttribute("data-lb18", "1");
+    b.setAttribute("aria-pressed", String(adultOnly));
+    b.setAttribute("aria-label", "Show only books for adult readers");
+    b.title = "Only books for adult readers";
+    wrap.appendChild(b);
     return wrap;
   }
 
@@ -220,7 +253,9 @@
     if (btn) {
       btn.classList.add("lbf-btn");
       var label = btn.querySelector("span");
-      if (label && (label.textContent === "All" || !label.textContent)) label.textContent = "All series";
+      /* Version 14: "All" (as on a desktop), not "All series": the 18+ pill
+         takes the room the longer word had on the phone's one line */
+      if (label && (label.textContent === "All" || !label.textContent)) label.textContent = "All";
       if (label && label.textContent === "Standalone") label.textContent = "Stand alone";
       if (!btn.querySelector(".lbf-fan")) {
         var shown = label ? label.textContent.trim() : "All series";
@@ -236,6 +271,11 @@
     var phone = !!ROOT.querySelector(".mob-ctrl");
     var desk = !!ROOT.querySelector(".main-bar");
     if (!lede || (!phone && !desk)) { ROOT.classList.remove("lb-on"); return; }
+    /* Version 14: mark the cards without the 18+ seal, for the 18+ pill
+       (a class rather than :has(), which older iPhones do not understand) */
+    [].forEach.call(ROOT.querySelectorAll(".main .grid > .bcard, .mob-grid > .mcard"), function (c) {
+      c.classList.toggle("lb-no18", !isAdultCard(c));
+    });
     if (lede.textContent !== LEDE) lede.textContent = LEDE;
     /* the film card (assets/intro) sits between the line and the bar */
     var after = lede.nextElementSibling && lede.nextElementSibling.classList.contains("rvi-sec") ? lede.nextElementSibling : lede;
@@ -245,7 +285,8 @@
     var hadFocus = search && document.activeElement === search;
     var s0 = hadFocus ? search.selectionStart : 0, s1 = hadFocus ? search.selectionEnd : 0;
 
-    var n = ROOT.querySelectorAll(phone ? ".mob-grid > .mcard" : ".main .grid > .bcard").length;
+    var cards = [].slice.call(ROOT.querySelectorAll(phone ? ".mob-grid > .mcard" : ".main .grid > .bcard"));
+    var n = adultOnly ? cards.filter(isAdultCard).length : cards.length;
 
     var bar = el("div", "lb-bar");
     /* Version 8: the count is no longer in the bar. It heads the Library,
@@ -285,6 +326,7 @@
     /* sky v1: the rail is gone on a desktop, so the Series menu comes back */
     if (!phone && ROOT.querySelector(".side [data-filter]")) ctrls.appendChild(deskSeries());
     ctrls.appendChild(sortPills(phone));
+    ctrls.appendChild(adultPill());
 
     if (!phone && sbox) ctrls.appendChild(sbox);
     if (phone && sbox) {
@@ -330,6 +372,31 @@
       try { search.setSelectionRange(s0, s1); } catch (e) {}
     }
   }
+
+  /* Version 14: the 18+ pill. The cards are only hidden, so nothing has to
+     be redrawn: the class goes on the Library, and the pill and the count
+     above it are changed where they stand. */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-lb18]");
+    if (!b || !ROOT.contains(b)) return;
+    adultOnly = !adultOnly;
+    try { sessionStorage.setItem("roya-18only", adultOnly ? "1" : "0"); } catch (x) {}
+    ROOT.classList.toggle("lb-18only", adultOnly);
+    /* updated in place: the bar holds the Library's own search, series
+       picker and grid/list buttons, so it is never thrown away here */
+    b.classList.toggle("is-on", adultOnly);
+    b.setAttribute("aria-pressed", String(adultOnly));
+    var phone = !!ROOT.querySelector(".mob-ctrl");
+    var cards = [].slice.call(ROOT.querySelectorAll(phone ? ".mob-grid > .mcard" : ".main .grid > .bcard"));
+    var n = adultOnly ? cards.filter(isAdultCard).length : cards.length;
+    var t = ROOT.querySelector(".lb-title");
+    if (t) {
+      var nn = t.querySelector(".lb-n"), w = t.querySelector(".lb-w");
+      if (nn) nn.textContent = String(n);
+      if (w) w.textContent = n === 1 ? "story" : "stories";
+      t.setAttribute("aria-label", n + (n === 1 ? " story" : " stories"));
+    }
+  });
 
   /* where the frozen band above the bar ends */
   /* The phone header is not a fixed height: once the page scrolls, its logo
