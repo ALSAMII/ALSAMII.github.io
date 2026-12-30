@@ -1,10 +1,11 @@
 /* ══════════════ OVERRIDES FOR THE GENERATED LIBRARY STYLESHEET ══════════════
-   Version 23 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black; the Listen box: Listen here set exactly like Download beneath it, with only a faint tint of the hour
+   Version 24 · last updated 2026-12-30 05:47 PST — the list view's actions in the quiet line (ChewZ's option A): Read story as spaced ivory capitals over a gold hairline with a gold arrow; Listen, PDF and Share as small grey words that turn gold; the phone list matched
+   Before: Version 23 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black; the Listen box: Listen here set exactly like Download beneath it, with only a faint tint of the hour
    Before: Version 22 · last updated 2026-12-25 05:12 PST — Songs: each album's story opens with an italic line about its cover;
    Persian album and song titles set in Gulzar (nastaliq), with the song's sound and meaning under it;
    phone: the Songs page shows everything down to Play album without scrolling; the player bar's Lyrics
    pill no longer runs over the song's title
-   Served as assets/overrides/library-overrides.css?v=23 — keep the two equal.
+   Served as assets/overrides/library-overrides.css?v=24 — keep the two equal.
    Before: Version 21 · 2026-12-24 18:15 PST — phone: Newest and Shortest as tall as the Series
    button (Library and Listen); Author's Notes set a little closer so it fits one screen; the page
    behind the Library can no longer be scrolled (no stray scroll bar on the Listen page)
@@ -695,3 +696,43 @@ html #royaLibrary#royaLibrary .rec-dock-ttl.fa,html #royaLibrary#royaLibrary .rp
   html body #recDock .rec-dock-lyr{flex:0 0 auto;width:auto;min-width:max-content;padding:.3rem .65rem .3rem .55rem}
   html body #recDock .rec-dock-ttl{min-width:0}
 }
+
+/* ══════════════ v24 · THE LIST VIEW'S ACTIONS: THE QUIET LINE ══════════════
+   ChewZ's option A (2026-12-30). The filled Read story box and the boxed
+   Listen / PDF / Share row are gone: Read story is a line of spaced ivory
+   capitals over a gold hairline with a gold arrow, and the rest are small
+   grey words with their icons underneath, turning gold on hover. Three ids
+   so these win over the list rules above without !important; the colours
+   keep !important only because sky.css sets the read control's colour that
+   way. The phone list (.mob-grid.is-rows) has no PDF or Share — they live on
+   the book's own page — so there it is Read story with its hairline and, for
+   a book with a recording, Listen at the right end of the same line. */
+html #royaLibrary#royaLibrary#royaLibrary .grid.is-list .bcard{grid-template-columns:5.9rem minmax(0,1fr) 15rem}
+html #royaLibrary#royaLibrary#royaLibrary .grid.is-list .bcard-acts{display:flex;flex-flow:row wrap;justify-content:flex-end;align-items:center;align-self:center;gap:.75rem 1rem;border:0;background:none;padding:0;margin:0}
+html #royaLibrary#royaLibrary#royaLibrary .grid.is-list :is(.bcard-reads,.bcard-side){display:contents}
+html #royaLibrary#royaLibrary#royaLibrary .grid.is-list :is(.bcard-read,.bcard-act){flex:0 0 auto;min-width:0;width:auto;height:auto;position:static;display:inline-flex;align-items:center;justify-content:center;gap:.45em;white-space:nowrap;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-family:var(--cond),sans-serif;font-weight:500;line-height:1;text-transform:uppercase;cursor:pointer;text-decoration:none}
+html #royaLibrary#royaLibrary#royaLibrary .grid.is-list :is(.bcard-read,.bcard-act)::before,html #royaLibrary#royaLibrary#royaLibrary .grid.is-list :is(.bcard-read,.bcard-act)::after{content:none}
+html #royaLibrary#royaLibrary#royaLibrary .grid.is-list :is(.bcard-read,.bcard-act) svg{width:.85rem;height:.85rem;fill:none;stroke:currentColor;stroke-width:1.5}
+html #royaLibrary#royaLibrary#royaLibrary .grid.is-list .bcard-read[data-read]{order:0}
+html #royaLibrary#royaLibrary#royaLibrary .grid.is-list .bcard-read.is-listen{order:1}
+html #royaLibrary#royaLibrary#royaLibrary .grid.is-list .bcard-act{order:2}
+html #royaLibrary#royaLibrary#royaLibrary .grid.is-list :is(.bcard-read,.bcard-act) *{color:inherit!important}
+
+html #royaLibrary#royaLibrary#royaLibrary .grid.is-list .bcard-read[data-read]{flex-basis:100%;justify-content:flex-end;font-size:.84rem;letter-spacing:.26em;color:#E6E0D4!important;padding:0 0 .45rem;border-bottom:1px solid rgba(199,148,61,.5)}
+html #royaLibrary#royaLibrary#royaLibrary .grid.is-list .bcard-read[data-read]::after{content:"\2192";letter-spacing:0;color:#C7943D;margin-left:.7em;font-size:.95rem}
+html #royaLibrary#royaLibrary#royaLibrary .grid.is-list .bcard-read[data-read] svg{display:none}
+html #royaLibrary#royaLibrary#royaLibrary .grid.is-list :is(.bcard-read.is-listen,.bcard-act){font-size:.7rem;letter-spacing:.2em;color:#8F8A80!important}
+html #royaLibrary#royaLibrary#royaLibrary .grid.is-list :is(.bcard-read.is-listen,.bcard-act):hover{color:#E3C88E!important}
+
+html #royaLibrary#royaLibrary#royaLibrary .grid.is-list :is(.bcard-read.is-listen,.bcard-act) svg{width:.95rem;height:.95rem}
+/* phone */
+html #royaLibrary#royaLibrary#royaLibrary .mob-grid.is-rows .mcard-reads{display:flex;align-items:center;justify-content:space-between;margin-top:.2rem;gap:1rem;flex-wrap:nowrap}
+html #royaLibrary#royaLibrary#royaLibrary .mob-grid.is-rows .mcard-read{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-family:var(--cond),sans-serif;font-weight:500;text-transform:uppercase;line-height:1;display:inline-flex;align-items:center;gap:.45em;min-width:0;width:auto;flex:0 0 auto}
+html #royaLibrary#royaLibrary#royaLibrary .mob-grid.is-rows .mcard-read[data-read]{align-self:flex-start;font-size:.8rem;letter-spacing:.24em;color:#E6E0D4!important;padding-bottom:.45rem;border-bottom:1px solid rgba(199,148,61,.5)}
+html #royaLibrary#royaLibrary#royaLibrary .mob-grid.is-rows .mcard-read[data-read] *{color:inherit!important}
+html #royaLibrary#royaLibrary#royaLibrary .mob-grid.is-rows .mcard-read[data-read] svg{display:none}
+html #royaLibrary#royaLibrary#royaLibrary .mob-grid.is-rows .mcard-read[data-read]::after{content:"\2192";letter-spacing:0;color:#C7943D;margin-left:.7em;font-size:1rem}
+html #royaLibrary#royaLibrary#royaLibrary .mob-grid.is-rows .mcard-read.is-listen{font-size:.7rem;padding-bottom:.45rem;letter-spacing:.2em;color:#8F8A80!important}
+html #royaLibrary#royaLibrary#royaLibrary .mob-grid.is-rows .mcard-read.is-listen *{color:inherit!important}
+html #royaLibrary#royaLibrary#royaLibrary .mob-grid.is-rows .mcard-read.is-listen svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.5}
+html #royaLibrary#royaLibrary#royaLibrary .mob-grid.is-rows .mcard-read.is-listen::before,html #royaLibrary#royaLibrary#royaLibrary .mob-grid.is-rows .mcard-read.is-listen::after{content:none}
