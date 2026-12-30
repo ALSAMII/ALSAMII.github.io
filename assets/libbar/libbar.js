@@ -1,10 +1,11 @@
 /* ══════════════════ THE LIBRARY'S CONTROL BAR ══════════════════
-   Version 15 · last updated 2026-12-30 07:05 PST — phone: the 18+ pill is given exactly Newest's width, measured (the fonts decide it)
+   Version 16 · last updated 2026-12-30 07:14 PST — the 18+ pill's number in its own span, so it can be set a little larger without making the pill taller
+   Before: Version 15 · last updated 2026-12-30 07:05 PST — phone: the 18+ pill is given exactly Newest's width, measured (the fonts decide it)
    Before: Version 14 · last updated 2026-12-30 06:28 PST — an 18+ pill after the sort pills, desktop and phone: on, the Library shows only the books for adult readers (ChewZ, 2026-12-30)
    Before: Version 13 · last updated 2026-12-25 12:35 PST — desktop: the series rail is gone, so the Series menu (deskSeries) is back in the Library's own bar, as on the phone
    Before: Version 12 · last updated 2026-12-23 21:41 PST — typing in the search is smooth: the Library redraws
    once you pause (about a quarter second), not on every letter; a search that finds nothing says so
-   Served as assets/libbar/libbar.js?v=15 — keep the two numbers equal.
+   Served as assets/libbar/libbar.js?v=16 — keep the two numbers equal.
    Before: Version 11 · 2026-12-23 21:37 PST — desktop: the search moves up onto the Sort line,
    stretched to fill the space between the sort pills and grid/list
    Before: Version 10 · 2026-12-23 21:31 PST — phone: one line — Series, Newest, Shortest, a round
@@ -127,7 +128,10 @@
      in a group of its own after Sort, because it filters rather than sorts */
   function adultPill() {
     var wrap = el("span", "lr-sorts lb-sorts lb-adult");
-    var b = el("button", "lr-sort lb-18" + (adultOnly ? " is-on" : ""), "18+");
+    var b = el("button", "lr-sort lb-18" + (adultOnly ? " is-on" : ""));
+    /* v16: the number in a span of its own; libbar.css sets it a step
+       larger than the pill's type, since "18+" reads smaller than a word */
+    b.appendChild(el("span", "lb-18t", "18+"));
     b.type = "button";
     b.setAttribute("data-lb18", "1");
     b.setAttribute("aria-pressed", String(adultOnly));
@@ -149,6 +153,8 @@
     if (w) a.style.minWidth = w.toFixed(2) + "px";
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(matchAdultWidth);
+  /* v16: and whenever a font finishes loading later (a slow connection) */
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", matchAdultWidth);
   window.addEventListener("resize", matchAdultWidth);
 
   /* desktop: the rail's series rows are the list, read back off the page */

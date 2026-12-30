@@ -1,11 +1,12 @@
 /* ══════════════════ THE LIBRARY'S CONTROL BAR ══════════════════
-   Version 17 · last updated 2026-12-30 07:05 PST — phone: the 18+ pill as wide as Newest, its number centred; the line a little tighter so Series keeps its word
+   Version 18 · last updated 2026-12-30 07:14 PST — the 18+ pill's number a step larger, to read the same size as Newest and Shortest; the pill keeps its height
+   Before: Version 17 · last updated 2026-12-30 07:05 PST — phone: the 18+ pill as wide as Newest, its number centred; the line a little tighter so Series keeps its word
    Before: Version 16 · last updated 2026-12-30 06:43 PST — the 18+ pill: a sort pill's size and height, in gentle wine colours (option A), and the filter itself (cards without the 18+ seal hidden)
    Before: Version 15 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black
    Before: Version 14 · last updated 2026-12-23 21:41 PST — phone: the search no longer zooms the page when
    tapped (19px type: the page is drawn at 0.85, and an iPhone zooms on anything under 16px on screen);
    a search that finds nothing says so (lb-empty)
-   Served as assets/libbar/libbar.css?v=17 — keep the two numbers equal.
+   Served as assets/libbar/libbar.css?v=18 — keep the two numbers equal.
    Before: Version 13 · 2026-12-23 21:37 PST — desktop: the search on the Sort line, filling the
    space up to grid/list (libbar.js v11)
    Before: Version 12 · 2026-12-23 21:31 PST — phone: one line (libbar.js v10) — Series, Newest,
@@ -368,3 +369,10 @@ html #royaLibrary#royaLibrary#royaLibrary .lb-bar .lr-sort.lb-18:hover { border-
   html #royaLibrary#royaLibrary .lb-one .lbf-btn .lbf-fan { width: 1.45rem; }
   html #royaLibrary#royaLibrary .lb-one .lbf-btn .lbf-fan img:nth-child(3) { display: none; }
 }
+
+/* ── Version 18: the 18+ number a step larger ──
+   Set at the pills' size, "18+" (figures and a plus) looked smaller than
+   NEWEST and SHORTEST (all capitals), so the number alone is a step up.
+   line-height 0 keeps the larger type from making the pill taller; the
+   pill's own line still sets its height, the same as its neighbours'. */
+html #royaLibrary#royaLibrary .lb-bar .lb-18 .lb-18t { font-size: 1.16em; line-height: 0; }
