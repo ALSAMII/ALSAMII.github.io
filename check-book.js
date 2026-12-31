@@ -1,4 +1,5 @@
-// Version 6 · last updated 2026-12-27 13:13 PST — the back room: every book must be in back-room/vault.json, complete and matching stories.js
+// Version 7 · last updated 2026-12-31 07:22 PST — the standing 3D thumb (covers/thumb/NN.webp) is required, not a warning: the Listening Room's cover row shows it with no fallback
+// Before: Version 6 · last updated 2026-12-27 13:13 PST — the back room: every book must be in back-room/vault.json, complete and matching stories.js
 // Before: Version 5 · last updated 2026-12-11 10:40 PST — adult books (adult: true): the reader text and read-along are checked on Backblaze, and must NOT be in the repo
 // Before: Version 4 · 2026-11-17 06:50 PST
 /*
@@ -159,12 +160,13 @@ function checkBook(s) {
      the .webp and has NO fallback — a missing .webp is a broken image on
      the page, not a graceful degrade. So having one without the other is
      always a mistake. */
-  /* No script makes the thumbnail, and nothing breaks without it — the
-     shelf falls back to covers/NN.jpg — so it was forgotten for Nos. 120
-     and 121 until a phone showed the 404s. */
-  warn (exists(`covers/thumb/${p}.webp`),
-        `covers/thumb/${p}.webp — 360x540, made by hand from covers/${p}.jpg; ` +
-        `the shelf rows ask for it first (without it: a 404, then the 800px cover)`);
+  /* No script makes the thumbnail, so it was forgotten for Nos. 120 and 121
+     until a phone showed the 404s. The shelf falls back to covers/NN.jpg,
+     but since 2026-12-31 the Listening Room's row of small covers shows the
+     thumb with NO fallback (lrstage.js v9), so it is required. */
+  check(exists(`covers/thumb/${p}.webp`),
+        `covers/thumb/${p}.webp — 360x540, the standing 3D front, made by hand from covers/${p}.jpg; ` +
+        `the shelf rows ask for it first, and the Listening Room's cover row shows it with no fallback`);
   const pj = exists(`covers/pairs/${p}.jpg`), pw = exists(`covers/pairs/${p}.webp`);
   if (pj || pw) {
     check(pj, `covers/pairs/${p}.jpg — the shelf asks for this one`);

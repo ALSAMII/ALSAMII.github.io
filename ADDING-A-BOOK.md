@@ -1,4 +1,5 @@
-<!-- Version 10 · last updated 2026-12-27 13:13 PST — the back room is part of publishing: the Bible step moves before the check (now step 6b), vault.json goes up with the book, and check-book.js fails a book the back room does not carry.
+<!-- Version 11 · last updated 2026-12-31 07:22 PST — covers/thumb/NN.webp (the standing 3D front) is required: the Listening Room's row of small covers shows it, and check-book.js now fails without it.
+     Version 10 · last updated 2026-12-27 13:13 PST — the back room is part of publishing: the Bible step moves before the check (now step 6b), vault.json goes up with the book, and check-book.js fails a book the back room does not carry.
      Version 9 · 2026-12-26 20:33 PST — step 9: add the book to the Roya Bible (BIBLE.md).
      Version 8 · 2026-12-24 18:40 PST — counts at 130 books; adult books are Nos. 125–130 (Hungry Ghosts retired as a series); a song written from a book gives it a Song pill with no step here.
      Version 7 · 2026-12-23 04:57 PST — step 6: index.html no longer preloads two pictures, so three ?v= numbers sit near the top, not five.
@@ -33,7 +34,8 @@ filter, the dials, the newsletter — see [CUSTOMISING.md](CUSTOMISING.md).
 
 1. Put `NN.pdf` in your working `pdfs/` folder (the build scripts read it there)
    and upload it to Backblaze as `roya-audio/pdfs/NN.pdf`. Make the cover
-   files: `covers/NN.jpg` and `covers/thumb/NN.webp` (the standing render),
+   files: `covers/NN.jpg` and `covers/thumb/NN.webp` (the standing render;
+   the thumb is also the Listening Room's small cover, so it is required),
    `library/covers/NN.webp` (the flat front), and `covers/pairs/NN.jpg` +
    `.webp` (the pair render)
 2. Add the book's block to `stories.js`
@@ -124,7 +126,9 @@ them on its own — nothing points at them by name.
 pdfs/41.pdf              the novella itself — kept in your working copy for the
                          build scripts, published on Backblaze (roya-audio/pdfs/41.pdf)
 covers/41.jpg            800×1200, the STANDING 3D render on the shelf
-covers/thumb/41.webp     360×540, the same standing render, made by hand
+covers/thumb/41.webp     360×540, the same standing 3D front, made by hand — REQUIRED:
+                         the shelf rows and the Listening Room's row of small covers
+                         show it (the Listening Room has no fallback)
 library/covers/41.webp   560×840, the FLAT front (page 1 of the PDF)
 covers/pairs/41.jpg      1536×1024, the front-and-back pair render
 covers/pairs/41.webp     its twin, made by hand
