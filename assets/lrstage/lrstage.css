@@ -1,5 +1,6 @@
 /* ══════════════════ THE LISTENING ROOM: STAGE AND STRIP ══════════════════
-   Version 15 · last updated 2026-12-29 09:12 PST — the stage picture and the strip's covers fade all the way to black at every edge, so no brown rectangle of shelf shows against the page (ChewZ's option A)
+   Version 16 · last updated 2026-12-31 07:18 PST — the strip's covers are the standing 3D front, whole and centred, with the same full fade at every edge; desktop and phone
+   Before: Version 15 · last updated 2026-12-29 09:12 PST — the stage picture and the strip's covers fade all the way to black at every edge, so no brown rectangle of shelf shows against the page (ChewZ's option A)
    Before: Version 14 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black
    Before: Version 13 · last updated 2026-12-24 18:55 PST — the Listen pill becomes a tile (ChewZ's option D): the headphones on top,
    LISTEN, then the running time, on a faint gold ground; desktop and phone
@@ -13,7 +14,7 @@
    the caption under them holds
    Before: Version 7 · 2026-11-26 07:30 PST — the Recordings bar locks under the
    header instead of sliding over it; Share is a gold word beside the title
-   Served as assets/lrstage/lrstage.css?v=15. Goes with lrstage.js; see that
+   Served as assets/lrstage/lrstage.css?v=16. Goes with lrstage.js; see that
    file for what this is. Every selector is scoped to #royaLibrary and named
    .lst-something, except where it sets the library's own row parts
    (.lr-syn, .lr-acts, .lr-read) inside the stage — and only inside it.
@@ -300,4 +301,25 @@ html #royaLibrary#royaLibrary .lst-info .lr-lsn{align-items:stretch}
   html #royaLibrary#royaLibrary .lst-info .lr-listen.has-run{display:flex;width:6rem;font-size:.7rem;padding:.55rem 0;row-gap:.2rem}
   html #royaLibrary#royaLibrary .lst-info .lr-listen.has-run > .lr-pill-run{grid-column:auto;justify-self:auto}
   html #royaLibrary#royaLibrary .lst .lst-top{grid-template-columns:minmax(0,1fr) 6.4rem}
+}
+
+/* ── Version 16: the strip shows the standing 3D front ──
+   The strip's small upright covers were cut from the front-and-back pair
+   (library-overrides.css crops it to 2:3 at 30%), which sliced each book
+   down the middle. They are now the standing front alone (lrstage.js v9),
+   whole and centred, at the same size as before, and faded out at every
+   edge like the stage above so the shelf behind each book melts into the
+   black. Two ids, to sit over library-overrides.css's crop. */
+#royaLibrary#royaLibrary .lst-th img {
+  aspect-ratio: 2 / 3; object-fit: cover; object-position: 50% 50%; border-radius: 0;
+  -webkit-mask-image:
+    radial-gradient(ellipse 72% 70% at 50% 50%, #000 58%, transparent 100%),
+    linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
+    linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-composite: source-in, source-in;
+          mask-image:
+    radial-gradient(ellipse 72% 70% at 50% 50%, #000 58%, transparent 100%),
+    linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
+    linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+          mask-composite: intersect;
 }

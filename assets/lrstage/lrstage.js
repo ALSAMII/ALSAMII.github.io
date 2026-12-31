@@ -1,5 +1,6 @@
 /* ══════════════════ THE LISTENING ROOM: STAGE AND STRIP ══════════════════
-   Version 8 · last updated 2026-12-24 18:31 PST — no black stage between two books on a phone: the pictures either side of the one on show are fetched ahead, and a picture still arriving fades in
+   Version 9 · last updated 2026-12-31 07:18 PST — the strip under the stage shows each book's standing 3D front (covers/thumb/NN.webp), not a slice of the front-and-back pair
+   Before: Version 8 · last updated 2026-12-24 18:31 PST — no black stage between two books on a phone: the pictures either side of the one on show are fetched ahead, and a picture still arriving fades in
    Before: Version 7 · 2026-12-24 18:25 PST — the Listen pill outlined in gold, the time after a dot (ChewZ's option D)
    Before: Version 6 · 2026-12-24 18:21 PST — the running time moves inside the Listen pill
    (LISTEN · 13H 49M), so it reads as Listen's and nothing stands between Listen and Song
@@ -7,7 +8,7 @@
    18+ seal or the Persian/Japanese line bookmeta adds (No. 127 showed "18+入れ墨" twice)
    Before: Version 4 · 2026-11-26 07:30 PST — Share is a word beside the title,
    no longer an icon on the cover; the header's foot measured for the bar
-   Served as assets/lrstage/lrstage.js?v=8 — keep the two numbers equal.
+   Served as assets/lrstage/lrstage.js?v=9 — keep the two numbers equal.
 
    The Listening Room used to be a column of rows: a standing 3D cover on the
    left, the words on the right, one book under another. This turns it into
@@ -58,6 +59,9 @@
   })();
   function pad(n) { return n < 10 ? "0" + n : String(n); }
   function pairSrc(n) { return "covers/pairs/" + pad(n) + ".webp" + (V ? "?v=" + V : ""); }
+  /* v9: the strip's small covers are the standing 3D front alone (the
+     360x540 thumb every book has), so the whole book shows, not half a pair */
+  function frontSrc(n) { return "covers/thumb/" + pad(n) + ".webp" + (V ? "?v=" + V : ""); }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -147,7 +151,7 @@
         '<img src="' + pairSrc(n) + '" alt="' + t + ', front and back" draggable="false"' +
         (i > 2 ? ' loading="lazy"' : "") + "></div>";
       thumbs += '<button type="button" class="lst-th" data-lstn="' + n + '" aria-label="' + t + '">' +
-        '<img src="' + pairSrc(n) + '" alt="" loading="lazy" draggable="false">' +
+        '<img src="' + frontSrc(n) + '" alt="" loading="lazy" draggable="false">' +
         '<span class="lst-cap"><b>' + n + "</b>" + t + "</span></button>";
     });
     st.innerHTML =
