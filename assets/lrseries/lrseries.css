@@ -1,8 +1,9 @@
-/* ══════════════════ THE LISTENING ROOM'S SERIES FILTER ══════════════════
-   Version 7 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black
+/* ══════════════════ THE LISTENING ROOM'S SERIES FILTER ═════════
+   Version 8 · last updated 2026-12-31 06:54 PST — desktop: the series button grows to show the whole series name (it stopped at 15rem, "The Mother To…")═════════
+   Before: Version 7 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black
    Before: Version 6 · last updated 2026-12-23 22:25 PST — the Library's look (lrseries.js v3): gold button with
    fanned covers, SERIES label gone; the list as rows of fanned covers with "N books" / "2 of 3 books"
-   Served as assets/lrseries/lrseries.css?v=7 — keep the two numbers equal.
+   Served as assets/lrseries/lrseries.css?v=8 — keep the two numbers equal.
    Before: Version 5 · 2026-11-02 23:10 PST
 
    This file is deliberately small. The control is built out of the Library's
@@ -267,3 +268,12 @@ html #royaLibrary#royaLibrary .lrs-list .lbf-fan { flex: none; width: 3.1rem; he
 #royaLibrary .lbf-fan img:nth-child(1) { transform: rotate(-7deg); z-index: 1; }
 #royaLibrary .lbf-fan img:nth-child(2) { left: .65rem; z-index: 2; }
 #royaLibrary .lbf-fan img:nth-child(3) { left: 1.3rem; transform: rotate(7deg); z-index: 3; }
+
+/* ── Version 8: on a desktop the series button shows the whole name ──
+   The Listening Room's bar has the count on the left and the controls on
+   the right with room to spare, so the button no longer stops at 15rem
+   with "The Mother To…"; it grows to its name. Phones keep their caps. */
+@media (min-width: 821px) {
+  html #royaLibrary#royaLibrary .lr-bar.lr-hasfilter .lrs-btn.lbf-btn { max-width: none; }
+  html #royaLibrary#royaLibrary .lr-bar .lrs-box { flex: none; }
+}
