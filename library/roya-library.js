@@ -1,5 +1,6 @@
 /* Roya Library — the section that replaces All Covers.
-   Version 162 · last updated 2026-12-31 19:14 PST — the Listening Room: a book in a series says where it stands ("Book 2 of 3 · The Mother Tongue"; the series name alone where the books may be read in any order), and "See the series" opens that series in the Library in place of Read instead (hand edit; carry it forward)
+   Version 163 · last updated 2027-01-01 18:59 PST — Back: a "← Back" line under the section headers, on every screen, that returns to the screen before (the section, the series, the open book, Songs, and where the page was scrolled); the phone's back swipe and the browser's Back button do the same (hand edit; carry it forward)
+   Before: Version 162 · last updated 2026-12-31 19:14 PST — the Listening Room: a book in a series says where it stands ("Book 2 of 3 · The Mother Tongue"; the series name alone where the books may be read in any order), and "See the series" opens that series in the Library in place of Read instead (hand edit; carry it forward)
    Before: Version 161 · last updated 2026-12-28 19:51 PST — COVER_V: No. 131's library cover replaced (a touch more colour and light, ?v=1) (hand edit; carry it over if this file is regenerated)
    Before: Version 160 · last updated 2026-12-27 12:45 PST — Notes: "The mind negotiates…" removed; the foot drops "130 stories" (phone: Roya Publication and Fiction keeps us human on one line); the foot's back-room line no longer shows under Notes, which has the key beside the signature
    Before: Version 159 · last updated 2026-12-27 07:13 PST — the back room from the main page: "The back room" beside the signature in Notes, and "Find this book in the back room" in every book's panel (hand edit; carry it over if this file is regenerated)
@@ -946,6 +947,7 @@ function deskNav(){
       <button type="button" data-view="${x.k}" aria-current="${view===x.k}">
         <b>${esc(x.t)}</b><i>${esc(x.d)}</i>
       </button>`).join("")}
+    <div class="rl-back" data-backline hidden></div>
   </nav>`;
 }
 function deskPage(){
@@ -978,7 +980,8 @@ function mobNav(){
   <nav class="mob-nav">
     ${SECTIONS.map(x=>`
       <button type="button" data-view="${x.k}" aria-current="${view===x.k}">${esc(x.t)}<span></span><i>${esc(x.d)}</i></button>`).join("")}
-  </nav>`;
+  </nav>
+  <div class="rl-back" data-backline hidden></div>`;
 }
 
 /* ── About and Author's Notes ──
@@ -1800,6 +1803,7 @@ function draw(){
      a reader's browser may still be holding at true from before.
      document.documentElement.setAttribute("data-lt", light ? "light" : "dark"); */
   document.documentElement.setAttribute("data-lt", "dark");
+  noteScreen();
   const mover = (sheetN != null || zoomN != null || listenN != null);
   const html = dev==="phone"
     ? `<div class="phone-shell">
@@ -1837,9 +1841,122 @@ function draw(){
     if (ph) ph.scrollTop = mobY;
   }
   mobScroll();
+  paintBack();
   try{ localStorage.setItem("royaLibrary1", JSON.stringify({view,cur,light,soundOn})); }catch(e){}
 }
 function select(n){ cur=n; shelf=shelfOf(n); draw(); bringSelected(); }
+
+/* ── Back (Version 163) ──
+   A screen is a section (About, Library, Listen, Notes), the series the
+   Library is showing, the book open over it (the record on a desktop, the
+   sheet on a phone), or Songs. Each time the reader moves to a new screen the
+   one being left goes on a trail, with where it was scrolled, and "Back"
+   under the section headers takes them to it (the word alone, at ChewZ's
+   asking; where it goes is in its title and its label for screen readers):
+   the same section, series, open
+   book and scroll. Searching, sorting, changing the view and the Listening
+   Room's choice of book are not new screens; stepping from book to book
+   inside an open record replaces the one on the trail rather than adding.
+   Every step also goes into the browser's history at the same address, so
+   the phone's back swipe and the browser's Back button walk the same trail
+   instead of leaving the site. The line sits inside the sticky header on
+   both layouts, so it is in view however far down the page the reader is. */
+const trail = [];
+let here = null, backing = false;
+function songsUp(){ return document.body.classList.contains("rec-on"); }
+function liveY(){
+  try{ const el = scroller(); return el ? el.scrollTop : 0; }catch(e){ return 0; }
+}
+function snap(){
+  const on = document.querySelector('#royaLibrary [data-lstn][aria-current="true"]');
+  return { view, filter, query, sortBy, mode, cur, shelf, recN, sheetN, deskN,
+           songs: songsUp(), book: dev === "phone" ? sheetN : recN,
+           lst: on ? +on.getAttribute("data-lstn") : null, y: here ? here.y : 0 };
+}
+function screenKey(x){
+  if (x.songs) return "songs";
+  return [x.view, x.view === "library" ? x.filter : "", x.book == null ? "" : x.book].join("|");
+}
+function noteScreen(){
+  if (backing) return;
+  const now = snap();
+  if (here && screenKey(now) !== screenKey(here)) {
+    const swap = here.book != null && now.book != null && !here.songs && !now.songs && here.view === now.view;
+    if (swap) { now.y = here.y; }
+    else {
+      /* the Listening Room's book is chosen without a redraw: read it off
+         the page, which still shows the screen being left */
+      const on = document.querySelector('#royaLibrary [data-lstn][aria-current="true"]');
+      if (here.view === "listening") here.lst = on ? +on.getAttribute("data-lstn") : here.lst;
+      trail.push(here);
+      if (trail.length > 40) trail.shift();
+      try{ history.pushState({ royaBack: trail.length }, "", location.href); }catch(e){}
+      now.y = 0;
+    }
+  }
+  here = now;
+}
+function backLabel(x){
+  if (x.songs) return "Songs";
+  const bk = x.book != null ? byNum[x.book] : null;
+  if (bk) return `No. ${bk.n} \u00b7 ${bk.t}`;
+  if (x.view === "library") return x.filter === "all" ? "the Library" : railName(x.filter);
+  if (x.view === "listening") {
+    const lb = x.lst != null ? byNum[x.lst] : null;
+    return lb ? `Listen \u00b7 No. ${lb.n}` : "Listen";
+  }
+  return x.view === "notes" ? "Notes" : "About";
+}
+function paintBack(){
+  const last = trail[trail.length - 1];
+  document.querySelectorAll("#royaLibrary [data-backline]").forEach(el=>{
+    if (!last) { el.hidden = true; el.innerHTML = ""; return; }
+    el.hidden = false;
+    const to = backLabel(last);
+    el.innerHTML = `<a href="#" role="button" class="rl-back-go" data-back aria-label="Back to ${esc(to)}" title="Back to ${esc(to)}"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg><span class="rl-back-w">Back</span></a>`;
+  });
+}
+function goBack(){
+  const x = trail.pop();
+  if (!x) return false;
+  backing = true;
+  view = x.view; filter = x.filter; query = x.query; sortBy = x.sortBy; mode = x.mode;
+  cur = x.cur; shelf = x.shelf; recN = x.recN; sheetN = x.sheetN; deskN = x.deskN;
+  zoomN = null; readN = null; listenN = null; pickOpen = false; sortOpen = false;
+  scrolledTo = cur;
+  if (dev === "phone") mobY = x.y;
+  const rr = window.recordRoom;
+  if (!x.songs && songsUp() && rr && rr.close) rr.close();
+  draw();
+  const put = ()=>{ try{ scroller().scrollTop = x.y; }catch(e){} };
+  put(); requestAnimationFrame(()=>{ put(); setTimeout(put, 160); });
+  if (x.songs && !songsUp() && rr && rr.open) rr.open(true);
+  here = snap(); here.y = x.y;
+  backing = false;
+  paintBack();
+  return true;
+}
+/* the scroll of the screen in view, kept as it moves: by the time a click
+   has changed the screen, the page may already have been sent to the top */
+document.addEventListener("scroll", ()=>{
+  if (backing || !here) return;
+  here.y = liveY();
+}, { capture: true, passive: true });
+/* Songs opens and shuts without a redraw here */
+new MutationObserver(()=>{
+  if (!here || here.songs === songsUp()) return;
+  noteScreen(); paintBack();
+}).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+window.addEventListener("popstate", ()=>{ if (trail.length) goBack(); });
+document.addEventListener("click", e=>{
+  const b = e.target.closest && e.target.closest("#royaLibrary [data-back]");
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  /* an <a>, not a button: the section headers style every button in their
+     row as a header */
+  if (history.state && history.state.royaBack) history.back();
+  else goBack();
+}, true);
 function step(d){
   const i = BOOKS.findIndex(x=>x.n===cur);
   select(BOOKS[Math.min(BOOKS.length-1, Math.max(0, i+d))].n);
