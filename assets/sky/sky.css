@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 40 · last updated 2026-12-31 07:38 PST — Notes set as a book page (ChewZ's option B): the paragraphs in EB Garamond with open line spacing and room between them; on a phone, wider margins (the note now scrolls a little)
+   Version 41 · last updated 2027-01-01 22:21 PST — the open tab: no capsule; its name takes its icon's colour, with one fine line of that colour fading out beneath (ChewZ's "coloured name", made quieter)
+   Before: Version 40 · last updated 2026-12-31 07:38 PST — Notes set as a book page (ChewZ's option B): the paragraphs in EB Garamond with open line spacing and room between them; on a phone, wider margins (the note now scrolls a little)
    Before: Version 39 · last updated 2026-12-28 20:54 PST — the Listen pill's running time: the H and M take the figures' own colour and size (they had caught the grey small-label rule meant for the Song pill)
    Before: Version 38 · last updated 2026-12-28 10:35 PST — About's film card: the new darker-middle brushstroke (intro-band-v3.webp), CHEWZFICTION.COM smaller (−10% again, 10:38) and set in its middle, the stroke centred between the film and 130 stories
    Before: Version 37 · last updated 2026-12-28 10:11 PST — Notes foot: signature in engraved small caps, the back room a plum pill; more room before the footer; desktop Notes spread to fill the screen
@@ -57,7 +58,7 @@
    file out and every colour falls back to the old gold.
      g1/h1  the main accent        g2/h2  the warm accent (candlelight)
      g3/h3  the muted accent       g4/h4  the light accent (titles, hover)
-   Served as assets/sky/sky.css?v=40
+   Served as assets/sky/sky.css?v=41
    ============================================================ */
 
 /* ── the palette: bands, borders, text; a light and a muted step ── */
@@ -1380,3 +1381,22 @@ html #royaLibrary#royaLibrary .ab-lsn .lr-pill-run i.lr-u{color:inherit!importan
 @media (min-width:46.01rem){
   html #royaLibrary#royaLibrary#royaLibrary .ab-notes-flow .ab-note:not(.ab-note--short):not(:first-child){font-family:"EB Garamond",Georgia,serif!important;font-weight:400!important;font-size:1.52rem!important;line-height:1.78!important;letter-spacing:.005em!important}
 }
+
+/* ══ v41: the open tab, in colour only (ChewZ's "coloured name", 2027-01-01).
+   The lamplit capsule (v34) reached down into the Back line. Now there is
+   no box: the open tab's name and its icon share one colour, the tab's own
+   (--tk), and a single hairline of it fades out under the subtitle. The
+   other tabs step back a little. No glow on the lettering, nothing else
+   added. Three ids, over v34 and navicons.css. ══ */
+html #royaLibrary#royaLibrary#royaLibrary nav [data-view][aria-current="true"]{background:none!important;border-color:transparent!important;box-shadow:none!important;position:relative}
+html #royaLibrary#royaLibrary#royaLibrary nav [data-view][aria-current="true"] svg{color:rgb(var(--tk))!important;opacity:1!important}
+html #royaLibrary#royaLibrary#royaLibrary nav [data-view][aria-current="true"] b{color:rgb(var(--tk))!important;text-shadow:none!important}
+html #royaLibrary#royaLibrary#royaLibrary nav [data-view][aria-current="true"]::after{content:"";position:absolute;left:50%;bottom:.55rem;width:min(62%,8.5rem);height:1px;
+  transform:translateX(-50%);pointer-events:none;
+  background:linear-gradient(90deg,rgba(var(--tk),0),rgba(var(--tk),.75),rgba(var(--tk),0))}
+/* on a phone the name is the button's own text, not a <b> */
+html #royaLibrary#royaLibrary#royaLibrary nav.mob-nav [data-view][aria-current="true"]{color:rgb(var(--tk))!important}
+html #royaLibrary#royaLibrary#royaLibrary nav.mob-nav [data-view][aria-current="true"]::after{bottom:.05rem;width:78%}
+html #royaLibrary#royaLibrary#royaLibrary nav [data-view]:not([aria-current="true"]){opacity:.72;transition:opacity .2s ease}
+html #royaLibrary#royaLibrary#royaLibrary nav [data-view]:not([aria-current="true"]):hover{opacity:1}
+
