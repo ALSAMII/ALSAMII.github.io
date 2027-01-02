@@ -1,5 +1,6 @@
 /* Roya Library — the section that replaces All Covers.
-   Version 161 · last updated 2026-12-28 19:51 PST — COVER_V: No. 131's library cover replaced (a touch more colour and light, ?v=1) (hand edit; carry it over if this file is regenerated)
+   Version 162 · last updated 2026-12-31 19:14 PST — the Listening Room: a book in a series says where it stands ("Book 2 of 3 · The Mother Tongue"; the series name alone where the books may be read in any order), and "See the series" opens that series in the Library in place of Read instead (hand edit; carry it forward)
+   Before: Version 161 · last updated 2026-12-28 19:51 PST — COVER_V: No. 131's library cover replaced (a touch more colour and light, ?v=1) (hand edit; carry it over if this file is regenerated)
    Before: Version 160 · last updated 2026-12-27 12:45 PST — Notes: "The mind negotiates…" removed; the foot drops "130 stories" (phone: Roya Publication and Fiction keeps us human on one line); the foot's back-room line no longer shows under Notes, which has the key beside the signature
    Before: Version 159 · last updated 2026-12-27 07:13 PST — the back room from the main page: "The back room" beside the signature in Notes, and "Find this book in the back room" in every book's panel (hand edit; carry it over if this file is regenerated)
    Before: Version 158 · last updated 2026-12-26 20:53 PST — the back room: a faint key and "There is a room behind the shelves." at the foot of the Library, desktop and phone (hand edit; carry it over if this file is regenerated)
@@ -107,7 +108,7 @@
     }).sort((a, b) => a.n - b.n);
     return {
       books: books,
-      series: T.map(t => ({ title: t.title, books: t.books || [], syn: t.synopsis || "" })),
+      series: T.map(t => ({ title: t.title, books: t.books || [], syn: t.synopsis || "", numbered: t.numbered !== false })),
       gloss: { doors: doors, notes: G.notes || [] }
     };
   }
@@ -1329,6 +1330,23 @@ function runLabel(m){
   return h ? `${h}${u("h")} ${String(r).padStart(2,"0")}${u("m")}`
            : `${r}${u("m")}`;
 }
+
+/* Version 162: where a recording sits in its series. A series read in order
+   says which book this is ("Book 2 of 3 · The Mother Tongue"); one whose books
+   may be read in any order (numbered: false in stories.js) gives its name
+   alone, for the reason SERIES_OF in script.js gives. A standalone says
+   nothing. The name is the English half: the Persian half of a series title
+   is set elsewhere, in its own face. */
+function lrPlace(b){
+  if (!b.series) return "";
+  const g = SERIES.find(x => x.title === b.series);
+  if (!g) return "";
+  const en = sName(b).replace(/[\u0600-\u06FF\u200c\u200f]+/g, "").replace(/\s*·\s*$/, "").trim();
+  const at = g.books.indexOf(b.n) + 1;
+  const num = g.numbered && at > 0 ? `Book ${at} of ${g.books.length} \u00b7 ` : "";
+  return `<p class="lr-place">${num}${esc(en)}</p>`;
+}
+
 function listeningBody(){
   const rows = BOOKS.filter(b=>b.audio);
   if(!rows.length) return `<p class="ab-lede">No recordings yet.</p>`;
@@ -1359,6 +1377,7 @@ function listeningBody(){
           aria-label="View the ${esc(b.t)} cover full size" title="View full size">${DICON.zoom}</button>
       </span>
       <div class="lr-body">
+        ${lrPlace(b)}
         <h3 class="lr-t"><button type="button" data-rec="${b.n}"><b class="lr-n">${b.n}</b><span class="lr-dot" aria-hidden="true">\u00b7</span><span class="lr-name">${esc(b.t)}</span></button></h3>
         <p class="lr-syn">${esc(b.syn || b.hook + ".")}</p>
         <span class="lr-acts">
@@ -1367,7 +1386,7 @@ function listeningBody(){
               aria-label="Listen to ${esc(b.t)}">${DICON.listen}<b>Listen</b></button>
             <b class="lr-run">${runLabel(b.runtime)}</b>
           </span>
-          <button class="lr-read" type="button" data-rec="${b.n}">Read instead</button>
+          ${b.series ? `<button class="lr-series" type="button" data-series="${esc(sName(b))}">See the series<span class="lr-series-arw" aria-hidden="true">\u2192</span></button>` : ""}
         </span>
       </div>
     </article>`).join("")}
