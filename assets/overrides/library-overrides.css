@@ -1,5 +1,6 @@
 /* ══════════════ OVERRIDES FOR THE GENERATED LIBRARY STYLESHEET ══════════════
-   Version 24 · last updated 2026-12-30 05:47 PST — the list view's actions in the quiet line (ChewZ's option A): Read story as spaced ivory capitals over a gold hairline with a gold arrow; Listen, PDF and Share as small grey words that turn gold; the phone list matched
+   Version 25 · last updated 2027-01-01 18:59 PST — Back: the "← Back" line in the sticky header (desktop: at the foot of the section headers, on the left; phone: its own line under them)
+   Before: Version 24 · last updated 2026-12-30 05:47 PST — the list view's actions in the quiet line (ChewZ's option A): Read story as spaced ivory capitals over a gold hairline with a gold arrow; Listen, PDF and Share as small grey words that turn gold; the phone list matched
    Before: Version 23 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black; the Listen box: Listen here set exactly like Download beneath it, with only a faint tint of the hour
    Before: Version 22 · last updated 2026-12-25 05:12 PST — Songs: each album's story opens with an italic line about its cover;
    Persian album and song titles set in Gulzar (nastaliq), with the song's sound and meaning under it;
@@ -736,3 +737,34 @@ html #royaLibrary#royaLibrary#royaLibrary .mob-grid.is-rows .mcard-read.is-liste
 html #royaLibrary#royaLibrary#royaLibrary .mob-grid.is-rows .mcard-read.is-listen *{color:inherit!important}
 html #royaLibrary#royaLibrary#royaLibrary .mob-grid.is-rows .mcard-read.is-listen svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.5}
 html #royaLibrary#royaLibrary#royaLibrary .mob-grid.is-rows .mcard-read.is-listen::before,html #royaLibrary#royaLibrary#royaLibrary .mob-grid.is-rows .mcard-read.is-listen::after{content:none}
+
+/* ══ v25: Back (ChewZ's option A, placed where it is always in view) ══
+   "← Back": the quiet italic word, underlined in gold like Share (the
+   screen it returns to is in its title, shown on hover). It lives in the sticky
+   header, so it stays on screen however far the page is scrolled. Desktop:
+   at the foot of the section headers, on the left. Phone: its own short line
+   under them. Hidden until there is somewhere to go back to. */
+html #royaLibrary#royaLibrary .rl-back[hidden]{display:none !important}
+html #royaLibrary#royaLibrary .rl-back-go{display:inline-flex; flex-direction:row; align-items:center; gap:.45rem; white-space:nowrap; text-decoration:none;
+  background:none; border:0; padding:0 0 2px; margin:0; cursor:pointer; max-width:100%;
+  font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-weight:500;
+  font-size:1.18rem; line-height:1.25; letter-spacing:.01em; color:#b9b2a6; text-align:left;
+  border-bottom:1px solid rgba(199,148,61,.38); transition:color .18s ease, border-color .18s ease}
+html #royaLibrary#royaLibrary .rl-back-go em{font-style:italic; color:#e6dfd2; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis; min-width:0}
+html #royaLibrary#royaLibrary .rl-back-go svg{flex:none; font-size:1.05em; color:#c9a36a;
+  transition:transform .18s ease}
+html #royaLibrary#royaLibrary .rl-back-go:hover{color:#ece5d9; border-bottom-color:#d8b27a}
+html #royaLibrary#royaLibrary .rl-back-go:hover svg{transform:translateX(-3px)}
+html #royaLibrary#royaLibrary .rl-back-go:focus-visible{outline:1px solid #c9a36a; outline-offset:4px}
+html #royaLibrary#royaLibrary .rl-back-w{flex:none}
+/* desktop: inside the sticky header, bottom left */
+html #royaLibrary#royaLibrary .dnav > .rl-back{position:absolute; left:0; bottom:.55rem; z-index:2;
+  max-width:46%; display:flex}
+/* phone: a line of its own in the sticky head, under the section names */
+html #royaLibrary#royaLibrary .mob-head > .rl-back{display:flex; padding:.1rem 1rem .55rem; min-width:0}
+html #royaLibrary#royaLibrary .mob-head > .rl-back .rl-back-go{font-size:1.02rem}
+
+/* Songs hides everything in the phone's sticky head but the bar and the
+   section names (style.css, .rec-view); Back stays with them */
+html #royaLibrary#royaLibrary.rec-view .mob-head > .rl-back:not([hidden]){display:flex !important}
