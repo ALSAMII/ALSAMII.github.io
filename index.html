@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- Version 1002 · last updated 2026-12-31 19:14 PST — Listening Room: a series book says where it stands ("Book 2 of 3 · The Mother Tongue") and See the series replaces Read instead (roya-library.js v162, lrstage.js?v=10, lrstage.css?v=17); shared stamp ?v=818 -->
+<!-- Version 1003 · last updated 2027-01-01 18:59 PST — Back: "← Back" in the sticky header returns to the screen before, with the phone's back swipe and the browser's Back walking the same trail (roya-library.js v163, script.js v97, library-overrides.css?v=25); shared stamp ?v=819 -->
+<!-- Before: Version 1002 · last updated 2026-12-31 19:14 PST — Listening Room: a series book says where it stands ("Book 2 of 3 · The Mother Tongue") and See the series replaces Read instead (roya-library.js v162, lrstage.js?v=10, lrstage.css?v=17); shared stamp ?v=818 -->
 <!-- Before: Version 1001 · last updated 2026-12-31 16:28 PST — no 18+ mark inside song lyrics (bookmeta.js?v=10) -->
 <!-- Before: Version 1000 · last updated 2026-12-31 07:38 PST — Notes as a book page: EB Garamond paragraphs, open spacing, wider phone margins (sky.css?v=40) -->
 <!-- Before: Version 999 · last updated 2026-12-31 07:18 PST — Listening Room: the strip shows each book's standing 3D front, faded at every edge (lrstage.js?v=9, lrstage.css?v=16) -->
@@ -10,7 +11,7 @@
 <!-- Before: Version 997 · last updated 2026-12-30 07:14 PST — the 18+ pill's number a step larger, the pill the same height (libbar.js?v=16, libbar.css?v=18) -->
 <!-- Before: Version 996 · last updated 2026-12-30 07:05 PST — phone: the 18+ pill as wide as Newest, centred (libbar.js?v=15, libbar.css?v=17); with 18+ on, the feature row shows an adult book, never a hidden one (libfeat.js?v=14) -->
 <!-- Before: Version 995 · last updated 2026-12-30 06:43 PST — Library: a gentle 18+ pill (soft wine) after Sort that shows only the books for adult readers, desktop and phone (assets/libbar ?v=14 js, ?v=16 css) -->
-<!-- Before: Version 994 · last updated 2026-12-30 05:47 PST — Library list view: Read story, Listen, PDF and Share in the quiet line, desktop and phone (library-overrides.css?v=24) -->
+<!-- Before: Version 994 · last updated 2026-12-30 05:47 PST — Library list view: Read story, Listen, PDF and Share in the quiet line, desktop and phone (library-overrides.css?v=25) -->
 <!-- Before: Version 993 · last updated 2026-12-29 09:12 PST — Listening Room: the stage picture and the strip covers fade fully to black at every edge (lrstage.css?v=15) -->
 <!-- Before: Version 992 · last updated 2026-12-28 20:54 PST — Listen pill: the H and M of the running time in the figures' own colour and size (sky.css?v=39) -->
 <!-- Before: Version 991 · last updated 2026-12-28 20:19 PST — Body Keeps the Score linked to No. 131 both ways: "From Roya No. 131" on the song, the Song pill on the book (songs.js book: 131; booksong.js?v=6; shared stamp ?v=817) -->
@@ -237,10 +238,10 @@
      The ?v= numbers further up — the three share images — and
      the handful further down on assets/intro, assets/lrseries and
      assets/overrides are all separate, and lag deliberately. See README.md. -->
-<link rel="stylesheet" href="style.css?v=818">
+<link rel="stylesheet" href="style.css?v=819">
 <!-- The Roya Library. Loaded after style.css: every rule in it is scoped
      to #royaLibrary, so it cannot reach the page around it. -->
-<link rel="stylesheet" href="library/roya-library.css?v=818">
+<link rel="stylesheet" href="library/roya-library.css?v=819">
 <link rel="stylesheet" href="assets/intro/intro.css?v=13">
 <!-- The Listening Room's series filter. Loaded after roya-library.css
      because it leans on that file's own picker rules (.pickbox, .pick-btn,
@@ -268,7 +269,7 @@
      the repository does not carry and must not be hand-edited. Loaded last of
      our stylesheets so it wins; deleting this line puts the generated styles
      back exactly as they were. -->
-<link rel="stylesheet" href="assets/overrides/library-overrides.css?v=24">
+<link rel="stylesheet" href="assets/overrides/library-overrides.css?v=25">
 <link rel="stylesheet" href="assets/sky/sky.css?v=40">
 <link rel="preload" as="image" href="assets/intro/intro-band-v3.webp" type="image/webp">
 <!-- Library, cards view: the first book as a feature row, and a clean wall (module: assets/libfeat) -->
@@ -1459,9 +1460,9 @@
 
 <!-- the book PDFs live on Backblaze; every PDF link goes through this (first) -->
 <script src="assets/pdfs/pdfs.js?v=5"></script>
-<script src="stories.js?v=818"></script>
-<script src="songs.js?v=818"></script>
-<script src="script.js?v=818"></script>
+<script src="stories.js?v=819"></script>
+<script src="songs.js?v=819"></script>
+<script src="script.js?v=819"></script>
 <!-- Stage 3. This one line is what points the nav item at the Roya Library
      instead of the old All Covers overlay. Remove it and the section goes
      back to being reachable only at ?library=1; the overlay is still in the
@@ -1477,7 +1478,7 @@
      Delete this one line and the site is exactly as it was: the old page
      first, with the Library one click away under ROYA LIBRARY in the nav. -->
 <script>window.ROYA_LIBRARY_HOME = true;</script>
-<script src="library/roya-library.js?v=818"></script>
+<script src="library/roya-library.js?v=819"></script>
 <!-- not deferred: it has to be watching before the first paint, or the
      Library's own header would show for a frame before the bar replaces it -->
 <script src="assets/libbar/libbar.js?v=16"></script>

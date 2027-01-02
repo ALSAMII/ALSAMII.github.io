@@ -1,5 +1,6 @@
 /* ============================================================
-   Version 96 · last updated 2026-12-27 13:01 PST — Listen/reader: every jump goes through readerSeek, so a chapter, a tapped sentence or the seek strip chosen before the recording has loaded (an iPhone loads nothing until play) is no longer lost or overwritten by the saved place; the highlight and Back to the narration follow the voice again
+   Version 97 · last updated 2027-01-01 18:28 PST — window.recordRoom.close(): the Library's Back line can leave Songs for the screen before it
+   Before: Version 96 · last updated 2026-12-27 13:01 PST — Listen/reader: every jump goes through readerSeek, so a chapter, a tapped sentence or the seek strip chosen before the recording has loaded (an iPhone loads nothing until play) is no longer lost or overwritten by the saved place; the highlight and Back to the narration follow the voice again
    Before: Version 95 · last updated 2026-12-26 07:46 PST — Songs: track numbers shown as 01, 02…
    Before: Version 94 · last updated 2026-12-25 17:30 PST — Recommended: No. 126's note ends "Book one of the Mother Tongue series."; Songs: under each album the sound line and the Lyrics by Chew Z credit are gone (the top of the page says both); a Persian song shows its English meaning only, no transliteration
    Before: Version 93 · last updated 2026-12-25 05:12 PST — Songs: the album in the middle of the shelf opens full screen when pressed, in landscape on a phone (the series paintings' full-screen view, window.royaFullPicture); each album's panel opens with a line about its cover (a.cover); a Persian song shows its transliteration beside its meaning
@@ -6784,7 +6785,9 @@
   /* the About page's signpost and anything else on the page that wants
      to open the room without reaching into this closure */
   window.recordRoom = {
-    open: function () { open(); },
+    open: function (quiet) { open(quiet); },
+    /* leaving Songs for the screen before it (the Library's Back line) */
+    close: function () { if (songsOn) close(); },
     /* Play one song in the bar at the foot of the page without opening
        Songs: the book page's Song button (assets/booksong). The same song
        again pauses or resumes it. */
