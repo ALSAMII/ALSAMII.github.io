@@ -1,5 +1,6 @@
 /* ══════════════════ THE LISTENING ROOM: STAGE AND STRIP ══════════════════
-   Version 9 · last updated 2026-12-31 07:18 PST — the strip under the stage shows each book's standing 3D front (covers/thumb/NN.webp), not a slice of the front-and-back pair
+   Version 10 · last updated 2026-12-31 19:14 PST — the chosen book's place in its series (.lr-place) above its title; See the series in place of Read instead
+   Before: Version 9 · last updated 2026-12-31 07:18 PST — the strip under the stage shows each book's standing 3D front (covers/thumb/NN.webp), not a slice of the front-and-back pair
    Before: Version 8 · last updated 2026-12-24 18:31 PST — no black stage between two books on a phone: the pictures either side of the one on show are fetched ahead, and a picture still arriving fades in
    Before: Version 7 · 2026-12-24 18:25 PST — the Listen pill outlined in gold, the time after a dot (ChewZ's option D)
    Before: Version 6 · 2026-12-24 18:21 PST — the running time moves inside the Listen pill
@@ -187,6 +188,19 @@
       info.setAttribute("data-n", String(sel));
       info.innerHTML = "";
       /* the title, with Share beside it as a word in the Read instead face */
+      /* Version 10: where it stands in its series, above the title */
+      var place = row.querySelector(".lr-place");
+      if (place) {
+        /* on a phone See the series rides at the end of this line (the
+           column beside the picture is full); on a desktop it keeps Read
+           instead's place at the end of the Listen line */
+        var pr = document.createElement("div");
+        pr.className = "lst-placerow";
+        pr.appendChild(place.cloneNode(true));
+        var sl = row.querySelector(".lr-series");
+        if (sl) { sl = sl.cloneNode(true); sl.classList.add("lr-series--ph"); pr.appendChild(sl); }
+        info.appendChild(pr);
+      }
       var head = document.createElement("div");
       head.className = "lst-head";
       var t = row.querySelector(".lr-t");

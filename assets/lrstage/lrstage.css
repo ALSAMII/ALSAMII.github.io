@@ -1,5 +1,6 @@
 /* ══════════════════ THE LISTENING ROOM: STAGE AND STRIP ══════════════════
-   Version 16 · last updated 2026-12-31 07:18 PST — the strip's covers are the standing 3D front, whole and centred, with the same full fade at every edge; desktop and phone
+   Version 17 · last updated 2026-12-31 19:14 PST — a series book's place in small capitals above its title; See the series where Read instead was (on a phone at the end of the series line)
+   Before: Version 16 · last updated 2026-12-31 07:18 PST — the strip's covers are the standing 3D front, whole and centred, with the same full fade at every edge; desktop and phone
    Before: Version 15 · last updated 2026-12-29 09:12 PST — the stage picture and the strip's covers fade all the way to black at every edge, so no brown rectangle of shelf shows against the page (ChewZ's option A)
    Before: Version 14 · last updated 2026-12-25 12:35 PST — the night-to-daylight sky: every gold and every warm brown-black in this file is now written through the sky's names (var(--g1..g4)/var(--h1..h4), old value kept as the fallback), so assets/sky/sky.css can give each section its stage; the warm near-blacks are a cool ink black
    Before: Version 13 · last updated 2026-12-24 18:55 PST — the Listen pill becomes a tile (ChewZ's option D): the headphones on top,
@@ -322,4 +323,35 @@ html #royaLibrary#royaLibrary .lst-info .lr-lsn{align-items:stretch}
     linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
     linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
           mask-composite: intersect;
+}
+
+/* ══ v17: where the book stands in its series, and the way to the series ══
+   Above the title, in small spaced capitals in the room's accent: "Book 2 of 3 · The Mother
+   Tongue", or the series name alone where the books may be read in any order.
+   A standalone shows nothing. "See the series" takes Read instead's place and
+   face (the title still opens the book): on a desktop at the end of the Listen
+   line; on a phone at the end of the series line, the column beside the
+   picture being full. It opens that series in the
+   Library, the same way About's "Read series" does. Three ids, to sit over
+   library-overrides.css. */
+html #royaLibrary#royaLibrary#royaLibrary .lr-place{
+  display:block; margin:0 0 .55rem; font-family:var(--ui,"Jost",sans-serif); font-weight:500;
+  font-size:.74rem; line-height:1.3; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--h2,#d8a65f); opacity:.9}
+html #royaLibrary#royaLibrary#royaLibrary .lr-series{background:none; border:0; padding:0 0 2px; cursor:pointer;
+  font-family:var(--book); font-style:italic; font-weight:500;
+  font-size:1.0625rem; line-height:1.3; letter-spacing:.01em; text-transform:none;
+  color:var(--t-quiet); white-space:nowrap;
+  border-bottom:1px solid rgba(var(--g1,199,148,61),.38);
+  transition:color .18s ease, border-color .18s ease}
+html #royaLibrary#royaLibrary#royaLibrary .lr-series:hover{color:var(--bone); border-bottom-color:var(--gold-lt)}
+html #royaLibrary#royaLibrary#royaLibrary .lr-series-arw{margin-left:.35em; font-style:normal}
+html #royaLibrary#royaLibrary#royaLibrary .lst-info .lr-series{margin-top:0; margin-left:auto}
+html #royaLibrary#royaLibrary#royaLibrary .lst-placerow{display:flex; align-items:baseline; justify-content:space-between; gap:1rem}
+html #royaLibrary#royaLibrary#royaLibrary .lst-placerow .lr-series--ph{display:none}
+@media (max-width:46rem){
+  html #royaLibrary#royaLibrary#royaLibrary .lst-info .lst-placerow{grid-column:1 / -1; margin:.35rem 0 -.1rem}
+  html #royaLibrary#royaLibrary#royaLibrary .lst-info .lr-place{margin:0; font-size:.66rem; letter-spacing:.18em; min-width:0}
+  html #royaLibrary#royaLibrary#royaLibrary .lst-info .lr-acts > .lr-series{display:none}
+  html #royaLibrary#royaLibrary#royaLibrary .lst-placerow .lr-series--ph{display:inline-block; flex:none; font-size:.95rem}
 }
